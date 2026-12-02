@@ -22,8 +22,8 @@ export function DataTable<T extends Record<string, any>>({
     muiTablePaperProps: {
       elevation: 0,
       sx: {
-        borderRadius: '14px',
-        border: '1px solid #e8edf5',
+        borderRadius: '12px',
+        border: '1px solid var(--workspace-border, #e8edf5)',
         overflow: 'hidden',
       },
     },
@@ -33,8 +33,8 @@ export function DataTable<T extends Record<string, any>>({
         fontWeight: 700,
         textTransform: 'uppercase',
         letterSpacing: '.04em',
-        color: '#475569',
-        backgroundColor: '#f8fafc',
+        color: 'var(--workspace-muted, #475569)',
+        backgroundColor: 'var(--workspace-paper, #f8fafc)',
       },
     },
     muiTableBodyCellProps: {

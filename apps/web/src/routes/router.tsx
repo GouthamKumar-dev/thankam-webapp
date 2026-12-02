@@ -22,6 +22,7 @@ import { CustomerLoginPage } from '@/pages/customer/login';
 import { CustomerTrackPage } from '@/pages/customer/track';
 import { CustomerAgreementPage } from '@/pages/customer/agreement';
 import { CustomerGalleryPage } from '@/pages/customer/gallery';
+import { CustomerAccountRoute } from '@/pages/customer/customer-account';
 import { PublicLandingPage } from '@/pages/public/landing';
 
 export const router = createBrowserRouter([
@@ -32,12 +33,18 @@ export const router = createBrowserRouter([
   { path: '/unauthorized', element: <UnauthorizedPage /> },
 
   /* Customer Portal */
-  { path: '/customer', element: <CustomerPortalPage /> },
-  { path: '/customer/portal', element: <CustomerPortalPage /> },
-  { path: '/customer/login', element: <CustomerLoginPage /> },
-  { path: '/customer/track', element: <CustomerTrackPage /> },
-  { path: '/customer/agreement', element: <CustomerAgreementPage /> },
-  { path: '/customer/gallery', element: <CustomerGalleryPage /> },
+  {
+    path: '/customer',
+    element: <CustomerAccountRoute />,
+    children: [
+      { index: true, element: <CustomerPortalPage /> },
+      { path: 'portal', element: <CustomerPortalPage /> },
+      { path: 'login', element: <CustomerLoginPage /> },
+      { path: 'track', element: <CustomerTrackPage /> },
+      { path: 'agreement', element: <CustomerAgreementPage /> },
+      { path: 'gallery', element: <CustomerGalleryPage /> },
+    ],
+  },
 
   /* Public event pages */
   { path: '/event/selfie', element: <Navigate to="/" replace /> },

@@ -820,7 +820,7 @@ body, .quote-body {
     <div class="co-text-wrap">
       <div class="co-name">${q.companyName ?? 'Thankam Events Management'}</div>
       <div class="co-tag">${q.companyTagline ?? 'CELEBRATIONS CRAFTED'}</div>
-      <div class="co-addr">Central Kitchen: Chinnakkada, Kollam, Kerala &bull; Phone: +91 97456 84766 / +91 92076 06150 &bull; Web: https://thankamevents.in</div>
+      <div class="co-addr">Central Kitchen: Chinnakkada, Kollam, Kerala &bull; Phone: +91 97456 84766 &bull; Web: https://thankamevents.in</div>
     </div>
   </div>
   <div class="q-meta-right">

@@ -1483,12 +1483,13 @@ export function CustomerRequestsPage() {
   if (!selectedIdFromUrl) {
     return (
       <PageShell
-        title="Customer Requests & Inquiries"
-        subtitle="Review customer requests, set pricing, and send quotations."
+        title="Customer requests"
+        subtitle="Review inquiries, prepare pricing, and send quotations."
+        icon={FileText}
       >
         <div className="space-y-5">
           {/* Minimal Key Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="workspace-metrics grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl border border-slate-200/80 bg-white px-4 py-3 shadow-2xs flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Inquiries</span>
@@ -1537,8 +1538,8 @@ export function CustomerRequestsPage() {
           </div>
 
           {/* Filter Tabs & Search Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-2.5 shadow-2xs">
-            <div className="flex flex-wrap items-center gap-1.5">
+          <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-3">
+            <div className="workspace-tabs" role="group" aria-label="Filter requests by status">
               {[
                 { value: '', label: 'All Requests', count: rows.length },
                 { value: 'REQUESTED', label: 'New', count: counts['REQUESTED'] ?? 0 },
@@ -1552,18 +1553,12 @@ export function CustomerRequestsPage() {
                   <button
                     key={tab.value}
                     onClick={() => setStatusFilter(tab.value)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
-                      isActive
-                        ? 'bg-slate-900 text-white shadow-2xs'
-                        : 'border border-slate-200/80 bg-white text-slate-600 hover:bg-slate-50'
-                    }`}
+                    aria-pressed={isActive}
                   >
                     <span>{tab.label}</span>
                     {tab.count > 0 && (
                       <span
-                        className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
-                          isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                        }`}
+                        className="workspace-tab-count"
                       >
                         {tab.count}
                       </span>
@@ -1976,8 +1971,9 @@ export function CustomerRequestsPage() {
 
   return (
     <PageShell
-      title={`Inquiry #${detail?.quotationNumber || selectedRow?.quotationNumber}`}
-      subtitle="Craft itemized or per-person catering proposals, configure event equipment, and generate contracts."
+      title={detail?.quotationNumber || selectedRow?.quotationNumber || "Request details"}
+      subtitle="Manage the customer’s menu, pricing, event services, and agreement."
+      icon={FileText}
     >
       <div className="space-y-6 pb-16">
         {/* Top Navigation & Action Row */}
@@ -1988,7 +1984,7 @@ export function CustomerRequestsPage() {
             className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-all shadow-2xs"
           >
             <ArrowLeft size={14} />
-            <span>&larr; Back to Requests Pipeline</span>
+            <span>Back to requests</span>
           </button>
 
           <div className="flex flex-wrap items-center gap-2">

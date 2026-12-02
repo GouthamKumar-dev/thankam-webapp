@@ -409,14 +409,19 @@ export function MenusPage() {
 
   return (
     <PageShell
-      title="Menus & Packages"
-      subtitle="Manage General catering packages and traditional Kerala Sadya feast menus for client quotations."
+      title="Menus and packages"
+      subtitle="Manage catering packages and Kerala Sadya menus for customer quotations."
+      icon={BookOpen}
+      actions={<button type="button" className="workspace-action" onClick={() => {
+        setForm({ name: '', description: '', itemIds: [] });
+        setCreateOpen(true);
+      }}><Plus size={16} aria-hidden="true" /> Create menu</button>}
     >
       {/* 1. Metric Overview Cards — Real, Informative Catering Metrics (Replaced ₹0 awkward card) */}
       {loading ? (
         <KpiGridSkeleton count={4} className="mb-6" />
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4 mb-6">
+        <div className="workspace-metrics grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
           <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Packages</span>
@@ -450,7 +455,7 @@ export function MenusPage() {
             <p className="text-[11px] text-slate-400 mt-0.5">Traditional leaf packages</p>
           </div>
 
-          <div className="rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-br from-[#080C14] to-[#121927] p-4 text-white shadow-xs">
+          <div className="workspace-metric-featured border p-4">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Catalog Dishes</span>
               <Layers size={15} className="text-[#F3CA52]" />
@@ -464,43 +469,28 @@ export function MenusPage() {
       )}
 
       {/* 2. Controls & Search Toolbar */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5">
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 max-w-2xl">
+      <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-3">
+        <div className="flex min-w-0 flex-1 basis-80 flex-wrap items-center gap-3">
           {/* Quick Filter: All vs General vs Sadya */}
-          <div className="flex items-center rounded-xl border border-slate-200 bg-white p-1 shadow-xs shrink-0">
+          <div className="workspace-tabs" role="group" aria-label="Filter menu packages">
             <button
               type="button"
               onClick={() => setPackageTypeFilter('ALL')}
-              className={cn(
-                'px-3 py-1.5 text-xs font-bold rounded-lg transition-all',
-                packageTypeFilter === 'ALL'
-                  ? 'bg-[#080C14] text-[#F3CA52] shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900',
-              )}
+              aria-pressed={packageTypeFilter === 'ALL'}
             >
               All Packages ({metrics.totalMenus})
             </button>
             <button
               type="button"
               onClick={() => setPackageTypeFilter('GENERAL')}
-              className={cn(
-                'px-3 py-1.5 text-xs font-bold rounded-lg transition-all',
-                packageTypeFilter === 'GENERAL'
-                  ? 'bg-[#080C14] text-[#F3CA52] shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900',
-              )}
+              aria-pressed={packageTypeFilter === 'GENERAL'}
             >
               General ({metrics.generalMenus})
             </button>
             <button
               type="button"
               onClick={() => setPackageTypeFilter('SADYA')}
-              className={cn(
-                'px-3 py-1.5 text-xs font-bold rounded-lg transition-all',
-                packageTypeFilter === 'SADYA'
-                  ? 'bg-[#080C14] text-[#F3CA52] shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900',
-              )}
+              aria-pressed={packageTypeFilter === 'SADYA'}
             >
               Sadya ({metrics.sadyaMenus})
             </button>
@@ -529,16 +519,11 @@ export function MenusPage() {
 
         <div className="flex items-center gap-2 self-end sm:self-auto">
           {/* View Mode Toggle */}
-          <div className="flex items-center rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
+          <div className="workspace-tabs" role="group" aria-label="Menu layout">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
-              className={cn(
-                'flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all',
-                viewMode === 'grid'
-                  ? 'bg-[#080C14] text-[#F3CA52] shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900',
-              )}
+              aria-pressed={viewMode === 'grid'} aria-label="Grid view"
             >
               <LayoutGrid size={14} />
               <span className="hidden sm:inline">Grid</span>
@@ -546,30 +531,13 @@ export function MenusPage() {
             <button
               type="button"
               onClick={() => setViewMode('table')}
-              className={cn(
-                'flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all',
-                viewMode === 'table'
-                  ? 'bg-[#080C14] text-[#F3CA52] shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900',
-              )}
+              aria-pressed={viewMode === 'table'} aria-label="Table view"
             >
               <List size={14} />
               <span className="hidden sm:inline">Table</span>
             </button>
           </div>
 
-          {/* Primary Action Button */}
-          <button
-            type="button"
-            onClick={() => {
-              setForm({ name: '', description: '', itemIds: [] });
-              setCreateOpen(true);
-            }}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#080C14] px-4 py-2.5 text-xs font-bold text-[#F3CA52] border border-[#D4AF37] shadow-sm hover:bg-[#121927] transition-all hover:scale-[1.01] active:scale-[0.99]"
-          >
-            <Plus size={15} className="text-[#F3CA52]" />
-            <span>Create Menu Package</span>
-          </button>
         </div>
       </div>
 

@@ -271,14 +271,15 @@ export function AdminNotificationsPage() {
 
   return (
     <PageShell
-      title="Workflow Notifications & Activity Feed"
-      subtitle="Live updates for customer quotation requests, digital agreements, and booking statuses."
+      title="Notifications"
+      subtitle="Review customer requests, quotation responses, and agreement updates."
+      icon={Bell}
     >
       {/* 1. Overview Metrics Strip */}
       {loading ? (
         <KpiGridSkeleton count={4} className="mb-6" />
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4 mb-6">
+        <div className="workspace-metrics grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
           <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Alerts</span>
@@ -312,7 +313,7 @@ export function AdminNotificationsPage() {
             <p className="text-[11px] text-slate-400 mt-0.5">Signed or reviewed</p>
           </div>
 
-          <div className="rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-br from-[#080C14] to-[#121927] p-4 text-white shadow-xs">
+          <div className="workspace-metric-featured border p-4">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Customer Inquiries</span>
               <MailPlus size={15} className="text-[#F3CA52]" />
@@ -324,7 +325,7 @@ export function AdminNotificationsPage() {
       )}
 
       {/* 2. Search, Filter & Sound Preferences Toolbar */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5">
+      <div className="workspace-toolbar flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-3">
         {/* Search */}
         <div className="relative flex-1 max-w-md">
           <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -396,16 +397,11 @@ export function AdminNotificationsPage() {
       </div>
 
       {/* 3. Category Filter Tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-4 no-scrollbar">
+      <div className="workspace-tabs" role="group" aria-label="Filter notifications">
         <button
           type="button"
           onClick={() => setFilterType('ALL')}
-          className={cn(
-            'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap',
-            filterType === 'ALL'
-              ? 'bg-[#080C14] text-[#F3CA52] border border-[#D4AF37]/50 shadow-xs'
-              : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200',
-          )}
+          aria-pressed={filterType === 'ALL'}
         >
           All Alerts ({items.length})
         </button>
@@ -413,12 +409,7 @@ export function AdminNotificationsPage() {
         <button
           type="button"
           onClick={() => setFilterType('UNREAD')}
-          className={cn(
-            'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5',
-            filterType === 'UNREAD'
-              ? 'bg-[#080C14] text-[#F3CA52] border border-[#D4AF37]/50 shadow-xs'
-              : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200',
-          )}
+          aria-pressed={filterType === 'UNREAD'}
         >
           <span className="h-2 w-2 rounded-full bg-emerald-500 inline-block" />
           <span>Unread ({metrics.unread})</span>
@@ -427,12 +418,7 @@ export function AdminNotificationsPage() {
         <button
           type="button"
           onClick={() => setFilterType('AGREEMENT')}
-          className={cn(
-            'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap',
-            filterType === 'AGREEMENT'
-              ? 'bg-[#080C14] text-[#F3CA52] border border-[#D4AF37]/50 shadow-xs'
-              : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200',
-          )}
+          aria-pressed={filterType === 'AGREEMENT'}
         >
           Agreements ({metrics.agreements})
         </button>
@@ -440,12 +426,7 @@ export function AdminNotificationsPage() {
         <button
           type="button"
           onClick={() => setFilterType('REQUEST')}
-          className={cn(
-            'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap',
-            filterType === 'REQUEST'
-              ? 'bg-[#080C14] text-[#F3CA52] border border-[#D4AF37]/50 shadow-xs'
-              : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200',
-          )}
+          aria-pressed={filterType === 'REQUEST'}
         >
           Customer Requests ({metrics.requests})
         </button>
@@ -453,12 +434,7 @@ export function AdminNotificationsPage() {
         <button
           type="button"
           onClick={() => setFilterType('RESPONSE')}
-          className={cn(
-            'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap',
-            filterType === 'RESPONSE'
-              ? 'bg-[#080C14] text-[#F3CA52] border border-[#D4AF37]/50 shadow-xs'
-              : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200',
-          )}
+          aria-pressed={filterType === 'RESPONSE'}
         >
           Responses & Interest
         </button>

@@ -1,32 +1,26 @@
 import {
-  ArrowLeft,
-  CalendarDays,
   Check,
   CheckCircle2,
   Clock,
-  Crown,
   Download,
   FileCheck2,
-  FileText,
-  Home,
-  MapPin,
   MessageSquare,
   PartyPopper,
   Phone,
   Plus,
   RotateCcw,
   Share2,
-  ShoppingCart,
-  Users,
   UtensilsCrossed,
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { CustomerEmpty, CustomerFooter, CustomerHeader, CustomerIntro } from './customer-layout';
+import { customerWorkflowEvents, useCustomerAccount } from './customer-account';
+import { CustomerEventFacts, CustomerRecordPicker, CustomerRecordProgress, CustomerRecordStatus, formatCustomerEventDate, type RecordTone } from './customer-records';
 import { toast } from 'sonner';
 import { Textarea } from '@/components/ui/textarea';
 import { customerPortalService } from '@/features/customer-portal/customer-portal.service';
-import { createWorkflowSocket } from '@/features/quotations/workflow-socket';
 import { formatInr } from '@/utils/currency';
 import { CardListSkeleton } from '@/components/common/skeleton';
 import { isVegDish } from '@/utils/dietary';
@@ -38,9 +32,7 @@ import {
   formatServiceLineTitle,
 } from '@/features/quotations/event-services.catalog';
 
-const TOKEN_KEY = 'customer_portal_token';
-const CART_KEY = 'customer_portal_cart';
-const WHATSAPP_PHONE = '919207606150';
+const WHATSAPP_PHONE = '919745684766';
 
 type Quotation = {
   id: string;
@@ -82,49 +74,11 @@ function parseStep(s?: string | null): AgStep {
   }
 }
 
-const STEP_META: Record<
-  AgStep,
-  {
-    label: string;
-    shortLabel: string;
-    border: string;
-    bg: string;
-    text: string;
-    dot: string;
-  }
-> = {
-  not_initiated: {
-    label: 'Awaiting Admin',
-    shortLabel: 'Pending',
-    border: 'border-slate-200',
-    bg: 'bg-slate-50',
-    text: 'text-slate-600',
-    dot: 'bg-slate-400',
-  },
-  initiated: {
-    label: 'Pending Your Review',
-    shortLabel: 'Review Now',
-    border: 'border-amber-200',
-    bg: 'bg-amber-50',
-    text: 'text-amber-800',
-    dot: 'bg-amber-600 animate-pulse',
-  },
-  rejected: {
-    label: 'Correction Requested',
-    shortLabel: 'Correction Sent',
-    border: 'border-orange-200',
-    bg: 'bg-orange-50',
-    text: 'text-orange-800',
-    dot: 'bg-orange-500',
-  },
-  accepted: {
-    label: 'Agreement Signed ✓',
-    shortLabel: 'Signed ✓',
-    border: 'border-emerald-200',
-    bg: 'bg-emerald-50',
-    text: 'text-emerald-800',
-    dot: 'bg-emerald-600',
-  },
+const STEP_META: Record<AgStep, { label: string; tone: RecordTone }> = {
+  not_initiated: { label: 'Preparing document', tone: 'neutral' },
+  initiated: { label: 'Ready to sign', tone: 'waiting' },
+  rejected: { label: 'Changes requested', tone: 'waiting' },
+  accepted: { label: 'Signed', tone: 'ready' },
 };
 
 /* ── Veg / Non-Veg Indicator ── */
@@ -240,14 +194,14 @@ function groupItems(items: any[]) {
 }
 
 export function CustomerAgreementPage() {
-  const navigate = useNavigate();
-  const token = localStorage.getItem(TOKEN_KEY);
+  const [searchParams] = useSearchParams();
+  const requestedQuotationId = searchParams.get('quotation');
+  const { token, socket } = useCustomerAccount();
 
   const [rows, setRows] = useState<Quotation[]>([]);
   const [selected, setSelected] = useState<Quotation | null>(null);
   const [selectedDetail, setSelectedDetail] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
-  const [cartCount, setCartCount] = useState(0);
   const [company, setCompany] = useState<any>(null);
 
   /* Viewer */
@@ -288,19 +242,17 @@ export function CustomerAgreementPage() {
   };
 
   /* Load data */
-  const load = async () => {
-    if (!token) {
-      navigate('/customer/portal');
-      return;
-    }
+  const load = async (preferredId?: string | null) => {
+    if (!token) return;
     try {
       setLoading(true);
       const data = await customerPortalService.myQuotations(token);
       setRows(data);
       const fin = data.filter((r: Quotation) => r.status?.toUpperCase() === 'FINALIZED');
       if (fin.length > 0) {
-        const targetId = selected && fin.some((r: Quotation) => r.id === selected.id) ? selected.id : fin[0].id;
-        await onSelect(targetId, data);
+        const preferred = fin.find((row: Quotation) => row.id === preferredId);
+        const current = fin.find((row: Quotation) => row.id === selected?.id);
+        await onSelect((preferred ?? current ?? fin[0]).id, data);
       } else {
         setSelected(null);
         setSelectedDetail(null);
@@ -313,8 +265,15 @@ export function CustomerAgreementPage() {
   };
 
   useEffect(() => {
-    void load();
-  }, [token]);
+    void load(requestedQuotationId);
+  }, [token, requestedQuotationId]);
+
+  useEffect(() => {
+    void customerPortalService
+      .websiteContent()
+      .then((content) => setCompany(content.company))
+      .catch(() => null);
+  }, []);
 
   /* Ensure selected is always populated when finalized agreements exist */
   useEffect(() => {
@@ -327,20 +286,6 @@ export function CustomerAgreementPage() {
   }, [finalized, selected?.id]);
 
   /* Load Company & Cart */
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(CART_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        setCartCount(Array.isArray(parsed) ? parsed.length : 0);
-      }
-    } catch {}
-
-    void customerPortalService
-      .websiteContent()
-      .then((c) => setCompany(c?.company ?? null))
-      .catch(() => null);
-  }, []);
 
   const selectedRef = useRef<Quotation | null>(selected);
   useEffect(() => {
@@ -349,8 +294,7 @@ export function CustomerAgreementPage() {
 
   /* Real-Time WebSocket updates + background sync */
   useEffect(() => {
-    if (!token) return;
-    const socket = createWorkflowSocket({ token });
+    if (!token || !socket) return;
 
     const handleUpdate = () => {
       void customerPortalService
@@ -376,19 +320,13 @@ export function CustomerAgreementPage() {
       }, 300);
     };
 
-    socket.on('workflow:agreement.initiated', debouncedUpdate);
-    socket.on('workflow:agreement.feedback', debouncedUpdate);
-    socket.on('workflow:quotation.status', debouncedUpdate);
-    socket.on('workflow:request.status', debouncedUpdate);
-    socket.on('workflow:request.updated', debouncedUpdate);
-    socket.on('workflow:request.created', debouncedUpdate);
-    socket.on('quotation:statusChanged', debouncedUpdate);
+    for (const event of customerWorkflowEvents) socket.on(event, debouncedUpdate);
 
     return () => {
       if (debounceTimer) clearTimeout(debounceTimer);
-      socket.disconnect();
+      for (const event of customerWorkflowEvents) socket.off(event, debouncedUpdate);
     };
-  }, [token]);
+  }, [token, socket]);
 
   /* Build Agreement Data Input */
   const buildAgreementInput = (detail: any): AgreementInput => {
@@ -436,7 +374,7 @@ export function CustomerAgreementPage() {
       companyName: company?.name ?? 'Thankam Events',
       companyTagline: company?.tagline,
       companyLogoUrl: company?.logoUrl ? toMediaUrl(company.logoUrl) : undefined,
-      companyPhone: '+91 9207606150',
+      companyPhone: '+91 9745684766',
       companyEmail: 'info@thankamevents.in',
       companyAddress: 'Kollam, Kerala',
     };
@@ -563,23 +501,7 @@ export function CustomerAgreementPage() {
   const items = activeDetail ? splitItems(activeDetail.items ?? []) : { regular: [], foodItems: [], serviceItems: [], perPerson: null, isPP: false };
   const grouped = useMemo(() => groupItems(items.regular), [items.regular]);
 
-  /* Thankam Delivery Milestone Stepper */
-  const TL = [
-    { label: 'Finalized', sub: 'Admin Approved', done: true, active: false },
-    { label: 'Sent to You', sub: 'Ready for Review', done: step !== 'not_initiated', active: false },
-    {
-      label: 'Under Review',
-      sub: step === 'rejected' ? 'Changes Sent' : 'Awaiting Sign',
-      done: step === 'accepted' || step === 'rejected',
-      active: step === 'initiated',
-    },
-    {
-      label: step === 'rejected' ? 'Revision Needed' : 'Confirmed & Signed',
-      sub: step === 'accepted' ? 'Booking Locked' : step === 'rejected' ? 'Re-issuing' : 'Final Step',
-      done: step === 'accepted',
-      active: false,
-    },
-  ];
+  const reviewed = step === 'accepted' || step === 'rejected';
 
   /* WhatsApp Link */
   const whatsappUrl = selected
@@ -588,475 +510,176 @@ export function CustomerAgreementPage() {
       )}`
     : `https://wa.me/${WHATSAPP_PHONE}`;
 
+
+  if (!token) return <Navigate to="/customer/login?next=agreement" replace />;
+
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-[#080C14] pb-28 lg:pb-12">
-      {/* ── Top Header (Thankam Minimalist Style) ── */}
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-200/90 shadow-2xs">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3 sm:px-6">
-          {/* Left: Back & Branding */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate('/customer/portal')}
-              aria-label="Back to food menu"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-colors shadow-2xs"
-            >
-              <ArrowLeft size={16} />
-            </button>
-            <div className="flex items-center gap-2.5">
-              <div className="grid h-9 w-9 place-items-center rounded-xl bg-amber-50 text-[#B8860B] border border-amber-200/60 shadow-2xs">
-                <Crown size={16} />
-              </div>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-none">
-                  Thankam Events
-                </p>
-                <h1 className="text-sm sm:text-base font-bold text-slate-900 leading-tight">
-                  My Agreements
-                </h1>
-              </div>
-            </div>
-          </div>
-
-          {/* Center Tabs Switcher: Quotations vs Agreements */}
-          <div className="flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200/80">
-            <button
-              type="button"
-              onClick={() => navigate('/customer/track')}
-              className="flex items-center gap-1.5 rounded-lg px-3 sm:px-4 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all"
-            >
-              <FileText size={13} />
-              <span>Quotations ({rows.length})</span>
-            </button>
-            <button
-              type="button"
-              className="flex items-center gap-1.5 rounded-lg bg-white px-3 sm:px-4 py-1.5 text-xs font-bold text-slate-900 shadow-2xs border border-slate-200/60 transition-all"
-            >
-              <FileCheck2 size={13} className="text-emerald-600" />
-              <span>Agreements ({finalized.length})</span>
-            </button>
-          </div>
-
-          {/* Right Action: New Request */}
-          <button
-            type="button"
-            onClick={() => navigate('/customer/portal')}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-800 transition-all shadow-2xs"
-          >
-            <Plus size={14} />
-            <span className="hidden sm:inline">New Request</span>
-          </button>
-        </div>
-      </header>
-
-      {/* ── Main Content Container ── */}
-      <main className="mx-auto max-w-3xl px-4 py-5 sm:px-6 space-y-4">
+    <div className="customer-page">
+      <CustomerHeader companyName={company?.name} logoUrl={company?.logoUrl ? toMediaUrl(company.logoUrl) : undefined} showCart />
+      <main className="customer-container customer-main customer-record-main">
+        <CustomerIntro icon={FileCheck2} title="My agreements" description="Review, sign, and download the catering agreements for your events.">
+          <Link className="customer-button customer-button-secondary" to="/customer/portal">
+            <Plus size={15} aria-hidden="true" /> New request
+          </Link>
+        </CustomerIntro>
         {loading ? (
-          <CardListSkeleton count={4} />
+          <CardListSkeleton count={3} />
         ) : finalized.length === 0 ? (
-          /* Empty State */
-          <div className="py-16 text-center">
-            <div className="mx-auto max-w-sm rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-              <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-amber-50 text-[#B8860B] border border-amber-200/60">
-                <FileCheck2 size={26} />
-              </div>
-              <h2 className="text-base font-bold text-slate-900">No Finalized Agreements Yet</h2>
-              <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                Once Thankam Events finalizes your requested quotation, your official catering agreement with menu items and service schedule will appear here to sign.
-              </p>
-              <div className="mt-5 flex items-center justify-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => navigate('/customer/track')}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs"
-                >
-                  <FileText size={13} />
-                  <span>View Quotations</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/customer/portal')}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 transition-colors shadow-2xs"
-                >
-                  <Plus size={13} />
-                  <span>Browse Menu</span>
-                </button>
-              </div>
-            </div>
-          </div>
+          <CustomerEmpty icon={FileCheck2} title="No agreements yet" description="Your catering agreement will appear here once the team finalizes your quotation.">
+            <Link className="customer-button customer-button-primary" to="/customer/track">View quotations</Link>
+          </CustomerEmpty>
         ) : (
-          <>
-            {/* ── 1. Agreement Switcher (Thankam Horizontal Order Cards) ── */}
+          <div className="customer-record-layout">
             {finalized.length > 1 && (
-              <div className="space-y-2">
-                <div className="flex items-center justify-between px-0.5">
-                  <span className="text-xs font-bold text-slate-700">Your Agreements</span>
-                  <span className="text-[11px] font-medium text-slate-400">
-                    {finalized.length} contracts
-                  </span>
-                </div>
-
-                <div
-                  className="flex items-stretch gap-2.5 overflow-x-auto pb-1.5 pt-0.5"
-                  style={{ scrollbarWidth: 'none' }}
-                >
-                  {finalized.map((row) => {
-                    const s = parseStep(row.agreementStatus);
-                    const m = STEP_META[s];
-                    const isSelected = selected?.id === row.id;
-
-                    return (
-                      <button
-                        key={row.id}
-                        type="button"
-                        onClick={() => void onSelect(row.id)}
-                        className={`shrink-0 text-left w-64 rounded-2xl p-3 transition-all relative ${
-                          isSelected
-                            ? 'bg-white border-2 border-emerald-600 shadow-sm ring-2 ring-emerald-600/10'
-                            : 'bg-white border border-slate-200 hover:border-slate-300 shadow-2xs'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2 mb-1.5">
-                          <span className="font-mono text-xs font-bold text-slate-900">
-                            {row.quotationNumber}
-                          </span>
-                          <span
-                            className={`rounded-full border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${m.bg} ${m.border} ${m.text}`}
-                          >
-                            <span className={`mr-1 inline-block h-1.5 w-1.5 rounded-full ${m.dot} align-middle`} />
-                            {m.shortLabel}
-                          </span>
-                        </div>
-
-                        <p className="text-xs font-bold text-slate-800 line-clamp-1">
-                          {row.eventType || 'Catering Event'}
-                        </p>
-
-                        <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 pt-1.5 border-t border-slate-100">
-                          <span className="flex items-center gap-1 font-medium">
-                            <CalendarDays size={11} className="text-[#B8860B]" />
-                            {row.eventDate
-                              ? new Date(row.eventDate).toLocaleDateString('en-IN', {
-                                  day: 'numeric',
-                                  month: 'short',
-                                })
-                              : 'Date TBD'}
-                          </span>
-                          <span className="flex items-center gap-1 font-medium">
-                            <Users size={11} className="text-slate-400" />
-                            {row.guestCount || 100} Guests
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <CustomerRecordPicker
+                label="Your agreements"
+                records={finalized.map((row) => {
+                  const status = STEP_META[parseStep(row.agreementStatus)];
+                  return {
+                    id: row.id,
+                    number: row.quotationNumber,
+                    title: row.eventType || 'Catering event',
+                    date: row.eventDate,
+                    status: status.label,
+                    tone: status.tone,
+                  };
+                })}
+                selectedId={selected?.id}
+                onSelect={(id) => void onSelect(id)}
+              />
             )}
 
-            {/* ── 2. Active Agreement Overview Card ── */}
             {selected && (
-              <div className="space-y-4">
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-                  {/* Top Bar */}
-                  <div className="border-b border-slate-100 bg-[#FAF9F6] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+              <div className="customer-record-content space-y-4">
+                <section className="customer-record-panel customer-record-overview" aria-label="Agreement overview">
+                  <div className="customer-record-overview-top">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                          CATERING AGREEMENT
-                        </span>
-                        <span
-                          className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${meta.border} ${meta.bg} ${meta.text}`}
-                        >
-                          <span className={`mr-1 inline-block h-1.5 w-1.5 rounded-full ${meta.dot} align-middle`} />
-                          {meta.label}
-                        </span>
+                      <div className="customer-record-reference">
+                        <span>{selected.quotationNumber}</span>
+                        <CustomerRecordStatus label={meta.label} tone={meta.tone} />
                       </div>
-                      <h2 className="mt-1 text-2xl font-black font-mono tracking-tight text-slate-900">
-                        {selected.quotationNumber}
-                      </h2>
+                      <h2 className="customer-record-title">Catering agreement</h2>
                     </div>
-
-                    {/* Toolbar: PDF & Share */}
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => void onDownload()}
-                        disabled={!canDl}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all disabled:opacity-40 shadow-2xs"
-                        title="Print or Save Agreement PDF"
-                      >
-                        <Download size={13} className="text-[#B8860B]" />
-                        <span>PDF</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void onShare()}
-                        disabled={!canDl}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all disabled:opacity-40 shadow-2xs"
-                        title="Share Agreement Document"
-                      >
-                        <Share2 size={13} className="text-[#B8860B]" />
-                        <span>Share</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* 4-Tile Event Specifications (NO Truncation) */}
-                  <div className="grid grid-cols-2 divide-y divide-slate-100 sm:grid-cols-4 sm:divide-y-0 sm:divide-x">
-                    {[
-                      { icon: PartyPopper, label: 'Event Type', val: selected.eventType || 'Catering Event' },
-                      {
-                        icon: CalendarDays,
-                        label: 'Event Date',
-                        val: selected.eventDate
-                          ? new Date(selected.eventDate).toLocaleDateString('en-IN', {
-                              day: 'numeric',
-                              month: 'short',
-                              year: 'numeric',
-                            })
-                          : 'TBD',
-                      },
-                      { icon: MapPin, label: 'Venue Location', val: selected.venue || 'Venue TBD' },
-                      { icon: Users, label: 'Guest Count', val: `${selected.guestCount || 100} Guests` },
-                    ].map((it, idx) => (
-                      <div key={idx} className="p-4 sm:p-5">
-                        <div className="flex items-center gap-1.5 text-slate-400">
-                          <it.icon size={13} className="text-[#B8860B]" />
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                            {it.label}
-                          </span>
-                        </div>
-                        <p className="mt-1 text-xs sm:text-sm font-bold text-slate-800 break-words leading-snug">
-                          {it.val}
-                        </p>
+                    {canDl && (
+                      <div className="customer-record-actions">
+                        <button type="button" className="customer-button customer-button-secondary" onClick={() => void onDownload()}>
+                          <Download size={15} aria-hidden="true" /> Download PDF
+                        </button>
+                        <button type="button" className="customer-button customer-button-secondary" onClick={() => void onShare()}>
+                          <Share2 size={15} aria-hidden="true" /> Share
+                        </button>
                       </div>
-                    ))}
+                    )}
                   </div>
+                  <CustomerRecordProgress
+                    label="Agreement progress"
+                    steps={[
+                      { label: 'Quote finalized', state: 'complete' },
+                      { label: 'Document sent', state: canDl ? 'complete' : 'current' },
+                      { label: 'Your review', state: reviewed ? 'complete' : step === 'initiated' ? 'current' : 'pending' },
+                      { label: step === 'rejected' ? 'Revision' : 'Signed', state: step === 'accepted' ? 'complete' : step === 'rejected' ? 'current' : 'pending' },
+                    ]}
+                  />
+                </section>
 
-                  {/* Agreed Total Strip (Thankam Receipt Style) */}
-                  {selected.grandTotal && Number(selected.grandTotal) > 0 && (
-                    <div className="flex items-center justify-between bg-emerald-50/70 px-4 sm:px-5 py-3 border-t border-emerald-100">
-                      <span className="text-xs font-bold text-emerald-950">
-                        Agreed Total (5% GST incl.)
-                      </span>
-                      <span className="text-lg font-black font-mono text-emerald-800">
-                        {formatInr(selected.grandTotal)}
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                {/* ── 3. ACTION REQUIRED HERO BANNER (When Initiated & Ready to Sign) ── */}
                 {step === 'initiated' && (
-                  <div className="rounded-2xl border-2 border-emerald-500 bg-white p-5 shadow-sm space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                  <section className="customer-record-action" aria-label="Agreement actions">
+                    <div className="customer-record-action-top">
                       <div>
-                        <div className="flex items-center gap-1.5">
-                          <span className="inline-block h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
-                          <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700">
-                            Action Required • Official Agreement Ready
-                          </span>
-                        </div>
-                        <h3 className="mt-1 text-base sm:text-lg font-bold text-slate-900">
-                          Your Catering Agreement is Ready to Sign
-                        </h3>
-                        <p className="mt-0.5 text-xs text-slate-600">
-                          Review your event arrangements and officially sign below to lock your booking.
-                        </p>
+                        <h3 className="customer-record-section-title">Ready for your signature</h3>
+                        <p className="customer-record-description">Review the document and confirm your event details before signing.</p>
                       </div>
-
-                      {selected.grandTotal && Number(selected.grandTotal) > 0 && (
-                        <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-right shrink-0">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-                            Total Payable
-                          </p>
-                          <p className="text-xl font-black font-mono text-emerald-900">
-                            {formatInr(selected.grandTotal)}
-                          </p>
+                      {billing && billing.grand > 0 && (
+                        <div className="customer-record-total">
+                          <span>Agreement total</span>
+                          <strong>{formatInr(billing.grand)}</strong>
+                          {billing.gstPct > 0 && <span>Includes {billing.gstPct}% GST</span>}
                         </div>
                       )}
                     </div>
-
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setAcptOpen(true)}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-emerald-800 transition-all shadow-sm active:scale-[0.98]"
-                      >
-                        <CheckCircle2 size={15} />
-                        <span>Sign Agreement</span>
+                    <div className="customer-record-actions">
+                      <button type="button" className="customer-button customer-button-primary" disabled={viewLoading} onClick={() => void onView()}>
+                        <FileCheck2 size={15} aria-hidden="true" /> {viewLoading ? "Opening…" : "Review document"}
                       </button>
-
-                      <button
-                        type="button"
-                        onClick={() => void onView()}
-                        disabled={viewLoading}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-bold text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all shadow-2xs"
-                      >
-                        {viewLoading ? (
-                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-emerald-600 border-t-transparent" />
-                        ) : (
-                          <FileCheck2 size={15} className="text-[#B8860B]" />
-                        )}
-                        <span>Review Document</span>
+                      <button type="button" className="customer-button customer-button-secondary" onClick={() => setAcptOpen(true)}>
+                        <CheckCircle2 size={15} aria-hidden="true" /> Sign agreement
                       </button>
-
-                      <a
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50/70 px-4 py-3 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-all shadow-2xs"
-                      >
-                        <MessageSquare size={14} />
-                        <span>Discuss Changes via WhatsApp</span>
+                      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="customer-button customer-button-secondary">
+                        <MessageSquare size={15} aria-hidden="true" /> Discuss changes
                       </a>
                     </div>
-                  </div>
+                  </section>
                 )}
 
-                {/* ── 4. Thankam Delivery Milestone Stepper ── */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                  <div className="mb-4 flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                      Agreement Status Pipeline
-                    </span>
-                    <span className="text-[11px] font-medium text-slate-400">
-                      Step {step === 'accepted' ? 4 : step === 'rejected' ? 3 : step === 'initiated' ? 3 : 2} of 4
-                    </span>
-                  </div>
-
-                  <div className="flex items-start">
-                    {TL.map((s, i, arr) => (
-                      <div key={i} className="flex flex-1 flex-col items-center">
-                        <div className="flex w-full items-center">
-                          {i > 0 && (
-                            <div
-                              className={`h-1 flex-1 transition-colors ${
-                                arr[i - 1].done ? 'bg-emerald-600' : 'bg-slate-200'
-                              }`}
-                            />
-                          )}
-                          <div
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition-all ${
-                              s.done
-                                ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                                : s.active
-                                  ? 'bg-white text-emerald-700 border-emerald-600 ring-4 ring-emerald-100 animate-pulse'
-                                  : 'bg-white text-slate-300 border-slate-200'
-                            }`}
-                          >
-                            {s.done ? (
-                              <Check size={14} className="stroke-[3]" />
-                            ) : (
-                              <span className="text-xs font-bold">{i + 1}</span>
-                            )}
-                          </div>
-                          {i < arr.length - 1 && (
-                            <div
-                              className={`h-1 flex-1 transition-colors ${
-                                s.done ? 'bg-emerald-600' : 'bg-slate-200'
-                              }`}
-                            />
-                          )}
-                        </div>
-
-                        <p
-                          className={`mt-2 text-center text-xs font-bold leading-tight ${
-                            s.done || s.active ? 'text-slate-900' : 'text-slate-400'
-                          }`}
-                        >
-                          {s.label}
-                        </p>
-                        <p className="text-[10px] text-slate-400 text-center">{s.sub}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* ── 5. Contextual Status Banners ── */}
                 {step === 'not_initiated' && (
-                  <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs">
-                    <Clock size={20} className="mt-0.5 shrink-0 text-[#B8860B]" />
+                  <section className="customer-record-panel flex items-start gap-3 p-4 sm:p-5">
+                    <span className="customer-record-fact-icon"><Clock size={16} aria-hidden="true" /></span>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-800">Drafting Agreement</h4>
-                      <p className="mt-0.5 text-xs text-slate-500 leading-relaxed">
-                        Our administrative office is assembling your contract document. You will receive an instant notification here once it is ready for your digital signature.
-                      </p>
+                      <h3 className="customer-record-section-title">We’re preparing your agreement</h3>
+                      <p className="customer-record-description">We’ll notify you when your document is ready to review and sign.</p>
                     </div>
-                  </div>
+                  </section>
                 )}
 
-                {step === 'rejected' && selected.agreementRejectReason && (
-                  <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50/70 p-4 sm:p-5 shadow-xs">
-                    <MessageSquare size={18} className="mt-0.5 shrink-0 text-amber-700" />
+                {step === 'rejected' && (
+                  <section className="customer-record-panel space-y-3 p-4 sm:p-5">
                     <div>
-                      <h4 className="text-sm font-bold text-amber-900">Changes Requested</h4>
-                      <p className="mt-1 rounded-xl bg-white border border-amber-200 p-3 text-xs text-amber-900 leading-relaxed">
-                        &ldquo;{selected.agreementRejectReason}&rdquo;
-                      </p>
-                      <p className="mt-1.5 text-xs text-amber-700">
-                        Our team is modifying your agreement document based on your feedback. We will issue a revised version shortly.
-                      </p>
+                      <h3 className="customer-record-section-title">We’re reviewing your changes</h3>
+                      <p className="customer-record-description">We’ll share a revised agreement after reviewing your feedback.</p>
                     </div>
-                  </div>
+                    {selected.agreementRejectReason && (
+                      <blockquote className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{selected.agreementRejectReason}</blockquote>
+                    )}
+                    <div className="customer-record-actions">
+                      <button type="button" className="customer-button customer-button-secondary" disabled={viewLoading} onClick={() => void onView()}>
+                        <FileCheck2 size={15} aria-hidden="true" /> {viewLoading ? "Opening…" : "View document"}
+                      </button>
+                    </div>
+                  </section>
                 )}
 
                 {step === 'accepted' && (
-                  <div className="flex items-start gap-3 rounded-2xl border border-emerald-300 bg-emerald-50/80 p-4 sm:p-5 shadow-xs">
-                    <CheckCircle2 size={24} className="mt-0.5 shrink-0 text-emerald-700" />
-                    <div className="flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h4 className="text-sm font-bold text-emerald-950">
-                          Agreement Signed &amp; Confirmed ✓
-                        </h4>
-                        <button
-                          type="button"
-                          onClick={() => void onView()}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-3 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-50 transition-all shadow-2xs"
-                        >
-                          <FileCheck2 size={13} />
-                          <span>View Signed Copy</span>
+                  <section className="customer-record-action" aria-label="Signed agreement">
+                    <div className="customer-record-action-top">
+                      <div>
+                        <h3 className="customer-record-section-title">Your agreement is signed</h3>
+                        <p className="customer-record-description">
+                          {selected.agreementAcceptedAt ? "Signed on " + formatCustomerEventDate(selected.agreementAcceptedAt) : "Your signed copy is available to view and download."}
+                        </p>
+                      </div>
+                      <div className="customer-record-actions">
+                        <button type="button" className="customer-button customer-button-primary" disabled={viewLoading} onClick={() => void onView()}>
+                          <FileCheck2 size={15} aria-hidden="true" /> {viewLoading ? "Opening…" : "View signed copy"}
                         </button>
                       </div>
-                      {selected.agreementAcceptedAt && (
-                        <p className="mt-0.5 text-xs text-emerald-800">
-                          Accepted on{' '}
-                          {new Date(selected.agreementAcceptedAt).toLocaleString('en-IN', {
-                            day: 'numeric',
-                            month: 'long',
-                            year: 'numeric',
-                            hour: '2-digit',
-                            minute: '2-digit',
-                          })}
-                        </p>
-                      )}
-                      <p className="mt-1 text-xs text-emerald-700 leading-relaxed">
-                        Your event dates and catering fleet are reserved. You can view, download, or print your permanent agreement anytime.
-                      </p>
                     </div>
-                  </div>
+                  </section>
                 )}
+
+                <section className="customer-record-panel space-y-4 p-4 sm:p-5">
+                  <h3 className="customer-record-section-title">Event details</h3>
+                  <CustomerEventFacts eventType={selected.eventType} eventDate={selected.eventDate} guests={selected.guestCount} venue={selected.venue} />
+                </section>
 
                 {/* ── 6. BOOKED FOOD MENU (Itemized Receipt List) ── */}
                 {items.regular.length > 0 && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div className="customer-record-panel p-5 sm:p-6 space-y-3">
+                    <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
                       <div className="flex items-center gap-2">
-                        <UtensilsCrossed size={15} className="text-slate-700" />
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
-                          Booked Food Menu
+                        <UtensilsCrossed size={15} className="text-neutral-700" />
+                        <h3 className="customer-record-section-title">
+                          Food menu
                         </h3>
                       </div>
-                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
+                      <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-semibold text-neutral-600">
                         {items.regular.length} Items Included
                       </span>
                     </div>
 
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-neutral-100">
                       {grouped.map(({ cat, items: catItems }) => (
                         <div key={cat} className="py-2.5 first:pt-0 last:pb-0">
-                          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                          <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2">
                             {cat} ({catItems.length})
                           </p>
 
@@ -1074,17 +697,17 @@ export function CustomerAgreementPage() {
                                 >
                                   <div className="flex items-center gap-2.5 min-w-0">
                                     <VegNonVegIcon isVeg={isVeg} size={14} />
-                                    <span className="font-medium text-slate-900 break-words">
+                                    <span className="font-medium text-neutral-900 break-words">
                                       {item.item?.name || item.name}
                                     </span>
                                   </div>
 
                                   {!items.isPP && amt > 0 ? (
-                                    <div className="text-right shrink-0 font-mono">
-                                      <span className="font-bold text-slate-900">{formatInr(amt)}</span>
+                                    <div className="text-right shrink-0 tabular-nums">
+                                      <span className="font-bold text-neutral-900">{formatInr(amt)}</span>
                                     </div>
                                   ) : (
-                                    <span className="shrink-0 rounded-md bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-500 border border-slate-100">
+                                    <span className="shrink-0 rounded-md bg-neutral-50 px-2 py-0.5 text-[10px] font-semibold text-neutral-500 border border-neutral-100">
                                       {cat}
                                     </span>
                                   )}
@@ -1100,11 +723,11 @@ export function CustomerAgreementPage() {
 
                 {/* ── 7. DECOR, PRODUCTION & EVENT RENTALS (If Booked) ── */}
                 {items.serviceItems.length > 0 && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div className="customer-record-panel p-5 sm:p-6 space-y-4">
+                    <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
                       <div className="flex items-center gap-2">
                         <PartyPopper size={16} className="text-[#D4AF37]" />
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-800">
                           Decor, Production &amp; Event Rentals
                         </h3>
                       </div>
@@ -1124,9 +747,9 @@ export function CustomerAgreementPage() {
                           return acc;
                         }, {})
                       ).map(([groupName, { icon, badgeClass, items: grpItems }]) => (
-                        <div key={groupName} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3 space-y-2">
+                        <div key={groupName} className="rounded-xl border border-neutral-100 bg-neutral-50/60 p-3 space-y-2">
                           <div className="flex items-center justify-between">
-                            <span className="flex items-center gap-1.5 text-[11px] font-bold text-slate-800">
+                            <span className="flex items-center gap-1.5 text-[11px] font-bold text-neutral-800">
                               <span>{icon}</span> {groupName}
                             </span>
                             <span className={`rounded-md border px-1.5 py-0.5 text-[9px] font-black uppercase ${badgeClass}`}>
@@ -1134,7 +757,7 @@ export function CustomerAgreementPage() {
                             </span>
                           </div>
 
-                          <div className="divide-y divide-slate-200/60">
+                          <div className="divide-y divide-neutral-200/60">
                             {grpItems.map((svc: any, idx: number) => {
                               const qty = Number(svc.quantity || 1);
                               const rate = Number(svc.unitPrice || 0);
@@ -1143,14 +766,14 @@ export function CustomerAgreementPage() {
                               return (
                                 <div key={svc.id ?? idx} className="flex items-center justify-between py-1.5 text-xs">
                                   <div className="pr-3">
-                                    <span className="font-semibold text-slate-900 block">{parsed.title}</span>
+                                    <span className="font-semibold text-neutral-900 block">{parsed.title}</span>
                                     {parsed.subtitle && (
-                                      <span className="text-[11px] text-slate-600 font-normal italic block mt-0.5 leading-snug">
+                                      <span className="text-[11px] text-neutral-600 font-normal italic block mt-0.5 leading-snug">
                                         {parsed.subtitle}
                                       </span>
                                     )}
                                   </div>
-                                  <span className="font-bold font-mono text-slate-900 shrink-0">
+                                  <span className="font-bold tabular-nums text-neutral-900 shrink-0">
                                     {amt > 0 ? formatInr(amt) : '—'}
                                   </span>
                                 </div>
@@ -1165,24 +788,24 @@ export function CustomerAgreementPage() {
 
                 {/* ── 8. AGREED BILL DETAILS (Thankam Receipt Card) ── */}
                 {billing && billing.grand > 0 && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 border-b border-slate-100 pb-2.5">
-                      Agreed Bill Details
+                  <div className="customer-record-panel p-5 sm:p-6 space-y-3">
+                    <h3 className="customer-record-section-title border-b border-neutral-100 pb-2.5">
+                      Pricing breakdown
                     </h3>
 
                     {/* Per-Person rate strip if applicable */}
                     {items.isPP && items.perPerson && (
                       <div className="flex items-center justify-between text-xs py-1">
-                        <span className="text-slate-600">
+                        <span className="text-neutral-600">
                           Price per Guest ({items.perPerson.guests} Guests &times; {formatInr(items.perPerson.rate)})
                         </span>
-                        <span className="font-bold text-slate-900 font-mono">
+                        <span className="font-bold text-neutral-900 tabular-nums">
                           {formatInr(items.perPerson.total)}
                         </span>
                       </div>
                     )}
 
-                    <div className="space-y-2 text-xs text-slate-600">
+                    <div className="space-y-2 text-xs text-neutral-600">
                       {[
                         { label: 'Item Total', val: billing.subTotal },
                         { label: 'Special Discount', val: -billing.disc, isGreen: true, prefix: '−' },
@@ -1194,8 +817,8 @@ export function CustomerAgreementPage() {
                           <div key={r.label} className="flex items-center justify-between">
                             <span>{r.label}</span>
                             <span
-                              className={`font-mono font-semibold ${
-                                (r as any).isGreen ? 'text-emerald-700' : 'text-slate-800'
+                              className={`tabular-nums font-semibold ${
+                                (r as any).isGreen ? 'text-amber-700' : 'text-neutral-800'
                               }`}
                             >
                               {(r as any).prefix || ''}
@@ -1204,9 +827,9 @@ export function CustomerAgreementPage() {
                           </div>
                         ))}
 
-                      <div className="border-t border-slate-200 pt-2.5 flex items-center justify-between text-sm font-bold text-slate-900">
+                      <div className="border-t border-neutral-200 pt-2.5 flex items-center justify-between text-sm font-bold text-neutral-900">
                         <span>Total Agreement Amount</span>
-                        <span className="text-base font-black font-mono text-emerald-800">
+                        <span className="text-base font-black tabular-nums text-amber-800">
                           {formatInr(billing.grand)}
                         </span>
                       </div>
@@ -1214,46 +837,17 @@ export function CustomerAgreementPage() {
                   </div>
                 )}
 
-                {/* ── 9. Legal Agreement Document Preview Card ── */}
-                {step !== 'initiated' && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                      <h4 className="text-sm font-bold text-slate-800">Legal Agreement Document</h4>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Access the complete contractual document with legal clauses, menus, and signature verification.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => void onView()}
-                      disabled={viewLoading || step === 'not_initiated'}
-                      className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-bold uppercase tracking-wider transition-all shadow-xs ${
-                        step === 'not_initiated'
-                          ? 'cursor-not-allowed bg-slate-100 text-slate-400 border border-slate-200'
-                          : 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-2xs'
-                      }`}
-                    >
-                      {viewLoading ? (
-                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                      ) : (
-                        <FileCheck2 size={15} />
-                      )}
-                      <span>{viewLoading ? 'Generating…' : 'Review Full Agreement'}</span>
-                    </button>
-                  </div>
-                )}
-
                 {/* ── 10. Reassurance & Concierge Strip ── */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="customer-record-panel p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-50 text-[#B8860B] border border-amber-200/60">
                       <Phone size={18} />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">
+                      <h4 className="text-xs font-bold text-neutral-900">
                         Need Custom Adjustments or Tasting Session?
                       </h4>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
+                      <p className="text-[11px] text-neutral-500 mt-0.5">
                         Our team in Kollam is on call to fine-tune your menu, spice levels, or guest counts.
                       </p>
                     </div>
@@ -1264,14 +858,14 @@ export function CustomerAgreementPage() {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50/70 px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors shadow-2xs"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50/70 px-3.5 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100 transition-colors shadow-2xs"
                     >
                       <MessageSquare size={13} />
                       <span>WhatsApp</span>
                     </a>
                     <a
-                      href="tel:+919207606150"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs"
+                      href="tel:+919745684766"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-3.5 py-2 text-xs font-bold text-neutral-700 hover:bg-neutral-50 transition-colors shadow-2xs"
                     >
                       <Phone size={13} />
                       <span>Call Concierge</span>
@@ -1280,9 +874,10 @@ export function CustomerAgreementPage() {
                 </div>
               </div>
             )}
-          </>
+          </div>
         )}
       </main>
+      <CustomerFooter companyName={company?.name} />
 
       {/* ═════════════════════════════════════════════════════════
           FULL-SCREEN INLINE AGREEMENT VIEWER MODAL
@@ -1290,20 +885,21 @@ export function CustomerAgreementPage() {
       {viewOpen && (
         <div className="fixed inset-0 z-50 flex flex-col bg-white animate-fade-in">
           {/* Viewer Toolbar */}
-          <header className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-2xs">
+          <header className="flex shrink-0 items-center justify-between border-b border-neutral-200 bg-white px-4 py-3 text-neutral-900 shadow-2xs">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setViewOpen(false)}
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all"
+                aria-label="Close agreement preview"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 transition-all"
               >
                 <X size={16} />
               </button>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                   AGREEMENT PREVIEW
                 </p>
-                <p className="text-sm font-bold font-mono text-slate-900">
+                <p className="text-sm font-bold tabular-nums text-neutral-900">
                   {selected?.quotationNumber}
                 </p>
               </div>
@@ -1313,7 +909,8 @@ export function CustomerAgreementPage() {
               <button
                 type="button"
                 onClick={onDownload}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-all shadow-2xs"
+                aria-label="Download agreement PDF"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-3 py-1.5 text-xs font-bold text-neutral-700 hover:bg-neutral-50 transition-all shadow-2xs"
               >
                 <Download size={13} className="text-[#B8860B]" />
                 <span className="hidden sm:inline">Download PDF</span>
@@ -1321,7 +918,7 @@ export function CustomerAgreementPage() {
               <button
                 type="button"
                 onClick={() => setViewOpen(false)}
-                className="rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-black transition-all"
+                className="rounded-xl bg-neutral-900 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-black transition-all"
               >
                 Close
               </button>
@@ -1333,7 +930,7 @@ export function CustomerAgreementPage() {
             ref={iframeRef}
             srcDoc={viewHtml}
             title="Agreement Document Preview"
-            className="h-full w-full flex-1 border-0 bg-slate-50"
+            className="h-full w-full flex-1 border-0 bg-neutral-50"
           />
         </div>
       )}
@@ -1343,36 +940,36 @@ export function CustomerAgreementPage() {
       ══════════════════════════════════════════════════════════ */}
       {acptOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-100 text-emerald-700">
+                <div className="grid h-11 w-11 place-items-center rounded-xl bg-amber-100 text-amber-700">
                   <CheckCircle2 size={22} />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Accept Agreement</h3>
-                  <p className="text-xs font-mono text-slate-400">{selected?.quotationNumber}</p>
+                  <h3 className="text-base font-bold text-neutral-900">Accept Agreement</h3>
+                  <p className="text-xs tabular-nums text-neutral-400">{selected?.quotationNumber}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setAcptOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
               By confirming, you accept the catering terms, menu, and event schedule for quotation{' '}
-              <strong className="text-slate-900 font-mono">{selected?.quotationNumber}</strong>.
+              <strong className="text-neutral-900 tabular-nums">{selected?.quotationNumber}</strong>.
             </p>
 
-            <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 text-xs text-emerald-800 space-y-1">
+            <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 text-xs text-amber-800 space-y-1">
               <p className="font-bold flex items-center gap-1.5">
                 <Check size={14} className="stroke-[3]" /> Booking Confirmation
               </p>
-              <p className="text-[11px] text-emerald-700 leading-normal">
+              <p className="text-[11px] text-amber-700 leading-normal">
                 Thankam Events will reserve the date, kitchen team, and event arrangements for your celebration.
               </p>
             </div>
@@ -1381,7 +978,7 @@ export function CustomerAgreementPage() {
               <button
                 type="button"
                 onClick={() => setAcptOpen(false)}
-                className="rounded-xl border border-slate-200 py-3 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors"
+                className="rounded-xl border border-neutral-200 py-3 text-xs font-bold text-neutral-700 hover:bg-neutral-50 transition-colors"
               >
                 Cancel
               </button>
@@ -1389,10 +986,10 @@ export function CustomerAgreementPage() {
                 type="button"
                 onClick={() => void onAccept()}
                 disabled={acptLoading}
-                className="flex items-center justify-center gap-2 rounded-xl bg-emerald-700 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-emerald-800 transition-all disabled:opacity-50"
+                className="flex items-center justify-center gap-2 rounded-xl bg-[color:var(--customer-gold)] py-3 text-xs font-bold uppercase tracking-wider text-[color:var(--customer-ink)] hover:bg-[color:var(--customer-gold-hover)] transition-all disabled:opacity-50"
               >
                 {acptLoading && (
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                 )}
                 <span>{acptLoading ? 'Signing…' : 'Sign & Confirm'}</span>
               </button>
@@ -1406,15 +1003,15 @@ export function CustomerAgreementPage() {
       ══════════════════════════════════════════════════════════ */}
       {corrOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="grid h-11 w-11 place-items-center rounded-xl bg-amber-100 text-amber-800">
                   <RotateCcw size={20} />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Request Agreement Revision</h3>
-                  <p className="text-xs font-mono text-slate-400">{selected?.quotationNumber}</p>
+                  <h3 className="text-base font-bold text-neutral-900">Request Agreement Revision</h3>
+                  <p className="text-xs tabular-nums text-neutral-400">{selected?.quotationNumber}</p>
                 </div>
               </div>
               <button
@@ -1423,13 +1020,13 @@ export function CustomerAgreementPage() {
                   setCorrOpen(false);
                   setCorrReason('');
                 }}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <p className="mb-3 text-xs text-slate-600 leading-relaxed">
+            <p className="mb-3 text-xs text-neutral-600 leading-relaxed">
               Please specify what terms, timings, or items in the agreement need adjustment. Admin will revise and re-issue the contract.
             </p>
 
@@ -1438,7 +1035,7 @@ export function CustomerAgreementPage() {
               value={corrReason}
               onChange={(e) => setCorrReason(e.target.value)}
               placeholder="Describe requested changes to schedule, guest count, menu items, or payment milestones…"
-              className="text-sm rounded-xl border-[1.5px] border-slate-200 bg-[#FAF9F6] focus:border-[#B8860B] focus:bg-white focus:ring-2 focus:ring-[#B8860B]/20"
+              className="text-sm rounded-xl border-[1.5px] border-neutral-200 bg-[color:var(--customer-paper)] focus:border-[#B8860B] focus:bg-white focus:ring-2 focus:ring-[#B8860B]/20"
             />
 
             <div className="mt-5 grid grid-cols-2 gap-3">
@@ -1448,7 +1045,7 @@ export function CustomerAgreementPage() {
                   setCorrOpen(false);
                   setCorrReason('');
                 }}
-                className="rounded-xl border border-slate-200 py-3 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors"
+                className="rounded-xl border border-neutral-200 py-3 text-xs font-bold text-neutral-700 hover:bg-neutral-50 transition-colors"
               >
                 Cancel
               </button>
@@ -1456,10 +1053,10 @@ export function CustomerAgreementPage() {
                 type="button"
                 onClick={() => void onCorrect()}
                 disabled={corrLoading || !corrReason.trim()}
-                className="flex items-center justify-center gap-2 rounded-xl bg-slate-900 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-black transition-all disabled:opacity-50"
+                className="flex items-center justify-center gap-2 rounded-xl bg-neutral-900 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-black transition-all disabled:opacity-50"
               >
                 {corrLoading && (
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                 )}
                 <span>{corrLoading ? 'Submitting…' : 'Submit Request'}</span>
               </button>
@@ -1468,68 +1065,6 @@ export function CustomerAgreementPage() {
         </div>
       )}
 
-      {/* ── Fixed Bottom Navigation (Mobile & Tablet View Only) ── */}
-      <nav
-        aria-label="Bottom Navigation"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/90 bg-white/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.06)] lg:hidden"
-      >
-        <div className="relative mx-auto grid h-16 w-full max-w-lg grid-cols-5 px-2">
-          <button
-            type="button"
-            className="flex flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold text-slate-500 hover:text-slate-900 transition-colors"
-            onClick={() => navigate('/customer/portal')}
-          >
-            <Home size={18} />
-            <span>Home</span>
-          </button>
-
-          <button
-            type="button"
-            className="flex flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold text-slate-500 hover:text-slate-900 transition-colors"
-            onClick={() => navigate('/customer/track')}
-          >
-            <FileText size={18} />
-            <span>Quotation</span>
-          </button>
-
-          {/* Elevated Center Cart Button */}
-          <div className="relative flex items-center justify-center">
-            <button
-              type="button"
-              aria-label="View shopping cart"
-              className="absolute -top-3.5 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-slate-900 text-amber-300 border border-[#B8860B]/40 shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition-all hover:bg-black hover:scale-105 active:scale-95"
-              onClick={() => navigate('/customer/portal?cart=1')}
-            >
-              <ShoppingCart size={22} />
-            </button>
-            {cartCount > 0 ? (
-              <span className="absolute -top-2 left-[calc(50%+10px)] grid h-5 min-w-5 place-items-center rounded-full bg-[#B8860B] px-1 text-[10px] font-black text-white ring-2 ring-white shadow">
-                {cartCount}
-              </span>
-            ) : null}
-          </div>
-
-          <button
-            type="button"
-            className="flex flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold text-slate-500 hover:text-slate-900 transition-colors"
-            onClick={() => {
-              window.location.href = 'tel:+919207606150';
-            }}
-          >
-            <Phone size={18} />
-            <span>Call</span>
-          </button>
-
-          <button
-            type="button"
-            className="flex flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-bold text-[#B8860B] transition-colors"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          >
-            <FileCheck2 size={18} />
-            <span>Agreement</span>
-          </button>
-        </div>
-      </nav>
     </div>
   );
 }

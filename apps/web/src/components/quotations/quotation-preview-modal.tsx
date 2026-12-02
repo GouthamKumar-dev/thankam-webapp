@@ -231,9 +231,9 @@ _Celebrations Crafted • Central Kitchen, Kollam_`;
                     <button
                       type="button"
                       onClick={handleWhatsAppShare}
-                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition-colors"
+                      className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left font-medium text-slate-700 transition-colors ${isCustomerPortal ? 'hover:bg-amber-50 hover:text-amber-900' : 'hover:bg-emerald-50 hover:text-emerald-800'}`}
                     >
-                      <MessageCircle size={15} className="text-emerald-600" />
+                      <MessageCircle size={15} className={isCustomerPortal ? 'text-amber-700' : 'text-emerald-600'} />
                       <span>Share on WhatsApp</span>
                     </button>
 
@@ -243,7 +243,7 @@ _Celebrations Crafted • Central Kitchen, Kollam_`;
                       className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition-colors"
                     >
                       {copied ? (
-                        <Check size={15} className="text-emerald-600" />
+                        <Check size={15} className={isCustomerPortal ? 'text-amber-700' : 'text-emerald-600'} />
                       ) : (
                         <Copy size={15} className="text-amber-600" />
                       )}
@@ -281,10 +281,12 @@ _Celebrations Crafted • Central Kitchen, Kollam_`;
               type="button"
               onClick={() => void handleDownload()}
               disabled={downloading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-[#fc8019] hover:brightness-105 text-white text-xs font-bold shadow-2xs transition-all disabled:opacity-50"
+              className={isCustomerPortal
+                ? 'customer-button customer-button-primary min-h-9 px-3.5 py-1.5 text-xs'
+                : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-[#fc8019] hover:brightness-105 text-white text-xs font-bold shadow-2xs transition-all disabled:opacity-50'}
             >
               {downloading ? (
-                <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
               ) : (
                 <Download size={13} />
               )}

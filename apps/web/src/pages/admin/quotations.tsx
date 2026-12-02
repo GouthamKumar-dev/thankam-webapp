@@ -1585,8 +1585,10 @@ export function QuotationsPage() {
 
   return (
     <PageShell
-      title={hasDetail ? (isNew ? 'New Event Quotation' : `Quotation: ${selectedRow?.quotationNumber || ''}`) : "Quotations & Tax Invoicing Hub"}
-      subtitle={hasDetail ? "Configure customer details, menu items, event services, and tax invoices." : "Craft professional wedding catering, event service packages, digital contracts, and GST tax invoices."}
+      title={hasDetail ? (isNew ? "New quotation" : selectedRow?.quotationNumber || "Quotation details") : "Quotations"}
+      icon={FileText}
+      subtitle={hasDetail ? "Manage event details, menu items, services, and pricing." : "Create proposals and manage quotations, agreements, and invoices."}
+      actions={!hasDetail && <button type="button" className="workspace-action" onClick={onNew}><Plus size={16} aria-hidden="true" /> New quotation</button>}
     >
       {confirmModal}
 
@@ -1596,7 +1598,7 @@ export function QuotationsPage() {
         ═══════════════════════════════════════════════════════════════ */
         <div className="space-y-5">
           {/* 1. Minimal Key Metrics Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="workspace-metrics grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl border border-slate-200/80 bg-white px-4 py-3 shadow-2xs flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Quotes</span>
@@ -1639,9 +1641,9 @@ export function QuotationsPage() {
           </div>
 
           {/* 2. Filter Tabs & Search & New Quotation Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-2.5 shadow-2xs">
+          <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-3">
             {/* Status Tabs */}
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="workspace-tabs" role="group" aria-label="Filter quotations by status">
               {[
                 { value: 'ALL' as const, label: 'All Quotations', count: adminRows.length },
                 { value: 'DRAFT' as const, label: 'Draft', count: draftCount },
@@ -1654,17 +1656,11 @@ export function QuotationsPage() {
                     key={tab.value}
                     type="button"
                     onClick={() => setStatusFilter(tab.value)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
-                      isActive
-                        ? 'bg-slate-900 text-white shadow-2xs'
-                        : 'border border-slate-200/80 bg-white text-slate-600 hover:bg-slate-50'
-                    }`}
+                    aria-pressed={isActive}
                   >
                     <span>{tab.label}</span>
                     <span
-                      className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
-                        isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                      }`}
+                      className="workspace-tab-count"
                     >
                       {tab.count}
                     </span>
@@ -1708,14 +1704,6 @@ export function QuotationsPage() {
                 <span className="hidden sm:inline">Sync</span>
               </button>
 
-              <button
-                type="button"
-                onClick={onNew}
-                className="h-9 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-[#fc8019] px-3.5 text-xs font-bold text-white shadow-2xs hover:brightness-105 transition-all shrink-0"
-              >
-                <Plus size={14} />
-                <span>New Quotation</span>
-              </button>
             </div>
           </div>
 
@@ -1731,7 +1719,7 @@ export function QuotationsPage() {
               <p className="mt-1 text-xs text-slate-400">
                 {listSearch || statusFilter !== 'ALL'
                   ? 'Try clearing your search query or status filter.'
-                  : 'Click "New Quotation" above to craft your first proposal.'}
+                  : 'Select New quotation to create your first proposal.'}
               </p>
               {listSearch || statusFilter !== 'ALL' ? (
                 <button
@@ -3276,7 +3264,7 @@ export function QuotationsPage() {
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 text-xs">
+                  <div className="workspace-metrics grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 text-xs">
                     <div>
                       <span className="text-[10px] uppercase font-bold text-slate-400 block">Customer</span>
                       <span className="font-semibold text-slate-900">{form.customerName || '—'}</span>

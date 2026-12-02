@@ -3,7 +3,9 @@ import {
   Camera,
   CheckCheck,
   ChevronDown,
-  ChevronRight,
+  ArrowUpRight,
+  PanelLeftClose,
+  PanelLeftOpen,
   ClipboardList,
   Clock3,
   FileText,
@@ -20,14 +22,14 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import * as Dialog from '@radix-ui/react-dialog';
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { toast } from 'sonner';
 
 import { useAppDispatch, useAppSelector } from '@/hooks/store';
-import { Button } from '@/components/ui/button';
-import { Breadcrumbs } from '@/components/common/breadcrumbs';
+import './admin-workspace.css';
 import { logoutThunk } from '@/store/slices/auth.slice';
-import { FormDialog } from '@/components/common/form-dialog';
 
 import {
   createWorkflowSocket,
@@ -59,10 +61,11 @@ type SidebarSection = {
 
 const adminSections: SidebarSection[] = [
   {
-    title: 'Navigation',
+    title: 'Operations',
     links: [
       { label: 'Dashboard', to: '/admin/dashboard', icon: LayoutDashboard },
       { label: 'Customer Requests', to: '/admin/customer-requests', icon: Gauge },
+      { label: 'Quotations', to: '/admin/quotations', icon: FileText },
       { label: 'Notifications', to: '/admin/notifications', icon: Bell },
     ],
   },
@@ -85,7 +88,6 @@ const adminSections: SidebarSection[] = [
   {
     title: 'Administration',
     links: [
-      { label: 'Quotations', to: '/admin/quotations', icon: FileText },
       { label: 'Users', to: '/admin/users', icon: Users },
       { label: 'Settings', to: '/admin/settings', icon: Settings },
     ],
@@ -124,14 +126,15 @@ export function DashboardLayout() {
   const { user, accessToken } = useAppSelector((s) => s.auth);
   const dispatch = useAppDispatch();
 
-  const sidebarSections = user?.role === 'ADMIN' ? adminSections : staffSections;
+  const isAdmin = user?.role === 'ADMIN';
+  const sidebarSections = isAdmin ? adminSections : staffSections;
+  const home = isAdmin ? '/admin/dashboard' : '/staff/dashboard';
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => localStorage.getItem(DASHBOARD_SIDEBAR_COLLAPSED_KEY) === '1');
   const [isNavDrawerOpen, setIsNavDrawerOpen] = useState(false);
   const [isEventMediaExpanded, setIsEventMediaExpanded] = useState(false);
-  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
   const [branding, setBranding] = useState<CompanyBranding>(defaultCompanyBranding);
   const [notificationOpen, setNotificationOpen] = useState(false);
@@ -176,12 +179,6 @@ export function DashboardLayout() {
       return updated;
     });
   };
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const raw = localStorage.getItem(DASHBOARD_SIDEBAR_COLLAPSED_KEY);
-    setIsSidebarCollapsed(raw === '1');
-  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -453,471 +450,229 @@ export function DashboardLayout() {
     };
   }, [accessToken]);
 
+  const activeSection = sidebarSections.find(({ links }) => links.some((link) =>
+    link.to === location.pathname || link.children?.some((child) => child.to === location.pathname),
+  ));
+  const activeLink = activeSection?.links.find((link) =>
+    link.to === location.pathname || link.children?.some((child) => child.to === location.pathname),
+  );
+  const childLink = activeLink?.children?.find((child) => child.to === location.pathname);
+  const initials = user?.name?.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase() || (isAdmin ? 'AD' : 'ST');
+
+  const signOut = async () => {
+    await dispatch(logoutThunk());
+    navigate('/login', { replace: true });
+  };
+
+  const navigation = {
+    sections: sidebarSections, activePath: location.pathname, expanded: isEventMediaExpanded,
+    onToggleGroup: () => setIsEventMediaExpanded((previous) => !previous),
+  };
+
   return (
-    <div className="flex h-screen overflow-hidden bg-[#FAF9F6] font-sans antialiased text-slate-800">
-      {/* ── LEFT SIDEBAR ── */}
-      <aside
-        className={`hidden shrink-0 flex-col border-r border-slate-200/80 bg-white transition-all duration-300 lg:flex ${
-          isSidebarCollapsed ? 'w-[76px]' : 'w-[260px]'
-        }`}
-      >
-        {/* Brand Header */}
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-100 px-4">
-          {!isSidebarCollapsed ? (
-            <NavLink to="/admin/dashboard" className="flex items-center gap-3 group">
-              <div className="h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-amber-500/25 bg-[#080C14] p-1 flex items-center justify-center shadow-xs group-hover:border-[#D4AF37] transition-all">
-                <img
-                  src={branding.logoUrl || '/assets/img/Thankam_Logo.png'}
-                  alt="Thankam Events"
-                  className="h-full w-full object-contain"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = '/assets/img/Thankam_Logo.png';
-                  }}
-                />
-              </div>
-              <div className="min-w-0">
-                <span className="block font-serif text-base font-bold tracking-tight text-slate-900 group-hover:text-[#B8860B] transition-colors leading-none truncate">
-                  {branding.name || 'Thankam Events'}
-                </span>
-                <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-[#B8860B] mt-1 truncate">
-                  Celebrations Crafted
-                </span>
-              </div>
-            </NavLink>
-          ) : (
-            <NavLink to="/admin/dashboard" className="mx-auto block" title="Thankam Events">
-              <div className="h-9 w-9 overflow-hidden rounded-xl border border-amber-500/25 bg-[#080C14] p-1 flex items-center justify-center shadow-xs hover:border-[#D4AF37] transition-all">
-                <img
-                  src={branding.logoUrl || '/assets/img/Thankam_Logo.png'}
-                  alt="Thankam Events"
-                  className="h-full w-full object-contain"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = '/assets/img/Thankam_Logo.png';
-                  }}
-                />
-              </div>
-            </NavLink>
-          )}
+    <div className="admin-workspace">
+      <aside className="workspace-sidebar" data-collapsed={isSidebarCollapsed}>
+        <WorkspaceBrand home={home} branding={branding} isAdmin={isAdmin} collapsed={isSidebarCollapsed} />
+        <WorkspaceNavigation {...navigation} collapsed={isSidebarCollapsed} />
+        <div className="workspace-sidebar-footer">
+          <Link to="/" className="workspace-nav-link" aria-label="View public website" title={isSidebarCollapsed ? 'View public website' : undefined}>
+            <ArrowUpRight size={18} aria-hidden="true" />
+            {!isSidebarCollapsed && <span>View website</span>}
+          </Link>
         </div>
-
-        {/* Sidebar Nav Links */}
-        <nav className="flex-1 space-y-6 overflow-y-auto px-3.5 py-4 [scrollbar-width:thin] [scrollbar-color:rgba(203,213,225,0.6)_transparent]">
-          {sidebarSections.map((section) => (
-            <div key={section.title} className="space-y-1">
-              {!isSidebarCollapsed ? (
-                <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  {section.title}
-                </p>
-              ) : null}
-
-              {section.links.map((link) => {
-                const isExactActive = location.pathname === link.to;
-                const hasChildren = Boolean(link.children && link.children.length > 0);
-                const isChildActive =
-                  link.children?.some((child) => location.pathname === child.to) ?? false;
-                const isActive = isExactActive || isChildActive;
-
-                // Special handling for expandable groups
-                if (hasChildren && !isSidebarCollapsed) {
-                  const isExpanded = isEventMediaExpanded;
-                  const toggleExpanded = () => {
-                    setIsEventMediaExpanded((prev) => !prev);
-                  };
-
-                  return (
-                    <div key={link.to} className="space-y-1">
-                      <button
-                        type="button"
-                        onClick={toggleExpanded}
-                        className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
-                          isActive
-                            ? 'bg-slate-900 text-white shadow-xs'
-                            : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
-                        }`}
-                      >
-                        <span className="flex items-center gap-3">
-                          <link.icon
-                            size={18}
-                            className={isActive ? 'text-[#D4AF37]' : 'text-slate-500'}
-                          />
-                          <span className="truncate">{link.label}</span>
-                        </span>
-                        <ChevronDown
-                          size={15}
-                          className={`transition-transform duration-200 ${
-                            isActive ? 'text-slate-300' : 'text-slate-400'
-                          } ${isExpanded ? 'rotate-180' : ''}`}
-                        />
-                      </button>
-
-                      {/* Submenu links with dots */}
-                      {isExpanded ? (
-                        <div className="space-y-0.5 py-1 pl-7">
-                          {link.children?.map((child) => {
-                            const childActive = location.pathname === child.to;
-                            return (
-                              <NavLink
-                                key={child.to}
-                                to={child.to}
-                                className={`flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                                  childActive
-                                    ? 'text-slate-900 font-bold'
-                                    : 'text-slate-500 hover:text-slate-800'
-                                }`}
-                              >
-                                <span
-                                  className={`h-1.5 w-1.5 rounded-full ${
-                                    childActive ? 'bg-[#B8860B]' : 'bg-slate-300'
-                                  }`}
-                                />
-                                <span>{child.label}</span>
-                              </NavLink>
-                            );
-                          })}
-                        </div>
-                      ) : null}
-                    </div>
-                  );
-                }
-
-                return (
-                  <NavLink
-                    key={link.to}
-                    to={link.to}
-                    title={isSidebarCollapsed ? link.label : undefined}
-                    className={({ isActive }) =>
-                      `flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
-                        isActive
-                          ? 'bg-slate-900 text-white shadow-xs'
-                          : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
-                      } ${isSidebarCollapsed ? 'justify-center px-0' : ''}`
-                    }
-                  >
-                    <span className="flex items-center gap-3">
-                      <link.icon
-                        size={18}
-                        className={isActive ? 'text-[#D4AF37]' : 'text-slate-500'}
-                      />
-                      {!isSidebarCollapsed ? (
-                        <span className="truncate">{link.label}</span>
-                      ) : null}
-                    </span>
-                    {!isSidebarCollapsed && !isActive ? (
-                      <ChevronRight size={14} className="text-slate-300" />
-                    ) : null}
-                  </NavLink>
-                );
-              })}
-            </div>
-          ))}
-        </nav>
       </aside>
 
-      {/* ── MAIN CONTENT AREA ── */}
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        {/* Top Header */}
-        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/95 px-5 backdrop-blur-md">
-          {/* Left: Sidebar Toggle & Mobile Brand */}
-          <div className="flex items-center gap-3">
+      <div className="workspace-frame">
+        <header className="workspace-header">
+          <div className="workspace-header-start">
             <button
               type="button"
-              aria-label="Toggle sidebar"
-              onClick={() => {
-                if (window.innerWidth < 1024) {
-                  setIsNavDrawerOpen(true);
-                } else {
-                  setIsSidebarCollapsed((prev) => !prev);
-                }
-              }}
-              className="grid h-9 w-9 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors"
+              className="workspace-icon-button workspace-collapse-button"
+              aria-label={isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              onClick={() => setIsSidebarCollapsed((previous) => !previous)}
             >
-              <Menu size={19} />
+              {isSidebarCollapsed ? <PanelLeftOpen size={19} /> : <PanelLeftClose size={19} />}
             </button>
-
-            {/* Mobile Brand Logo */}
-            <NavLink to="/admin/dashboard" className="flex items-center gap-2 lg:hidden">
-              <div className="h-8 w-8 shrink-0 overflow-hidden rounded-lg border border-amber-500/25 bg-[#080C14] p-1 flex items-center justify-center shadow-xs">
-                <img
-                  src={branding.logoUrl || '/assets/img/Thankam_Logo.png'}
-                  alt="Thankam Events"
-                  className="h-full w-full object-contain"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = '/assets/img/Thankam_Logo.png';
-                  }}
-                />
-              </div>
-              <span className="font-serif text-sm font-bold text-slate-900 hidden sm:inline">
-                Thankam Events
-              </span>
-            </NavLink>
-          </div>
-
-          {/* Right: Quick Action Controls */}
-          <div className="flex items-center gap-2">
-            {/* Notifications Button */}
-            <button
-              type="button"
-              aria-label="Notifications"
-              onClick={() => setNotificationOpen(true)}
-              className="relative grid h-9 w-9 place-items-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
-            >
-              <Bell size={18} />
-              {unreadCount > 0 ? (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#080C14] px-1 text-[9px] font-black text-[#F3CA52] border border-[#D4AF37]/50 shadow-xs ring-1 ring-white">
-                  {unreadCount > 99 ? '99+' : unreadCount}
-                </span>
-              ) : null}
-            </button>
-
-            {/* User Profile Avatar with Popover */}
-            <div className="relative ml-2 pl-2 border-l border-slate-200">
-              <button
-                type="button"
-                onClick={() => setUserDropdownOpen((prev) => !prev)}
-                className="relative flex items-center gap-2 rounded-full p-0.5 ring-2 ring-transparent hover:ring-slate-200 transition-all"
-              >
-                <div className="grid h-9 w-9 place-items-center overflow-hidden rounded-full bg-slate-900 border border-[#B8860B]/40 font-bold text-xs text-amber-300 shadow-sm">
-                  {user?.name?.slice(0, 2).toUpperCase() || 'AD'}
-                </div>
-                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
-              </button>
-
-              {userDropdownOpen ? (
-                <div className="absolute right-0 top-12 z-50 w-52 rounded-2xl border border-slate-100 bg-white p-2 shadow-xl animate-in fade-in zoom-in-95">
-                  <div className="border-b border-slate-100 px-3 py-2">
-                    <p className="text-sm font-bold text-slate-800 truncate">
-                      {user?.name || 'Administrator'}
-                    </p>
-                    <p className="text-xs text-slate-400 truncate">
-                      {user?.email || 'admin@thankam.com'}
-                    </p>
+            <Dialog.Root open={isNavDrawerOpen} onOpenChange={setIsNavDrawerOpen}>
+              <Dialog.Trigger asChild>
+                <button className="workspace-icon-button workspace-mobile-toggle" type="button" aria-label="Open navigation">
+                  <Menu size={20} aria-hidden="true" />
+                </button>
+              </Dialog.Trigger>
+              <Dialog.Portal>
+                <Dialog.Overlay className="workspace-overlay" />
+                <Dialog.Content className="workspace-nav-drawer" aria-describedby={undefined}>
+                  <Dialog.Title className="sr-only">Workspace navigation</Dialog.Title>
+                  <div className="workspace-drawer-brand">
+                    <WorkspaceBrand home={home} branding={branding} isAdmin={isAdmin} onNavigate={() => setIsNavDrawerOpen(false)} />
+                    <Dialog.Close className="workspace-icon-button" aria-label="Close navigation"><X size={19} /></Dialog.Close>
                   </div>
-                  <div className="space-y-1 py-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setUserDropdownOpen(false);
-                        navigate('/admin/settings');
-                      }}
-                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                    >
-                      <Settings size={14} /> Account Settings
-                    </button>
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        setUserDropdownOpen(false);
-                        await dispatch(logoutThunk());
-                        navigate('/login', { replace: true });
-                      }}
-                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50"
-                    >
-                      <LogOut size={14} /> Log out
-                    </button>
+                  <WorkspaceNavigation {...navigation} onNavigate={() => setIsNavDrawerOpen(false)} />
+                  <div className="workspace-sidebar-footer">
+                    <Link to="/" className="workspace-nav-link"><ArrowUpRight size={18} /> View website</Link>
+                    <button type="button" className="workspace-nav-link" onClick={() => void signOut()}><LogOut size={18} /> Sign out</button>
                   </div>
-                </div>
-              ) : null}
-            </div>
-          </div>
-        </header>
-
-        {/* Scrollable Main Area */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7">
-          <Breadcrumbs />
-          <div className="mt-4">
-            <Outlet />
-          </div>
-        </main>
-      </div>
-
-      {/* ── MOBILE DRAWER ── */}
-      {isNavDrawerOpen ? (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <button
-            type="button"
-            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-            onClick={() => setIsNavDrawerOpen(false)}
-          />
-
-          <aside className="relative flex h-full w-[80%] max-w-[280px] flex-col border-r border-slate-200 bg-white p-5 shadow-2xl">
-            <div className="mb-6 flex items-center justify-between border-b border-slate-100 pb-4">
-              <NavLink
-                to="/admin/dashboard"
-                onClick={() => setIsNavDrawerOpen(false)}
-                className="flex items-center gap-3"
-              >
-                <div className="h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-amber-500/25 bg-[#080C14] p-1 flex items-center justify-center shadow-xs">
-                  <img
-                    src={branding.logoUrl || '/assets/img/Thankam_Logo.png'}
-                    alt="Thankam Events"
-                    className="h-full w-full object-contain"
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = '/assets/img/Thankam_Logo.png';
-                    }}
-                  />
-                </div>
-                <div>
-                  <span className="block font-serif text-base font-bold tracking-tight text-slate-900 leading-none">
-                    {branding.name || 'Thankam Events'}
-                  </span>
-                  <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-[#B8860B] mt-1">
-                    Celebrations Crafted
-                  </span>
-                </div>
-              </NavLink>
-
-              <Button
-                variant="outline"
-                className="h-8 w-8 rounded-lg p-0 text-slate-500"
-                onClick={() => setIsNavDrawerOpen(false)}
-              >
-                <X size={16} />
-              </Button>
-            </div>
-
-            <nav className="flex-1 space-y-5 overflow-y-auto">
-              {sidebarSections.map((section) => (
-                <div key={section.title} className="space-y-1">
-                  <p className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    {section.title}
-                  </p>
-                  {section.links.map((link) => (
-                    <NavLink
-                      key={link.to}
-                      to={link.to}
-                      onClick={() => setIsNavDrawerOpen(false)}
-                      className={({ isActive }) =>
-                        `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
-                          isActive
-                            ? 'bg-slate-900 text-white'
-                            : 'text-slate-600 hover:bg-slate-50'
-                        }`
-                      }
-                    >
-                      <link.icon size={17} />
-                      <span>{link.label}</span>
-                    </NavLink>
-                  ))}
-                </div>
-              ))}
+                </Dialog.Content>
+              </Dialog.Portal>
+            </Dialog.Root>
+            <nav className="workspace-path" aria-label="Current section">
+              {activeSection && <span>{activeSection.title}</span>}
+              <strong aria-current="page">{childLink?.label || activeLink?.label || 'Workspace'}</strong>
             </nav>
-
-            <div className="border-t border-slate-100 pt-4">
-              <button
-                type="button"
-                onClick={async () => {
-                  setIsNavDrawerOpen(false);
-                  await dispatch(logoutThunk());
-                  navigate('/login', { replace: true });
-                }}
-                className="flex w-full items-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-xs font-bold text-rose-600 hover:bg-rose-50"
-              >
-                <LogOut size={15} /> Log out
-              </button>
-            </div>
-          </aside>
-        </div>
-      ) : null}
-
-      {/* ── NOTIFICATIONS MODAL ── */}
-      <FormDialog
-        title="Notifications"
-        description="Live workflow updates and activities."
-        open={notificationOpen}
-        onOpenChange={setNotificationOpen}
-        contentClassName="max-w-[min(96vw,720px)]"
-        bodyClassName="px-4 py-4 sm:px-5"
-      >
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-2.5">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              {unreadCount} unread
-            </p>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                className="h-8 rounded-xl px-3 text-xs"
-                onClick={markAllNotificationsRead}
-                disabled={notificationItems.length === 0 || unreadCount === 0}
-              >
-                <CheckCheck size={13} className="mr-1.5" />
-                Mark all read
-              </Button>
-              <Button
-                variant="outline"
-                className="h-8 rounded-xl px-3 text-xs text-rose-600 hover:text-rose-700"
-                onClick={clearNotifications}
-                disabled={notificationItems.length === 0}
-              >
-                <Trash2 size={13} className="mr-1.5" />
-                Clear
-              </Button>
-            </div>
           </div>
-
-          {notificationItems.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center">
-              <Bell className="mx-auto mb-2 h-7 w-7 text-slate-300" />
-              <p className="text-sm text-slate-500">No notifications yet.</p>
-            </div>
-          ) : (
-            <div className="max-h-[58vh] space-y-2.5 overflow-auto pr-1">
-              {notificationItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`w-full overflow-hidden rounded-xl border bg-white text-left shadow-xs transition-all hover:shadow-md ${
-                    item.read
-                      ? 'border-slate-200'
-                      : 'border-[#D4AF37]/50 bg-amber-50/20 ring-1 ring-amber-200/50'
-                  }`}
-                  onClick={() => {
-                    markNotificationRead(item.id);
-                    setNotificationOpen(false);
-                    navigate(resolveNotificationRoute(item.title, item.quotationId));
-                  }}
-                >
-                  <div
-                    className={`flex items-center justify-between gap-3 px-4 py-2 ${
-                      item.read ? 'bg-slate-50' : 'bg-amber-50/70 border-b border-amber-100/60'
-                    }`}
-                  >
-                    <p className="text-sm font-bold text-slate-900">{item.title}</p>
-                    {!item.read ? (
-                      <span className="h-2 w-2 shrink-0 rounded-full bg-[#B8860B] animate-pulse" />
-                    ) : null}
+          <div className="workspace-header-end">
+            {isAdmin && (
+              <div className="workspace-live" data-connected={socketStatus === 'connected'} title="Live update connection">
+                <i aria-hidden="true" />
+                {socketStatus === 'connected' ? 'Live updates' : socketStatus === 'connecting' ? 'Connecting' : 'Updates offline'}
+              </div>
+            )}
+            <Dialog.Root open={notificationOpen} onOpenChange={setNotificationOpen}>
+              <Dialog.Trigger asChild>
+                <button className="workspace-icon-button workspace-bell" type="button" aria-label={unreadCount ? 'Notifications, ' + unreadCount + ' unread' : 'Notifications'}>
+                  <Bell size={18} aria-hidden="true" />
+                  {unreadCount > 0 && <span aria-hidden="true">{unreadCount > 99 ? '99+' : unreadCount}</span>}
+                </button>
+              </Dialog.Trigger>
+              <Dialog.Portal>
+                <Dialog.Overlay className="workspace-overlay" />
+                <Dialog.Content className="workspace-notice-drawer">
+                  <div className="workspace-notice-heading">
+                    <div>
+                      <Dialog.Title>Notifications</Dialog.Title>
+                      <Dialog.Description>Updates to requests, quotations, and agreements.</Dialog.Description>
+                    </div>
+                    <Dialog.Close className="workspace-icon-button" aria-label="Close notifications"><X size={18} /></Dialog.Close>
                   </div>
-                  <div className="space-y-1.5 px-4 py-2.5">
-                    <p className="text-xs text-slate-600">{item.subtitle}</p>
-                    <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                      <Clock3 size={11} />
-                      {new Date(item.createdAt).toLocaleString('en-IN', {
-                        day: 'numeric',
-                        month: 'short',
-                        year: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
+                  <div className="workspace-notice-toolbar">
+                    <strong>{unreadCount} unread</strong>
+                    <div>
+                      <button type="button" className="workspace-action workspace-action-secondary" onClick={markAllNotificationsRead} disabled={!unreadCount}>
+                        <CheckCheck size={15} /> Mark all read
+                      </button>
+                      <button type="button" className="workspace-icon-button" onClick={clearNotifications} disabled={!notificationItems.length} aria-label="Clear notifications" title="Clear notifications">
+                        <Trash2 size={16} />
+                      </button>
                     </div>
                   </div>
-                </button>
-              ))}
-            </div>
-          )}
-
-          <div className="pt-2 text-right">
-            <NavLink
-              to="/admin/notifications"
-              onClick={() => setNotificationOpen(false)}
-              className="text-xs font-bold text-[#B8860B] transition-colors hover:text-[#080C14] hover:underline"
-            >
-              Review all notifications →
-            </NavLink>
+                  <div className="workspace-notice-list">
+                    {notificationItems.length === 0 ? (
+                      <div className="workspace-notice-empty"><Bell size={23} aria-hidden="true" /><p>No notifications yet.</p></div>
+                    ) : notificationItems.map((item) => (
+                      <button key={item.id} type="button" className="workspace-notice" data-unread={!item.read} onClick={() => {
+                        markNotificationRead(item.id);
+                        setNotificationOpen(false);
+                        if (isAdmin) navigate(resolveNotificationRoute(item.title, item.quotationId));
+                      }}>
+                        <strong>{item.title}</strong>
+                        <span>{item.subtitle}</span>
+                        <small><Clock3 size={12} aria-hidden="true" /> {new Date(item.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</small>
+                      </button>
+                    ))}
+                  </div>
+                  {isAdmin && (
+                    <div className="workspace-notice-footer">
+                      <Link to="/admin/notifications" className="workspace-action" onClick={() => setNotificationOpen(false)}>View all notifications <ArrowUpRight size={15} /></Link>
+                    </div>
+                  )}
+                </Dialog.Content>
+              </Dialog.Portal>
+            </Dialog.Root>
+            <DropdownMenu.Root>
+              <DropdownMenu.Trigger className="workspace-account" aria-label="Account menu">
+                <span className="workspace-avatar" aria-hidden="true">{initials}</span>
+                <span className="workspace-account-label"><strong>{user?.name || 'Account'}</strong><small>{isAdmin ? 'Administrator' : 'Staff'}</small></span>
+                <ChevronDown size={15} aria-hidden="true" />
+              </DropdownMenu.Trigger>
+              <DropdownMenu.Portal>
+                <DropdownMenu.Content className="workspace-account-menu" sideOffset={8} align="end" collisionPadding={12}>
+                  <DropdownMenu.Label className="workspace-account-details">
+                    <strong>{user?.name || 'Account'}</strong>
+                    {user?.email && <span>{user.email}</span>}
+                  </DropdownMenu.Label>
+                  {isAdmin && (
+                    <DropdownMenu.Item onSelect={() => navigate('/admin/settings')}>
+                      <Settings size={16} aria-hidden="true" /> Account settings
+                    </DropdownMenu.Item>
+                  )}
+                  <DropdownMenu.Item onSelect={() => void signOut()}><LogOut size={16} /> Sign out</DropdownMenu.Item>
+                </DropdownMenu.Content>
+              </DropdownMenu.Portal>
+            </DropdownMenu.Root>
           </div>
-        </div>
-      </FormDialog>
+        </header>
+        <main className="workspace-main" key={location.pathname}>
+          <div className="workspace-content"><Outlet /></div>
+        </main>
+      </div>
     </div>
+  );
+}
+
+function WorkspaceBrand({ home, branding, isAdmin, collapsed, onNavigate }: {
+  home: string;
+  branding: CompanyBranding;
+  isAdmin: boolean;
+  collapsed?: boolean;
+  onNavigate?: () => void;
+}) {
+  return (
+    <Link to={home} className="workspace-brand" aria-label={branding.name + ' dashboard'} onClick={onNavigate}>
+      <img src={branding.logoUrl} alt="" width="42" height="42" onError={(event) => {
+        const image = event.currentTarget;
+        if (image.getAttribute('src') !== '/assets/img/Thankam_Logo.png') image.src = '/assets/img/Thankam_Logo.png';
+      }} />
+      {!collapsed && <span><strong>{branding.name}</strong><small>{isAdmin ? 'Admin workspace' : 'Staff workspace'}</small></span>}
+    </Link>
+  );
+}
+
+function WorkspaceNavigation({ sections, activePath, collapsed, expanded, onToggleGroup, onNavigate }: {
+  sections: SidebarSection[];
+  activePath: string;
+  collapsed?: boolean;
+  expanded: boolean;
+  onToggleGroup: () => void;
+  onNavigate?: () => void;
+}) {
+  return (
+    <nav className="workspace-navigation" aria-label="Workspace">
+      {sections.map((section) => (
+        <div key={section.title} className="workspace-nav-group">
+          {!collapsed && <p>{section.title}</p>}
+          {section.links.map(({ label, to, icon: Icon, children }) => {
+            const activeChild = children?.find((child) => child.to === activePath);
+            return children && !collapsed ? (
+              <div key={to} className="workspace-nav-branch">
+                <button type="button" className="workspace-nav-link" aria-expanded={expanded} data-active={Boolean(activeChild)} onClick={onToggleGroup}>
+                  <Icon size={18} aria-hidden="true" /> <span>{label}</span> <ChevronDown size={15} aria-hidden="true" />
+                </button>
+                {expanded && (
+                  <div className="workspace-nav-children">
+                    {children.map((child) => (
+                      <NavLink key={child.to} to={child.to} onClick={onNavigate}>{child.label}</NavLink>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <NavLink
+                key={to}
+                to={activeChild?.to || to}
+                end
+                className="workspace-nav-link"
+                title={collapsed ? label : undefined}
+                aria-label={label}
+                onClick={onNavigate}
+              >
+                <Icon size={18} aria-hidden="true" />
+                {!collapsed && <span>{label}</span>}
+              </NavLink>
+            );
+          })}
+        </div>
+      ))}
+    </nav>
   );
 }
 

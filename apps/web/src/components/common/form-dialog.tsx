@@ -52,7 +52,7 @@ export function FormDialog({
                   </Dialog.Description>
                 ) : null}
               </div>
-              <Dialog.Close className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+              <Dialog.Close aria-label="Close dialog" className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900">
                 <X size={16} />
               </Dialog.Close>
             </div>

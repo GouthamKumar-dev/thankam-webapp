@@ -512,31 +512,22 @@ export function UsersPage() {
 
   return (
     <PageShell
-      title="People & Directory"
-      subtitle="Manage internal event staff accounts and explore client customer profiles with complete booking timelines."
+      title="People directory"
+      subtitle="Manage team accounts and view customer contact details and booking history."
+      icon={Users}
     >
       {/* 1. Main Navigation Tabs */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200/80 pb-4 mb-6">
-        <div className="flex items-center gap-2">
+      <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-3">
+        <div className="workspace-tabs" role="group" aria-label="Directories">
           <button
             type="button"
             onClick={() => setActiveTab('customers')}
-            className={cn(
-              'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all shadow-2xs',
-              activeTab === 'customers'
-                ? 'bg-slate-900 text-white font-bold'
-                : 'border border-slate-200/80 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900',
-            )}
+            aria-pressed={activeTab === 'customers'}
           >
             <Users size={14} />
-            <span>Customers &amp; Clients</span>
+            <span>Customers</span>
             <span
-              className={cn(
-                'rounded-full px-2 py-0.5 text-[10px] font-bold',
-                activeTab === 'customers'
-                  ? 'bg-white/20 text-white'
-                  : 'bg-slate-100 text-slate-600',
-              )}
+              className="workspace-tab-count"
             >
               {customerRows.length}
             </span>
@@ -545,22 +536,12 @@ export function UsersPage() {
           <button
             type="button"
             onClick={() => setActiveTab('staff')}
-            className={cn(
-              'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all shadow-2xs',
-              activeTab === 'staff'
-                ? 'bg-slate-900 text-white font-bold'
-                : 'border border-slate-200/80 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900',
-            )}
+            aria-pressed={activeTab === 'staff'}
           >
             <ShieldCheck size={14} />
-            <span>Team &amp; Staff</span>
+            <span>Team</span>
             <span
-              className={cn(
-                'rounded-full px-2 py-0.5 text-[10px] font-bold',
-                activeTab === 'staff'
-                  ? 'bg-white/20 text-white'
-                  : 'bg-slate-100 text-slate-600',
-              )}
+              className="workspace-tab-count"
             >
               {staffRows.length}
             </span>
@@ -584,7 +565,7 @@ export function UsersPage() {
                 setShowCreatePassword(false);
                 setCreateOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-[#fc8019] px-4 py-2 text-xs font-bold text-white shadow-2xs hover:brightness-105 transition-all"
+              className="workspace-action"
             >
               <UserPlus size={14} />
               <span>Add Team Member</span>
@@ -606,7 +587,7 @@ export function UsersPage() {
           {loadingCustomers ? (
             <KpiGridSkeleton count={4} />
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="workspace-metrics grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="rounded-xl border border-slate-200/80 bg-white px-4 py-3 shadow-2xs flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Clients</span>
@@ -652,7 +633,7 @@ export function UsersPage() {
           )}
 
           {/* Search, Filter & View Mode Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-2.5 shadow-2xs">
+          <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-3">
             {/* Filter tabs */}
             <div className="flex flex-wrap items-center gap-1.5">
               {[
@@ -799,7 +780,7 @@ export function UsersPage() {
           {loadingStaff ? (
             <KpiGridSkeleton count={4} />
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="workspace-metrics grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="rounded-xl border border-slate-200/80 bg-white px-4 py-3 shadow-2xs flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Staff</span>
@@ -843,7 +824,7 @@ export function UsersPage() {
           )}
 
           {/* Search bar & Add Member Button */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-2.5 shadow-2xs">
+          <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-3">
             <div className="relative flex-1 max-w-md">
               <Search size={13} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input

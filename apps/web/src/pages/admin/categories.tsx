@@ -381,12 +381,13 @@ export function CategoriesPage() {
 
   return (
     <PageShell
-      title="Category Manager"
-      subtitle="Organize your catering catalog, menu courses, and dishes"
+      title="Category manager"
+      subtitle="Organize menu courses, categories, and dishes."
+      icon={Layers}
     >
       <div className="space-y-4">
         {/* ── Top Bar: Quick Stats & Global Search Bar ── */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-xs">
+        <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-3.5">
           {/* Quick Metrics */}
           <div className="flex items-center gap-2 sm:gap-4">
             <div className="flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-1.5 text-xs font-bold text-slate-800">
@@ -400,7 +401,7 @@ export function CategoriesPage() {
           </div>
 
           {/* Right Action: Global Search & Add Root */}
-          <div className="flex items-center gap-2.5 flex-1 max-w-md justify-end">
+          <div className="flex min-w-0 items-center gap-2.5 flex-1 basis-64 max-w-lg justify-end">
             <div className="relative flex-1">
               <Search
                 size={14}
@@ -438,9 +439,9 @@ export function CategoriesPage() {
             <button
               type="button"
               onClick={() => onOpenAddCategory('')}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#080C14] px-3.5 text-xs font-bold text-[#F3CA52] border border-[#D4AF37]/50 shadow-xs hover:bg-[#101622] transition-all shrink-0"
+              className="workspace-action shrink-0"
             >
-              <Plus size={14} className="text-[#F3CA52]" />
+              <Plus size={15} aria-hidden="true" />
               <span className="hidden sm:inline">Root Category</span>
               <span className="sm:hidden">Add</span>
             </button>
@@ -448,7 +449,7 @@ export function CategoriesPage() {
         </div>
 
         {loading ? (
-          <div className="grid gap-4 lg:grid-cols-[340px_1fr] items-start">
+          <div className="grid gap-4 lg:grid-cols-[minmax(15rem,19rem)_minmax(0,1fr)] items-start">
             <div className="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs">
               <Skeleton className="h-5 w-36 mb-3" />
               {Array.from({ length: 8 }).map((_, i) => (
@@ -603,7 +604,7 @@ export function CategoriesPage() {
           /* ════════════════════════════════════════════════════════════════
              MAIN SPLIT LAYOUT: LEFT TREE EXPLORER + RIGHT CATEGORY WORKSPACE
              ════════════════════════════════════════════════════════════════ */
-          <div className="grid gap-4 lg:grid-cols-[340px_1fr] items-start">
+          <div className="grid gap-4 lg:grid-cols-[minmax(15rem,19rem)_minmax(0,1fr)] items-start">
             {/* ── LEFT PANEL: HIERARCHY TREE EXPLORER ── */}
             <div className={`space-y-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs ${currentCategory ? 'hidden lg:block' : 'block'}`}>
               {/* Tree Header */}

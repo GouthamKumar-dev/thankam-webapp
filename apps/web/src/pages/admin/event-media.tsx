@@ -43,14 +43,14 @@ type TestimonialFilter = 'all' | 'FEATURED' | 'FIVE_STAR';
 
 const SECTION_META: Record<Tab, { title: string; subtitle: string }> = {
   gallery: {
-    title: 'Event Media & Gallery Showcase',
+    title: 'Event gallery',
     subtitle:
-      'Upload high-resolution photography and cinematic video reels displayed in the customer gallery and public portfolio.',
+      'Manage the photos and videos featured in your customer gallery.',
   },
   testimonials: {
-    title: 'Client Stories & Testimonials',
+    title: 'Testimonials',
     subtitle:
-      'Manage authentic customer reviews, 5-star ratings, and celebration quotes showcased on the public website.',
+      'Manage customer reviews and ratings displayed on the website.',
   },
 };
 
@@ -854,6 +854,7 @@ export function EventMediaPage({ section = 'gallery' }: { section?: Tab }) {
     <PageShell
       title={SECTION_META[tab]?.title || 'Event Media'}
       subtitle={SECTION_META[tab]?.subtitle}
+      icon={tab === 'gallery' ? GalleryHorizontal : MessageSquare}
     >
       {confirmModal}
       {viewImg && <MediaModal src={viewImg} onClose={() => setViewImg(null)} />}
@@ -876,25 +877,17 @@ export function EventMediaPage({ section = 'gallery' }: { section?: Tab }) {
 
       <div className="space-y-5">
         {/* Navigation Tabs Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
-          <div className="flex items-center gap-2">
+        <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-3">
+          <div className="workspace-tabs" role="group" aria-label="Media sections">
             <button
               type="button"
               onClick={() => navigate('/admin/event-media/gallery')}
-              className={cn(
-                'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all shadow-2xs',
-                tab === 'gallery'
-                  ? 'bg-slate-900 text-white font-bold'
-                  : 'border border-slate-200/80 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900',
-              )}
+              aria-pressed={tab === 'gallery'}
             >
               <GalleryHorizontal size={14} />
-              <span>Gallery &amp; Showcase</span>
+              <span>Gallery</span>
               <span
-                className={cn(
-                  'rounded-full px-2 py-0.5 text-[10px] font-bold',
-                  tab === 'gallery' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600',
-                )}
+                className="workspace-tab-count"
               >
                 {galleryItems.length}
               </span>
@@ -903,20 +896,12 @@ export function EventMediaPage({ section = 'gallery' }: { section?: Tab }) {
             <button
               type="button"
               onClick={() => navigate('/admin/event-media/testimonials')}
-              className={cn(
-                'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all shadow-2xs',
-                tab === 'testimonials'
-                  ? 'bg-slate-900 text-white font-bold'
-                  : 'border border-slate-200/80 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900',
-              )}
+              aria-pressed={tab === 'testimonials'}
             >
               <MessageSquare size={14} />
-              <span>Client Testimonials</span>
+              <span>Testimonials</span>
               <span
-                className={cn(
-                  'rounded-full px-2 py-0.5 text-[10px] font-bold',
-                  tab === 'testimonials' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600',
-                )}
+                className="workspace-tab-count"
               >
                 {testimonials.length}
               </span>
@@ -936,7 +921,7 @@ export function EventMediaPage({ section = 'gallery' }: { section?: Tab }) {
         {loading ? (
           <KpiGridSkeleton count={4} />
         ) : tab === 'gallery' ? (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="workspace-metrics grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl border border-slate-200/80 bg-white px-4 py-3 shadow-2xs flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Media</span>
@@ -978,7 +963,7 @@ export function EventMediaPage({ section = 'gallery' }: { section?: Tab }) {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="workspace-metrics grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl border border-slate-200/80 bg-white px-4 py-3 shadow-2xs flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Stories</span>
@@ -1022,9 +1007,9 @@ export function EventMediaPage({ section = 'gallery' }: { section?: Tab }) {
         )}
 
         {/* ── TOOLBAR: Filter & Search ── */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-2.5 shadow-2xs">
+        <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-3">
           {tab === 'gallery' ? (
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="workspace-tabs" role="group" aria-label="Filter media">
               {[
                 { key: 'all' as GalleryFilter, label: 'All Media', count: galleryItems.length },
                 { key: 'IMAGE' as GalleryFilter, label: 'Photos', count: galleryPhotoCount },
@@ -1037,19 +1022,11 @@ export function EventMediaPage({ section = 'gallery' }: { section?: Tab }) {
                     key={f.key}
                     type="button"
                     onClick={() => setGalleryFilter(f.key)}
-                    className={cn(
-                      'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all',
-                      isActive
-                        ? 'bg-slate-900 text-white shadow-2xs'
-                        : 'border border-slate-200/80 bg-white text-slate-600 hover:bg-slate-50',
-                    )}
+                    aria-pressed={isActive}
                   >
                     <span>{f.label}</span>
                     <span
-                      className={cn(
-                        'rounded-full px-1.5 py-0.2 text-[10px] font-bold',
-                        isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600',
-                      )}
+                      className="workspace-tab-count"
                     >
                       {f.count}
                     </span>
@@ -1058,7 +1035,7 @@ export function EventMediaPage({ section = 'gallery' }: { section?: Tab }) {
               })}
             </div>
           ) : (
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="workspace-tabs" role="group" aria-label="Filter media">
               {[
                 { key: 'all' as const, label: 'All Stories', count: testimonials.length },
                 { key: 'FEATURED' as const, label: 'On Landing Page', count: testimonialsFeaturedCount },
@@ -1070,19 +1047,11 @@ export function EventMediaPage({ section = 'gallery' }: { section?: Tab }) {
                     key={f.key}
                     type="button"
                     onClick={() => setTestimonialFilter(f.key)}
-                    className={cn(
-                      'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all',
-                      isActive
-                        ? 'bg-slate-900 text-white shadow-2xs'
-                        : 'border border-slate-200/80 bg-white text-slate-600 hover:bg-slate-50',
-                    )}
+                    aria-pressed={isActive}
                   >
                     <span>{f.label}</span>
                     <span
-                      className={cn(
-                        'rounded-full px-1.5 py-0.2 text-[10px] font-bold',
-                        isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600',
-                      )}
+                      className="workspace-tab-count"
                     >
                       {f.count}
                     </span>

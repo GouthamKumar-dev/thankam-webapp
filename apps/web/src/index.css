@@ -5,6 +5,19 @@
 @tailwind utilities;
 
 :root {
+  --thankam-white: #fff;
+  --thankam-paper: #fffdf8;
+  --thankam-ink: #171717;
+  --thankam-black: #161616;
+  --thankam-muted: #55524d;
+  --thankam-dark-line: #48433a;
+  --thankam-dark-muted: #d8d4cc;
+  --thankam-gold: #dfba68;
+  --thankam-gold-hover: #cb9f46;
+  --thankam-gold-ink: #765316;
+  --thankam-gold-light: #faf0d7;
+  --thankam-gold-border: #e5cb94;
+  --thankam-line: #e7dfcf;
   --background: 40 20% 99%;
   --foreground: 222 47% 11%;
   --card: 0 0% 100%;

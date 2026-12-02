@@ -301,7 +301,7 @@ export class QuotationPdfService {
         .fontSize(7.5)
         .fillColor(textMuted)
         .text(
-          'Central Kitchen: Chinnakkada, Kollam, Kerala | Phone: +91 97456 84766 / +91 92076 06150 • Web: https://thankamevents.in',
+          'Central Kitchen: Chinnakkada, Kollam, Kerala | Phone: +91 97456 84766 • Web: https://thankamevents.in',
           p1HeaderLeft,
           62,
           { width: margin + 344 - p1HeaderLeft },

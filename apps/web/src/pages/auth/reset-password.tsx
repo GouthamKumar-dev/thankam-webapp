@@ -1,10 +1,8 @@
-import { Eye, EyeOff, LockKeyhole, ShieldCheck } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { ArrowRight, LockKeyhole } from 'lucide-react';
+import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Card } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
+import { PasswordVisibilityButton, WorkspaceAuthLayout } from './workspace-auth';
 import { authService } from '@/features/auth/auth.service';
 
 export function ResetPasswordPage() {
@@ -21,7 +19,8 @@ export function ResetPasswordPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const submit = async () => {
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
     if (!tokenFromQuery) {
       toast.error('Reset link is invalid or missing token');
       return;
@@ -50,71 +49,37 @@ export function ResetPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-8">
-      <Card className="w-full max-w-lg bg-white/90">
-        <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
-          <ShieldCheck size={13} /> Secure Reset
-        </p>
-        <h1 className="text-3xl font-extrabold tracking-tight">Reset Password</h1>
-        <p className="mt-1 text-sm text-slate-500">Set a new password for your account.</p>
-
-        <div className="mt-5 space-y-4">
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold">New Password</label>
-            <div className="relative">
-              <LockKeyhole
-                size={16}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-              />
-              <Input
-                type={showNewPassword ? 'text' : 'password'}
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                className="pl-9 pr-10"
-                placeholder="Minimum 8 characters"
-              />
-              <button
-                type="button"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
-                onClick={() => setShowNewPassword((s) => !s)}
-              >
-                {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
+    <WorkspaceAuthLayout title="Reset password" description="Choose a new password with at least eight characters." recovery>
+      {tokenFromQuery ? (
+        <form className="admin-auth-form" onSubmit={submit}>
+          <div className="admin-auth-field">
+            <label htmlFor="workspace-new-password">New password</label>
+            <div className="admin-auth-input">
+              <LockKeyhole size={18} aria-hidden="true" />
+              <input id="workspace-new-password" type={showNewPassword ? 'text' : 'password'} autoComplete="new-password" value={newPassword}
+                onChange={(event) => setNewPassword(event.target.value)} required minLength={8} />
+              <PasswordVisibilityButton label="new password" visible={showNewPassword} onToggle={() => setShowNewPassword((visible) => !visible)} />
             </div>
           </div>
-
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold">Confirm Password</label>
-            <div className="relative">
-              <Input
-                type={showConfirmPassword ? 'text' : 'password'}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className="pr-10"
-                placeholder="Re-enter your password"
-              />
-              <button
-                type="button"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
-                onClick={() => setShowConfirmPassword((s) => !s)}
-              >
-                {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
+          <div className="admin-auth-field">
+            <label htmlFor="workspace-confirm-password">Confirm password</label>
+            <div className="admin-auth-input">
+              <LockKeyhole size={18} aria-hidden="true" />
+              <input id="workspace-confirm-password" type={showConfirmPassword ? 'text' : 'password'} autoComplete="new-password" value={confirmPassword}
+                onChange={(event) => setConfirmPassword(event.target.value)} required minLength={8} />
+              <PasswordVisibilityButton label="confirmation password" visible={showConfirmPassword} onToggle={() => setShowConfirmPassword((visible) => !visible)} />
             </div>
           </div>
-
-          <Button className="h-11 w-full" onClick={() => void submit()} disabled={loading}>
-            {loading ? 'Resetting...' : 'Reset Password'}
-          </Button>
-
-          <div className="text-center text-sm">
-            <Link to="/login" className="font-semibold text-primary hover:underline">
-              Back to login
-            </Link>
-          </div>
+          <button type="submit" className="workspace-action admin-auth-submit" disabled={loading}>
+            {loading ? 'Saving password…' : 'Save new password'} <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        </form>
+      ) : (
+        <div className="admin-auth-form">
+          <p className="admin-auth-error">This reset link is missing its token.</p>
+          <Link to="/forgot-password" className="justify-self-start">Request a new reset link</Link>
         </div>
-      </Card>
-    </div>
+      )}
+    </WorkspaceAuthLayout>
   );
 }
-

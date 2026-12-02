@@ -79,7 +79,7 @@ function initialCompanySetting(): CompanySetting {
     faviconUrl: '',
     tagline: 'Celebrations Crafted · Premier Catering & Event Management · Kollam',
     contact: '9745684766',
-    altContact: '9207606150',
+    altContact: '',
     email: 'info@thankamevents.in',
     website: 'https://thankamevents.in',
     gstNumber: '',
@@ -382,80 +382,56 @@ export function SettingsPage() {
 
   return (
     <PageShell
-      title="Settings & Business Configuration"
-      subtitle="Manage Thankam Events company identity, official contact details, tax & quotation defaults, and administrator credentials."
+      title="Settings"
+      subtitle="Manage company branding, contact details, invoicing defaults, and account security."
+      icon={Sliders}
     >
       {/* 1. Category Tabs Navigation */}
-      <div className="flex items-center justify-between border-b border-slate-200/90 pb-3 mb-6 gap-3 flex-wrap">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-3">
+        <div className="workspace-tabs" role="group" aria-label="Settings sections">
           <button
             type="button"
             onClick={() => setActiveTab('branding')}
-            className={cn(
-              'flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all whitespace-nowrap',
-              activeTab === 'branding'
-                ? 'bg-slate-900 text-amber-300 shadow-xs border border-slate-900'
-                : 'text-slate-600 hover:text-slate-900 bg-white border border-slate-200/80 hover:bg-slate-50 font-semibold shadow-2xs',
-            )}
+            aria-pressed={activeTab === 'branding'}
           >
-            <Building2 size={14} className={activeTab === 'branding' ? 'text-amber-400' : 'text-slate-400'} />
-            <span>Brand Identity & Logo</span>
+            <Building2 size={14} aria-hidden="true" />
+            <span>Branding</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('contact')}
-            className={cn(
-              'flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all whitespace-nowrap',
-              activeTab === 'contact'
-                ? 'bg-slate-900 text-amber-300 shadow-xs border border-slate-900'
-                : 'text-slate-600 hover:text-slate-900 bg-white border border-slate-200/80 hover:bg-slate-50 font-semibold shadow-2xs',
-            )}
+            aria-pressed={activeTab === 'contact'}
           >
-            <MapPin size={14} className={activeTab === 'contact' ? 'text-amber-400' : 'text-slate-400'} />
-            <span>Contact & Operating Venue</span>
+            <MapPin size={14} aria-hidden="true" />
+            <span>Contact</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('invoicing')}
-            className={cn(
-              'flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all whitespace-nowrap',
-              activeTab === 'invoicing'
-                ? 'bg-slate-900 text-amber-300 shadow-xs border border-slate-900'
-                : 'text-slate-600 hover:text-slate-900 bg-white border border-slate-200/80 hover:bg-slate-50 font-semibold shadow-2xs',
-            )}
+            aria-pressed={activeTab === 'invoicing'}
           >
-            <Receipt size={14} className={activeTab === 'invoicing' ? 'text-amber-400' : 'text-slate-400'} />
-            <span>Invoicing, Tax & Agreement Defaults</span>
+            <Receipt size={14} aria-hidden="true" />
+            <span>Invoicing</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('profile')}
-            className={cn(
-              'flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all whitespace-nowrap',
-              activeTab === 'profile'
-                ? 'bg-slate-900 text-amber-300 shadow-xs border border-slate-900'
-                : 'text-slate-600 hover:text-slate-900 bg-white border border-slate-200/80 hover:bg-slate-50 font-semibold shadow-2xs',
-            )}
+            aria-pressed={activeTab === 'profile'}
           >
-            <UserRound size={14} className={activeTab === 'profile' ? 'text-amber-400' : 'text-slate-400'} />
-            <span>My Profile & Security</span>
+            <UserRound size={14} aria-hidden="true" />
+            <span>Profile and security</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('advanced')}
-            className={cn(
-              'flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all whitespace-nowrap',
-              activeTab === 'advanced'
-                ? 'bg-slate-900 text-amber-300 shadow-xs border border-slate-900'
-                : 'text-slate-600 hover:text-slate-900 bg-white border border-slate-200/80 hover:bg-slate-50 font-semibold shadow-2xs',
-            )}
+            aria-pressed={activeTab === 'advanced'}
           >
-            <Sliders size={14} className={activeTab === 'advanced' ? 'text-amber-400' : 'text-slate-400'} />
-            <span>Advanced Keys (JSON)</span>
+            <Sliders size={14} aria-hidden="true" />
+            <span>Advanced settings</span>
           </button>
         </div>
 
@@ -465,7 +441,7 @@ export function SettingsPage() {
             type="button"
             onClick={() => void onCompanySave()}
             disabled={companySaving}
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-amber-300 hover:bg-slate-800 disabled:opacity-50 transition-all shadow-xs border border-slate-800 shrink-0"
+            className="workspace-action shrink-0"
           >
             {companySaving ? (
               <>
@@ -490,12 +466,12 @@ export function SettingsPage() {
               2. TAB 1: BRAND IDENTITY & LOGO
              ─────────────────────────────────────────────────────────── */}
           {activeTab === 'branding' && (
-            <div className="grid gap-6 lg:grid-cols-12 items-start">
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
               {/* Main Form (8 cols) */}
-              <div className="space-y-6 lg:col-span-7 xl:col-span-8">
+              <div className="min-w-0 space-y-6 lg:col-span-7 xl:col-span-8">
                 {/* Brand Identity & Visuals Card */}
                 <Card className="border-slate-200/90 shadow-2xs space-y-4">
-                  <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
                       <h3 className="text-sm font-black text-slate-900">Brand Identity & Visuals</h3>
                       <p className="text-xs text-slate-400 mt-0.5">
@@ -559,7 +535,7 @@ export function SettingsPage() {
 
                 {/* Brand Graphic Assets Card */}
                 <Card className="border-slate-200/90 shadow-2xs space-y-4">
-                  <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
                       <h3 className="text-sm font-black text-slate-900">Brand Graphic Assets</h3>
                       <p className="text-xs text-slate-400 mt-0.5">
@@ -713,7 +689,7 @@ export function SettingsPage() {
                 </Card>
 
                 {/* Save Button Bar */}
-                <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+                <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-4">
                   <span className="text-xs text-slate-500 font-medium flex items-center gap-1.5">
                     <Sparkles size={13} className="text-amber-500" />
                     Changes apply instantly across quotations, PDFs, and client portal
@@ -722,7 +698,7 @@ export function SettingsPage() {
                     type="button"
                     onClick={() => void onCompanySave()}
                     disabled={companySaving}
-                    className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-bold text-amber-300 hover:bg-slate-800 disabled:opacity-50 transition-all shadow-xs border border-slate-800"
+                    className="workspace-action"
                   >
                     {companySaving ? (
                       <>
@@ -740,7 +716,7 @@ export function SettingsPage() {
               </div>
 
               {/* Right Live Preview Card (4-5 cols) - Warm Luxury Letterhead Preview */}
-              <div className="space-y-4 lg:col-span-5 xl:col-span-4 sticky top-6">
+              <div className="min-w-0 space-y-4 lg:sticky lg:top-6 lg:col-span-5 xl:col-span-4">
                 <Card className="border-slate-200/90 shadow-sm p-4 space-y-4 bg-white">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
@@ -854,11 +830,11 @@ export function SettingsPage() {
               3. TAB 2: CONTACT & OPERATING VENUE
              ─────────────────────────────────────────────────────────── */}
           {activeTab === 'contact' && (
-            <div className="grid gap-6 lg:grid-cols-12 items-start">
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
               {/* Main Contact Form (8 cols) */}
-              <div className="space-y-6 lg:col-span-7 xl:col-span-8">
+              <div className="min-w-0 space-y-6 lg:col-span-7 xl:col-span-8">
                 <Card className="border-slate-200/90 shadow-2xs space-y-5">
-                  <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
                       <h3 className="text-sm font-black text-slate-900">Official Communication & Base Location</h3>
                       <p className="text-xs text-slate-400 mt-0.5">
@@ -889,7 +865,6 @@ export function SettingsPage() {
                         <Input
                           value={companyForm.altContact}
                           onChange={(e) => setCompanyForm((s) => ({ ...s, altContact: e.target.value }))}
-                          placeholder="9207606150"
                           className="pl-9 text-xs font-mono"
                         />
                       </div>
@@ -988,7 +963,7 @@ export function SettingsPage() {
                 </Card>
 
                 {/* Save Button Bar */}
-                <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+                <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-4">
                   <span className="text-xs text-slate-500 font-medium">
                     Updates customer inquiry footers, quotation headers, and WhatsApp links.
                   </span>
@@ -996,7 +971,7 @@ export function SettingsPage() {
                     type="button"
                     onClick={() => void onCompanySave()}
                     disabled={companySaving}
-                    className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-bold text-amber-300 hover:bg-slate-800 disabled:opacity-50 transition-all shadow-xs border border-slate-800"
+                    className="workspace-action"
                   >
                     {companySaving ? (
                       <>
@@ -1014,7 +989,7 @@ export function SettingsPage() {
               </div>
 
               {/* Right Contact Card Preview */}
-              <div className="space-y-4 lg:col-span-5 xl:col-span-4 sticky top-6">
+              <div className="min-w-0 space-y-4 lg:sticky lg:top-6 lg:col-span-5 xl:col-span-4">
                 <Card className="border-slate-200/90 shadow-sm p-4 space-y-4 bg-white">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
@@ -1086,11 +1061,11 @@ export function SettingsPage() {
               4. TAB 3: INVOICING, TAX & AGREEMENT DEFAULTS
              ─────────────────────────────────────────────────────────── */}
           {activeTab === 'invoicing' && (
-            <div className="grid gap-6 lg:grid-cols-12 items-start">
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
               {/* Main Invoicing Form (8 cols) */}
-              <div className="space-y-6 lg:col-span-7 xl:col-span-8">
+              <div className="min-w-0 space-y-6 lg:col-span-7 xl:col-span-8">
                 <Card className="border-slate-200/90 shadow-2xs space-y-5">
-                  <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
                       <h3 className="text-sm font-black text-slate-900">Invoicing, GST & Agreement Terms</h3>
                       <p className="text-xs text-slate-400 mt-0.5">
@@ -1160,7 +1135,7 @@ export function SettingsPage() {
                 </Card>
 
                 {/* Save Button Bar */}
-                <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+                <div className="workspace-toolbar flex flex-wrap items-center justify-between gap-3 p-4">
                   <span className="text-xs text-slate-500 font-medium">
                     Applied automatically as defaults when drafting new quotations and invoices.
                   </span>
@@ -1168,7 +1143,7 @@ export function SettingsPage() {
                     type="button"
                     onClick={() => void onCompanySave()}
                     disabled={companySaving}
-                    className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-bold text-amber-300 hover:bg-slate-800 disabled:opacity-50 transition-all shadow-xs border border-slate-800"
+                    className="workspace-action"
                   >
                     {companySaving ? (
                       <>
@@ -1186,7 +1161,7 @@ export function SettingsPage() {
               </div>
 
               {/* Right Live Tax & Commercial Calculation Preview */}
-              <div className="space-y-4 lg:col-span-5 xl:col-span-4 sticky top-6">
+              <div className="min-w-0 space-y-4 lg:sticky lg:top-6 lg:col-span-5 xl:col-span-4">
                 <Card className="border-slate-200/90 shadow-sm p-4 space-y-4 bg-white">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
@@ -1245,7 +1220,7 @@ export function SettingsPage() {
               5. TAB 4: MY PROFILE & SECURITY
              ─────────────────────────────────────────────────────────── */}
           {activeTab === 'profile' && (
-            <div className="grid gap-6 md:grid-cols-2 max-w-5xl">
+            <div className="grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2">
               {/* Profile Card */}
               <Card className="border-slate-200/90 shadow-2xs space-y-5">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">

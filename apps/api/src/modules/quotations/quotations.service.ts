@@ -2428,7 +2428,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
               <p style="margin: 0 0 8px; color: #F3CA52; font-size: 12px; font-weight: 700; letter-spacing: 0.5px;">THANKAM EVENTS • KOLLAM CENTRAL KITCHEN</p>
               <p style="margin: 0 0 12px; color: #94A3B8; font-size: 11px; line-height: 1.6;">
                 Pure Cow Ghee • Fresh Banana Leaf Feasts • Live Counters • Authentic Travancore Dishes<br>
-                Helpline: +91 97456 84766 / +91 92076 06150 &bull; <a href="https://thankamevents.in" target="_blank" style="color: #F3CA52; text-decoration: none;">thankamevents.in</a>
+                Helpline: +91 97456 84766 &bull; <a href="https://thankamevents.in" target="_blank" style="color: #F3CA52; text-decoration: none;">thankamevents.in</a>
               </p>
               <p style="margin: 0; color: #64748B; font-size: 10px;">
                 This is an official automated notification issued by Thankam Events Management.
