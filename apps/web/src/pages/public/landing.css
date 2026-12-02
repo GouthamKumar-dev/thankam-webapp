@@ -124,6 +124,7 @@
 .thankam-text-link { min-height: 2.65rem; }
 
 .thankam-hero {
+  padding-block-end: clamp(4rem, 8vw, 8rem);
   background: radial-gradient(ellipse at 79% 76%, #f7ebcba8 0%, transparent 56%), var(--home-paper);
 }
 .thankam-hero-layout {

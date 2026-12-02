@@ -95,7 +95,7 @@ export function PublicLandingPage() {
           <div className="thankam-container thankam-hero-layout">
             <div className="thankam-hero-copy">
               <p className="thankam-location"><MapPin size={15} aria-hidden="true" /> Kollam, Kerala</p>
-              <h1 id="homepage-title">Kerala catering for your event</h1>
+              <h1 id="homepage-title">Your vision. Our expertise.</h1>
               <p className="thankam-hero-description">
                 Plan your menu, request a quote, and manage your event with Thankam.
               </p>
