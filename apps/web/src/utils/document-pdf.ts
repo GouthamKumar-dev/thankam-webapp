@@ -18,17 +18,36 @@ export async function renderDocumentPdf(html: string, filename: string): Promise
     doc.write(html);
     doc.close();
     await doc.fonts.ready;
-    await Promise.all(Array.from(doc.images, (img) => {
-      if (img.complete) return Promise.resolve();
-      return new Promise<void>((resolve) => {
-        img.addEventListener('load', () => resolve(), { once: true });
-        img.addEventListener('error', () => resolve(), { once: true });
-        setTimeout(resolve, 5000);
-      });
+    await Promise.all(Array.from(doc.images, async (img) => {
+      try {
+        if (img.src.startsWith('data:')) {
+          await img.decode();
+          return;
+        }
+        const response = await fetch(img.src);
+        if (!response.ok) throw new Error('Image unavailable');
+        const blob = await response.blob();
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        });
+        img.src = dataUrl;
+        await img.decode();
+      } catch {
+        img.style.visibility = 'hidden';
+      }
     }));
 
     const content = doc.querySelector<HTMLElement>('.doc') ?? doc.body;
-    const canvas = await html2canvas(content, { scale: 2, useCORS: true, logging: false, windowWidth: 794 });
+    const canvas = await html2canvas(content, {
+      scale: 2,
+      useCORS: true,
+      logging: false,
+      windowWidth: 794,
+      foreignObjectRendering: true,
+    });
     const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
     const margin = 8;
     const width = 210 - margin * 2;
@@ -39,14 +58,18 @@ export async function renderDocumentPdf(html: string, filename: string): Promise
     if (!context) throw new Error('Unable to render PDF');
     const contentTop = content.getBoundingClientRect().top;
     const scale = canvas.width / content.getBoundingClientRect().width;
-    const protectedBlocks = Array.from(content.querySelectorAll('tr, h2, h3, .sec-title, .doc-header'))
+    const protectedBlocks = Array.from(content.querySelectorAll(
+      'tr, p, h2, h3, .sec-title, .doc-header, .mini-header, .cover-grid, .party-grid, .summary-grid, .sig-grid, .total-box, .totals-wrap, .acceptance-box',
+    ))
       .map((element) => {
         const rect = element.getBoundingClientRect();
         return { top: (rect.top - contentTop) * scale, bottom: (rect.bottom - contentTop) * scale };
       });
     for (let top = 0; top < canvas.height;) {
       let bottom = Math.min(top + pagePixels, canvas.height);
-      const crossing = protectedBlocks.find((block) => block.top < bottom && block.bottom > bottom && block.top > top + pagePixels / 2);
+      const crossing = protectedBlocks
+        .filter((block) => block.top < bottom && block.bottom > bottom && block.top > top + pagePixels / 2)
+        .sort((a, b) => a.top - b.top)[0];
       if (crossing) bottom = Math.floor(crossing.top);
       const height = bottom - top;
       page.height = height;
@@ -72,4 +95,16 @@ export function saveDocumentPdf(base64: string, filename: string): void {
   link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+export async function downloadElementPdf(element: HTMLElement, filename: string): Promise<void> {
+  const styles = Array.from(document.styleSheets).map((sheet) => {
+    try {
+      return Array.from(sheet.cssRules, (rule) => rule.cssText).join('\n');
+    } catch {
+      return '';
+    }
+  }).join('\n');
+  const html = `<!doctype html><html><head><base href="${document.baseURI}"><style>${styles}</style><style>body{margin:0;background:white}.invoice-export{box-sizing:border-box;width:794px;max-width:none;padding:40px;border:0;box-shadow:none;border-radius:0}</style></head><body><div class="doc invoice-export">${element.innerHTML}</div></body></html>`;
+  saveDocumentPdf(await renderDocumentPdf(html, filename), filename);
 }

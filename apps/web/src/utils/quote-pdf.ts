@@ -247,11 +247,11 @@ export function generateQuoteHtml(q: PdfQuoteInput): string {
   }
 
   /* ── Totals Calculation ── */
-  const subTotal = Number(q.subTotal || q.grandTotal || 0);
+  const subTotal = Number(q.subTotal ?? q.grandTotal ?? 0);
   const discount = Number(q.discountAmount || 0);
   const extra = Number(q.extraChargesAmount || 0);
   const gst = Number(q.gstAmount || 0);
-  const grandTotal = Number(q.grandTotal || subTotal);
+  const grandTotal = Number(q.grandTotal ?? subTotal);
   const hasGst = gst > 0 && Number(q.gstPercent || 0) > 0;
 
   const defaultLogoUrl = typeof window !== 'undefined'
@@ -814,6 +814,10 @@ body, .quote-body { color: #20201e; font-size: 10px; line-height: 1.55; }
 .top-bar-navy { background: #c9a657; height: 4px; }
 .co-name { color: #171717; font-family: 'Plus Jakarta Sans', sans-serif; }
 .header-row { border-color: #e8dfcc; padding-bottom: 18px; margin-bottom: 18px; }
+.menu-sec-header { gap: 12px; align-items: center; flex-wrap: wrap; }
+.sec-title-main, .sec-title-meta, .cat-count { white-space: nowrap; }
+.sec-title-main { flex: 1 0 auto; }
+.cat-count { flex: none; }
 .doc-footer { border-color: #e8dfcc; }
 tr { break-inside: avoid; }
 </style>

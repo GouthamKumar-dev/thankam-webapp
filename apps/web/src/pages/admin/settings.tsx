@@ -209,14 +209,10 @@ export function SettingsPage() {
 
     try {
       setAssetUploading(field === 'logoUrl' ? 'logo' : 'favicon');
-      const prevAsset = companyForm[field];
       const uploadFile = await prepareCompanyAssetUpload(file, field);
       const uploaded = await uploadService.uploadOne(uploadFile);
       const absoluteUrl = toMediaUrl(uploaded.url);
       setCompanyForm((prev) => ({ ...prev, [field]: absoluteUrl }));
-      if (prevAsset && prevAsset.includes('/uploads/')) {
-        void uploadService.deleteFile(prevAsset);
-      }
       toast.success(`${field === 'logoUrl' ? 'Logo' : 'Favicon'} uploaded successfully`);
     } catch (error: any) {
       toast.error(error?.response?.data?.message ?? error?.message ?? 'Failed to upload asset');
@@ -279,17 +275,31 @@ export function SettingsPage() {
 
   // Advanced settings submit action
   const onAdvancedSettingSubmit = async () => {
-    if (!advancedForm.key.trim()) {
+    const key = advancedForm.key.trim();
+    if (!key) {
       toast.error('Key is required');
+      return;
+    }
+    if (advancedDialogMode === 'create' && rows.some((row) => row.key === key)) {
+      toast.error('This key already exists. Edit the existing configuration instead.');
       return;
     }
     try {
       setAdvancedSaving(true);
       const parsed = JSON.parse(advancedForm.valueText);
-      await settingsService.upsert(advancedForm.key.trim(), parsed);
-      toast.success(`Configuration key "${advancedForm.key.trim()}" saved`);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        toast.error('The configuration value must be a JSON object.');
+        return;
+      }
+      if (advancedDialogMode === 'create') {
+        await settingsService.create(key, parsed);
+      } else {
+        await settingsService.upsert(key, parsed);
+      }
+      toast.success(`Configuration key "${key}" saved`);
       setAdvancedDialogOpen(false);
       await refresh();
+      if (key === 'company') window.dispatchEvent(new CustomEvent('thankam:settings-updated'));
     } catch (error: any) {
       if (error instanceof SyntaxError) {
         toast.error('Payload must be valid JSON: ' + error.message);
@@ -358,9 +368,13 @@ export function SettingsPage() {
               <Button
                 variant="outline"
                 className="h-8 w-8 p-0 rounded-lg text-slate-600 hover:text-slate-900"
-                onClick={() => {
-                  void navigator.clipboard.writeText(JSON.stringify(item.value, null, 2));
-                  toast.success(`Copied "${item.key}" JSON to clipboard`);
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(JSON.stringify(item.value, null, 2));
+                    toast.success(`Copied "${item.key}" JSON to clipboard`);
+                  } catch {
+                    toast.error('Could not copy the configuration.');
+                  }
                 }}
                 title="Copy JSON payload"
               >
@@ -1479,7 +1493,7 @@ export function SettingsPage() {
       {/* Advanced Key Dialog */}
       <FormDialog
         title={advancedDialogMode === 'create' ? 'Add Configuration Key' : 'Edit Configuration Key'}
-        description="Manage low-level system settings JSON. Make sure syntax is valid JSON."
+        description="Enter a unique key and a JSON object. Changes take effect after saving."
         open={advancedDialogOpen}
         onOpenChange={setAdvancedDialogOpen}
       >

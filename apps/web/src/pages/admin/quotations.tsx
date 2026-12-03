@@ -68,7 +68,7 @@ import { cn } from '@/utils/cn';
 import { formatInr } from '@/utils/currency';
 import { toMediaUrl } from '@/utils/media-url';
 import { generateAgreementHtml, fetchImageBase64 } from '@/utils/agreement-pdf';
-import { renderDocumentPdf, saveDocumentPdf } from '@/utils/document-pdf';
+import { downloadElementPdf, renderDocumentPdf, saveDocumentPdf } from '@/utils/document-pdf';
 import { openQuotePdf } from '@/utils/quote-pdf';
 import { QuotationPreviewModal } from '@/components/quotations/quotation-preview-modal';
 import {
@@ -469,7 +469,8 @@ function parseDateVal(s: string): Date | null {
   if (!s) return null;
   const [y, m, d] = s.split('-').map(Number);
   if (!y || !m || !d) return null;
-  return new Date(y, m - 1, d);
+  const date = new Date(y, m - 1, d);
+  return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d ? date : null;
 }
 
 function formatDateVal(d: Date | null): string {
@@ -528,15 +529,15 @@ function buildPayload(
   return {
     customerName: form.customerName,
     customerPhone: normalizePhone(form.customerPhone),
-    customerEmail: form.customerEmail?.trim() || undefined,
-    customerAddress: form.customerAddress || undefined,
+    customerEmail: form.customerEmail.trim(),
+    customerAddress: form.customerAddress.trim(),
     eventDate: form.eventDate,
     eventType: form.eventType,
     venue: effectiveVenue || form.venue,
     guestCount: guests,
     items,
-    notes: form.notes || undefined,
-    terms: form.terms || undefined,
+    notes: form.notes,
+    terms: form.terms,
     discountAmount: num(form.discountAmount),
     extraChargesAmount: num(form.extraChargesAmount),
     gstPercent: form.gstEnabled ? num(form.gstPercent) : 0,
@@ -672,8 +673,16 @@ export function QuotationsPage() {
     if (showSkeleton) setLoadingList(true);
     return quotationsService
       .list(1, 100)
-      .then((r) => setRows(r.data))
-      .catch(() => null)
+      .then(async (first) => {
+        const pageCount = Math.ceil(first.meta.total / first.meta.limit);
+        const remaining = await Promise.all(
+          Array.from({ length: Math.max(0, pageCount - 1) }, (_, index) =>
+            quotationsService.list(index + 2, first.meta.limit),
+          ),
+        );
+        setRows([ ...first.data, ...remaining.flatMap((page) => page.data) ]);
+      })
+      .catch(() => { toast.error('Could not load quotations. Try syncing again.'); })
       .finally(() => {
         isFetchingRef.current = false;
         setLoadingList(false);
@@ -734,6 +743,10 @@ export function QuotationsPage() {
               : undefined,
             phone: String((co as any).contact ?? '9745684766'),
             address: String((co as any).address ?? 'Kollam, Kerala'),
+            email: String((co as any).email ?? ''),
+            gstNumber: String((co as any).gstNumber ?? ''),
+            defaultGstPercent: String((co as any).defaultGstPercent ?? '5'),
+            defaultTerms: String((co as any).defaultTerms ?? ''),
           });
         })
         .catch(() => null);
@@ -832,7 +845,12 @@ export function QuotationsPage() {
     setIsNew(true);
     setActiveStep(1);
     setShowDishesEditor(false);
-    setForm(emptyForm());
+    setForm({
+      ...emptyForm(),
+      gstPercent: company?.defaultGstPercent ?? '5',
+      gstEnabled: num(company?.defaultGstPercent ?? '5') > 0,
+      terms: company?.defaultTerms || emptyForm().terms,
+    });
     setLines([]);
     setServices([]);
     setMode('PER_PERSON');
@@ -848,15 +866,49 @@ export function QuotationsPage() {
   /* ── Save ── */
   const onSave = async () => {
     const currentVenue = composeVenue(form.venueType || form.venue, form.venueName);
-    if (!form.customerName || !form.eventDate || !form.eventType || !currentVenue) {
+    if (!form.customerName.trim() || !form.eventDate || !form.eventType || !currentVenue) {
       toast.error('Please fill customer name, event date, event type, and venue');
+      setActiveStep(1);
+      return;
+    }
+    if (form.customerName.trim().length < 2 || form.customerName.trim().length > 120 ||
+        form.eventType.trim().length < 2 || form.eventType.trim().length > 120 ||
+        currentVenue.length < 2 || currentVenue.length > 160) {
+      toast.error('Check the customer name, event type, and venue. Each needs at least two characters.');
+      setActiveStep(1);
+      return;
+    }
+    if (!normalizePhone(form.customerPhone)) {
+      toast.error('Enter the customer phone number.');
+      setActiveStep(1);
+      return;
+    }
+    if (!Number.isInteger(num(form.guestCount)) || num(form.guestCount) <= 0) {
+      toast.error('Enter a whole number of guests greater than zero.');
+      setActiveStep(1);
       return;
     }
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const parsedEventDate = parseDateVal(form.eventDate);
-    if (parsedEventDate && parsedEventDate < today) {
+    if (!parsedEventDate) {
+      toast.error('Enter a valid event date.');
+      setActiveStep(1);
+      return;
+    }
+    if (parsedEventDate < today && (isNew || selectedRow?.eventDate?.slice(0, 10) !== form.eventDate)) {
       toast.error('Event date cannot be in the past. Please select today or a future date.');
+      setActiveStep(1);
+      return;
+    }
+    if (num(form.discountAmount) < 0 || num(form.extraChargesAmount) < 0 || num(form.gstPercent) < 0) {
+      toast.error('Discount, extra charges, and GST must be zero or greater.');
+      setActiveStep(4);
+      return;
+    }
+    if (buildPayload(form, lines, services, mode, ppRate).items?.length === 0) {
+      toast.error('Add a menu item, service, or per-person rate.');
+      setActiveStep(2);
       return;
     }
     setSaving(true);
@@ -867,40 +919,37 @@ export function QuotationsPage() {
         toast.success(`Created quotation ${(created as any).quotationNumber}`);
         setIsNew(false);
         await refresh();
-        const allRows = await quotationsService.list(1, 100);
-        setRows(allRows.data);
-        const newRow = allRows.data.find((r: QuotationRow) => r.id === (created as any).id);
-        if (newRow) setSelectedRow(newRow);
+        await onSelectRow(created as QuotationRow);
       } else if (selectedRow) {
         await quotationsService.update(selectedRow.id, payload);
         toast.success('Quotation saved successfully');
         refresh();
       }
     } catch (e: any) {
-      toast.error(e?.response?.data?.message ?? 'Failed to save quotation');
+      const message = e?.response?.data?.message;
+      toast.error(Array.isArray(message) ? message.join('. ') : message || 'Failed to save quotation');
     } finally {
       setSaving(false);
     }
   };
 
   /* ── Delete ── */
-  const onDelete = async () => {
-    if (!selectedRow) return;
+  const onDelete = async (row: QuotationRow | null = selectedRow) => {
+    if (!row) return;
     const ok = await confirm({
       title: 'Delete Quotation',
-      description: `Are you sure you want to delete ${selectedRow.quotationNumber}?`,
+      description: `Delete ${row.quotationNumber} for ${row.customerName}? It will be removed from the quotation lists and customer portal.`,
       confirmLabel: 'Delete',
       destructive: true,
     });
     if (!ok) return;
     try {
-      await quotationsService.remove(selectedRow.id);
+      await quotationsService.remove(row.id);
       toast.success('Quotation deleted');
-      setSelectedRow(null);
-      setIsNew(false);
-      refresh();
-    } catch {
-      toast.error('Failed to delete quotation');
+      if (selectedRow?.id === row.id) onBackToList();
+      await refresh();
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message ?? 'Failed to delete quotation');
     }
   };
 
@@ -1929,6 +1978,15 @@ export function QuotationsPage() {
                           <span>Open Quote</span>
                           <ArrowRight size={12} className="text-amber-700 group-hover:translate-x-0.5 transition-transform" />
                         </button>
+                        <button
+                          type="button"
+                          aria-label={`Delete quotation ${row.quotationNumber}`}
+                          title="Delete quotation"
+                          onClick={(event) => { event.stopPropagation(); void onDelete(row); }}
+                          className="ml-1 inline-grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                        >
+                          <Trash2 size={14} />
+                        </button>
                       </div>
                     </div>
 
@@ -1965,6 +2023,7 @@ export function QuotationsPage() {
                           {Number(row.grandTotal || 0) > 0 ? formatInr(Number(row.grandTotal)) : 'Draft'}
                         </span>
 
+                        <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={(e) => {
@@ -1976,6 +2035,15 @@ export function QuotationsPage() {
                           <span>Open Quote</span>
                           <ArrowRight size={11} />
                         </button>
+                        <button
+                          type="button"
+                          aria-label={`Delete quotation ${row.quotationNumber}`}
+                          onClick={(event) => { event.stopPropagation(); void onDelete(row); }}
+                          className="inline-grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-slate-500 hover:bg-red-50 hover:text-red-700"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -2087,7 +2155,7 @@ export function QuotationsPage() {
                     className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 transition-colors shadow-2xs"
                   >
                     <ArrowLeft size={14} />
-                    <span>Back to Hub</span>
+                    <span>All quotations</span>
                   </button>
 
                 <div className="flex items-center gap-2.5">
@@ -2096,10 +2164,10 @@ export function QuotationsPage() {
                   </div>
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                      {isNew ? 'Create New Proposal' : 'Quotation & Invoice Record'}
+                      {isNew ? `Step ${activeStep} of 4` : 'Quotation'}
                     </span>
                     <h3 className="text-base font-black text-slate-900 leading-tight">
-                      {isNew ? 'New Event Quotation' : selectedRow?.quotationNumber}
+                      {isNew ? 'New quotation' : selectedRow?.quotationNumber}
                     </h3>
                   </div>
                 </div>
@@ -2168,6 +2236,7 @@ export function QuotationsPage() {
                 <button
                   type="button"
                   onClick={() => setActiveStep(1)}
+                  aria-current={activeStep === 1 ? 'step' : undefined}
                   className={cn(
                     'group flex items-center gap-3 rounded-xl p-2.5 text-left transition-all',
                     activeStep === 1
@@ -2201,6 +2270,7 @@ export function QuotationsPage() {
                 <button
                   type="button"
                   onClick={() => setActiveStep(2)}
+                  aria-current={activeStep === 2 ? 'step' : undefined}
                   className={cn(
                     'group flex items-center gap-3 rounded-xl p-2.5 text-left transition-all',
                     activeStep === 2
@@ -2234,6 +2304,7 @@ export function QuotationsPage() {
                 <button
                   type="button"
                   onClick={() => setActiveStep(3)}
+                  aria-current={activeStep === 3 ? 'step' : undefined}
                   className={cn(
                     'group flex items-center gap-3 rounded-xl p-2.5 text-left transition-all',
                     activeStep === 3
@@ -2267,6 +2338,7 @@ export function QuotationsPage() {
                 <button
                   type="button"
                   onClick={() => setActiveStep(4)}
+                  aria-current={activeStep === 4 ? 'step' : undefined}
                   className={cn(
                     'group flex items-center gap-3 rounded-xl p-2.5 text-left transition-all',
                     activeStep === 4
@@ -2533,7 +2605,7 @@ export function QuotationsPage() {
                           const today = new Date();
                           today.setHours(0, 0, 0, 0);
                           const parsed = parseDateVal(form.eventDate);
-                          if (parsed && parsed < today) {
+                          if (parsed && parsed < today && (isNew || selectedRow?.eventDate?.slice(0, 10) !== form.eventDate)) {
                             toast.error('Event date cannot be in the past. Please select today or a future date.');
                             return;
                           }
@@ -3308,9 +3380,11 @@ export function QuotationsPage() {
                           <span className="rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 border border-amber-200">
                             CATERING FEAST
                           </span>
-                          <span className="text-xs font-bold text-slate-900">
-                            {form.guestCount || 0} Guests × {formatInr(num(ppRate))}
-                          </span>
+                        <span className="text-xs font-bold text-slate-900">
+                          {mode === 'PER_PERSON'
+                            ? `${form.guestCount || 0} guests × ${formatInr(num(ppRate))}`
+                            : 'Item-based pricing'}
+                        </span>
                         </div>
                         <p className="text-[11px] text-slate-500 mt-0.5">
                           {lines.length} items included in this feast menu.
@@ -3352,7 +3426,7 @@ export function QuotationsPage() {
                               <span>{svc.name}</span>
                             </span>
                             <span className="font-mono font-bold text-slate-900">
-                              {formatInr(svc.unitPrice)}
+                              {formatInr(svc.quantity * svc.unitPrice)}
                             </span>
                           </div>
                         ))}
@@ -3445,6 +3519,12 @@ export function QuotationsPage() {
                         <span className="font-mono">−{formatInr(totals.disc)}</span>
                       </div>
                     )}
+                    {totals.extra > 0 && (
+                      <div className="flex justify-between text-slate-700 font-medium">
+                        <span>Extra charges (+)</span>
+                        <span className="font-mono">+{formatInr(totals.extra)}</span>
+                      </div>
+                    )}
                     {form.gstEnabled && totals.gst > 0 && (
                       <div className="flex justify-between text-slate-600 font-medium">
                         <span>GST ({form.gstPercent}%):</span>
@@ -3494,7 +3574,7 @@ export function QuotationsPage() {
                       ) : (
                         <Send size={14} />
                       )}
-                      <span>{saving ? 'Saving Proposal...' : isNew ? 'Create & Finalize Quotation' : 'Save Changes'}</span>
+                      <span>{saving ? 'Saving quotation...' : isNew ? 'Create quotation' : 'Save changes'}</span>
                     </button>
 
                     <button
@@ -3529,13 +3609,13 @@ export function QuotationsPage() {
       {/* ── Official Tax Invoice Modal (Format matches Owner's Invoice #76) ── */}
       {invoiceOpen && (
         <TaxInvoiceModal
-          quotationNumber={selectedRow?.quotationNumber || '76'}
+          quotationNumber={selectedRow?.quotationNumber || 'DRAFT'}
           customerName={form.customerName}
           customerPhone={form.customerPhone}
           customerAddress={form.customerAddress}
           eventType={form.eventType}
           eventDate={form.eventDate}
-          venue={form.venue}
+          venue={composeVenue(form.venueType || form.venue, form.venueName)}
           guestCount={num(form.guestCount)}
           lines={lines}
           services={services}
@@ -3789,7 +3869,7 @@ function TaxInvoiceModal({
 
   const invoiceNo = quotationNumber.startsWith('Q-')
     ? quotationNumber.replace('Q-', 'INV-')
-    : `INV-${quotationNumber.replace(/\D/g, '') || '0076'}`;
+    : quotationNumber === 'DRAFT' ? 'DRAFT' : `INV-${quotationNumber}`;
 
   const formattedEventDate = eventDate
     ? new Date(eventDate).toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' })
@@ -3800,18 +3880,11 @@ function TaxInvoiceModal({
     if (!invoiceRef.current) return;
     try {
       setDownloadingPdf(true);
-      const html2pdf = (await import('html2pdf.js')).default;
-      const opt = {
-        margin: 6,
-        filename: `${invoiceNo}.pdf`,
-        image: { type: 'jpeg' as const, quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const },
-      };
-      await html2pdf().set(opt).from(invoiceRef.current).save();
+      const filename = `${invoiceNo}.pdf`;
+      await downloadElementPdf(invoiceRef.current, filename);
     } catch (e) {
       console.error('Invoice PDF export failed', e);
-      window.print();
+      toast.error('Could not download the invoice. Please try again.');
     } finally {
       setDownloadingPdf(false);
     }
@@ -3825,7 +3898,7 @@ function TaxInvoiceModal({
           <div className="flex items-center gap-2.5">
             <Receipt size={16} className="text-[#F3CA52]" />
             <h3 className="text-sm font-black uppercase tracking-wider text-white">
-              Official Tax Invoice (GST Registered)
+              Tax invoice preview
             </h3>
           </div>
           <div className="flex items-center gap-2">
@@ -3853,8 +3926,8 @@ function TaxInvoiceModal({
         </div>
 
         {/* Invoice Printable Sheet */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-100 flex justify-center print:p-0 print:bg-white print:overflow-visible">
-          <div ref={invoiceRef} className="w-full max-w-3xl bg-white p-6 sm:p-10 shadow-sm border border-slate-300 font-sans text-slate-900 rounded-lg print:border-none print:shadow-none print:p-0 print:max-w-none space-y-5">
+        <div className="flex-1 overflow-auto p-4 sm:p-8 bg-stone-100 print:p-0 print:bg-white print:overflow-visible">
+          <div ref={invoiceRef} className="mx-auto w-[760px] max-w-none bg-white p-10 shadow-sm border border-stone-200 font-sans text-neutral-900 rounded-lg print:border-none print:shadow-none print:p-0 print:max-w-none space-y-5">
             {/* 1. Header with Company Logo & GST Details */}
             <div className="border-b-2 border-slate-900 pb-4">
               <div className="flex items-start justify-between gap-4">
@@ -3889,7 +3962,7 @@ function TaxInvoiceModal({
 
                 <div className="text-right shrink-0 border border-slate-300 bg-slate-50 p-2.5 rounded-lg text-xs space-y-0.5">
                   <div className="text-[10px] font-bold uppercase text-slate-500 tracking-wider">GST Registration</div>
-                  <div className="font-mono font-bold text-slate-950 text-xs">{company?.gstNumber || '32AABCT8849C1Z3'}</div>
+                  <div className="font-mono font-bold text-slate-950 text-xs">{company?.gstNumber || 'Not configured'}</div>
                   <div className="text-[10px] text-slate-600 font-medium">State: Kerala (Code: 32)</div>
                 </div>
               </div>
@@ -3971,7 +4044,7 @@ function TaxInvoiceModal({
                         </div>
                       )}
                     </td>
-                    <td className="border-r border-slate-900 p-2.5 text-center font-mono text-slate-500">996331</td>
+                    <td className="border-r border-slate-900 p-2.5 text-center font-mono text-slate-500">—</td>
                     <td className="border-r border-slate-900 p-2.5 text-center font-mono font-semibold">{guestCount}</td>
                     <td className="border-r border-slate-900 p-2.5 text-center text-slate-600 font-medium">Guests</td>
                     <td className="border-r border-slate-900 p-2.5 text-right font-mono font-medium">
@@ -3999,7 +4072,7 @@ function TaxInvoiceModal({
                             </div>
                           )}
                         </td>
-                        <td className="border-r border-slate-900 p-2.5 text-center font-mono text-slate-500">998599</td>
+                        <td className="border-r border-slate-900 p-2.5 text-center font-mono text-slate-500">—</td>
                         <td className="border-r border-slate-900 p-2.5 text-center font-mono font-semibold">
                           {svc.quantity || 1}
                         </td>
@@ -4031,29 +4104,12 @@ function TaxInvoiceModal({
                     </p>
                   </div>
 
-                  <div className="border border-slate-200 bg-slate-50 p-2.5 rounded text-[11px] space-y-1">
-                    <span className="font-bold uppercase text-[9px] text-slate-500 block">
-                      Bank Details for Payment (NEFT / RTGS / UPI):
-                    </span>
-                    <div className="grid grid-cols-[90px_1fr] gap-0.5 text-slate-700">
-                      <span>Bank Name:</span>
-                      <strong className="text-slate-900">State Bank of India</strong>
-                      <span>Account Name:</span>
-                      <strong className="text-slate-900">{company?.name || "THANKAM CATERING & EVENT'S"}</strong>
-                      <span>Account No:</span>
-                      <strong className="font-mono text-slate-900">38947291048</strong>
-                      <span>IFSC Code:</span>
-                      <strong className="font-mono text-slate-900">SBIN0070051 (Kollam Main)</strong>
-                      <span>UPI ID:</span>
-                      <strong className="font-mono text-slate-900">9745684766@upi</strong>
-                    </div>
-                  </div>
                 </div>
 
                 {/* Right 5 Columns: Exact Totals Calculations Aligned Under Amounts */}
                 <div className="col-span-5 p-3.5 space-y-1.5 divide-y divide-slate-200">
                   <div className="flex justify-between items-center text-slate-700 pb-1">
-                    <span className="font-medium">Sub Total (Taxable):</span>
+                    <span className="font-medium">Subtotal</span>
                     <span className="font-mono font-semibold text-slate-900">{formatInr(totals.subTotal)}</span>
                   </div>
                   {totals.disc > 0 && (
@@ -4062,15 +4118,25 @@ function TaxInvoiceModal({
                       <span className="font-mono font-semibold">−{formatInr(totals.disc)}</span>
                     </div>
                   )}
+                  {totals.extra > 0 && (
+                    <div className="flex justify-between items-center text-slate-700 pt-1">
+                      <span className="font-medium">Extra charges (+)</span>
+                      <span className="font-mono font-semibold">+{formatInr(totals.extra)}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between items-center text-slate-700 pt-1">
+                    <span className="font-medium">Taxable amount</span>
+                    <span className="font-mono font-semibold">{formatInr(totals.taxable)}</span>
+                  </div>
                   {totals.gst > 0 && totals.pct > 0 ? (
                     <>
                       <div className="flex justify-between items-center text-slate-700 pt-1">
                         <span className="font-medium">CGST ({(totals.pct / 2).toFixed(1)}%):</span>
-                        <span className="font-mono font-semibold text-slate-900">+{formatInr(totals.gst / 2)}</span>
+                        <span className="font-mono font-semibold text-slate-900">+{formatInr(Math.round(totals.gst * 50) / 100)}</span>
                       </div>
                       <div className="flex justify-between items-center text-slate-700 pt-1">
                         <span className="font-medium">SGST ({(totals.pct / 2).toFixed(1)}%):</span>
-                        <span className="font-mono font-semibold text-slate-900">+{formatInr(totals.gst / 2)}</span>
+                        <span className="font-mono font-semibold text-slate-900">+{formatInr(totals.gst - Math.round(totals.gst * 50) / 100)}</span>
                       </div>
                     </>
                   ) : (

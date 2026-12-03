@@ -49,57 +49,72 @@ export class QuotationsService {
     createdById: string,
     source: QuotationSource = QuotationSource.ADMIN,
   ) {
-    const quotationNumber = await this.generateQuotationNumber();
     const normalized = await this.normalizeItems(dto.items, dto.menuId);
     const totals = this.calculateTotals(normalized, dto);
     const resolvedEmail =
       dto.customerEmail?.trim().toLowerCase() ||
       this.extractCustomerEmail(dto.notes, dto.customerAddress);
 
-    const created = await this.prisma.quotation.create({
-      data: {
-        quotationNumber,
-        customerName: dto.customerName,
-        customerPhone: dto.customerPhone,
-        customerEmail: resolvedEmail || null,
-        customerAddress: dto.customerAddress,
-        eventDate: new Date(dto.eventDate),
-        eventType: dto.eventType,
-        venue: dto.venue,
-        guestCount: dto.guestCount,
-        menuId: dto.menuId,
-        notes: dto.notes,
-        terms: dto.terms,
-        templateStyle: dto.templateStyle,
-        discountAmount: totals.discountAmount,
-        extraChargesAmount: totals.extraChargesAmount,
-        gstPercent: totals.gstPercent,
-        subTotal: totals.subTotal,
-        gstAmount: totals.gstAmount,
-        grandTotal: totals.grandTotal,
-        createdById,
-        source,
-        requestStatus:
-          source === QuotationSource.CUSTOMER_PORTAL
-            ? CustomerRequestStatus.NEW
-            : undefined,
-        items: {
-          create: normalized.map((item, index) => ({
-            itemId: item.itemId,
-            name: item.name,
-            quantity: item.quantity,
-            unit: item.unit,
-            unitPrice: item.unitPrice,
-            amount: item.amount,
-            sortOrder: index,
-          })),
-        },
-      },
-      include: {
-        items: { orderBy: { sortOrder: 'asc' } },
-        menu: true,
-      },
-    });
+    const created = await (async () => {
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        const quotationNumber = await this.generateQuotationNumber();
+        try {
+          return await this.prisma.quotation.create({
+            data: {
+              quotationNumber,
+              customerName: dto.customerName,
+              customerPhone: dto.customerPhone,
+              customerEmail: resolvedEmail || null,
+              customerAddress: dto.customerAddress,
+              eventDate: new Date(dto.eventDate),
+              eventType: dto.eventType,
+              venue: dto.venue,
+              guestCount: dto.guestCount,
+              menuId: dto.menuId,
+              notes: dto.notes,
+              terms: dto.terms,
+              templateStyle: dto.templateStyle,
+              discountAmount: totals.discountAmount,
+              extraChargesAmount: totals.extraChargesAmount,
+              gstPercent: totals.gstPercent,
+              subTotal: totals.subTotal,
+              gstAmount: totals.gstAmount,
+              grandTotal: totals.grandTotal,
+              createdById,
+              source,
+              requestStatus:
+                source === QuotationSource.CUSTOMER_PORTAL
+                  ? CustomerRequestStatus.NEW
+                  : undefined,
+              items: {
+                create: normalized.map((item, index) => ({
+                  itemId: item.itemId,
+                  name: item.name,
+                  quantity: item.quantity,
+                  unit: item.unit,
+                  unitPrice: item.unitPrice,
+                  amount: item.amount,
+                  sortOrder: index,
+                })),
+              },
+            },
+            include: {
+              items: { orderBy: { sortOrder: 'asc' } },
+              menu: true,
+            },
+          });
+        } catch (error) {
+          const target = error instanceof Prisma.PrismaClientKnownRequestError
+            ? error.meta?.target
+            : undefined;
+          const numberConflict = error instanceof Prisma.PrismaClientKnownRequestError
+            && error.code === 'P2002'
+            && (Array.isArray(target) ? target.includes('quotationNumber') : typeof target === 'string' && target.includes('quotationNumber'));
+          if (!numberConflict || attempt === 4) throw error;
+        }
+      }
+      throw new Error('Could not allocate a quotation number');
+    })();
 
     // Only emit for non-portal creations; public portal requests emit once fully configured in createPublicRequest
     if (created.source !== QuotationSource.CUSTOMER_PORTAL) {
@@ -306,8 +321,6 @@ export class QuotationsService {
           : Number(existing.gstPercent),
     });
 
-    await this.prisma.quotationItem.deleteMany({ where: { quotationId: id } });
-
     const resolvedUpdateEmail =
       dto.customerEmail !== undefined
         ? (dto.customerEmail ? dto.customerEmail.trim().toLowerCase() : null)
@@ -339,6 +352,7 @@ export class QuotationsService {
         gstAmount: totals.gstAmount,
         grandTotal: totals.grandTotal,
         items: {
+          deleteMany: {},
           create: normalized.map((item, index) => ({
             itemId: item.itemId,
             name: item.name,
@@ -2037,11 +2051,15 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
   private async generateQuotationNumber() {
     const year = new Date().getFullYear();
     const prefix = `Q-${year}-`;
-    const count = await this.prisma.quotation.count({
+    const quotations = await this.prisma.quotation.findMany({
       where: { quotationNumber: { startsWith: prefix } },
+      select: { quotationNumber: true },
     });
-
-    return `${prefix}${String(count + 1).padStart(4, '0')}`;
+    const highest = quotations.reduce((max, { quotationNumber }) => {
+      const suffix = quotationNumber.slice(prefix.length);
+      return /^\d+$/.test(suffix) ? Math.max(max, Number(suffix)) : max;
+    }, 0);
+    return `${prefix}${String(highest + 1).padStart(4, '0')}`;
   }
 
   private toDecimal(value: number): Prisma.Decimal {

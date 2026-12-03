@@ -41,6 +41,7 @@ import { PageShell } from '@/layouts/page-shell';
 import { TableSkeleton, CardListSkeleton, PageLoader } from '@/components/common/skeleton';
 import { QuotationPreviewModal } from '@/components/quotations/quotation-preview-modal';
 import { openQuotePdf, generateQuotePdfBase64 } from '@/utils/quote-pdf';
+import { downloadElementPdf } from '@/utils/document-pdf';
 import {
   generateAgreementHtml,
   downloadAgreementPdf,
@@ -325,6 +326,10 @@ function TaxInvoiceModal({
   serviceItems,
   perPersonRate,
   quoteMode,
+  discount,
+  extra,
+  gstPercent,
+  company,
 }: {
   isOpen: boolean;
   onClose: () => void;
@@ -333,6 +338,10 @@ function TaxInvoiceModal({
   serviceItems: EditableServiceLine[];
   perPersonRate: number;
   quoteMode: 'INDIVIDUAL' | 'PER_PERSON';
+  discount: number;
+  extra: number;
+  gstPercent: number;
+  company: { name: string; tagline: string; logoUrl?: string; gstNumber?: string; address?: string; phone?: string } | null;
 }) {
   const invoiceRef = useRef<HTMLDivElement>(null);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
@@ -348,53 +357,47 @@ function TaxInvoiceModal({
     0,
   );
   const subtotal = foodTotal + servicesTotal;
-  const rawGstPct = detail.gstPercent !== undefined && detail.gstPercent !== null ? Number(detail.gstPercent) : 5;
+  const rawGstPct = gstPercent;
   const isGstEnabled = rawGstPct > 0;
   const gstPctVal = isGstEnabled ? rawGstPct : 0;
-  const cgstVal = isGstEnabled ? (subtotal * (gstPctVal / 2)) / 100 : 0;
-  const sgstVal = isGstEnabled ? (subtotal * (gstPctVal / 2)) / 100 : 0;
+  const taxable = Math.max(subtotal - discount + extra, 0);
+  const totalGst = isGstEnabled ? Number((taxable * gstPctVal / 100).toFixed(2)) : 0;
+  const cgstVal = Math.round(totalGst * 50) / 100;
+  const sgstVal = totalGst - cgstVal;
   const totalTax = cgstVal + sgstVal;
-  const grandTotal = Math.round(subtotal + totalTax);
+  const grandTotal = taxable + totalTax;
 
-  const invoiceNo = detail.quotationNumber?.replace('QUO-', 'INV-') || 'INV-76';
+  const invoiceNo = detail.quotationNumber?.replace(/^Q-/, 'INV-') || 'DRAFT';
   const invoiceDate = new Date().toLocaleDateString('en-GB');
 
   const handleDownloadPdf = async () => {
     if (!invoiceRef.current) return;
     try {
       setDownloadingPdf(true);
-      const html2pdf = (await import('html2pdf.js')).default;
-      const opt = {
-        margin: 6,
-        filename: `${invoiceNo}.pdf`,
-        image: { type: 'jpeg' as const, quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const },
-      };
-      await html2pdf().set(opt).from(invoiceRef.current).save();
+      await downloadElementPdf(invoiceRef.current, `${invoiceNo}.pdf`);
     } catch (e) {
       console.error('Invoice PDF export failed', e);
-      window.print();
+      toast.error('Could not download the invoice. Please try again.');
     } finally {
       setDownloadingPdf(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-8 text-slate-800">
+    <div role="dialog" aria-modal="true" aria-label="Tax invoice preview" className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-2 sm:p-4">
+      <div className="relative flex h-[94vh] w-full max-w-4xl flex-col bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden text-neutral-900">
         {/* Modal Controls Bar (hidden during physical print) */}
-        <div className="print:hidden flex items-center justify-between px-6 py-4 bg-white border-b border-slate-200 text-slate-900">
+        <div className="print:hidden flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 py-4 bg-white border-b border-stone-200 text-neutral-900">
           <div className="flex items-center gap-3">
             <div className="h-9 w-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700">
               <Receipt size={18} />
             </div>
             <div>
               <h3 className="font-bold text-base text-slate-900">
-                Official Kerala Tax Invoice Preview
+                Tax invoice preview
               </h3>
               <p className="text-xs text-slate-500">
-                Matches Thankam Catering &amp; Events Official Layout (Invoice #{invoiceNo})
+                {invoiceNo}
               </p>
             </div>
           </div>
@@ -403,7 +406,7 @@ function TaxInvoiceModal({
               type="button"
               onClick={() => void handleDownloadPdf()}
               disabled={downloadingPdf}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-500 to-[#fc8019] hover:brightness-105 text-white font-bold text-xs rounded-xl shadow-2xs transition-all disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#d7ad50] hover:bg-[#c99b3d] text-neutral-950 font-bold text-xs rounded-xl transition-colors disabled:opacity-50"
             >
               {downloadingPdf ? (
                 <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -422,33 +425,34 @@ function TaxInvoiceModal({
         </div>
 
         {/* Printable Invoice Page */}
-        <div ref={invoiceRef} className="p-8 md:p-12 print:p-4 bg-white text-slate-900 font-sans">
+        <div className="min-h-0 flex-1 overflow-auto bg-stone-100 p-4 sm:p-8">
+        <div ref={invoiceRef} className="mx-auto w-[760px] max-w-none rounded-lg bg-white p-10 text-slate-900 font-sans shadow-sm">
           {/* Header */}
           <div className="border-b-2 border-slate-900 pb-5 mb-6">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl border border-amber-400/40 bg-white p-1 flex items-center justify-center shadow-xs shrink-0 overflow-hidden">
                   <img
-                    src="/assets/img/Thankam_Logo.png"
+                    src={company?.logoUrl || '/assets/img/Thankam_Logo.png'}
                     alt="Thankam Events Logo"
                     className="h-full w-full object-contain"
                   />
                 </div>
                 <div>
                   <h1 className="font-serif text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-slate-950 leading-tight">
-                    THANKAM catering &amp; event&apos;s
+                    {company?.name || 'Thankam Events'}
                   </h1>
                   <p className="text-xs font-semibold text-slate-600 mt-1 uppercase tracking-widest">
-                    Premium Event Management &amp; Traditional Kerala Catering Services
+                    {company?.tagline || 'Catering and event management'}
                   </p>
                   <p className="text-xs font-bold text-slate-800 mt-1">
-                    Uliyacovil, Kollam, Kerala &bull; Phone: <span className="font-mono text-sm">9745684766</span>
+                    {company?.address || 'Kollam, Kerala'} &bull; Phone: <span className="font-mono text-sm">{company?.phone || '9745684766'}</span>
                   </p>
                 </div>
               </div>
               <div className="text-right shrink-0 border border-slate-300 bg-slate-50 p-2.5 rounded-lg text-xs space-y-0.5">
                 <div className="text-[10px] font-bold uppercase text-slate-500 tracking-wider">GST Registration</div>
-                <div className="font-mono font-bold text-slate-950 text-xs">GSTIN: 32AABCT8849C1Z3</div>
+                <div className="font-mono font-bold text-slate-950 text-xs">GSTIN: {company?.gstNumber || 'Not configured'}</div>
                 <div className="text-[10px] text-slate-600 font-medium">State: Kerala (Code: 32)</div>
               </div>
             </div>
@@ -560,11 +564,6 @@ function TaxInvoiceModal({
                   {inWords(grandTotal)}
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-slate-300 text-[10px] text-slate-600">
-                <p className="font-bold text-slate-700">Bank &amp; Payment Details:</p>
-                <p>Account: Thankam Catering &amp; Events</p>
-                <p>UPI ID: 9745684766@upi &bull; GooglePay / PhonePe Accepted</p>
-              </div>
             </div>
 
             <div className="border border-slate-800 text-xs font-mono">
@@ -572,6 +571,9 @@ function TaxInvoiceModal({
                 <span className="font-sans text-slate-600">Sub Total:</span>
                 <span className="font-bold">{formatInr(subtotal)}</span>
               </div>
+              {discount > 0 && <div className="flex justify-between p-2 border-b border-slate-300"><span>Discount</span><span>−{formatInr(discount)}</span></div>}
+              {extra > 0 && <div className="flex justify-between p-2 border-b border-slate-300"><span>Extra charges</span><span>+{formatInr(extra)}</span></div>}
+              <div className="flex justify-between p-2 border-b border-slate-300"><span>Taxable amount</span><span>{formatInr(taxable)}</span></div>
               {isGstEnabled ? (
                 <>
                   <div className="flex justify-between p-2 border-b border-slate-300">
@@ -610,6 +612,7 @@ function TaxInvoiceModal({
             </div>
           </div>
         </div>
+        </div>
       </div>
     </div>
   );
@@ -637,7 +640,7 @@ export function CustomerRequestsPage() {
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [taxInvoiceOpen, setTaxInvoiceOpen] = useState(false);
   const [quotationPreviewOpen, setQuotationPreviewOpen] = useState(false);
-  const [company, setCompany] = useState<{ name: string; tagline: string; logoUrl?: string } | null>(null);
+  const [company, setCompany] = useState<{ name: string; tagline: string; logoUrl?: string; gstNumber?: string; address?: string; phone?: string } | null>(null);
 
   /* quote fields */
   const [notifyCustomerEmail, setNotifyCustomerEmail] = useState('');
@@ -716,6 +719,9 @@ export function CustomerRequestsPage() {
             name: String(co.name ?? 'Thankam Events'),
             tagline: String(co.tagline ?? 'Premier Catering & Event Management · Kollam, Kerala'),
             logoUrl: co.logoUrl ? toMediaUrl(String(co.logoUrl)) : undefined,
+            gstNumber: String(co.gstNumber ?? ''),
+            address: String(co.address ?? ''),
+            phone: String(co.contact ?? ''),
           });
         })
         .catch(() => null);
@@ -3132,6 +3138,10 @@ export function CustomerRequestsPage() {
             serviceItems={editServices}
             perPersonRate={parseCurrency(perPersonAmt)}
             quoteMode={quoteMode}
+            discount={parseCurrency(discountAmt)}
+            extra={parseCurrency(extraCharges)}
+            gstPercent={gstEnabled ? parsePct(gstPct) : 0}
+            company={company}
           />
         )}
 

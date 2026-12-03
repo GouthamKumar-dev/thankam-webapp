@@ -39,4 +39,9 @@ export class SettingsController {
   upsert(@Body() dto: UpsertSettingDto) {
     return this.settingsService.upsert(dto.key, dto.value);
   }
+
+  @Post()
+  create(@Body() dto: UpsertSettingDto) {
+    return this.settingsService.create(dto.key, dto.value);
+  }
 }

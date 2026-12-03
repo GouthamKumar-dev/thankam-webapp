@@ -22,6 +22,11 @@ export const settingsService = {
     return data;
   },
 
+  async create(key: string, value: Record<string, unknown>) {
+    const { data } = await apiClient.post('/settings', { key, value });
+    return data;
+  },
+
   async testEmail(email: string) {
     const { data } = await apiClient.post<{ success: boolean; method: string; error?: string }>(
       '/settings/test-email',

@@ -1,7 +1,6 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../common/prisma/prisma.service';
-import { deleteUploadedFile } from '../../common/utils/upload-path.util';
 import { EmailNotificationService } from '../notifications/email.service';
 
 @Injectable()
@@ -26,33 +25,22 @@ export class SettingsService {
 
   async upsert(key: string, value: Record<string, unknown>) {
     const jsonValue = value as Prisma.InputJsonValue;
-
-    if (key === 'company') {
-      try {
-        const existing = await this.prisma.setting.findUnique({ where: { key } });
-        const oldVal = (existing?.value ?? {}) as Record<string, unknown>;
-
-        const oldLogo = typeof oldVal.logoUrl === 'string' ? oldVal.logoUrl : null;
-        const newLogo = typeof value.logoUrl === 'string' ? value.logoUrl : null;
-        if (oldLogo && newLogo !== oldLogo) {
-          await deleteUploadedFile(oldLogo);
-        }
-
-        const oldFavicon = typeof oldVal.faviconUrl === 'string' ? oldVal.faviconUrl : null;
-        const newFavicon = typeof value.faviconUrl === 'string' ? value.faviconUrl : null;
-        if (oldFavicon && newFavicon !== oldFavicon) {
-          await deleteUploadedFile(oldFavicon);
-        }
-      } catch (err) {
-        console.warn('[SettingsService] Failed to clean up replaced brand asset:', err);
-      }
-    }
-
     return this.prisma.setting.upsert({
       where: { key },
       update: { value: jsonValue },
       create: { key, value: jsonValue },
     });
+  }
+
+  async create(key: string, value: Record<string, unknown>) {
+    try {
+      return await this.prisma.setting.create({ data: { key, value: value as Prisma.InputJsonValue } });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        throw new ConflictException('A configuration with this key already exists');
+      }
+      throw error;
+    }
   }
 
   async testEmail(targetEmail: string) {
