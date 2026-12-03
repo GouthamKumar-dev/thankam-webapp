@@ -883,9 +883,9 @@ export function CustomerAgreementPage() {
           FULL-SCREEN INLINE AGREEMENT VIEWER MODAL
       ══════════════════════════════════════════════════════════ */}
       {viewOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-white animate-fade-in">
+        <div role="dialog" aria-modal="true" aria-label="Agreement preview" className="fixed inset-0 z-50 flex flex-col bg-[#f6f3ed]">
           {/* Viewer Toolbar */}
-          <header className="flex shrink-0 items-center justify-between border-b border-neutral-200 bg-white px-4 py-3 text-neutral-900 shadow-2xs">
+          <header className="flex shrink-0 items-center justify-between gap-3 border-b border-[#e8dfcc] bg-white px-4 py-3 text-neutral-900 sm:px-6">
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -897,7 +897,7 @@ export function CustomerAgreementPage() {
               </button>
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
-                  AGREEMENT PREVIEW
+                  Agreement preview
                 </p>
                 <p className="text-sm font-bold tabular-nums text-neutral-900">
                   {selected?.quotationNumber}
@@ -910,9 +910,9 @@ export function CustomerAgreementPage() {
                 type="button"
                 onClick={onDownload}
                 aria-label="Download agreement PDF"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-3 py-1.5 text-xs font-bold text-neutral-700 hover:bg-neutral-50 transition-all shadow-2xs"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#dfba68] px-4 text-xs font-bold text-neutral-950 hover:bg-[#d2a94f] transition-colors"
               >
-                <Download size={13} className="text-[#B8860B]" />
+                <Download size={15} />
                 <span className="hidden sm:inline">Download PDF</span>
               </button>
               <button
@@ -930,7 +930,7 @@ export function CustomerAgreementPage() {
             ref={iframeRef}
             srcDoc={viewHtml}
             title="Agreement Document Preview"
-            className="h-full w-full flex-1 border-0 bg-neutral-50"
+            className="mx-auto h-full w-full max-w-5xl flex-1 border-0 bg-[#f6f3ed]"
           />
         </div>
       )}

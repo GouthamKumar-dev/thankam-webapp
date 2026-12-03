@@ -1,4 +1,4 @@
-import html2pdf from 'html2pdf.js';
+import { renderDocumentPdf, saveDocumentPdf } from './document-pdf';
 import {
   isEventServiceItem,
   getServiceDepartmentGroup,
@@ -809,6 +809,13 @@ body, .quote-body {
   body { padding: 0; }
   @page { margin: 8mm 10mm; }
 }
+/* Shared document styling */
+body, .quote-body { color: #20201e; font-size: 10px; line-height: 1.55; }
+.top-bar-navy { background: #c9a657; height: 4px; }
+.co-name { color: #171717; font-family: 'Plus Jakarta Sans', sans-serif; }
+.header-row { border-color: #e8dfcc; padding-bottom: 18px; margin-bottom: 18px; }
+.doc-footer { border-color: #e8dfcc; }
+tr { break-inside: avoid; }
 </style>
 </head>
 <body>
@@ -967,142 +974,13 @@ ${q.rejectionHistory && q.rejectionHistory.length > 0 ? `
 }
 
 export async function downloadQuotePdf(q: PdfQuoteInput): Promise<void> {
-  const html = generateQuoteHtml(q);
-  const host = document.createElement('div');
-  host.style.position = 'fixed';
-  host.style.top = '0';
-  host.style.left = '-100000px';
-  host.style.width = '794px';
-  host.style.height = 'auto';
-  host.style.overflow = 'hidden';
-  host.style.pointerEvents = 'none';
-  host.style.zIndex = '-99999';
-
-  const container = document.createElement('div');
-  container.className = 'quote-body';
-  container.innerHTML = html;
-  container.style.width = '794px';
-  container.style.background = '#ffffff';
-
-  host.appendChild(container);
-  document.body.appendChild(host);
-
-  try {
-    if (document.fonts?.ready) {
-      await document.fonts.ready;
-    }
-    const images = Array.from(container.querySelectorAll('img'));
-    if (images.length > 0) {
-      await Promise.all(
-        images.map(
-          (img) =>
-            new Promise<void>((resolve) => {
-              if (img.complete) {
-                resolve();
-              } else {
-                img.onload = () => resolve();
-                img.onerror = () => resolve();
-                setTimeout(resolve, 2000);
-              }
-            }),
-        ),
-      );
-    }
-
-    const opt = {
-      margin: 8,
-      filename: `Quotation-${q.quotationNumber}.pdf`,
-      image: { type: 'jpeg' as const, quality: 0.95 },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-        letterRendering: true,
-        logging: false,
-      },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const, compress: true },
-      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
-    };
-    await html2pdf().set(opt).from(container).save();
-  } catch (err) {
-    console.error('Direct PDF generation fallback to popup window', err);
-    const win = window.open('', '_blank', 'width=960,height=720');
-    if (win) {
-      win.document.write(html);
-      win.document.close();
-      win.focus();
-    }
-  } finally {
-    if (host.parentNode) {
-      host.parentNode.removeChild(host);
-    }
-  }
+  const filename = `Quotation-${q.quotationNumber}.pdf`;
+  const base64 = await generateQuotePdfBase64(q);
+  saveDocumentPdf(base64, filename);
 }
 
 export async function generateQuotePdfBase64(q: PdfQuoteInput): Promise<string> {
-  const html = generateQuoteHtml(q);
-  const host = document.createElement('div');
-  host.style.position = 'fixed';
-  host.style.top = '0';
-  host.style.left = '-100000px';
-  host.style.width = '794px';
-  host.style.height = 'auto';
-  host.style.overflow = 'hidden';
-  host.style.pointerEvents = 'none';
-  host.style.zIndex = '-99999';
-
-  const container = document.createElement('div');
-  container.className = 'quote-body';
-  container.innerHTML = html;
-  container.style.width = '794px';
-  container.style.background = '#ffffff';
-
-  host.appendChild(container);
-  document.body.appendChild(host);
-
-  try {
-    if (document.fonts?.ready) {
-      await document.fonts.ready;
-    }
-    const images = Array.from(container.querySelectorAll('img'));
-    if (images.length > 0) {
-      await Promise.all(
-        images.map(
-          (img) =>
-            new Promise<void>((resolve) => {
-              if (img.complete) {
-                resolve();
-              } else {
-                img.onload = () => resolve();
-                img.onerror = () => resolve();
-                setTimeout(resolve, 2000);
-              }
-            }),
-        ),
-      );
-    }
-
-    const opt = {
-      margin: 8,
-      filename: `Quotation-${q.quotationNumber}.pdf`,
-      image: { type: 'jpeg' as const, quality: 0.95 },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-        letterRendering: true,
-        logging: false,
-      },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const, compress: true },
-      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
-    };
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const dataUri = await (html2pdf() as any).set(opt).from(container).outputPdf('datauristring');
-    const base64 = typeof dataUri === 'string' && dataUri.includes(',') ? dataUri.split(',')[1] : String(dataUri);
-    return base64;
-  } finally {
-    if (host.parentNode) {
-      host.parentNode.removeChild(host);
-    }
-  }
+  return renderDocumentPdf(generateQuoteHtml(q), `Quotation-${q.quotationNumber}.pdf`);
 }
 
 export function openQuotePdf(q: PdfQuoteInput) {

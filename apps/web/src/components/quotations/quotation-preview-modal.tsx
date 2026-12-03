@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { generateQuoteHtml, downloadQuotePdf, PdfQuoteInput } from '@/utils/quote-pdf';
-import { quotationsService } from '@/features/quotations/quotations.service';
 
 export type QuotationPreviewModalProps = {
   isOpen: boolean;
@@ -29,7 +28,6 @@ export function QuotationPreviewModal({
   isOpen,
   onClose,
   pdfInput,
-  quotationId,
   quotationNumber = pdfInput?.quotationNumber || 'QUO',
   customerPhone = pdfInput?.customerPhone,
   customerName = pdfInput?.customerName,
@@ -76,26 +74,6 @@ export function QuotationPreviewModal({
   const handleDownload = async () => {
     setDownloading(true);
     try {
-      if (quotationId) {
-        try {
-          if (isCustomerPortal) {
-            await quotationsService.downloadPortalPdf(
-              quotationId,
-              `Quotation-${quotationNumber}.pdf`,
-            );
-          } else {
-            await quotationsService.downloadPdf(
-              quotationId,
-              `Quotation-${quotationNumber}.pdf`,
-            );
-          }
-          toast.success('Official PDF proposal downloaded');
-          return;
-        } catch (serverErr) {
-          console.warn('Backend PDF download fallback to client generator', serverErr);
-        }
-      }
-
       await downloadQuotePdf(pdfInput);
       toast.success('Quotation PDF downloaded successfully');
     } catch (err) {
@@ -183,7 +161,7 @@ _Celebrations Crafted • Central Kitchen, Kollam_`;
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-5xl xl:max-w-6xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden text-slate-800 flex flex-col h-[98vh] max-h-[98vh]">
+      <div role="dialog" aria-modal="true" aria-label="Quotation preview" className="relative w-full max-w-5xl xl:max-w-6xl bg-white rounded-2xl shadow-2xl border border-amber-100 overflow-hidden text-neutral-900 flex flex-col h-[98vh] max-h-[98vh]">
         {/* Modal Controls Bar */}
         <div className="print:hidden shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-white border-b border-slate-200 text-slate-900 z-20">
           {/* Title & Metadata */}

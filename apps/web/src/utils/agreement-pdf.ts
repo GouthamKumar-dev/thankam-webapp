@@ -1,4 +1,4 @@
-import html2pdf from 'html2pdf.js';
+import { renderDocumentPdf, saveDocumentPdf } from './document-pdf';
 import {
   isEventServiceItem,
   getServiceDepartmentGroup,
@@ -463,6 +463,16 @@ td{padding:8px 10px;border-bottom:1px solid #f5f0e8;vertical-align:middle;font-s
 .acceptance-row{display:flex;gap:8px;margin-bottom:4px;font-size:11px;color:#555}
 .acceptance-row strong{color:#0F1B3C;min-width:130px}
 .stamp-area{border:2px dashed #D4A017;border-radius:9px;padding:18px;text-align:center;color:#ccc;font-size:11px}
+/* Shared document styling */
+body { font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif; color: #20201e; }
+.doc { padding: 42px 48px; }
+.doc-header { border-bottom: 2px solid #c9a657; }
+.co-name, .doc-num, .cover-title, .cell-value, .party-name { color: #171717; font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif; }
+.cover-hero { text-align: left; padding: 22px 0; }
+.cover-grid, .party-box { border-color: #e8dfcc; }
+.total-box { background: #1b1b19; }
+tr { break-inside: avoid; }
+@media screen and (max-width: 680px) { .doc { padding: 24px 16px; } }
 </style>
 </head>
 <body>
@@ -652,138 +662,11 @@ ${serviceItems.length > 0 ? `
 }
 
 export async function downloadAgreementPdf(q: AgreementInput): Promise<void> {
-  const html = generateAgreementHtml(q);
-  const host = document.createElement('div');
-  host.style.position = 'fixed';
-  host.style.top = '0';
-  host.style.left = '-100000px';
-  host.style.width = '794px';
-  host.style.height = 'auto';
-  host.style.overflow = 'hidden';
-  host.style.pointerEvents = 'none';
-  host.style.zIndex = '-99999';
-
-  const container = document.createElement('div');
-  container.innerHTML = html;
-  container.style.width = '794px';
-  container.style.background = '#ffffff';
-
-  host.appendChild(container);
-  document.body.appendChild(host);
-
-  try {
-    if (document.fonts?.ready) {
-      await document.fonts.ready;
-    }
-    const images = Array.from(container.querySelectorAll('img'));
-    if (images.length > 0) {
-      await Promise.all(
-        images.map(
-          (img) =>
-            new Promise<void>((resolve) => {
-              if (img.complete) {
-                resolve();
-              } else {
-                img.onload = () => resolve();
-                img.onerror = () => resolve();
-                setTimeout(resolve, 2000);
-              }
-            }),
-        ),
-      );
-    }
-
-    const opt = {
-      margin: 8,
-      filename: `Agreement-${q.quotationNumber}.pdf`,
-      image: { type: 'jpeg' as const, quality: 0.92 },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-        letterRendering: true,
-        logging: false,
-      },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const, compress: true },
-      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
-    };
-    await html2pdf().set(opt).from(container).save();
-  } catch (err) {
-    console.error('Direct Agreement PDF generation fallback to popup window', err);
-    const win = window.open('', '_blank', 'width=960,height=720');
-    if (win) {
-      win.document.write(html);
-      win.document.close();
-      win.focus();
-    }
-  } finally {
-    if (host.parentNode) {
-      host.parentNode.removeChild(host);
-    }
-  }
+  const filename = `Agreement-${q.quotationNumber}.pdf`;
+  const base64 = await generateAgreementPdfBase64(q);
+  saveDocumentPdf(base64, filename);
 }
 
 export async function generateAgreementPdfBase64(q: AgreementInput): Promise<string> {
-  const html = generateAgreementHtml(q);
-  const host = document.createElement('div');
-  host.style.position = 'fixed';
-  host.style.top = '0';
-  host.style.left = '-100000px';
-  host.style.width = '794px';
-  host.style.height = 'auto';
-  host.style.overflow = 'hidden';
-  host.style.pointerEvents = 'none';
-  host.style.zIndex = '-99999';
-
-  const container = document.createElement('div');
-  container.innerHTML = html;
-  container.style.width = '794px';
-  container.style.background = '#ffffff';
-
-  host.appendChild(container);
-  document.body.appendChild(host);
-
-  try {
-    if (document.fonts?.ready) {
-      await document.fonts.ready;
-    }
-    const images = Array.from(container.querySelectorAll('img'));
-    if (images.length > 0) {
-      await Promise.all(
-        images.map(
-          (img) =>
-            new Promise<void>((resolve) => {
-              if (img.complete) {
-                resolve();
-              } else {
-                img.onload = () => resolve();
-                img.onerror = () => resolve();
-                setTimeout(resolve, 2000);
-              }
-            }),
-        ),
-      );
-    }
-
-    const opt = {
-      margin: 8,
-      filename: `Agreement-${q.quotationNumber}.pdf`,
-      image: { type: 'jpeg' as const, quality: 0.92 },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-        letterRendering: true,
-        logging: false,
-      },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const, compress: true },
-      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
-    };
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const dataUri = await (html2pdf() as any).set(opt).from(container).outputPdf('datauristring');
-    const base64 = typeof dataUri === 'string' && dataUri.includes(',') ? dataUri.split(',')[1] : String(dataUri);
-    return base64;
-  } finally {
-    if (host.parentNode) {
-      host.parentNode.removeChild(host);
-    }
-  }
+  return renderDocumentPdf(generateAgreementHtml(q), `Agreement-${q.quotationNumber}.pdf`);
 }

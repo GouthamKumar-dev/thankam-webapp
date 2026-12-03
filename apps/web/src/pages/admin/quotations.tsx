@@ -68,6 +68,7 @@ import { cn } from '@/utils/cn';
 import { formatInr } from '@/utils/currency';
 import { toMediaUrl } from '@/utils/media-url';
 import { generateAgreementHtml, fetchImageBase64 } from '@/utils/agreement-pdf';
+import { renderDocumentPdf, saveDocumentPdf } from '@/utils/document-pdf';
 import { openQuotePdf } from '@/utils/quote-pdf';
 import { QuotationPreviewModal } from '@/components/quotations/quotation-preview-modal';
 import {
@@ -3583,17 +3584,8 @@ export function QuotationsPage() {
                 onClick={async () => {
                   if (!agHtml || !selectedRow) return;
                   try {
-                    const html2pdf = (await import('html2pdf.js')).default;
-                    const el = document.createElement('div');
-                    el.innerHTML = agHtml;
-                    const opt = {
-                      margin: 6,
-                      filename: `Agreement-${selectedRow.quotationNumber}.pdf`,
-                      image: { type: 'jpeg' as const, quality: 0.98 },
-                      html2canvas: { scale: 2, useCORS: true },
-                      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const },
-                    };
-                    await html2pdf().set(opt).from(el).save();
+                    const filename = `Agreement-${selectedRow.quotationNumber}.pdf`;
+                    saveDocumentPdf(await renderDocumentPdf(agHtml, filename), filename);
                   } catch (err) {
                     console.error('Failed to export agreement PDF', err);
                   }

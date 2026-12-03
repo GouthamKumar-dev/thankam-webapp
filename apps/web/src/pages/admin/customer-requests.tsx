@@ -1246,17 +1246,9 @@ export function CustomerRequestsPage() {
 
     if (!agHtml) return;
     try {
-      const html2pdf = (await import('html2pdf.js')).default;
-      const el = document.createElement('div');
-      el.innerHTML = agHtml;
-      const opt = {
-        margin: 6,
-        filename: `Agreement-${selectedRow.quotationNumber}.pdf`,
-        image: { type: 'jpeg' as const, quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const },
-      };
-      await html2pdf().set(opt).from(el).save();
+      const { renderDocumentPdf, saveDocumentPdf } = await import('@/utils/document-pdf');
+      const filename = `Agreement-${selectedRow.quotationNumber}.pdf`;
+      saveDocumentPdf(await renderDocumentPdf(agHtml, filename), filename);
     } catch (err) {
       console.error('Failed to export agreement PDF', err);
       // Fallback
