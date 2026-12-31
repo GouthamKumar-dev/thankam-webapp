@@ -35,6 +35,7 @@ import { cn } from '@/utils/cn';
 import { formatInr } from '@/utils/currency';
 import { isNonVegDish, isVegDish } from '@/utils/dietary';
 import { toMediaUrl } from '@/utils/media-url';
+import { normalizeItemSearch } from '@/utils/item-search';
 
 type MenuFormState = {
   name: string;
@@ -49,9 +50,9 @@ export type CategoryItemOption = {
   topCategory: 'General' | 'Sadya';
   leafCategory: string;
   unit?: string;
-  basePrice?: string;
   imageUrl?: string;
   description?: string;
+  aliases?: Array<{ alias: string; normalizedAlias: string }>;
   isNonVeg?: boolean;
 };
 
@@ -995,9 +996,9 @@ function MenuComposer({
               topCategory: isSadya ? 'Sadya' : 'General',
               leafCategory: catName,
               unit: item.unit,
-              basePrice: String(item.basePrice ?? '0'),
               imageUrl: (item as any).imageUrl,
               description: item.description,
+              aliases: item.aliases,
               isNonVeg,
             };
           });
@@ -1013,7 +1014,7 @@ function MenuComposer({
   // Visible items filtered by active section (General or Sadya), subcategory, dietary filter, and search
   const visibleItems = useMemo(() => {
     const pool = backendItems !== null ? backendItems : items;
-    const q = search.trim().toLowerCase();
+    const q = normalizeItemSearch(search);
 
     return pool.filter((item) => {
       // 1. Primary Section: General vs Sadya
@@ -1033,10 +1034,11 @@ function MenuComposer({
       // 4. Text search
       if (!q) return true;
       return (
-        item.name.toLowerCase().includes(q) ||
-        item.categoryPath.toLowerCase().includes(q) ||
-        item.leafCategory.toLowerCase().includes(q) ||
-        (item.description ?? '').toLowerCase().includes(q)
+        normalizeItemSearch(item.name).includes(q) ||
+        (item.aliases ?? []).some(alias => alias.normalizedAlias.includes(q)) ||
+        normalizeItemSearch(item.categoryPath).includes(q) ||
+        normalizeItemSearch(item.leafCategory).includes(q) ||
+        normalizeItemSearch(item.description ?? '').includes(q)
       );
     });
   }, [items, backendItems, activeSection, activeSubCategory, dietaryFilter, search]);
@@ -1927,9 +1929,9 @@ function flattenCategoryItems(nodes: CategoryNode[], path: string[] = []): Categ
           topCategory: topCat,
           leafCategory: leafCategory === 'Food' ? topCat : leafCategory,
           unit: item.unit,
-          basePrice: item.basePrice,
           imageUrl: item.imageUrl,
           description: item.description,
+          aliases: item.aliases,
           isNonVeg: isNonVegDish(item.name, `${categoryPath} ${leafCategory}`),
         });
       }

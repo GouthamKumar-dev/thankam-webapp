@@ -1,0 +1,226 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.service.e3base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.service.ts"
+index 1db4381..2c0dad2 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.service.e3base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.service.ts"
+@@ -35,6 +35,13 @@ import { renderCommercialSectionsHtml, renderCommercialTotalsHtml } from './quot
+ import { createHash, randomUUID } from 'crypto';
+ import { makeAgreementSnapshot } from './agreement-snapshot';
+ import { writeStructured } from './structured-quotation';
++import {
++  retrieveProtectedAdminAgreementHtml,
++  retrieveProtectedAdminAgreementPdf,
++  retrieveProtectedAgreementEmailPdf,
++  retrieveProtectedPortalAgreementHtml,
++  retrieveProtectedPortalAgreementPdf,
++} from './agreement-revision-retrieval';
+ 
+ @Injectable()
+ export class QuotationsService {
+@@ -652,21 +659,23 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+   }
+ 
+   async getAgreementHtml(id: string) {
+-    const quotation = await this.findOne(id);
+-    if (quotation.activeAgreementId) {
+-      const revision = await this.prisma.agreementRevision.findFirst({ where: { id: quotation.activeAgreementId, quotationId: id }, select: { html: true } });
+-      if (!revision) throw new ConflictException('Issued agreement content is unavailable');
+-      return { html: revision.html };
+-    }
+-    this.assertDocumentCompatible(quotation);
+-    if (quotation.status !== QuotationStatus.FINALIZED) {
+-      throw new BadRequestException(
+-        'Agreement can be generated only for finalized quotations',
+-      );
+-    }
++    const retrieved = await retrieveProtectedAdminAgreementHtml(
++      this.prisma,
++      id,
++      async () => {
++        const quotation = await this.findOne(id);
++        this.assertDocumentCompatible(quotation);
++        if (quotation.status !== QuotationStatus.FINALIZED) {
++          throw new BadRequestException(
++            'Agreement can be generated only for finalized quotations',
++          );
++        }
+ 
+-    const company = await this.getCompanyBranding();
+-    return this.renderAgreementHtml(quotation, company);
++        const company = await this.getCompanyBranding();
++        return this.renderAgreementHtml(quotation, company);
++      },
++    );
++    return { html: retrieved.html };
+   }
+ 
+   renderAgreementHtml(quotation: Awaited<ReturnType<QuotationsService['findOne']>>, company: Awaited<ReturnType<QuotationsService['getCompanyBranding']>>) {
+@@ -1362,6 +1371,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+       'AGREEMENT_INITIATED',
+       pdf,
+       customPdfFilename,
++      agreementId,
+     );
+ 
+     return {
+@@ -1818,22 +1828,20 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+   }
+ 
+   async getMyPortalAgreementHtml(phone: string, id: string) {
+-    const quotation = await this.getMyPortalQuotationById(phone, id);
+-    if (quotation.status !== QuotationStatus.FINALIZED) {
+-      throw new BadRequestException(
+-        'Agreement will be available after quotation finalization',
+-      );
+-    }
+-    if (quotation.agreementStatus === AgreementStatus.NOT_INITIATED) {
+-      throw new BadRequestException(
+-        'Agreement has not been initiated by admin yet',
+-      );
++    const normalizedPhone = this.normalizePhone(phone);
++    if (!/^\d{10}$/.test(normalizedPhone)) {
++      throw new NotFoundException('Quotation not found');
+     }
+-    if (!quotation.activeAgreementId) throw new ConflictException({ code: 'LEGACY_AGREEMENT', message: 'This historical agreement has no verified issued document. Please contact the catering desk.' });
+-    const revision = await this.prisma.agreementRevision.findFirst({ where: { id: quotation.activeAgreementId, quotationId: id }, select: { id: true, html: true, snapshot: true } });
+-    if (!revision) throw new ConflictException('Issued agreement content is unavailable');
+-    const snapshot = revision.snapshot as { presentation?: unknown };
+-    return { html: revision.html, agreementId: revision.id, presentation: snapshot.presentation };
++    const retrieved = await retrieveProtectedPortalAgreementHtml(
++      this.prisma,
++      { OR: this.buildPortalPhoneWhere(normalizedPhone) },
++      id,
++    );
++    return {
++      html: retrieved.html,
++      agreementId: retrieved.agreementId,
++      presentation: retrieved.presentation,
++    };
+   }
+ 
+   async getMyPortalQuotationHtml(phone: string, id: string) {
+@@ -1885,7 +1893,13 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+       status: 'ACCEPTED',
+     });
+ 
+-    void this.notifyCustomerByEmail(updated.id, 'AGREEMENT_ACCEPTED');
++    void this.notifyCustomerByEmail(
++      updated.id,
++      'AGREEMENT_ACCEPTED',
++      undefined,
++      undefined,
++      agreementId,
++    );
+ 
+     return {
+       message: 'Agreement accepted successfully',
+@@ -2278,30 +2292,41 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+   // ─── PDF Stream Exporters ───────────────────────────────────────────────────
+ 
+   async generatePdfStream(id: string, type: 'QUOTATION' | 'AGREEMENT') {
+-    const quotation = await this.findOne(id);
+-    if (type === 'AGREEMENT' && quotation.activeAgreementId) {
+-        const revision = await this.prisma.agreementRevision.findFirst({ where: { id: quotation.activeAgreementId, quotationId: id }, select: { pdf: true } });
+-        if (!revision) throw new ConflictException('Issued agreement content is unavailable');
+-        return { buffer: Buffer.from(revision.pdf), filename: `Agreement-${quotation.quotationNumber}.pdf` };
++    if (type === 'AGREEMENT') {
++      const retrieved = await retrieveProtectedAdminAgreementPdf(
++        this.prisma,
++        id,
++        async () => {
++          const quotation = await this.findOne(id);
++          this.assertDocumentCompatible(quotation);
++          const company = await this.getCompanyBranding();
++          const buffer = await this.pdfService.generateAgreementPdf(quotation, company);
++          return { buffer, filename: `Agreement-${quotation.quotationNumber}.pdf` };
++        },
++      );
++      return { buffer: retrieved.buffer, filename: retrieved.filename };
+     }
++    const quotation = await this.findOne(id);
+     this.assertDocumentCompatible(quotation);
+     const company = await this.getCompanyBranding();
+-    if (type === 'AGREEMENT') {
+-      const buffer = await this.pdfService.generateAgreementPdf(quotation, company);
+-      return { buffer, filename: `Agreement-${quotation.quotationNumber}.pdf` };
+-    }
+     const buffer = await this.pdfService.generateQuotationPdf(quotation, company);
+     return { buffer, filename: `Quotation-${quotation.quotationNumber}.pdf` };
+   }
+ 
+   async generatePortalPdfStream(phone: string, id: string, type: 'QUOTATION' | 'AGREEMENT') {
+-    const quotation = await this.getMyPortalQuotationById(phone, id);
+     if (type === 'AGREEMENT') {
+-      if (!quotation.activeAgreementId) throw new ConflictException('This historical agreement has no verified issued document');
+-      const revision = await this.prisma.agreementRevision.findFirst({ where: { id: quotation.activeAgreementId, quotationId: id }, select: { pdf: true } });
+-      if (!revision) throw new ConflictException('Issued agreement content is unavailable');
+-      return { buffer: Buffer.from(revision.pdf), filename: `Agreement-${quotation.quotationNumber}.pdf` };
++      const normalizedPhone = this.normalizePhone(phone);
++      if (!/^\d{10}$/.test(normalizedPhone)) {
++        throw new NotFoundException('Quotation not found');
++      }
++      const retrieved = await retrieveProtectedPortalAgreementPdf(
++        this.prisma,
++        { OR: this.buildPortalPhoneWhere(normalizedPhone) },
++        id,
++      );
++      return { buffer: retrieved.buffer, filename: retrieved.filename };
+     }
++    const quotation = await this.getMyPortalQuotationById(phone, id);
+     this.assertDocumentCompatible(quotation);
+     const company = await this.getCompanyBranding();
+     const buffer = await this.pdfService.generateQuotationPdf(quotation, company);
+@@ -2347,6 +2372,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     eventType: 'QUOTATION_UPDATED' | 'AGREEMENT_INITIATED' | 'AGREEMENT_ACCEPTED' | 'QUOTATION_CREATED',
+     providedPdfBuffer?: Buffer,
+     providedPdfFilename?: string,
++    intendedAgreementId?: string,
+   ) {
+     try {
+       const quotation = await this.prisma.quotation.findUnique({
+@@ -2354,7 +2380,9 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+         include: { items: true, menu: true },
+       });
+       if (!quotation) return;
+-      this.assertDocumentCompatible(quotation);
++      if (eventType !== 'AGREEMENT_INITIATED' && eventType !== 'AGREEMENT_ACCEPTED') {
++        this.assertDocumentCompatible(quotation);
++      }
+ 
+       let customerEmail = this.extractCustomerEmail(
+         quotation.notes,
+@@ -2416,10 +2444,13 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+           'Thank you for choosing Thankam Events! Your catering service agreement is now ready for your digital review and formal acceptance.';
+         portalUrl = 'https://thankamevents.in/customer/agreement';
+         buttonText = 'Review & Accept Agreement';
+-        if (!providedPdfBuffer || providedPdfBuffer.length === 0) {
+-          pdfBuffer = (await this.generatePdfStream(quotation.id, 'AGREEMENT')).buffer;
+-          pdfFilename = `Agreement-${quotation.quotationNumber}.pdf`;
+-        }
++        const verifiedEmailPdf = await retrieveProtectedAgreementEmailPdf(
++          this.prisma,
++          quotation.id,
++          intendedAgreementId,
++        );
++        pdfBuffer = verifiedEmailPdf.buffer;
++        pdfFilename = verifiedEmailPdf.filename;
+       } else if (eventType === 'AGREEMENT_ACCEPTED') {
+         subject = `Confirmed: Catering Agreement Locked #${quotation.quotationNumber} — Thankam Events`;
+         title = 'Booking Confirmed & Agreement Locked';
+@@ -2427,10 +2458,13 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+           'We have received your acceptance of the catering agreement. Your event booking is officially locked in our catering calendar.';
+         portalUrl = 'https://thankamevents.in/customer/agreement';
+         buttonText = 'View Locked Agreement';
+-        if (!providedPdfBuffer || providedPdfBuffer.length === 0) {
+-          pdfBuffer = (await this.generatePdfStream(quotation.id, 'AGREEMENT')).buffer;
+-          pdfFilename = `Signed-Agreement-${quotation.quotationNumber}.pdf`;
+-        }
++        const verifiedEmailPdf = await retrieveProtectedAgreementEmailPdf(
++          this.prisma,
++          quotation.id,
++          intendedAgreementId,
++        );
++        pdfBuffer = verifiedEmailPdf.buffer;
++        pdfFilename = `Signed-${verifiedEmailPdf.filename}`;
+       } else {
+         subject = `Catering Proposal Ready #${quotation.quotationNumber} — Thankam Events`;
+         title = 'Your Catering Proposal is Ready';

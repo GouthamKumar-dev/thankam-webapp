@@ -1,0 +1,47 @@
+[
+  {
+    "sample": "agreement-structured-56175.html",
+    "desktopPng": true,
+    "desktopBytes": 60826,
+    "mobilePng": true,
+    "mobileBytes": 46806,
+    "printPdf": true,
+    "printPdfBytes": 1207173
+  },
+  {
+    "sample": "agreement-premium-wedding-431550.html",
+    "desktopPng": true,
+    "desktopBytes": 74264,
+    "mobilePng": true,
+    "mobileBytes": 49752,
+    "printPdf": true,
+    "printPdfBytes": 1308397
+  },
+  {
+    "sample": "agreement-oversized-service-scope.html",
+    "desktopPng": true,
+    "desktopBytes": 77537,
+    "mobilePng": true,
+    "mobileBytes": 44964,
+    "printPdf": true,
+    "printPdfBytes": 1266152
+  },
+  {
+    "sample": "agreement-commercial-stress.html",
+    "desktopPng": true,
+    "desktopBytes": 71059,
+    "mobilePng": true,
+    "mobileBytes": 48168,
+    "printPdf": true,
+    "printPdfBytes": 1199323
+  },
+  {
+    "sample": "agreement-missing-optional-fields.html",
+    "desktopPng": true,
+    "desktopBytes": 48128,
+    "mobilePng": true,
+    "mobileBytes": 33050,
+    "printPdf": true,
+    "printPdfBytes": 62021
+  }
+]

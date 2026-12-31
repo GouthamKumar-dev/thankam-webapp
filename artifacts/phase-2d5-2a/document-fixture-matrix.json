@@ -1,0 +1,24 @@
+{
+  "fixtures": [
+    { "id": 1, "name": "Existing mixed-pricing quotation", "expectedTotal": "58275", "source": "combinedQuotationFixture()" },
+    { "id": 2, "name": "Existing structured quotation", "expectedTotal": "56175", "source": "phase-2d3-frontend-contract.test.ts" },
+    { "id": 3, "name": "Existing complete event quotation", "expectedTotal": "244125", "source": "service-details-persistence.test.ts" },
+    { "id": 4, "name": "Existing multiple-package quotation", "expectedTotal": "61000", "source": "quotation-customer-presentation.test.ts" },
+    { "id": 5, "name": "Simple short catering quotation", "scope": "Single per-person package, 1-page A4" },
+    { "id": 6, "name": "Traditional Kerala Sadya quotation", "scope": "Single package, traditional menu items" },
+    { "id": 7, "name": "Old Kerala Style Thattukada quotation", "scope": "Food in package + independent counter setup service" },
+    { "id": 8, "name": "Stage-only quotation", "scope": "Independent SERVICE with full specs, components, inclusions, exclusions" },
+    { "id": 9, "name": "Multiple identically named packages", "scope": "Two packages sharing identical name, distinct Package A/B refs" },
+    { "id": 10, "name": "Duplicate presentation heading names", "scope": "Distinct section IDs with identical title" },
+    { "id": 11, "name": "Unsectioned commercial entries", "scope": "Mixed sectioned and unsectioned items/packages" },
+    { "id": 12, "name": "Zero-priced independent item", "scope": "Complimentary item with 0.00 amount" },
+    { "id": 13, "name": "Long customer and venue names", "scope": "Multi-line wrapping without clipping" },
+    { "id": 14, "name": "100+ included dishes", "scope": "Multi-page menu continuation" },
+    { "id": 15, "name": "Large specification and component collections", "scope": "50 specs + 50 components with repeated table headers" },
+    { "id": 16, "name": "Long service descriptions", "scope": "Up to 5,000 chars splitting across pages" },
+    { "id": 17, "name": "Long commercial summary", "scope": "Multi-page commercial table with repeated headers" },
+    { "id": 18, "name": "Missing optional fields", "scope": "Null venue, notes, terms, descriptions, empty collections" },
+    { "id": 19, "name": "Special characters and HTML-like text", "scope": "XSS payloads (<script>, &quot;, onerror=)" },
+    { "id": 20, "name": "Fictional private-note leakage marker", "scope": "Verify privateOperationalNotes absent from HTML & PDF" }
+  ]
+}

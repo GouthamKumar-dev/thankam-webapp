@@ -1,0 +1,125 @@
+{
+  "reconciledAt": "2026-12-19T13:34:06.343Z",
+  "appliedMigrationsCount": 11,
+  "migrationDirectoryFilesCount": 12,
+  "migrationFilesOnDisk": [
+    {
+      "path": "apps/api/prisma/migrations/20260508151411_initial_db_setup/migration.sql",
+      "bytes": 9468,
+      "sha256": "fef816e557099d95b76bd67bd7968c75cd4df0e62cc809aeab95fac5bd1fa576"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260509103000_customer_portal_otp_and_request_queue/migration.sql",
+      "bytes": 1123,
+      "sha256": "94b145ecb205341fcbda6205b6ad29d9f65dda004ea4aed1e5c7a1c043667df7"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260509144443_agreement_workflow/migration.sql",
+      "bytes": 378,
+      "sha256": "04dc0fd40cc64ea4a573415a0d41c0b624ceaa431014f3cd2d0fa1e5b32b8a55"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260520183222_add_event_media/migration.sql",
+      "bytes": 1281,
+      "sha256": "dd036ade5fd131592af99def3001aa8eddef6859dd58d221e0951f5b5848f6fa"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261208000000_remove_catalog_base_price/migration.sql",
+      "bytes": 44,
+      "sha256": "3b7d06d7db381f651baa58056778407e6ec869cf0283d435d8d8827b0937a868"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261208010000_quotation_pricing_groups/migration.sql",
+      "bytes": 121,
+      "sha256": "856da692938f8cfd84dc19ec68f002f0b44eb9f76a9ad51ebd340fce0074a60e"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261210000000_add_group_pricing_mode/migration.sql",
+      "bytes": 64,
+      "sha256": "9ef2b1cc87a87c3c1be5638f8cf6977be35fce341421a96d30692ca440830325"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261211000000_commercial_integrity/migration.sql",
+      "bytes": 959,
+      "sha256": "f9943b1a2e38ee2d1fd6be9627572c66653a053539f53a09bf728758022bd4bd"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261212000000_item_aliases/migration.sql",
+      "bytes": 555,
+      "sha256": "0ed07d7c18fa9f01b1e837aa18f00ecc76c5c9e266e05a630cfbc0b3f9b1b236"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261214000000_quotation_presentation_foundation/migration.sql",
+      "bytes": 2094,
+      "sha256": "a93e127b9d557fbb5bae1e842cd91999cf5cdea5ff3fb3d3effad2eaa694f6cf"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261215000000_quotation_service_details/migration.sql",
+      "bytes": 453,
+      "sha256": "d6272b9d5e12cce90aa9faef4173449c1377e1b9a401aa1e4ff61a46a8c5afc4"
+    },
+    {
+      "path": "apps/api/prisma/migrations/migration_lock.toml",
+      "bytes": 128,
+      "sha256": "99836963713b4f5b269ad49af0ed3d7b0b2e336115c2f92dc9ac683d139d0900"
+    }
+  ],
+  "appliedMigrationsInDb": [
+    {
+      "migration_name": "20260508151411_initial_db_setup",
+      "finished_at": "2026-05-08T15:14:11.875Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20260509103000_customer_portal_otp_and_request_queue",
+      "finished_at": "2026-05-09T08:19:43.019Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20260509144443_agreement_workflow",
+      "finished_at": "2026-05-09T14:44:43.615Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20260520183222_add_event_media",
+      "finished_at": "2026-05-20T18:32:22.402Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261208000000_remove_catalog_base_price",
+      "finished_at": "2026-12-08T11:37:39.221Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261208010000_quotation_pricing_groups",
+      "finished_at": "2026-12-08T13:41:33.156Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261210000000_add_group_pricing_mode",
+      "finished_at": "2026-12-10T11:00:54.218Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261211000000_commercial_integrity",
+      "finished_at": "2026-12-11T08:58:27.172Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261212000000_item_aliases",
+      "finished_at": "2026-12-12T11:16:28.787Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261214000000_quotation_presentation_foundation",
+      "finished_at": "2026-12-14T12:05:12.795Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261215000000_quotation_service_details",
+      "finished_at": "2026-12-15T07:21:14.890Z",
+      "rolled_back": false
+    }
+  ],
+  "reconciliationNote": "Verified 11 migration SQL directories + 1 migration_lock.toml metadata file = 12 files on disk matching 11 applied rows in _prisma_migrations."
+}

@@ -1,0 +1,68 @@
+{
+  "executedAt": "2026-12-22T08:12:04.265Z",
+  "command": "cd apps/api; node -r ts-node/register --test src/modules/quotations/agreement-revision-integrity.test.ts src/modules/quotations/agreement-revision-retrieval.test.ts",
+  "exitCode": 0,
+  "tests": 11,
+  "pass": 11,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "durationMs": 26794.6862,
+  "testsList": [
+    {
+      "name": "E.2B lifecycle classification covers all 23 deterministic draft, issued, missing, and inconsistent scenarios",
+      "status": "PASS",
+      "durationMs": 19.4829
+    },
+    {
+      "name": "E.2B revision identity & V1/V2 snapshot verification enforce strict binding and accurate unavailable semantics",
+      "status": "PASS",
+      "durationMs": 355.6936
+    },
+    {
+      "name": "E.2C HTML and PDF artifact checks enforce exact UTF-8 and Uint8Array slice byte hashes without mutation",
+      "status": "PASS",
+      "durationMs": 2.9164
+    },
+    {
+      "name": "E.2D systematic operation policy matrix, 8 controlled fixtures, negative sensitivity, and immutability",
+      "status": "PASS",
+      "durationMs": 20465.0965
+    },
+    {
+      "name": "E2-REV-01 to E2-REV-03 candidate issuance validation covers all 26 required candidate and lifecycle scenarios",
+      "status": "PASS",
+      "durationMs": 675.5004
+    },
+    {
+      "name": "E2-REV-04 accepted-evidence consistency covers all 12 scenarios preserving PDF/HTML operation independence",
+      "status": "PASS",
+      "durationMs": 236.4103
+    },
+    {
+      "name": "E2-REV-05 deep-frozen operation policy cannot be mutated and lower-level helpers reject unknown operations",
+      "status": "PASS",
+      "durationMs": 80.8189
+    },
+    {
+      "name": "E4.2 pure candidate inventory completeness (E2-OBS-08), boundary cases (CAND-01..22), and noncandidate preservation",
+      "status": "PASS",
+      "durationMs": 1476.9315
+    },
+    {
+      "name": "E.3+ unit: typed authoritative query builder, consistent read, E2-OBS-09 inventory consistency, and filename sanitization",
+      "status": "PASS",
+      "durationMs": 2.1134
+    },
+    {
+      "name": "E.3+ PostgreSQL rollback + real Nest HTTP integration: REV-01..REV-05 complete verification matrix",
+      "status": "PASS",
+      "durationMs": 4390.4616
+    },
+    {
+      "name": "E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownership boundary (REV-06)",
+      "status": "PASS",
+      "durationMs": 1379.9971
+    }
+  ]
+}

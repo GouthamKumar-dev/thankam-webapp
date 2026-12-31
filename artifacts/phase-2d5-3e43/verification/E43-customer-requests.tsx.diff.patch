@@ -1,0 +1,45 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\customer-requests.e43base.tsx" "b/E:\\Thankam-Events\\thankam_events\\apps\\web\\src\\pages\\admin\\customer-requests.tsx"
+index 655ce6e..3973263 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\customer-requests.e43base.tsx"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\web\\src\\pages\\admin\\customer-requests.tsx"
+@@ -46,7 +46,6 @@ import { downloadElementPdf } from '@/utils/document-pdf';
+ import {
+   generateAgreementHtml,
+   downloadAgreementPdf,
+-  generateAgreementPdfBase64,
+   fetchImageBase64,
+   AgreementInput,
+ } from '@/utils/agreement-pdf';
+@@ -1204,27 +1203,17 @@ export function CustomerRequestsPage() {
+     if (!selectedRow) return;
+     setAgLoading(true);
+     try {
+-      let pdfBase64: string | undefined;
+-      try {
+-        const input = await buildAgreementInput();
+-        if (input) {
+-          pdfBase64 = await generateAgreementPdfBase64(input);
+-        }
+-      } catch (pdfErr) {
+-        console.warn('Could not generate client-side agreement PDF', pdfErr);
+-      }
+-
+-      await quotationsService.initiateAgreement(
+-        selectedRow.id,
+-        pdfBase64,
+-        `Agreement-${selectedRow.quotationNumber}.pdf`,
+-      );
++      await quotationsService.initiateAgreement(selectedRow.id);
+       setAgSent(true);
+       toast.success('Agreement sent to customer with official PDF attached');
+       refresh();
+       void openDetail(selectedRow.id);
+     } catch (e: any) {
+       toast.error(e?.response?.data?.message ?? 'Failed to send');
++      if (e?.response?.status === 409) {
++        refresh();
++        void openDetail(selectedRow.id);
++      }
+     } finally {
+       setAgLoading(false);
+     }

@@ -1,0 +1,72 @@
+[
+  {
+    "sample": "quotation-simple-catering.pdf",
+    "referenceMatch": true,
+    "customerMatch": true,
+    "totalMatch": true,
+    "allChargeRowsPresent": true
+  },
+  {
+    "sample": "quotation-structured-56175.pdf",
+    "referenceMatch": true,
+    "customerMatch": true,
+    "totalMatch": true,
+    "allChargeRowsPresent": true
+  },
+  {
+    "sample": "quotation-complete-event-244125.pdf",
+    "referenceMatch": true,
+    "customerMatch": true,
+    "totalMatch": true,
+    "allChargeRowsPresent": true
+  },
+  {
+    "sample": "quotation-multiple-packages-61000.pdf",
+    "referenceMatch": true,
+    "customerMatch": true,
+    "totalMatch": true,
+    "allChargeRowsPresent": true
+  },
+  {
+    "sample": "quotation-old-kerala-thattukada.pdf",
+    "referenceMatch": true,
+    "customerMatch": true,
+    "totalMatch": true,
+    "allChargeRowsPresent": true
+  },
+  {
+    "sample": "quotation-stage-only.pdf",
+    "referenceMatch": true,
+    "customerMatch": true,
+    "totalMatch": true,
+    "allChargeRowsPresent": true
+  },
+  {
+    "sample": "quotation-large-content.pdf",
+    "referenceMatch": true,
+    "customerMatch": true,
+    "totalMatch": true,
+    "allChargeRowsPresent": true
+  },
+  {
+    "sample": "quotation-missing-optional-fields.pdf",
+    "referenceMatch": true,
+    "customerMatch": true,
+    "totalMatch": true,
+    "allChargeRowsPresent": true
+  },
+  {
+    "sample": "quotation-security-escaped-content.pdf",
+    "referenceMatch": true,
+    "customerMatch": true,
+    "totalMatch": true,
+    "allChargeRowsPresent": true
+  },
+  {
+    "sample": "quotation-premium-wedding-full-menu.pdf",
+    "referenceMatch": true,
+    "customerMatch": true,
+    "totalMatch": true,
+    "allChargeRowsPresent": true
+  }
+]

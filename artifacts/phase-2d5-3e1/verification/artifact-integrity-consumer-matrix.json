@@ -1,0 +1,109 @@
+{
+  "helpers": [
+    {
+      "sourcePath": "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+      "function": "calculateHtmlSha256",
+      "lineRange": "139-144",
+      "encoding": "utf8",
+      "algorithm": "SHA-256"
+    },
+    {
+      "sourcePath": "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+      "function": "calculatePdfSha256",
+      "lineRange": "146-151",
+      "encoding": "binary bytes",
+      "algorithm": "SHA-256"
+    },
+    {
+      "sourcePath": "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+      "function": "verifyHtmlArtifactIntegrity",
+      "lineRange": "167-183",
+      "statuses": [
+        "VERIFIED",
+        "ARTIFACT_MISSING",
+        "CHECKSUM_MISSING",
+        "CHECKSUM_MALFORMED",
+        "CHECKSUM_MISMATCH"
+      ]
+    },
+    {
+      "sourcePath": "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+      "function": "verifyPdfArtifactIntegrity",
+      "lineRange": "185-201",
+      "statuses": [
+        "VERIFIED",
+        "ARTIFACT_MISSING",
+        "CHECKSUM_MISSING",
+        "CHECKSUM_MALFORMED",
+        "CHECKSUM_MISMATCH"
+      ]
+    }
+  ],
+  "consumers": [
+    {
+      "consumer": "Admin agreement HTML retrieval (getAgreementHtml)",
+      "sourcePath": "quotations.service.ts:654-669",
+      "verifiesHtmlSha256": false,
+      "verifiesPdfSha256": false,
+      "verifiesSnapshot": false,
+      "fallbackWhenNoActiveAgreementId": "LIVE_REGENERATION"
+    },
+    {
+      "consumer": "Admin agreement PDF retrieval (generatePdfStream)",
+      "sourcePath": "quotations.service.ts:2280-2295",
+      "verifiesHtmlSha256": false,
+      "verifiesPdfSha256": false,
+      "verifiesSnapshot": false,
+      "fallbackWhenNoActiveAgreementId": "LIVE_REGENERATION"
+    },
+    {
+      "consumer": "Customer agreement HTML retrieval (getMyPortalAgreementHtml)",
+      "sourcePath": "quotations.service.ts:1822-1837",
+      "verifiesHtmlSha256": false,
+      "verifiesPdfSha256": false,
+      "verifiesSnapshot": false,
+      "fallbackWhenNoActiveAgreementId": "CONFLICT_LEGACY_AGREEMENT"
+    },
+    {
+      "consumer": "Customer agreement PDF retrieval (generatePortalPdfStream)",
+      "sourcePath": "quotations.service.ts:2297-2311",
+      "verifiesHtmlSha256": false,
+      "verifiesPdfSha256": false,
+      "verifiesSnapshot": false,
+      "fallbackWhenNoActiveAgreementId": "CONFLICT_EXCEPTION"
+    },
+    {
+      "consumer": "Customer agreement acceptance (acceptMyPortalAgreement)",
+      "sourcePath": "quotations.service.ts:1845-1895",
+      "verifiesHtmlSha256": false,
+      "verifiesPdfSha256": false,
+      "verifiesSnapshot": false,
+      "note": "Copies unverified revision.htmlSha256"
+    },
+    {
+      "consumer": "Customer agreement rejection (rejectMyPortalAgreement)",
+      "sourcePath": "quotations.service.ts:1897-1949",
+      "verifiesHtmlSha256": false,
+      "verifiesPdfSha256": false,
+      "verifiesSnapshot": false
+    },
+    {
+      "consumer": "Email AGREEMENT_INITIATED",
+      "sourcePath": "quotations.service.ts:1357-1362,2409-2418",
+      "verifiesHtmlSha256": false,
+      "verifiesPdfSha256": false
+    },
+    {
+      "consumer": "Email AGREEMENT_ACCEPTED",
+      "sourcePath": "quotations.service.ts:1890,2419-2429",
+      "verifiesHtmlSha256": false,
+      "verifiesPdfSha256": false
+    },
+    {
+      "consumer": "Manual quotation email",
+      "sourcePath": "quotations.service.ts:2628-2656",
+      "verifiesHtmlSha256": false,
+      "verifiesPdfSha256": false
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "total": 9,
+  "nonzeroOffsetUint8ArrayViewVerified": true,
+  "results": [
+    {
+      "scenario": "valid_accepted_sample_buffer",
+      "status": "VERIFIED",
+      "verified": true,
+      "failureCode": null
+    },
+    {
+      "scenario": "valid_uint8array_nonzero_offset_view",
+      "status": "VERIFIED",
+      "verified": true,
+      "failureCode": null
+    },
+    {
+      "scenario": "missing_pdf",
+      "status": "ARTIFACT_MISSING",
+      "verified": false,
+      "failureCode": "AGREEMENT_PDF_MISSING"
+    },
+    {
+      "scenario": "empty_pdf_even_with_empty_hash",
+      "status": "ARTIFACT_EMPTY",
+      "verified": false,
+      "failureCode": "AGREEMENT_PDF_EMPTY"
+    },
+    {
+      "scenario": "missing_pdf_checksum",
+      "status": "CHECKSUM_MISSING",
+      "verified": false,
+      "failureCode": "AGREEMENT_PDF_CHECKSUM_MISSING"
+    },
+    {
+      "scenario": "malformed_pdf_checksum",
+      "status": "CHECKSUM_MALFORMED",
+      "verified": false,
+      "failureCode": "AGREEMENT_PDF_CHECKSUM_MALFORMED"
+    },
+    {
+      "scenario": "single_byte_mutation",
+      "status": "CHECKSUM_MISMATCH",
+      "verified": false,
+      "failureCode": "AGREEMENT_PDF_CHECKSUM_MISMATCH"
+    },
+    {
+      "scenario": "appended_byte_mutation",
+      "status": "CHECKSUM_MISMATCH",
+      "verified": false,
+      "failureCode": "AGREEMENT_PDF_CHECKSUM_MISMATCH"
+    },
+    {
+      "scenario": "truncated_pdf_mutation",
+      "status": "CHECKSUM_MISMATCH",
+      "verified": false,
+      "failureCode": "AGREEMENT_PDF_CHECKSUM_MISMATCH"
+    }
+  ]
+}

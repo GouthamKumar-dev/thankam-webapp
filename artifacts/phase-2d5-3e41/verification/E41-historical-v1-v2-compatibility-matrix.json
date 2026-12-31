@@ -1,0 +1,110 @@
+{
+  "totalCases": 21,
+  "cases": [
+    {
+      "caseName": "Valid V1 INITIATED",
+      "currentBehavior": "Accept/Reject allowed without integrity checks",
+      "proposedE4Behavior": "Accept/Reject verify HTML+PDF SHA-256 and V1 snapshot (payloadChecksumVerified=false explicit)"
+    },
+    {
+      "caseName": "Valid V1 ACCEPTED",
+      "currentBehavior": "Protected retrieval works (E.3+); delete/email unprotected",
+      "proposedE4Behavior": "Delete blocked 409; alternate email non-mutating & serves accepted PDF"
+    },
+    {
+      "caseName": "Valid V1 REJECTED",
+      "currentBehavior": "Reissuance allowed without V2 candidate check",
+      "proposedE4Behavior": "Reissuance verifies candidate integrity & preserves V1 rejected revision"
+    },
+    {
+      "caseName": "Valid V2 INITIATED",
+      "currentBehavior": "Structured issuance disabled (not live yet)",
+      "proposedE4Behavior": "When authorized/tested: full 4-field V2 context + HTML+PDF verified before accept/reject"
+    },
+    {
+      "caseName": "Valid V2 ACCEPTED",
+      "currentBehavior": "Protected retrieval works (E.3+); delete/email unprotected",
+      "proposedE4Behavior": "Delete blocked 409; alternate email non-mutating"
+    },
+    {
+      "caseName": "Valid V2 REJECTED",
+      "currentBehavior": "Reissuance preserves rejected revision",
+      "proposedE4Behavior": "Reissuance validates candidate + preserves V2 rejected revision"
+    },
+    {
+      "caseName": "Missing revision",
+      "currentBehavior": "Initiate/Accept/Reject fail with STALE_AGREEMENT / missing",
+      "proposedE4Behavior": "Fail closed with sanitized 409 AGREEMENT_HISTORICAL_ORIGINAL_MISSING"
+    },
+    {
+      "caseName": "Missing snapshot",
+      "currentBehavior": "Accept/Reject ignore snapshot!",
+      "proposedE4Behavior": "Fail closed with 409 AGREEMENT_SNAPSHOT_MISSING"
+    },
+    {
+      "caseName": "Unsupported snapshot version",
+      "currentBehavior": "Accept/Reject ignore snapshot!",
+      "proposedE4Behavior": "Fail closed with 409 AGREEMENT_SNAPSHOT_VERSION_UNSUPPORTED"
+    },
+    {
+      "caseName": "Invalid snapshot integrity",
+      "currentBehavior": "Accept/Reject ignore snapshot integrity!",
+      "proposedE4Behavior": "Fail closed with 409 AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "caseName": "Missing HTML",
+      "currentBehavior": "Accept fails DB select/empty; Reject succeeds!",
+      "proposedE4Behavior": "Both fail closed 409 AGREEMENT_HTML_MISSING"
+    },
+    {
+      "caseName": "Missing PDF",
+      "currentBehavior": "Accept & Reject BOTH succeed without PDF!",
+      "proposedE4Behavior": "Both fail closed 409 AGREEMENT_PDF_MISSING"
+    },
+    {
+      "caseName": "Malformed HTML checksum",
+      "currentBehavior": "Accept writes bad hash cleanly; Reject succeeds!",
+      "proposedE4Behavior": "Both fail closed 409 AGREEMENT_HTML_CHECKSUM_MALFORMED"
+    },
+    {
+      "caseName": "Malformed PDF checksum",
+      "currentBehavior": "Accept & Reject BOTH succeed!",
+      "proposedE4Behavior": "Both fail closed 409 AGREEMENT_PDF_CHECKSUM_MALFORMED"
+    },
+    {
+      "caseName": "Corrupted HTML",
+      "currentBehavior": "Accept accepts corrupted HTML!",
+      "proposedE4Behavior": "Both fail closed 409 AGREEMENT_HTML_CHECKSUM_MISMATCH"
+    },
+    {
+      "caseName": "Corrupted PDF",
+      "currentBehavior": "Accept & Reject BOTH succeed!",
+      "proposedE4Behavior": "Both fail closed 409 AGREEMENT_PDF_CHECKSUM_MISMATCH"
+    },
+    {
+      "caseName": "Contradictory revision identity",
+      "currentBehavior": "STALE_AGREEMENT 409 on activeAgreementId mismatch",
+      "proposedE4Behavior": "Fail closed 409 AGREEMENT_REVISION_IDENTITY_MISMATCH"
+    },
+    {
+      "caseName": "Contradictory commercial version",
+      "currentBehavior": "Fails findFirst",
+      "proposedE4Behavior": "Fail closed 409 AGREEMENT_COMMERCIAL_VERSION_MISMATCH"
+    },
+    {
+      "caseName": "Contradictory accepted evidence",
+      "currentBehavior": "Protected in E.3 retrieval only",
+      "proposedE4Behavior": "Fail closed 409 AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT"
+    },
+    {
+      "caseName": "Incomplete inventory",
+      "currentBehavior": "Passes E2 candidate check if count matches (E2-OBS-08!)",
+      "proposedE4Behavior": "Fail closed 409 AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+    },
+    {
+      "caseName": "Unknown lifecycle state",
+      "currentBehavior": "Unhandled/inconsistent",
+      "proposedE4Behavior": "Fail closed 409 AGREEMENT_STATE_INCONSISTENT"
+    }
+  ]
+}

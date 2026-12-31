@@ -1,0 +1,102 @@
+{
+  "checkpoint": "E.4.3+",
+  "verifiedAt": "2026-12-29T14:30:43.441Z",
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "ERR-01",
+      "description": "Optimistic P2025 conflict -> 409 STALE_REVIEW",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "expectedCode": "STALE_REVIEW",
+      "actualCode": "STALE_REVIEW",
+      "noRawPrismaOrInfraLeak": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "ERR-02",
+      "description": "Serialization P2034 conflict -> 409 STALE_REVIEW",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "expectedCode": "STALE_REVIEW",
+      "actualCode": "STALE_REVIEW",
+      "noRawPrismaOrInfraLeak": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "ERR-03",
+      "description": "Confirmed AgreementRevision.id P2002 -> 409 AGREEMENT_REVISION_IDENTITY_MISMATCH",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "expectedCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+      "actualCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+      "noRawPrismaOrInfraLeak": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "ERR-04",
+      "description": "Unrelated model P2002 (Quotation.quotationNumber) -> 500 AGREEMENT_INFRASTRUCTURE_ERROR",
+      "expectedStatus": 500,
+      "actualStatus": 500,
+      "expectedCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "actualCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "noRawPrismaOrInfraLeak": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "ERR-05",
+      "description": "Unrelated field P2002 (AgreementRevision.quotationId) -> 500 AGREEMENT_INFRASTRUCTURE_ERROR",
+      "expectedStatus": 500,
+      "actualStatus": 500,
+      "expectedCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "actualCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "noRawPrismaOrInfraLeak": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "ERR-06",
+      "description": "Ambiguous/missing P2002 metadata -> 500 AGREEMENT_INFRASTRUCTURE_ERROR",
+      "expectedStatus": 500,
+      "actualStatus": 500,
+      "expectedCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "actualCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "noRawPrismaOrInfraLeak": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "ERR-07",
+      "description": "Unexpected DB error -> 500 AGREEMENT_INFRASTRUCTURE_ERROR",
+      "expectedStatus": 500,
+      "actualStatus": 500,
+      "expectedCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "actualCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "noRawPrismaOrInfraLeak": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "ERR-08",
+      "description": "Existing AgreementIntegrityConflictException preserved",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "expectedCode": "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+      "actualCode": "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+      "noRawPrismaOrInfraLeak": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "ERR-09",
+      "description": "Unknown non-Error thrown -> 500 AGREEMENT_INFRASTRUCTURE_ERROR",
+      "expectedStatus": 500,
+      "actualStatus": 500,
+      "expectedCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "actualCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "noRawPrismaOrInfraLeak": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "ERR-10",
+      "description": "Public error serialization excludes raw Prisma meta and infra details",
+      "passed": true
+    }
+  ]
+}

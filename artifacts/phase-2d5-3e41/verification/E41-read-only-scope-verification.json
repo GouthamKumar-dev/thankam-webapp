@@ -1,0 +1,9 @@
+{
+  "verifiedAt": "2026-12-19T13:37:21.510Z",
+  "applicationSourceModified": false,
+  "testsModifiedOrExecuted": false,
+  "schemaOrMigrationsModified": false,
+  "databaseWritesExecuted": false,
+  "e42NotStarted": true,
+  "featureGateDefaultOff": true
+}

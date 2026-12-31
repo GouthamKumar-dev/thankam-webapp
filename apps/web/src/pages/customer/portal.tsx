@@ -39,6 +39,7 @@ import { QuotationPayload } from "@/features/quotations/quotations.service";
 import { customerPortalService } from "@/features/customer-portal/customer-portal.service";
 import { cn } from "@/utils/cn";
 import { isVegDish } from "@/utils/dietary";
+import { normalizeItemSearch } from "@/utils/item-search";
 import { toMediaUrl } from "@/utils/media-url";
 
 /* ─── Types ──────────────────────────────────────────────────── */
@@ -377,7 +378,7 @@ export function CustomerPortalPage({ signInPage = false }: { signInPage?: boolea
     );
   }, [allItems, activeSubCategory]);
 
-  /* Filtered Items based on search, Veg/Non-Veg, Subcat & Leaf category */
+  /* Filtered Items based on search, Veg/Non-Veg, Subcat & Leaf category — deduplicated per canonical ID */
   const filteredItems = useMemo(() => {
     let scoped = allItems;
 
@@ -392,15 +393,23 @@ export function CustomerPortalPage({ signInPage = false }: { signInPage?: boolea
     } else if (foodTypeFilter === "NON_VEG") {
       scoped = scoped.filter((i) => !isVegItem(i));
     }
-    const needle = search.trim().toLowerCase();
-    if (!needle) return scoped;
+    const needle = normalizeItemSearch(search);
+    if (needle) {
+      scoped = scoped.filter(
+        (i) =>
+          normalizeItemSearch(i.name).includes(needle) ||
+          (i.aliases ?? []).some(alias => alias.normalizedAlias.includes(needle)) ||
+          normalizeItemSearch(i.leafCategory).includes(needle) ||
+          normalizeItemSearch(i.subCategory).includes(needle),
+      );
+    }
 
-    return scoped.filter(
-      (i) =>
-        i.name.toLowerCase().includes(needle) ||
-        i.leafCategory.toLowerCase().includes(needle) ||
-        i.subCategory.toLowerCase().includes(needle),
-    );
+    const seen = new Set<string>();
+    return scoped.filter((item) => {
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    });
   }, [
     allItems,
     activeSubCategory,
@@ -409,14 +418,17 @@ export function CustomerPortalPage({ signInPage = false }: { signInPage?: boolea
     search,
   ]);
 
-  /* Selected items list */
-  const selectedItems = useMemo(
-    () =>
-      allItems
-        .filter((item) => (selectedQty[item.id] || 0) > 0)
-        .map((item) => ({ ...item, quantity: 1 })),
-    [allItems, selectedQty],
-  );
+  /* Selected items list — strictly one canonical entry per item ID */
+  const selectedItems = useMemo(() => {
+    const byId = new Map<string, CatalogItem & { quantity: number }>();
+    for (const item of allItems) {
+      if ((selectedQty[item.id] || 0) <= 0) continue;
+      if (!byId.has(item.id)) {
+        byId.set(item.id, { ...item, quantity: 1 });
+      }
+    }
+    return Array.from(byId.values());
+  }, [allItems, selectedQty]);
 
   /* Thankam Add / Remove Dish Toggle */
   const onToggleItem = (item: CatalogItem) => {
@@ -1679,6 +1691,7 @@ function flattenCatalogItems(nodes: CategoryNode[], path: string[] = []): Catalo
       result.push({
         id: item.id,
         name: item.name,
+        aliases: item.aliases,
         unit: item.unit,
         imageUrl: item.imageUrl,
         topCategory,

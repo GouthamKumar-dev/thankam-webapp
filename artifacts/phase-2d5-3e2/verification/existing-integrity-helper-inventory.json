@@ -1,0 +1,59 @@
+{
+  "reconciledAt": "2026-12-19T09:39:39.760Z",
+  "helpers": [
+    {
+      "name": "readAgreementSnapshot",
+      "file": "apps/api/src/modules/quotations/agreement-snapshot-reader.ts",
+      "lineRange": "150-165",
+      "dispatches": [
+        1,
+        2
+      ],
+      "blocksMalformedV2FallbackToV1": true
+    },
+    {
+      "name": "verifyAgreementSnapshotV2",
+      "file": "apps/api/src/modules/quotations/agreement-snapshot-v2.ts",
+      "lineRange": "930-1067",
+      "canonicalization": "CANONICAL_JSON_V1",
+      "hashAlgorithm": "SHA-256",
+      "maxEnvelopeBytes": 8388608
+    },
+    {
+      "name": "createAgreementSnapshotV2",
+      "file": "apps/api/src/modules/quotations/agreement-snapshot-v2.ts",
+      "lineRange": "878-925"
+    },
+    {
+      "name": "projectAgreementPresentation",
+      "file": "apps/api/src/modules/quotations/agreement-snapshot-v2.ts",
+      "lineRange": "1073-1096"
+    },
+    {
+      "name": "verifyHtmlArtifactIntegrity",
+      "file": "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+      "lineRange": "167-183",
+      "encoding": "utf8",
+      "statuses": [
+        "VERIFIED",
+        "ARTIFACT_MISSING",
+        "CHECKSUM_MISSING",
+        "CHECKSUM_MALFORMED",
+        "CHECKSUM_MISMATCH"
+      ]
+    },
+    {
+      "name": "verifyPdfArtifactIntegrity",
+      "file": "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+      "lineRange": "185-201",
+      "encoding": "raw Uint8Array/Buffer slice",
+      "statuses": [
+        "VERIFIED",
+        "ARTIFACT_MISSING",
+        "CHECKSUM_MISSING",
+        "CHECKSUM_MALFORMED",
+        "CHECKSUM_MISMATCH"
+      ]
+    }
+  ]
+}

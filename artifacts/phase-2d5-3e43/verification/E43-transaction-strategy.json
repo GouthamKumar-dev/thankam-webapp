@@ -1,0 +1,8 @@
+{
+  "verifiedAt": "2026-12-29T14:30:40.632Z",
+  "captureIsolation": "RepeatableRead",
+  "persistenceIsolation": "Serializable",
+  "renderingInsideWriteTransaction": false,
+  "notificationsInsideWriteTransaction": false,
+  "rollbackOnlyTestModeUsedForSingleDbChecks": true
+}

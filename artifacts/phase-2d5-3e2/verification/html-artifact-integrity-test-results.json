@@ -1,0 +1,72 @@
+{
+  "total": 11,
+  "whitespaceOnlyNonEmptyContractDocumented": true,
+  "results": [
+    {
+      "scenario": "valid_html_non_ascii_crlf",
+      "status": "VERIFIED",
+      "verified": true,
+      "failureCode": null
+    },
+    {
+      "scenario": "missing_html",
+      "status": "ARTIFACT_MISSING",
+      "verified": false,
+      "failureCode": "AGREEMENT_HTML_MISSING"
+    },
+    {
+      "scenario": "empty_html_even_with_empty_hash",
+      "status": "ARTIFACT_EMPTY",
+      "verified": false,
+      "failureCode": "AGREEMENT_HTML_EMPTY"
+    },
+    {
+      "scenario": "whitespace_only_non_empty_contract",
+      "status": "VERIFIED",
+      "verified": true,
+      "failureCode": null
+    },
+    {
+      "scenario": "missing_html_checksum",
+      "status": "CHECKSUM_MISSING",
+      "verified": false,
+      "failureCode": "AGREEMENT_HTML_CHECKSUM_MISSING"
+    },
+    {
+      "scenario": "malformed_html_checksum",
+      "status": "CHECKSUM_MALFORMED",
+      "verified": false,
+      "failureCode": "AGREEMENT_HTML_CHECKSUM_MALFORMED"
+    },
+    {
+      "scenario": "one_char_mutation",
+      "status": "CHECKSUM_MISMATCH",
+      "verified": false,
+      "failureCode": "AGREEMENT_HTML_CHECKSUM_MISMATCH"
+    },
+    {
+      "scenario": "leading_space_mutation",
+      "status": "CHECKSUM_MISMATCH",
+      "verified": false,
+      "failureCode": "AGREEMENT_HTML_CHECKSUM_MISMATCH"
+    },
+    {
+      "scenario": "trailing_space_mutation",
+      "status": "CHECKSUM_MISMATCH",
+      "verified": false,
+      "failureCode": "AGREEMENT_HTML_CHECKSUM_MISMATCH"
+    },
+    {
+      "scenario": "crlf_to_lf_mutation",
+      "status": "CHECKSUM_MISMATCH",
+      "verified": false,
+      "failureCode": "AGREEMENT_HTML_CHECKSUM_MISMATCH"
+    },
+    {
+      "scenario": "unicode_nfc_vs_nfd",
+      "status": "CHECKSUM_MISMATCH",
+      "verified": false,
+      "failureCode": "AGREEMENT_HTML_CHECKSUM_MISMATCH"
+    }
+  ]
+}

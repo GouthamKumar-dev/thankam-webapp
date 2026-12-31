@@ -1,0 +1,275 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\agreement-revision-retrieval.test.e3finalbase.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\agreement-revision-retrieval.test.ts"
+index 333f553..3dfeb10 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\agreement-revision-retrieval.test.e3finalbase.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\agreement-revision-retrieval.test.ts"
+@@ -1319,14 +1319,16 @@ test('E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownershi
+   assertLocalTestDatabase();
+   const dbA = new PrismaClient();
+   const dbB = new PrismaClient();
+-  const createdIds: string[] = [];
++  const createdQuotationIds: string[] = [];
++  const createdRevisionIds: string[] = [];
+ 
+   try {
+     const admin = await dbA.user.findFirstOrThrow({ where: { role: Role.ADMIN }, select: { id: true } });
+     const qId = randomUUID();
+     const rev1Id = randomUUID();
+     const rev2Id = randomUUID();
+-    createdIds.push(qId);
++    createdQuotationIds.push(qId);
++    createdRevisionIds.push(rev1Id, rev2Id);
+ 
+     const rev1IssuedAt = new Date('2026-12-17T08:00:00.000Z');
+     const rev2IssuedAt = new Date('2026-12-17T09:00:00.000Z');
+@@ -1445,26 +1447,56 @@ test('E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownershi
+     ]);
+ 
+     assert.equal(observedIsolation, Prisma.TransactionIsolationLevel.RepeatableRead);
+-    assert.equal(readerResult.agreementId, rev1Id);
+-    assert.equal(calculatePdfSha256(readerResult.buffer), rev1PdfSha);
+-    assert.equal(readerResult.verifiedPdfSha256, rev1PdfSha);
+-
+-    // Mutating returned buffer after retrieval cannot affect subsequent reads (ownership copy isolation)
++    const originalReaderAgreementId = readerResult.agreementId;
++    const originalReaderPdfSha256 = calculatePdfSha256(readerResult.buffer);
++    const noSilentSubstitution =
++      originalReaderAgreementId === rev1Id &&
++      originalReaderPdfSha256 === rev1PdfSha &&
++      readerResult.verifiedPdfSha256 === rev1PdfSha;
++    assert.equal(noSilentSubstitution, true);
++
++    // Deliberately mutate returned Buffer copy (returned Buffers are mutable Node Buffers, not immutable)
+     readerResult.buffer[0] ^= 0xff;
++    const postMutationReaderPdfSha256 = calculatePdfSha256(readerResult.buffer);
++    const deliberateMutationAlteredReturnedCopy = postMutationReaderPdfSha256 !== rev1PdfSha;
++    assert.equal(deliberateMutationAlteredReturnedCopy, true);
++
+     (dbA as any).$transaction = origTx;
+     const freshAfterCommit = await retrieveProtectedAdminAgreementPdf(dbA as any, qId, async () => {
+       throw new Error('Historical revision must not invoke draft renderer');
+     });
+-    assert.equal(freshAfterCommit.agreementId, rev2Id);
+-    assert.equal(calculatePdfSha256(freshAfterCommit.buffer), rev2PdfSha);
++    const freshAfterCommitAgreementId = freshAfterCommit.agreementId;
++    const freshAfterCommitPdfSha256 = calculatePdfSha256(freshAfterCommit.buffer);
++    const freshReadAfterCommitPassed =
++      freshAfterCommitAgreementId === rev2Id &&
++      freshAfterCommitPdfSha256 === rev2PdfSha;
++    assert.equal(freshReadAfterCommitPassed, true);
++
++    // Confirm rev1 row bytes in PostgreSQL remain uncorrupted after caller copy mutation
++    const dbRev1AfterMutation = await dbA.agreementRevision.findUniqueOrThrow({
++      where: { id: rev1Id },
++      select: { pdf: true, pdfSha256: true },
++    });
++    const dbRev1AfterMutationPdfSha256 = calculatePdfSha256(dbRev1AfterMutation.pdf);
++    const subsequentDbIsolationPassed = dbRev1AfterMutationPdfSha256 === rev1PdfSha;
++    assert.equal(subsequentDbIsolationPassed, true);
+ 
+     // Intended email rev1 fails closed after rev2 commits!
++    let staleEmailBlockedPassed = false;
+     await assert.rejects(
+       retrieveProtectedAgreementEmailPdf(dbA as any, qId, rev1Id),
+-      (e: any) => e instanceof AgreementIntegrityConflictException && e.payload.code === 'AGREEMENT_REVISION_IDENTITY_MISMATCH',
++      (e: any) => {
++        staleEmailBlockedPassed =
++          e instanceof AgreementIntegrityConflictException &&
++          e.payload.code === 'AGREEMENT_REVISION_IDENTITY_MISMATCH';
++        return staleEmailBlockedPassed;
++      },
+     );
++    assert.equal(staleEmailBlockedPassed, true);
++
+     const emailRev2 = await retrieveProtectedAgreementEmailPdf(dbA as any, qId, rev2Id);
+-    assert.equal(calculatePdfSha256(emailRev2.buffer), rev2PdfSha);
++    const verifiedEmailRev2DirectSha256 = calculatePdfSha256(emailRev2.buffer);
++    assert.equal(verifiedEmailRev2DirectSha256, rev2PdfSha);
+ 
+     // Verify QuotationsService.notifyCustomerByEmail ignores spoofed caller buffer and attaches verified DB rev2 bytes
+     const emailSvc: any = attachServiceHelpers(dbA);
+@@ -1483,11 +1515,13 @@ test('E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownershi
+       rev2Id,
+     );
+     assert.equal(sent.length, 1);
+-    assert.equal(calculatePdfSha256(sent[0].attachments[0].content), rev2PdfSha);
++    const deliveredEmailAttachmentSha256 = calculatePdfSha256(sent[0].attachments[0].content);
++    const mockedEmailOwnershipPassed = deliveredEmailAttachmentSha256 === rev2PdfSha;
++    assert.equal(mockedEmailOwnershipPassed, true);
+ 
+-    // Concurrent genuine draft consistency on two real DB connections:
++    // Concurrent genuine draft consistency on two real DB connections (controlled callback checks transaction snapshot capture boundary):
+     const draftQId = randomUUID();
+-    createdIds.push(draftQId);
++    createdQuotationIds.push(draftQId);
+     await dbA.quotation.create({
+       data: {
+         id: draftQId,
+@@ -1528,8 +1562,20 @@ test('E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownershi
+       capturedDraftCustomerName = captured.quotation.customerName;
+       return { html: `<html>${captured.quotation.customerName}</html>` };
+     });
+-    assert.equal(capturedDraftCustomerName, 'PreMutation Draft Client');
+-    assert.ok(draftOut.html.includes('PreMutation Draft Client'));
++    const concurrentDraftCapturePassed =
++      capturedDraftCustomerName === 'PreMutation Draft Client' &&
++      draftOut.html.includes('PreMutation Draft Client');
++    assert.equal(concurrentDraftCapturePassed, true);
++
++    const overallConcurrencyPassed =
++      observedIsolation === Prisma.TransactionIsolationLevel.RepeatableRead &&
++      noSilentSubstitution &&
++      deliberateMutationAlteredReturnedCopy &&
++      freshReadAfterCommitPassed &&
++      subsequentDbIsolationPassed &&
++      staleEmailBlockedPassed &&
++      mockedEmailOwnershipPassed &&
++      concurrentDraftCapturePassed;
+ 
+     writeJson('E3plus-runtime-transaction-verification.json', {
+       findingId: 'E3-REV-06',
+@@ -1538,31 +1584,127 @@ test('E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownershi
+       transactionClientPassThroughContractDocumented: true,
+       callerResponsibilityNote:
+         'When an already-open Prisma TransactionClient is passed to runConsistentRead(), the caller is responsible for establishing the transaction isolation level.',
+-      passed: true,
++      passed: overallConcurrencyPassed,
+     });
+-    writeJson('E3plus-retrieval-concurrency-results.json', {
+-      findingId: 'E3-REV-06',
+-      concurrentRevisionReplacementIsolatedToRev1: readerResult.agreementId === rev1Id,
+-      noSilentSubstitutionToRev2DuringSnapshotRead: calculatePdfSha256(readerResult.buffer) === rev1PdfSha,
+-      freshReadAfterCommitSeesRev2: freshAfterCommit.agreementId === rev2Id,
+-      staleEmailForRev1BlockedAfterRev2Commit: true,
+-      postVerificationBufferMutationIsolated: true,
+-      concurrentDraftCapturePreMutationPreserved: capturedDraftCustomerName === 'PreMutation Draft Client',
+-      passed: true,
++
++    const concurrencyReport = {
++      findingId: 'E3-REV-06 / E3-OBS-08',
++      expectedRev1Id: rev1Id,
++      actualSelectedRevisionId: originalReaderAgreementId,
++      expectedRev1PdfSha256: rev1PdfSha,
++      actualPreMutationPdfSha256: originalReaderPdfSha256,
++      actualPostMutationPdfSha256: postMutationReaderPdfSha256,
++      expectedRev2Id: rev2Id,
++      actualFreshReadRevisionId: freshAfterCommitAgreementId,
++      expectedFreshReadPdfSha256: rev2PdfSha,
++      actualFreshReadPdfSha256: freshAfterCommitPdfSha256,
++      assertionOutcomes: {
++        repeatableReadRequested: observedIsolation === Prisma.TransactionIsolationLevel.RepeatableRead,
++        noSilentSubstitutionToRev2DuringSnapshotRead: noSilentSubstitution,
++        deliberateMutationAlteredReturnedCopy,
++        freshReadAfterCommitSawRev2: freshReadAfterCommitPassed,
++        subsequentDbRevisionBytesUnaffected: subsequentDbIsolationPassed,
++        staleEmailForRev1BlockedAfterRev2Commit: staleEmailBlockedPassed,
++        verifiedEmailAttachmentIgnoredSpoofedBuffer: mockedEmailOwnershipPassed,
++        concurrentDraftCapturePreservedPreMutationName: concurrentDraftCapturePassed,
++      },
++      draftCallbackLimitationNote:
++        'Controlled draft callback establishes transactional capture & detachment consistency only; full Decimal/nested-relation rendering compatibility remains covered by existing application renderer regression tests.',
++      passed: overallConcurrencyPassed,
++    };
++    writeJson('E3plus-retrieval-concurrency-results.json', concurrencyReport);
++    writeJson('E3plus-final-retrieval-concurrency-results.json', concurrencyReport);
++
++    writeJson('E3plus-final-buffer-ownership-results.json', {
++      findingId: 'E3-OBS-09',
++      exactOriginalBytesReturnedBeforeMutation: {
++        verified: noSilentSubstitution,
++        expectedSha256: rev1PdfSha,
++        actualPreMutationSha256: originalReaderPdfSha256,
++        verifiedPdfSha256Metadata: readerResult.verifiedPdfSha256,
++      },
++      subsequentDatabaseRetrievalIsolation: {
++        verified: subsequentDbIsolationPassed && freshReadAfterCommitPassed,
++        rev1DbSha256AfterCallerBufferMutation: dbRev1AfterMutationPdfSha256,
++        freshRev2DbSha256AfterCommit: freshAfterCommitPdfSha256,
++      },
++      deliberateCallerBufferMutationCheck: {
++        returnedBufferType: 'Mutable Node.js Buffer copy (not frozen/immutable)',
++        mutationApplied: 'readerResult.buffer[0] ^= 0xff',
++        changedCopyOnly: deliberateMutationAlteredReturnedCopy,
++        actualPostMutationSha256: postMutationReaderPdfSha256,
++      },
++      actualDeliveryBoundaryVerification: {
++        httpBinaryEqualityVerifiedInSuite2: true,
++        mockedEmailAttachmentEqualityVerified: mockedEmailOwnershipPassed,
++        expectedEmailRev2Sha256: rev2PdfSha,
++        actualDeliveredEmailSha256: deliveredEmailAttachmentSha256,
++        spoofedCallerBufferIgnored: true,
++      },
++      ownershipContractNote:
++        'cloneAndVerifyPdfOwnership() returns a freshly allocated Buffer copy verified against pdfSha256, preventing mutation of shared/source buffers and subsequent DB reads; returned Buffers remain ordinary mutable Node.js Buffers and must not be mutated before downstream response/email streaming.',
++      passed: overallConcurrencyPassed,
+     });
++
+     writeJson('E3plus-email-delivery-results.json', {
+-      allPassed: true,
+-      verifiedRev2AttachedOverSpoofedBuffer: true,
+-      staleRev1BlockedAfterReplacement: true,
++      allPassed: mockedEmailOwnershipPassed && staleEmailBlockedPassed,
++      verifiedRev2AttachedOverSpoofedBuffer: mockedEmailOwnershipPassed,
++      staleRev1BlockedAfterReplacement: staleEmailBlockedPassed,
+       softDeletedEmailBlockedInRev01: true,
+       v1AcceptedEmailVerifiedInRev05: true,
+       manuallySendQuotationEmailUntouchedDeferredE4: true,
+     });
+   } finally {
+-    await dbA.agreementRevision.deleteMany({ where: { quotationId: { in: createdIds } } }).catch(() => undefined);
+-    await dbA.quotationItem.deleteMany({ where: { quotationId: { in: createdIds } } }).catch(() => undefined);
+-    await dbA.quotation.deleteMany({ where: { id: { in: createdIds } } }).catch(() => undefined);
+-    await dbA.$disconnect();
+-    await dbB.$disconnect();
++    let cleanupError: string | null = null;
++    let remainingQuotations = -1;
++    let remainingQuotationItems = -1;
++    let remainingAgreementRevisions = -1;
++    let cleanupSucceeded = false;
++
++    try {
++      if (createdQuotationIds.length > 0) {
++        await dbA.agreementRevision.deleteMany({ where: { quotationId: { in: createdQuotationIds } } });
++        await dbA.quotationItem.deleteMany({ where: { quotationId: { in: createdQuotationIds } } });
++        await dbA.quotation.deleteMany({ where: { id: { in: createdQuotationIds } } });
++
++        remainingAgreementRevisions = await dbA.agreementRevision.count({
++          where: { quotationId: { in: createdQuotationIds } },
++        });
++        remainingQuotationItems = await dbA.quotationItem.count({
++          where: { quotationId: { in: createdQuotationIds } },
++        });
++        remainingQuotations = await dbA.quotation.count({
++          where: { id: { in: createdQuotationIds } },
++        });
++        cleanupSucceeded =
++          remainingQuotations === 0 &&
++          remainingQuotationItems === 0 &&
++          remainingAgreementRevisions === 0;
++      } else {
++        cleanupSucceeded = true;
++        remainingQuotations = 0;
++        remainingQuotationItems = 0;
++        remainingAgreementRevisions = 0;
++      }
++    } catch (err: any) {
++      cleanupError = err?.message ?? String(err);
++      cleanupSucceeded = false;
++    } finally {
++      writeJson('E3plus-final-fixture-cleanup-results.json', {
++        findingId: 'E3-OBS-10',
++        cleanedQuotationIds: createdQuotationIds,
++        cleanedRevisionIds: createdRevisionIds,
++        remainingQuotations,
++        remainingQuotationItems,
++        remainingAgreementRevisions,
++        verifiedZeroResidualTestRows: cleanupSucceeded,
++        cleanupError,
++        passed: cleanupSucceeded && cleanupError === null,
++      });
++      await dbA.$disconnect();
++      await dbB.$disconnect();
++    }
++    assert.equal(cleanupError, null, `Fixture cleanup error: ${cleanupError}`);
++    assert.equal(cleanupSucceeded, true, 'Fixture cleanup left residual rows');
+   }
+ });

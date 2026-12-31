@@ -1,0 +1,88 @@
+{
+  "limitations": [
+    {
+      "id": "LIM-VER-01",
+      "category": "Renderer & Verification",
+      "text": "PDF metadata-region content accounting",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-VER-02",
+      "category": "Renderer & Verification",
+      "text": "PDF terms paragraph reconstruction vertical spacing dependency",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-VER-03",
+      "category": "Renderer & Verification",
+      "text": "Custom PDF parser targets generated PDFs only",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-VER-04",
+      "category": "Renderer & Verification",
+      "text": "Windows-specific WinRT PDF verification",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-VER-05",
+      "category": "Renderer & Verification",
+      "text": "Checkpoint C+ HTML semantic-verifier limitations",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-VER-06",
+      "category": "Renderer & Verification",
+      "text": "Previously missing D+ checkpoint-specific git diff",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-FIX-01",
+      "category": "Fixture & Capacity",
+      "text": "Original Fixture B full-scope recovery outstanding",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-FIX-02",
+      "category": "Fixture & Capacity",
+      "text": "Original Fixture C full-scope recovery outstanding",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-CAP-01",
+      "category": "Fixture & Capacity",
+      "text": "8 MiB snapshot-envelope capacity boundary unchanged",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-HIST-01",
+      "category": "Historical & Runtime",
+      "text": "Zero pre-existing AgreementRevision rows in local database",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-HIST-02",
+      "category": "Historical & Runtime",
+      "text": "Runtime retrieval, initiation, acceptance, rejection, notifications not yet integrated (deferred E.3/E.4)",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-HIST-03",
+      "category": "Historical & Runtime",
+      "text": "Legacy contradictory payment wording & legacy quotation HTML escaping",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-MAINT-01",
+      "category": "Maintenance",
+      "text": "Obsolete Item.basePrice maintenance scripts & unrelated TypeScript checks",
+      "status": "RETAINED"
+    },
+    {
+      "id": "LIM-INT-01",
+      "category": "Integration & Activation",
+      "text": "Customer portal structured UI, client-side admin PDF bypass, reference images, templates, interactive UI QA, QUOTATION_PRESENTATION_FOUNDATION default-off, and production activation deferred",
+      "status": "RETAINED"
+    }
+  ]
+}

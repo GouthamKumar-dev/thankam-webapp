@@ -1,0 +1,116 @@
+{
+  "scenarios": [
+    {
+      "id": 1,
+      "scenario": "Two simultaneous agreement initiations",
+      "currentProtection": "updatedAt predicate (P2025 -> 409)",
+      "evidence": "quotations.service.ts:1328",
+      "tested": false,
+      "futureProtection": "WHERE agreementStatus IN (NOT_INITIATED, REJECTED) + activeAgreementId/acceptedAgreementId check"
+    },
+    {
+      "id": 2,
+      "scenario": "Initiation concurrent with quotation edit",
+      "currentProtection": "updatedAt predicate",
+      "evidence": "quotation-concurrency.test.ts:99-111",
+      "tested": true,
+      "futureProtection": "Add commercialVersion + reviewVersion predicates"
+    },
+    {
+      "id": 3,
+      "scenario": "Initiation concurrent with commercial-version changes",
+      "currentProtection": "updatedAt changes on version increment",
+      "evidence": "quotations.service.ts:382,1328",
+      "tested": false,
+      "futureProtection": "Explicit commercialVersion predicate in WHERE"
+    },
+    {
+      "id": 4,
+      "scenario": "Initiation concurrent with review invalidation",
+      "currentProtection": "updatedAt changes on status/requestStatus",
+      "evidence": "quotations.service.ts:441,470",
+      "tested": false,
+      "futureProtection": "Explicit reviewVersion + status/requestStatus predicates"
+    },
+    {
+      "id": 5,
+      "scenario": "Two simultaneous acceptance requests",
+      "currentProtection": "WHERE status=FINALIZED, agreementStatus=INITIATED, activeAgreementId, updatedAt",
+      "evidence": "quotations.service.ts:1863",
+      "tested": false,
+      "futureProtection": "Interactive $transaction + integrity verification"
+    },
+    {
+      "id": 6,
+      "scenario": "Acceptance concurrent with rejection",
+      "currentProtection": "Atomic conditional quotation.update",
+      "evidence": "quotation-concurrency.test.ts:46-70",
+      "tested": true,
+      "futureProtection": "Interactive $transaction binding"
+    },
+    {
+      "id": 7,
+      "scenario": "Acceptance concurrent with re-initiation",
+      "currentProtection": "accept WHERE activeAgreementId",
+      "evidence": "quotations.service.ts:1292,1863",
+      "tested": false,
+      "futureProtection": "Add agreementStatus IN (NOT_INITIATED, REJECTED) to initiate WHERE"
+    },
+    {
+      "id": 8,
+      "scenario": "Acceptance of stale displayed revision",
+      "currentProtection": "agreementId !== activeAgreementId -> 409 STALE_AGREEMENT",
+      "evidence": "quotations.service.ts:1848; customer/agreement.tsx:420",
+      "tested": true,
+      "futureProtection": "Bind activeAgreementId + commercialVersion"
+    },
+    {
+      "id": 9,
+      "scenario": "Rejection of stale displayed revision",
+      "currentProtection": "agreementId !== activeAgreementId -> 409 STALE_AGREEMENT",
+      "evidence": "quotations.service.ts:1904",
+      "tested": false,
+      "futureProtection": "Interactive $transaction check"
+    },
+    {
+      "id": 10,
+      "scenario": "Acceptance concurrent with quotation deletion",
+      "currentProtection": "isDeleted: false in accept WHERE",
+      "evidence": "quotations.service.ts:1863,1954",
+      "tested": false,
+      "futureProtection": "Block remove() when agreementStatus === ACCEPTED"
+    },
+    {
+      "id": 11,
+      "scenario": "Retrieval concurrent with active revision replacement",
+      "currentProtection": "2 non-transactional reads",
+      "evidence": "quotations.service.ts:656,1833",
+      "tested": false,
+      "futureProtection": "Context-bound snapshot/checksum check on loaded revision"
+    },
+    {
+      "id": 12,
+      "scenario": "Artifact integrity verification concurrent with protected acceptance",
+      "currentProtection": "Not implemented",
+      "evidence": "quotations.service.ts:1845-1895",
+      "tested": false,
+      "futureProtection": "Run integrity check inside acceptance $transaction on same revision row"
+    },
+    {
+      "id": 13,
+      "scenario": "Duplicate or retried customer requests",
+      "currentProtection": "400/409 after status transition",
+      "evidence": "quotation-integrity.test.ts:74",
+      "tested": true,
+      "futureProtection": "Maintain strict state rejection"
+    },
+    {
+      "id": 14,
+      "scenario": "Notification failure after commit",
+      "currentProtection": "try/catch + async post-commit dispatch",
+      "evidence": "quotations.service.ts:1357,1890,2618",
+      "tested": false,
+      "futureProtection": "Verify stored revision pdfSha256 before attachment dispatch"
+    }
+  ]
+}

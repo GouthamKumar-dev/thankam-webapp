@@ -1,0 +1,10 @@
+{
+  "verifiedAt": "2026-12-29T14:30:39.844Z",
+  "serverGeneratedHtmlVerified": true,
+  "serverGeneratedPdfVerified": true,
+  "htmlSha256": "602f41d23c39658289a83b2790b19a0f4ec8cd2e6d3a84071c4874a05b54a194",
+  "pdfSha256": "89d715c425b5b85e33c44bb02b2dfa50b044b605218def48bda36a233b89e75f",
+  "emptyHtmlRejected": true,
+  "emptyPdfRejected": true,
+  "passed": true
+}

@@ -5,15 +5,18 @@ export type ItemRow = {
   id: string;
   name: string;
   description?: string;
-  basePrice: string;
   unit?: string;
+  isActive?: boolean;
+  categoryPath?: string;
+  isFoodBranch?: boolean;
   category: { id: string; name: string };
+  aliases?: Array<{ id: string; alias: string; normalizedAlias: string }>;
+  secondaryCategories?: Array<{ id: string; categoryId: string; category: { id: string; name: string; parentId?: string | null } }>;
 };
 
 export type ItemPayload = {
   name: string;
   description?: string;
-  basePrice: number;
   unit?: string;
   categoryId?: string;
   imageUrl?: string;
@@ -21,6 +24,16 @@ export type ItemPayload = {
 };
 
 export const itemsService = {
+  async addAlias(id: string, alias: string) { const { data } = await apiClient.post(`/items/${id}/aliases`, { alias }); return data; },
+  async removeAlias(id: string, aliasId: string) { const { data } = await apiClient.delete(`/items/${id}/aliases/${aliasId}`); return data; },
+  async addSecondaryCategory(id: string, categoryId: string) {
+    const { data } = await apiClient.post(`/items/${id}/secondary-categories`, { categoryId });
+    return data;
+  },
+  async removeSecondaryCategory(id: string, categoryId: string) {
+    const { data } = await apiClient.delete(`/items/${id}/secondary-categories/${categoryId}`);
+    return data;
+  },
   async list(page = 1, limit = 50, search?: string, category?: string) {
     const { data } = await apiClient.get<PaginatedResponse<ItemRow>>('/items', {
       params: { page, limit, search: search || undefined, category: category || undefined },

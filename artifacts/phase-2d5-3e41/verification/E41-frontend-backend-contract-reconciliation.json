@@ -1,0 +1,28 @@
+{
+  "portalViewerFlow": {
+    "viewDocumentEndpoint": "GET /api/portal/quotations/my/:id/agreement-html returns { html, agreementId, presentation }",
+    "metadataEndpoint": "GET /api/portal/quotations/my/:id",
+    "viewedIdentityTrackedInUi": "reviewedAgreement = { quotationId, agreementId } set only on onView(), NOT overwritten by background onSelect() WebSocket refreshes",
+    "missingViewedVersionInResponseAndSubmission": "Neither GET agreement-html response nor POST accept/reject DTOs include commercialVersion",
+    "stale409UiHandling": "onAccept and onCorrect catch HTTP 409, reset reviewedAgreement=null, close modal, toast, and reload()",
+    "clientVsServerPdfDivergence": "apps/web/src/pages/admin/customer-requests.tsx still builds client HTML/PDF via @/utils/agreement-pdf.ts independently of server AgreementRevision HTML/PDF"
+  },
+  "proposedE44Contracts": {
+    "acceptRequest": {
+      "agreementId": "string",
+      "commercialVersion": "number"
+    },
+    "rejectRequest": {
+      "agreementId": "string",
+      "commercialVersion": "number",
+      "reason": "string"
+    },
+    "viewedDocumentResponse": {
+      "html": "string",
+      "agreementId": "string",
+      "commercialVersion": "number",
+      "presentation": "unknown"
+    },
+    "migrationEscalationNeeded": true
+  }
+}

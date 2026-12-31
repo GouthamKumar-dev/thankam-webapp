@@ -1,0 +1,71 @@
+{
+  "baselineReportedAtDPlus": {
+    "activeTestFiles": 25,
+    "uniqueTests": 95,
+    "htmlNegativeScenarios": 70,
+    "pdfNegativeScenarios": 80,
+    "agreementSamplesVerified": 15
+  },
+  "executedDuringE1": false,
+  "relevantTests": [
+    {
+      "file": "agreement-snapshot-v2.test.ts",
+      "tests": 5,
+      "dbWrites": "Rollback-only tx (1 test)",
+      "lifecycleIntegration": false
+    },
+    {
+      "file": "agreement-structured-html-renderer.test.ts",
+      "tests": 4,
+      "dbWrites": false,
+      "lifecycleIntegration": false
+    },
+    {
+      "file": "agreement-structured-pdf-renderer.test.ts",
+      "tests": 5,
+      "dbWrites": false,
+      "lifecycleIntegration": false
+    },
+    {
+      "file": "quotation-integrity.test.ts",
+      "tests": 2,
+      "dbWrites": "Rollback-only tx",
+      "lifecycleIntegration": true
+    },
+    {
+      "file": "quotation-concurrency.test.ts",
+      "tests": 1,
+      "dbWrites": "Standalone test UUIDs",
+      "lifecycleIntegration": true
+    },
+    {
+      "file": "quotation-lifecycle.test.ts",
+      "tests": 2,
+      "dbWrites": "Rollback-only tx",
+      "lifecycleIntegration": true
+    },
+    {
+      "file": "quotation-http.test.ts",
+      "tests": 1,
+      "dbWrites": false,
+      "lifecycleIntegration": "Mocked service"
+    },
+    {
+      "file": "quotation-state.test.ts",
+      "tests": 6,
+      "dbWrites": false,
+      "lifecycleIntegration": "Mocked service"
+    },
+    {
+      "file": "quotation-structured-http.test.ts",
+      "tests": 3,
+      "dbWrites": false,
+      "lifecycleIntegration": "Guarded/mocked"
+    }
+  ],
+  "gaps": [
+    "No corrupted HTML/PDF/snapshot retrieval or acceptance failure tests",
+    "No missing-original vs draft preview distinction tests",
+    "No ACCEPTED remove()/send-email lock tests"
+  ]
+}

@@ -79,6 +79,7 @@ export const customerPortalService = {
     id: string,
     action: 'ACCEPT' | 'DECLINE' | 'INTERESTED',
     reason?: string,
+    reviewVersion?: number,
   ) {
     const { data } = await portalApiClient.post<{
       message: string;
@@ -90,7 +91,7 @@ export const customerPortalService = {
       };
     }>(
       `/portal/quotations/my/${id}/respond`,
-      { action, reason },
+      { action, reason, reviewVersion },
       {
         headers: { Authorization: `Bearer ${accessToken}` },
       },
@@ -154,7 +155,12 @@ export const customerPortalService = {
   },
 
   async myAgreementHtml(accessToken: string, id: string) {
-    const { data } = await portalApiClient.get<{ html: string }>(
+    const { data } = await portalApiClient.get<{
+      html: string;
+      agreementId: string;
+      commercialVersion: number;
+      presentation?: any;
+    }>(
       `/portal/quotations/my/${id}/agreement-html`,
       {
         headers: { Authorization: `Bearer ${accessToken}` },
@@ -163,10 +169,20 @@ export const customerPortalService = {
     return data;
   },
 
-  async acceptAgreement(accessToken: string, id: string) {
+  async myQuotationHtml(accessToken: string, id: string) {
+    const { data } = await portalApiClient.get<{ html: string }>(`/portal/quotations/my/${id}/html`, { headers: { Authorization: `Bearer ${accessToken}` } });
+    return data;
+  },
+
+  async acceptAgreement(
+    accessToken: string,
+    id: string,
+    agreementId: string,
+    commercialVersion: number,
+  ) {
     const { data } = await portalApiClient.post(
       `/portal/quotations/my/${id}/agreement/accept`,
-      {},
+      { agreementId, commercialVersion },
       {
         headers: { Authorization: `Bearer ${accessToken}` },
       },
@@ -174,10 +190,16 @@ export const customerPortalService = {
     return data;
   },
 
-  async rejectAgreement(accessToken: string, id: string, reason: string) {
+  async rejectAgreement(
+    accessToken: string,
+    id: string,
+    reason: string,
+    agreementId: string,
+    commercialVersion: number,
+  ) {
     const { data } = await portalApiClient.post(
       `/portal/quotations/my/${id}/agreement/reject`,
-      { reason },
+      { reason, agreementId, commercialVersion },
       {
         headers: { Authorization: `Bearer ${accessToken}` },
       },

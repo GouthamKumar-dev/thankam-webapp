@@ -1,0 +1,84 @@
+{
+  "endpoints": [
+    {
+      "endpoint": "GET /quotations/:id/agreement-html",
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "rolesAllowed": [
+        "ADMIN",
+        "STAFF (no @Roles)"
+      ]
+    },
+    {
+      "endpoint": "GET /quotations/:id/agreement-pdf",
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "rolesAllowed": [
+        "ADMIN",
+        "STAFF (no @Roles)"
+      ]
+    },
+    {
+      "endpoint": "POST /quotations/:id/agreement/initiate",
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "rolesAllowed": [
+        "ADMIN"
+      ]
+    },
+    {
+      "endpoint": "POST /quotations/:id/send-email",
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "rolesAllowed": [
+        "ADMIN"
+      ]
+    },
+    {
+      "endpoint": "DELETE /quotations/:id",
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "rolesAllowed": [
+        "ADMIN"
+      ]
+    },
+    {
+      "endpoint": "GET /portal/quotations/my/:id/agreement-html",
+      "guards": [
+        "CustomerPortalAuthGuard"
+      ],
+      "isolation": "phone + source=CUSTOMER_PORTAL + isDeleted=false + quotationId=id"
+    },
+    {
+      "endpoint": "GET /portal/quotations/my/:id/agreement-pdf",
+      "guards": [
+        "CustomerPortalAuthGuard"
+      ],
+      "isolation": "phone + source=CUSTOMER_PORTAL + isDeleted=false + quotationId=id"
+    },
+    {
+      "endpoint": "POST /portal/quotations/my/:id/agreement/accept",
+      "guards": [
+        "CustomerPortalAuthGuard"
+      ],
+      "isolation": "phone + source=CUSTOMER_PORTAL + isDeleted=false + quotationId=id + commercialVersion"
+    },
+    {
+      "endpoint": "POST /portal/quotations/my/:id/agreement/reject",
+      "guards": [
+        "CustomerPortalAuthGuard"
+      ],
+      "isolation": "phone + source=CUSTOMER_PORTAL + isDeleted=false + quotationId=id + commercialVersion"
+    }
+  ]
+}

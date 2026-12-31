@@ -1,0 +1,42 @@
+{
+  "renderers": [
+    {
+      "name": "Admin & Portal Quotation HTML",
+      "file": "apps/api/src/modules/quotations/quotations.service.ts",
+      "functions": ["getPrintableHtml", "renderPrintableHtml", "getMyPortalQuotationHtml"],
+      "helper": "apps/api/src/modules/quotations/quotation-commercial-renderer.ts",
+      "technology": "String-interpolated HTML5",
+      "input": "findOne(id) + presentQuotation() + getCompanyBranding()",
+      "supportsStructuredSections": false,
+      "supportsServiceDetails": false,
+      "featureGate": "assertDocumentCompatible(quotation) blocks presentationSchemaVersion != null"
+    },
+    {
+      "name": "Backend Quotation PDF",
+      "file": "apps/api/src/modules/quotations/quotation-pdf.service.ts",
+      "functions": ["generateQuotationPdf"],
+      "technology": "pdfkit@0.20.2 (size: A4, bufferPages: true)",
+      "input": "quotation + company + presentQuotation()",
+      "supportsStructuredSections": false,
+      "supportsServiceDetails": false,
+      "featureGate": "assertDocumentCompatible(quotation) blocks presentationSchemaVersion != null"
+    },
+    {
+      "name": "Agreement HTML & PDF",
+      "file": "apps/api/src/modules/quotations/quotations.service.ts",
+      "functions": ["getAgreementHtml", "renderAgreementHtml", "initiateAgreement", "generateAgreementPdf"],
+      "technology": "String HTML5 + pdfkit@0.20.2 + immutable AgreementRevision storage",
+      "supportsStructuredSections": false,
+      "supportsServiceDetails": false,
+      "deferredTo": "Phase 2D.5.3"
+    },
+    {
+      "name": "Customer Web Breakdown",
+      "file": "apps/web/src/features/quotations/commercial-breakdown.tsx",
+      "functions": ["CommercialBreakdown"],
+      "technology": "React 19.1.0 + Tailwind CSS",
+      "input": "CommercialPresentation (presentQuotation)",
+      "featureGate": "myQuotations/myQuotationById exclude presentationSchemaVersion != null"
+    }
+  ]
+}

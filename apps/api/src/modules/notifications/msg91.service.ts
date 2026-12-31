@@ -4,6 +4,14 @@ import {
   Logger,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import {
+  generateInternalCorrelationId,
+  maskEmailForLog,
+  maskOpaqueIdForLog,
+  maskPhoneForLog,
+  sanitizeNotificationError,
+  summarizeProviderResponseForLog,
+} from '../../common/utils/log-redaction.util';
 
 export interface Msg91EmailRecipient {
   name: string;
@@ -50,6 +58,7 @@ export class Msg91Service {
 
     const cleanPhone = phone.replace(/\D/g, '').slice(-10);
     const identifier = `91${cleanPhone}`;
+    const correlationId = generateInternalCorrelationId();
 
     try {
       const res = await fetch(
@@ -75,29 +84,33 @@ export class Msg91Service {
         /* non-JSON */
       }
 
-      this.logger.log(`MSG91 widget sendOtp response for ${identifier}: ${raw}`);
+      const maskedPhone = maskPhoneForLog(cleanPhone);
+      this.logger.log(
+        `MSG91 widget sendOtp response (corr=${correlationId}) for ${maskedPhone}: HTTP ${res.status} ${summarizeProviderResponseForLog(raw)}`,
+      );
 
       if (res.ok && data.type === 'success' && data.message) {
         const reqId = String(data.message);
 
         // If WhatsApp was requested (channel '12'), trigger WhatsApp delivery immediately
         if (channel === '12') {
-          const retryRes = await this.retryWidgetOtp(reqId, '12');
+          const retryRes = await this.retryWidgetOtp(reqId, '12', correlationId);
           this.logger.log(
-            `MSG91 widget immediate WhatsApp dispatch for ${identifier} (reqId: ${reqId}): ${JSON.stringify(retryRes)}`,
+            `MSG91 widget immediate WhatsApp dispatch (corr=${correlationId}, providerRef=${maskOpaqueIdForLog(reqId)}) for ${maskedPhone}: success=${retryRes.success}`,
           );
         }
 
         return { success: true, reqId };
       }
 
-      const errMsg = data.message ?? `HTTP ${res.status}: ${raw}`;
+      const errMsg = sanitizeNotificationError({ status: res.status });
       return { success: false, error: errMsg };
     } catch (error) {
-      this.logger.error('Failed to call MSG91 widget sendOtp', error);
+      const safeErr = sanitizeNotificationError(error);
+      this.logger.error(`Failed to call MSG91 widget sendOtp (corr=${correlationId}): ${safeErr}`);
       return {
         success: false,
-        error: error instanceof Error ? error.message : String(error),
+        error: safeErr,
       };
     }
   }
@@ -105,6 +118,7 @@ export class Msg91Service {
   async retryWidgetOtp(
     reqId: string,
     channel?: string,
+    correlationId?: string,
   ): Promise<{ success: boolean; error?: string }> {
     const authKey = this.configService.get<string>('MSG91_AUTH_KEY');
     const widgetId =
@@ -116,6 +130,7 @@ export class Msg91Service {
       return { success: false, error: 'Missing parameters for retry' };
     }
 
+    const corr = correlationId || generateInternalCorrelationId();
     try {
       const res = await fetch(
         'https://control.msg91.com/api/v5/widget/retryOtp',
@@ -141,16 +156,19 @@ export class Msg91Service {
         /* non-JSON */
       }
 
-      this.logger.log(`MSG91 widget retryOtp response for ${reqId}: ${raw}`);
+      this.logger.log(
+        `MSG91 widget retryOtp response (corr=${corr}, providerRef=${maskOpaqueIdForLog(reqId)}): HTTP ${res.status} ${summarizeProviderResponseForLog(raw)}`,
+      );
       if (res.ok && data.type === 'success') {
         return { success: true };
       }
-      return { success: false, error: data.message ?? raw };
+      return { success: false, error: sanitizeNotificationError({ status: res.status }) };
     } catch (error) {
-      this.logger.error('Failed to call MSG91 widget retryOtp', error);
+      const safeErr = sanitizeNotificationError(error);
+      this.logger.error(`Failed to call MSG91 widget retryOtp (corr=${corr}): ${safeErr}`);
       return {
         success: false,
-        error: error instanceof Error ? error.message : String(error),
+        error: safeErr,
       };
     }
   }
@@ -166,6 +184,7 @@ export class Msg91Service {
       return false;
     }
 
+    const correlationId = generateInternalCorrelationId();
     try {
       const res = await fetch(
         'https://control.msg91.com/api/v5/widget/verifyOtp',
@@ -191,10 +210,12 @@ export class Msg91Service {
         /* non-JSON */
       }
 
-      this.logger.log(`MSG91 widget verifyOtp response for ${reqId}: ${raw}`);
+      this.logger.log(
+        `MSG91 widget verifyOtp response (corr=${correlationId}, providerRef=${maskOpaqueIdForLog(reqId)}): HTTP ${res.status} ${summarizeProviderResponseForLog(raw)}`,
+      );
       return res.ok && data.type === 'success';
     } catch (error) {
-      this.logger.error('Failed to verify OTP with MSG91 widget', error);
+      this.logger.error(`Failed to verify OTP with MSG91 widget (corr=${correlationId}): ${sanitizeNotificationError(error)}`);
       return false;
     }
   }
@@ -204,7 +225,7 @@ export class Msg91Service {
   async sendOtp(phone: string, otp: string): Promise<void> {
     const res = await this.sendWidgetOtp(phone);
     if (!res.success) {
-      this.logger.warn(`MSG91 OTP dispatch note: ${res.error}`);
+      this.logger.warn(`MSG91 OTP dispatch note: ${sanitizeNotificationError(res.error)}`);
     }
   }
 
@@ -287,9 +308,11 @@ export class Msg91Service {
       });
     }
 
+    const correlationId = generateInternalCorrelationId();
     try {
+      const maskedRecipient = maskEmailForLog(opts.to.email);
       this.logger.log(
-        `[MSG91] Dispatching email to ${opts.to.email} via template: ${templateId || 'NONE'}`,
+        `[MSG91] Dispatching email (corr=${correlationId}) to ${maskedRecipient} via template: ${templateId || 'NONE'}`,
       );
 
       const res = await fetch('https://control.msg91.com/api/v5/email/send', {
@@ -311,24 +334,21 @@ export class Msg91Service {
       }
 
       this.logger.log(
-        `[MSG91] Email send response for ${opts.to.email}: HTTP ${res.status} — ${raw}`,
+        `[MSG91] Email send response (corr=${correlationId}) for ${maskedRecipient}: HTTP ${res.status} — ${summarizeProviderResponseForLog(raw)}`,
       );
 
       if (!res.ok || data.type === 'error') {
-        const errorDetail = data.errors
-          ? JSON.stringify(data.errors)
-          : data.message ?? raw;
-        throw new Error(`MSG91 email failed (${res.status}): ${errorDetail}`);
+        const error: Error & { statusCode?: number } = new Error(`MSG91 email request rejected (HTTP ${res.status})`);
+        error.statusCode = res.status;
+        throw error;
       }
 
-      this.logger.log(`Email sent to ${opts.to.email} — "${opts.subject}"`);
+      this.logger.log(`Email sent (corr=${correlationId}) to ${maskedRecipient}`);
     } catch (error) {
-      this.logger.error(
-        `Failed to send email to ${opts.to.email}`,
-        error instanceof Error ? error.stack : String(error),
-      );
+      const safeErr = sanitizeNotificationError(error);
+      this.logger.error(`Failed to send email (corr=${correlationId}) to ${maskEmailForLog(opts.to.email)}: ${safeErr}`);
       throw new InternalServerErrorException(
-        error instanceof Error ? error.message : 'Failed to send email.',
+        safeErr || 'Failed to send email.',
       );
     }
   }
@@ -363,7 +383,9 @@ export class Msg91Service {
         /* non-JSON */
       }
 
-      this.logger.log(`MSG91 verifyAccessToken response: ${raw}`);
+      this.logger.log(
+        `MSG91 verifyAccessToken response: HTTP ${res.status} ${summarizeProviderResponseForLog(raw)}`,
+      );
       return (
         res.ok &&
         (data.type === 'success' ||
@@ -373,8 +395,7 @@ export class Msg91Service {
       );
     } catch (error) {
       this.logger.error(
-        'Failed to verify MSG91 widget access token',
-        error instanceof Error ? error.stack : String(error),
+        `Failed to verify MSG91 widget access token: ${sanitizeNotificationError(error)}`,
       );
       return false;
     }

@@ -1,0 +1,240 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.service.e44base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.service.ts"
+index 4408cf2..2461182 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.service.e44base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.service.ts"
+@@ -48,6 +48,10 @@ import {
+   prepareAndVerifyCandidateAgreement,
+   validateCustomAgreementPdfRejected,
+ } from './agreement-protected-initiation';
++import {
++  persistProtectedAcceptance,
++  persistProtectedRejection,
++} from './agreement-protected-response';
+ 
+ @Injectable()
+ export class QuotationsService {
+@@ -1867,6 +1871,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     return {
+       html: retrieved.html,
+       agreementId: retrieved.agreementId,
++      commercialVersion: retrieved.commercialVersion,
+       presentation: retrieved.presentation,
+     };
+   }
+@@ -1877,111 +1882,127 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     return this.renderPrintableHtml(quotation as Awaited<ReturnType<QuotationsService['findOne']>>, await this.getCompanyBranding());
+   }
+ 
+-  async acceptMyPortalAgreement(phone: string, id: string, agreementId?: string) {
+-    const quotation = await this.getMyPortalQuotationById(phone, id);
+-    this.assertDocumentCompatible(quotation);
+-    if (!agreementId || agreementId !== quotation.activeAgreementId) throw new ConflictException({ code: 'STALE_AGREEMENT', message: 'This agreement has changed. Please review the latest agreement before responding.' });
+-    const revision = await this.prisma.agreementRevision.findFirst({ where: { id: agreementId, quotationId: id, commercialVersion: quotation.commercialVersion }, select: { id: true, htmlSha256: true } });
+-    if (!revision) throw new ConflictException({ code: 'STALE_AGREEMENT', message: 'This agreement is no longer available for acceptance.' });
+-    if (quotation.status !== QuotationStatus.FINALIZED) {
+-      throw new BadRequestException(
+-        'Only finalized quotations can be accepted as agreement',
++  async acceptMyPortalAgreement(
++    phone: string,
++    id: string,
++    agreementId: string,
++    commercialVersion: number,
++  ) {
++    const persisted = await persistProtectedAcceptance({
++      prisma: this.prisma as any,
++      input: {
++        quotationId: id,
++        customerPhone: phone,
++        agreementId,
++        commercialVersion,
++      },
++      assertDocumentCompatible: (q) => this.assertDocumentCompatible(q),
++    });
++
++    try {
++      void Promise.resolve(
++        this.workflowGateway.emitAgreementFeedback({
++          quotationId: persisted.id,
++          quotationNumber: persisted.quotationNumber,
++          customerPhone: persisted.customerPhone,
++          status: 'ACCEPTED',
++        }),
++      ).catch((err: unknown) => {
++        this.logger?.error?.(
++          `Post-commit agreement acceptance gateway error for ${persisted.quotationNumber}: ${
++            err instanceof Error ? err.message : String(err)
++          }`,
++        );
++      });
++    } catch (err) {
++      this.logger?.error?.(
++        `Post-commit agreement acceptance gateway error for ${persisted.quotationNumber}: ${
++          err instanceof Error ? err.message : String(err)
++        }`,
+       );
+     }
+-    if (quotation.agreementStatus !== AgreementStatus.INITIATED) {
+-      throw new BadRequestException(
+-        'Agreement has not been initiated by admin yet',
++
++    try {
++      void Promise.resolve(
++        this.notifyCustomerByEmail(
++          persisted.id,
++          'AGREEMENT_ACCEPTED',
++          undefined,
++          undefined,
++          persisted.acceptedAgreementId ?? persisted.activeAgreementId,
++        ),
++      ).catch((err: unknown) => {
++        this.logger?.error?.(
++          `Post-commit agreement acceptance email error for ${persisted.quotationNumber}: ${
++            err instanceof Error ? err.message : String(err)
++          }`,
++        );
++      });
++    } catch (err) {
++      this.logger?.error?.(
++        `Post-commit agreement acceptance email error for ${persisted.quotationNumber}: ${
++          err instanceof Error ? err.message : String(err)
++        }`,
+       );
+     }
+ 
+-    const updated = await this.prisma.quotation.update({
+-      where: { id: quotation.id, updatedAt: quotation.updatedAt, activeAgreementId: agreementId, commercialVersion: quotation.commercialVersion, status: QuotationStatus.FINALIZED, agreementStatus: AgreementStatus.INITIATED, isDeleted: false },
+-      data: {
+-        agreementStatus: AgreementStatus.ACCEPTED,
+-        agreementRejectReason: null,
+-        agreementAcceptedAt: new Date(),
+-        agreementUpdatedAt: new Date(),
+-        acceptedAgreementId: agreementId,
+-        acceptedCommercialVersion: quotation.commercialVersion,
+-        acceptedByPhone: this.normalizePhone(phone),
+-        acceptedDocumentSha256: revision.htmlSha256,
+-      },
+-      select: {
+-        id: true,
+-        quotationNumber: true,
+-        customerPhone: true,
+-      },
+-    }).catch((error: unknown) => this.rethrowWriteConflict(error));
+-
+-    this.workflowGateway.emitAgreementFeedback({
+-      quotationId: updated.id,
+-      quotationNumber: updated.quotationNumber,
+-      customerPhone: updated.customerPhone,
+-      status: 'ACCEPTED',
+-    });
+-
+-    void this.notifyCustomerByEmail(
+-      updated.id,
+-      'AGREEMENT_ACCEPTED',
+-      undefined,
+-      undefined,
+-      agreementId,
+-    );
+-
+     return {
+       message: 'Agreement accepted successfully',
+-      agreementStatus: AgreementStatus.ACCEPTED,
++      agreementStatus: persisted.agreementStatus,
++      acceptedAgreementId: persisted.acceptedAgreementId,
++      acceptedCommercialVersion: persisted.acceptedCommercialVersion,
++      acceptedDocumentSha256: persisted.acceptedDocumentSha256,
+     };
+   }
+ 
+-  async rejectMyPortalAgreement(phone: string, id: string, reason: string, agreementId?: string) {
+-    const trimmedReason = reason.trim();
+-    if (!trimmedReason) {
+-      throw new BadRequestException('Rejection reason is required');
+-    }
++  async rejectMyPortalAgreement(
++    phone: string,
++    id: string,
++    reason: string,
++    agreementId: string,
++    commercialVersion: number,
++  ) {
++    const persisted = await persistProtectedRejection({
++      prisma: this.prisma as any,
++      input: {
++        quotationId: id,
++        customerPhone: phone,
++        agreementId,
++        commercialVersion,
++        reason,
++      },
++      assertDocumentCompatible: (q) => this.assertDocumentCompatible(q),
++    });
+ 
+-    const quotation = await this.getMyPortalQuotationById(phone, id);
+-    this.assertDocumentCompatible(quotation);
+-    if (!agreementId || agreementId !== quotation.activeAgreementId) throw new ConflictException({ code: 'STALE_AGREEMENT', message: 'This agreement has changed. Please review the latest agreement before responding.' });
+-    const revision = await this.prisma.agreementRevision.findFirst({ where: { id: agreementId, quotationId: id, commercialVersion: quotation.commercialVersion }, select: { id: true } });
+-    if (!revision) throw new ConflictException({ code: 'STALE_AGREEMENT', message: 'This agreement is no longer available for review.' });
+-    if (quotation.status !== QuotationStatus.FINALIZED) {
+-      throw new BadRequestException(
+-        'Only finalized quotations can be reviewed for agreement',
+-      );
+-    }
+-    if (quotation.agreementStatus !== AgreementStatus.INITIATED) {
+-      throw new BadRequestException(
+-        'Agreement has not been initiated by admin yet',
++    try {
++      void Promise.resolve(
++        this.workflowGateway.emitAgreementFeedback({
++          quotationId: persisted.id,
++          quotationNumber: persisted.quotationNumber,
++          customerPhone: persisted.customerPhone,
++          status: 'REJECTED',
++          reason: persisted.agreementRejectReason ?? undefined,
++        }),
++      ).catch((err: unknown) => {
++        this.logger?.error?.(
++          `Post-commit agreement rejection gateway error for ${persisted.quotationNumber}: ${
++            err instanceof Error ? err.message : String(err)
++          }`,
++        );
++      });
++    } catch (err) {
++      this.logger?.error?.(
++        `Post-commit agreement rejection gateway error for ${persisted.quotationNumber}: ${
++          err instanceof Error ? err.message : String(err)
++        }`,
+       );
+     }
+ 
+-    const updated = await this.prisma.quotation.update({
+-      where: { id: quotation.id, updatedAt: quotation.updatedAt, activeAgreementId: agreementId, commercialVersion: quotation.commercialVersion, status: QuotationStatus.FINALIZED, agreementStatus: AgreementStatus.INITIATED, isDeleted: false },
+-      data: {
+-        agreementStatus: AgreementStatus.REJECTED,
+-        agreementRejectReason: trimmedReason,
+-        agreementAcceptedAt: null,
+-        agreementUpdatedAt: new Date(),
+-      },
+-      select: {
+-        id: true,
+-        quotationNumber: true,
+-        customerPhone: true,
+-      },
+-    }).catch((error: unknown) => this.rethrowWriteConflict(error));
+-
+-    this.workflowGateway.emitAgreementFeedback({
+-      quotationId: updated.id,
+-      quotationNumber: updated.quotationNumber,
+-      customerPhone: updated.customerPhone,
+-      status: 'REJECTED',
+-      reason: trimmedReason,
+-    });
+-
+     return {
+       message: 'Agreement sent back for correction',
+-      agreementStatus: AgreementStatus.REJECTED,
++      agreementStatus: persisted.agreementStatus,
++      activeAgreementId: persisted.activeAgreementId,
++      commercialVersion: persisted.commercialVersion,
+     };
+   }
+ 

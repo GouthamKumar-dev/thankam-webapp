@@ -1,0 +1,6 @@
+{
+  "tieBreaker": "UTF-16 code unit comparison (a < b ? -1 : a > b ? 1 : 0)",
+  "matchesFrontendOrderedReview": true,
+  "directRootEntriesBeforeChildSections": true,
+  "reversedInputProducesIdenticalOutput": true
+}

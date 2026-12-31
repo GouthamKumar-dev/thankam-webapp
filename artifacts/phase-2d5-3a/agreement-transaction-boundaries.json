@@ -1,0 +1,11 @@
+{
+  "initiateAgreement": {
+    "rendersBeforeDbWrite": true,
+    "dbWrite": "prisma.quotation.update with updatedAt optimistic lock + nested agreementRevisions.create",
+    "notifications": "async post-commit"
+  },
+  "acceptMyPortalAgreement": {
+    "dbWrite": "prisma.quotation.update with id, updatedAt, activeAgreementId, commercialVersion, FINALIZED, INITIATED",
+    "notifications": "async post-commit"
+  }
+}

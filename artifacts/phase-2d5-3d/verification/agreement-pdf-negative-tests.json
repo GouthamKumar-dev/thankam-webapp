@@ -1,0 +1,466 @@
+{
+  "totalNegativeScenarios": 46,
+  "allFailedAsExpected": true,
+  "scenarios": [
+    {
+      "scenarioId": "01_incorrect_agreement_uuid",
+      "description": "Wrong agreement UUID",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "392c682ffe934fd8b60db8243b4148a1494e8f218fae3200a0b8845a8d55a27f",
+      "expectedFailureReason": "IDENTITY: AGREEMENT ID",
+      "actualFailureReason": "IDENTITY: Metadata \"AGREEMENT ID\" value mismatch: expected \"22222222-2222-4222-8222-222222222222\", got \"99999999-9999-4999-8999-999999999999\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "02_incorrect_quotation_ref",
+      "description": "Wrong quotation reference",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "929e3e8e2e5bc779359da87472391a669b2f3e6fbba9f1e8156386c89f3bfd17",
+      "expectedFailureReason": "IDENTITY: QUOTATION REFERENCE",
+      "actualFailureReason": "IDENTITY: Metadata \"QUOTATION REFERENCE\" value mismatch: expected \"Q-2030-AGR-244125\", got \"Q-WRONG-999\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "03_incorrect_commercial_version",
+      "description": "Wrong commercial version",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "7fb8eb9795ec902ffe9778ab415e3ebfb9af537cae0432124c14752a24ba4920",
+      "expectedFailureReason": "IDENTITY: COMMERCIAL VERSION",
+      "actualFailureReason": "IDENTITY: Metadata \"COMMERCIAL VERSION\" value mismatch: expected \"v2\", got \"v9\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "04_incorrect_issued_timestamp",
+      "description": "Wrong issued timestamp",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "d7e46c58296f3a737e4265a6b7968ff40c8c6f1e94e681a0f6be55276ab11ae8",
+      "expectedFailureReason": "IDENTITY: ISSUED AT",
+      "actualFailureReason": "IDENTITY: Metadata \"ISSUED AT\" value mismatch: expected \"2026-12-17 10:00:00 UTC\", got \"2026-12-18 10:00:00 UTC\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "05_incorrect_customer_name",
+      "description": "Wrong customer name",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "cc98d9a66b782b703230519e4d69a3f1a254e961f438d026a0e1c83a64884110",
+      "expectedFailureReason": "METADATA: CUSTOMER",
+      "actualFailureReason": "METADATA: Metadata \"CUSTOMER\" value mismatch: expected \"Fictional Agreement Client\", got \"Wrong Client\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "06_incorrect_event_metadata",
+      "description": "Wrong venue",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "9cffb5f63ed716067485aff03f51b684884089d1dc1393215fc6bb4bafc9e1b2",
+      "expectedFailureReason": "METADATA: VENUE",
+      "actualFailureReason": "METADATA: Metadata \"VENUE\" value mismatch: expected \"Fictional Grand Auditorium\", got \"Wrong Venue\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "07_missing_root_heading",
+      "description": "Missing root heading",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "5323724823d8bb8997a4f10fd63895535cfa4cc211965671b59f19676ebf865a",
+      "expectedFailureReason": "HIERARCHY: heading count mismatch",
+      "actualFailureReason": "HIERARCHY: PDF heading count mismatch: expected 3, got 2",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "08_incorrect_child_heading_context",
+      "description": "Child heading promoted to root",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "8d7d8741f547a8c682c92385db5f977bae645a3513dddfce3021a75d4caf44c7",
+      "expectedFailureReason": "HIERARCHY: PDF Heading[1] mismatch",
+      "actualFailureReason": "HIERARCHY: PDF Heading[1] mismatch: expected level-2 \"Old Kerala Style Thattukada\" (R1>C1, parent=R1), got level-1 \"Old Kerala Style Thattukada\" (R2, parent=null)",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "09_modified_section_description",
+      "description": "Modified section description",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "f4a755dcff8e63b1830f395d5db4dd0914f617f5d2b0cfc334df38d247f0b7c1",
+      "expectedFailureReason": "HIERARCHY: description mismatch",
+      "actualFailureReason": "HIERARCHY: PDF section \"Catering\" (R1) description mismatch: expected \"Curated reception menu\", got \"Altered menu description\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "10_missing_menu_occurrence",
+      "description": "Missing dish occurrence",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "4e05af035eee753a43f56465eff6212acd06778397228f56b53ab2cf28068279",
+      "expectedFailureReason": "MENU: menu count mismatch",
+      "actualFailureReason": "MENU: PDF menu count mismatch: expected 1, got 0",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "11_duplicate_menu_occurrence",
+      "description": "Duplicate dish occurrence",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "c0595248e91f6dc08a5519edb10b6ca9b7b224da9854034bc87686e7eb33ba7e",
+      "expectedFailureReason": "MENU: menu count mismatch",
+      "actualFailureReason": "MENU: PDF menu count mismatch: expected 1, got 2",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "12_menu_wrong_section",
+      "description": "Menu moved to wrong section",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "e4a8c52d42e660c4bd5bc82f96705189c3e9ed75774abccba07afa99cfd789a5",
+      "expectedFailureReason": "MENU: section mismatch",
+      "actualFailureReason": "MENU: PDF Menu[0] \"Pazhampori\" section mismatch: expected \"Old Kerala Style Thattukada\", got \"Stage & Decoration\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "13_incorrect_package_ref",
+      "description": "Unexpected package badge on dish",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "0ae08acb84fb2bac1b30e0cb4a661f60eb32fc9e69370789cf239148c2eeb1e3",
+      "expectedFailureReason": "MENU: PDF Menu[0] mismatch",
+      "actualFailureReason": "MENU: PDF Menu[0] mismatch: expected \"Pazhampori\", got \"Pazhampori [Package Z]\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "14_missing_package_scope",
+      "description": "Missing package scope",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "3f0a0a68d52db99efc1b1d72d626a57a87a5dc4b34e92c47333db7307ccc097b",
+      "expectedFailureReason": "SCOPE: package scope count mismatch",
+      "actualFailureReason": "SCOPE: PDF package scope count mismatch: expected 1, got 0",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "15_duplicate_package_scope",
+      "description": "Duplicate package scope",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "aadc952ada8ad352d2e7540be9b9c1b6b0ad3d1163ec3890e81648057017d00f",
+      "expectedFailureReason": "SCOPE: service-details block count mismatch",
+      "actualFailureReason": "SCOPE: PDF service-details block count mismatch: expected 2, got 3",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "16_incorrect_service_owner",
+      "description": "Wrong service owner name",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "af282b4f5eeff9d534bf3a478dc384d14d8da5f1cf497adae1d1b60b2d0e54b7",
+      "expectedFailureReason": "SCOPE: owner mismatch",
+      "actualFailureReason": "SCOPE: PDF service block[1] owner mismatch: expected \"Premium Wedding Stage\", got \"Wrong Stage Name\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "17_missing_service_description",
+      "description": "Missing service description",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "b9f05fa9934b26fc76497ff42b8244ccf56abf3a8130c4e0ef12e8372b040bad",
+      "expectedFailureReason": "SCOPE: description mismatch",
+      "actualFailureReason": "SCOPE: PDF service \"Premium Wedding Stage\" description mismatch: expected \"Elegant wedding stage\", got null",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "18_modified_spec_value",
+      "description": "Modified specification value",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "57d05dd0fa542d0369d490cf843f781d0a83e9333d274ac0d09c5a7e2baa1d53",
+      "expectedFailureReason": "SCOPE: spec[0] mismatch",
+      "actualFailureReason": "SCOPE: PDF service \"Premium Wedding Stage\" spec[0] mismatch",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "19_incorrect_component_qty",
+      "description": "Wrong component quantity",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "61ce30f58e2de084fd74d3b183d5f627a34e998cea6352d95582b952f167fcc4",
+      "expectedFailureReason": "SCOPE: qty/unit mismatch",
+      "actualFailureReason": "SCOPE: PDF service \"Premium Wedding Stage\" component[0] qty/unit mismatch: expected \"1 Set\", got \"9 Set\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "20_incorrect_component_unit",
+      "description": "Wrong component unit",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "e7760cdab8f76aebb496305bb7cfbec1826d881702c0487ef94da66945316c79",
+      "expectedFailureReason": "SCOPE: qty/unit mismatch",
+      "actualFailureReason": "SCOPE: PDF service \"Premium Wedding Stage\" component[0] qty/unit mismatch: expected \"1 Set\", got \"1 Box\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "21_modified_component_desc",
+      "description": "Modified component description",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "245c683583cd8f5d2b17f2800dd1d6a25ff7b964a08400b352de41f89c8880e0",
+      "expectedFailureReason": "SCOPE: description mismatch",
+      "actualFailureReason": "SCOPE: PDF service \"Premium Wedding Stage\" component[0] description mismatch",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "22_missing_component_notes",
+      "description": "Missing component notes",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "8a8789dfbdfc02c5b7f268ab8cf90a84892ca830d07b53cfb4d76aa5720c6469",
+      "expectedFailureReason": "SCOPE: component headers mismatch",
+      "actualFailureReason": "SCOPE: PDF service \"Premium Wedding Stage\" component headers mismatch: expected [\"Component\",\"Quantity & Unit\",\"Description\",\"Notes\"], got [\"Component\",\"Quantity & Unit\",\"Description\"]",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "23_unexpected_comp_qty_where_none",
+      "description": "Unexpected qty on unquantified component",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "83046e3c48b321ce216f8ac3fa5ebd5a9644dc2a04be91fc50e3da4e6dc5737f",
+      "expectedFailureReason": "SCOPE: component headers mismatch",
+      "actualFailureReason": "SCOPE: PDF service \"Premium Wedding Stage\" component headers mismatch: expected [\"Component\",\"Quantity & Unit\",\"Description\",\"Notes\"], got [\"Component\",\"Description\",\"Notes\"]",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "24_inclusion_moved_to_exclusions",
+      "description": "Inclusion moved to exclusions",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "30d230b6dbb2bc741db880c110cc74f969e6761cfefdc34afb806b4ae24cbd97",
+      "expectedFailureReason": "SCOPE: inclusions mismatch",
+      "actualFailureReason": "SCOPE: PDF service \"Premium Wedding Stage\" inclusions mismatch (expected 2, got 1)",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "25_missing_customer_service_note",
+      "description": "Missing customer-visible service note",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "96a6ef0b7da0a758b6e7f8b5ad741d03cd432cf036ed8711adce2d4b5b74efaf",
+      "expectedFailureReason": "SCOPE: missing CUSTOMER NOTES",
+      "actualFailureReason": "SCOPE: PDF service \"Premium Wedding Stage\" customer note mismatch (missing CUSTOMER NOTES): expected \"Handover 2 hours prior.\", got null",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "26_missing_commercial_row",
+      "description": "Missing commercial row",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "c1e2d7476a2e0d37fcc1c7d258a85a9ba5a2c3eb2580112ef4e87f4b8b25274a",
+      "expectedFailureReason": "COMMERCIAL: commercial row count mismatch",
+      "actualFailureReason": "COMMERCIAL: PDF commercial row count mismatch: expected 6, got 5",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "27_duplicate_commercial_row",
+      "description": "Duplicate commercial row",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "4703b36d7eaa203150b13b74a06be5a7e0af8aec5d79c0de27ab2817ab3f2ce4",
+      "expectedFailureReason": "COMMERCIAL: commercial row count mismatch",
+      "actualFailureReason": "COMMERCIAL: PDF commercial row count mismatch: expected 6, got 7",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "28_unexpected_commercial_row",
+      "description": "Unexpected commercial row",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "9cfb72cde9abd3da5a31c7d7bdac84e1cbcdd7579fd5adc99264b872e7cc1d38",
+      "expectedFailureReason": "COMMERCIAL: commercial row count mismatch",
+      "actualFailureReason": "COMMERCIAL: PDF commercial row count mismatch: expected 6, got 7",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "29_incorrect_commercial_qty",
+      "description": "Wrong commercial quantity",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "e2c4362fd095abb0643726abe236f3d9f59830637223b540f54f7357aac63198",
+      "expectedFailureReason": "COMMERCIAL: qty mismatch",
+      "actualFailureReason": "COMMERCIAL: PDF Commercial[0] qty mismatch: expected \"150\", got \"151\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "30_incorrect_commercial_unit",
+      "description": "Wrong commercial unit",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "185a53a8fcb7277c5b8e6ac43e229b8cddeceefa19b0f212085edb91cb2efcd3",
+      "expectedFailureReason": "COMMERCIAL: unit mismatch",
+      "actualFailureReason": "COMMERCIAL: PDF Commercial[0] unit mismatch: expected \"person\", got \"plate\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "31_incorrect_commercial_rate",
+      "description": "Wrong commercial rate",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "8436711efb3dd0939cc412ebfde97bf826417f4561ad92ffec5044ee37c2944e",
+      "expectedFailureReason": "COMMERCIAL: rate mismatch",
+      "actualFailureReason": "COMMERCIAL: PDF Commercial[0] rate mismatch: expected \"₹850.00\", got \"₹860.00\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "32_incorrect_commercial_amount",
+      "description": "Wrong commercial amount",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "69e7ceaf79862cc52e24cb59af061c652546288149e050738430b75af93d9051",
+      "expectedFailureReason": "COMMERCIAL: amount mismatch",
+      "actualFailureReason": "COMMERCIAL: PDF Commercial[0] amount mismatch: expected \"₹1,27,500.00\", got \"₹1,27,501.00\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "33_incorrect_gst_percent",
+      "description": "Wrong GST percentage",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "22a7c08f41df60c2a6ac106d53793c00a2b9428579af05f4b9c483b202252b6e",
+      "expectedFailureReason": "TOTALS: Total[4] mismatch",
+      "actualFailureReason": "TOTALS: PDF Total[4] mismatch: expected \"GST (5%): ₹11,625.00\", got \"GST (18%): ₹11,625.00\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "34_incorrect_total_label",
+      "description": "Wrong subtotal value",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "ab922ecc4be723d348a6fbaf38e13ca5db6bdcf095a11285f87b2a5e13bb4243",
+      "expectedFailureReason": "TOTALS: Total[0] mismatch",
+      "actualFailureReason": "TOTALS: PDF Total[0] mismatch: expected \"Subtotal: ₹2,35,500.00\", got \"Subtotal: ₹2,35,501.00\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "35_incorrect_agreement_total",
+      "description": "Wrong Agreement Total",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "519e847470a28df9de496444481693d2beedc0eeb5a439fbce251f8bd5cfccc4",
+      "expectedFailureReason": "TOTALS: Total[5] mismatch",
+      "actualFailureReason": "TOTALS: PDF Total[5] mismatch: expected \"Agreement Total: ₹2,44,125.00\", got \"Agreement Total: ₹2,44,126.00\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "36_missing_applicable_terms",
+      "description": "Missing applicable terms",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "0f2c4b049f5dc1c49dc7474d413b2f33f19e300bcd930cac7de78093a46b6b22",
+      "expectedFailureReason": "TERMS: Missing Applicable Terms",
+      "actualFailureReason": "TERMS: Missing Applicable Terms & Conditions heading",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "37_modified_applicable_terms",
+      "description": "Modified applicable terms",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "5a2c98b214e44de328f6422b8c85b9c9c953eabfd1a6dfa754a7252b49d912ba",
+      "expectedFailureReason": "TERMS: terms content mismatch",
+      "actualFailureReason": "TERMS: PDF applicable terms content mismatch (wording/punctuation/ordering)",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "38_duplicate_applicable_terms",
+      "description": "Duplicated applicable terms",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "daa9ad38438a5332f3fc6fcc99e939c537cd28012f006a6075332ab6433c4401",
+      "expectedFailureReason": "TERMS: terms content mismatch",
+      "actualFailureReason": "TERMS: PDF applicable terms content mismatch (wording/punctuation/ordering)",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "39_added_unauthorized_payment_clause",
+      "description": "Unauthorized 50% advance clause",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "e9da69ad8edff2b442e098d6b75f799b4f0faecf27c777a144457968ba99e6c6",
+      "expectedFailureReason": "TERMS: Customer notes mismatch",
+      "actualFailureReason": "TERMS: Customer notes mismatch: expected \"Arrive 2 hours prior.\", got \"50% ADVANCE required prior to setup.\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "40_private_note_leakage",
+      "description": "Private operational note leaked",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "adc03a7b71747369f4f4d3703de41d2a5b2e7ef80b4c96a9463b4a37f9da7a82",
+      "expectedFailureReason": "PRIVACY: Forbidden marker leaked",
+      "actualFailureReason": "PRIVACY: Forbidden marker leaked in PDF: \"PRIVATE-OP-NOTE-LEAK\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "41_acceptance_evidence_leakage",
+      "description": "Dynamic acceptance evidence leaked",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "b2f7619d5690ae09134081335b711666775859978c8eb120223728e2aaf8dc94",
+      "expectedFailureReason": "PRIVACY: Forbidden marker leaked",
+      "actualFailureReason": "PRIVACY: Forbidden marker leaked in PDF: \"acceptedAt\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "42_incorrect_frozen_branding",
+      "description": "Wrong company name",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "ce51935401d273e33a32ae79c01c98b5fd6bf6b5ab5828907a1eb3f4fdd62f70",
+      "expectedFailureReason": "BRANDING: company name",
+      "actualFailureReason": "BRANDING: Frozen company name mismatch: expected \"Thankam Events\", got \"Other Caterers\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "43_missing_expected_logo",
+      "description": "Missing expected frozen logo",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "b940c5422c443a1578a288b0315af15dbd21fac731c7d9661327e75fbce9db31",
+      "expectedFailureReason": "BRANDING: logo image XObject missing",
+      "actualFailureReason": "BRANDING: Expected 1 embedded logo image XObject missing/mismatched (found 0)",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "44_incorrect_page_numbering",
+      "description": "Missing/corrupted page numbering in footer",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "1e6d03f989533d27aa8df49ed1ea90bd992dc296fe1e21a62500d9d5ffbca633",
+      "expectedFailureReason": "STRUCTURE: page number",
+      "actualFailureReason": "STRUCTURE: Page 1 expected exactly 1 page number label, found 0",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "45_missing_page_content",
+      "description": "Missing page 2 content (blank page)",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "119af68970b6e0d0b7bcf475cdc17c5a1bb5aed2d935cdcf45688c0ba1149a04",
+      "expectedFailureReason": "STRUCTURE: Blank or header/footer-only page",
+      "actualFailureReason": "STRUCTURE: Blank or header/footer-only page detected at page 2",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "46_unexpected_substantive_paragraph",
+      "description": "Unexpected transport charge outside commercial summary",
+      "originalPdfSha256": "490e95ef61e817911d0d11a0c8b33a84fb7b806d8643f8f86d0dc07fd8093d9b",
+      "modifiedPdfSha256": "8a5cf9c0cbef1075cb1a2acc694f71ad6017a3a915635a5cb671633b07a69627",
+      "expectedFailureReason": "TERMS: Customer notes mismatch",
+      "actualFailureReason": "TERMS: Customer notes mismatch: expected \"Arrive 2 hours prior.\", got \"Additional transportation charge: ₹5,000\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import { Role } from '@prisma/client';
@@ -28,8 +29,8 @@ export class CategoriesController {
   }
 
   @Get()
-  findAll() {
-    return this.categoriesService.findTree();
+  findAll(@Query('includeInactive') includeInactive?: string) {
+    return this.categoriesService.findTree(includeInactive === 'true');
   }
 
   @Get(':id')

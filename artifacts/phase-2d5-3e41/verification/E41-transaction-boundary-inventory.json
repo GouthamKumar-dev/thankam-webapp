@@ -1,0 +1,34 @@
+{
+  "boundaries": [
+    {
+      "method": "initiateAgreement",
+      "currentTx": "Single prisma.quotation.update with updatedAt check (read + render outside tx)",
+      "gap": "Missing inventory/candidate integrity check & missing agreementStatus/version predicates in WHERE"
+    },
+    {
+      "method": "acceptMyPortalAgreement",
+      "currentTx": "Single prisma.quotation.update with strong optimistic WHERE",
+      "gap": "Verification outside tx; missing snapshot/HTML-hash/PDF-hash checks; missingRepeatableRead revalidation"
+    },
+    {
+      "method": "rejectMyPortalAgreement",
+      "currentTx": "Single prisma.quotation.update with strong optimistic WHERE",
+      "gap": "No snapshot/HTML/PDF integrity verification (E-BP-02)"
+    },
+    {
+      "method": "remove",
+      "currentTx": "Single prisma.quotation.update({ where: { id } })",
+      "gap": "Zero ACCEPTED/isDeleted predicates"
+    },
+    {
+      "method": "manuallySendQuotationEmail",
+      "currentTx": "Unwrapped findOne -> findUnique -> update customerEmail -> notify",
+      "gap": "Mutates customerEmail unconditionally; not isolated against concurrent acceptance"
+    },
+    {
+      "method": "writeStructured",
+      "currentTx": "Prisma interactive Serializable transaction",
+      "gap": "Explicitly rejects when FINALIZED/INITIATED/ACCEPTED/activeAgreementId/acceptedAgreementId present"
+    }
+  ]
+}

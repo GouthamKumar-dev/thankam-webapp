@@ -1,0 +1,15 @@
+{
+  "allPassed": true,
+  "corruptedHtmlAllowsPdfAndRejectsHtml": {
+    "adminHtmlStatus": 409,
+    "portalHtmlStatus": 409,
+    "adminPdfStatus": 200,
+    "portalPdfStatus": 200
+  },
+  "corruptedPdfAllowsHtmlAndRejectsPdf": {
+    "adminHtmlStatus": 200,
+    "portalHtmlStatus": 200,
+    "adminPdfStatus": 409,
+    "portalPdfStatus": 409
+  }
+}

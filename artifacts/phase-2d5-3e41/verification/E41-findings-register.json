@@ -1,0 +1,125 @@
+{
+  "totalFindings": 12,
+  "findings": [
+    {
+      "id": "E41-CANDIDATE-001",
+      "severity": "Medium",
+      "confidence": "High",
+      "file": "apps/api/src/modules/quotations/agreement-revision-integrity.ts",
+      "lines": "211, 621-627",
+      "summary": "E2-OBS-08: validateInventory and candidate verification accept inv.isComplete === false if inv.revisions.length === inv.totalRevisions",
+      "evidenceClass": "CONFIRMED_SOURCE",
+      "stage": "E4.2"
+    },
+    {
+      "id": "E41-ISSUANCE-001",
+      "severity": "High",
+      "confidence": "High",
+      "file": "apps/api/src/modules/quotations/quotations.service.ts",
+      "lines": "1294-1365",
+      "summary": "initiateAgreement constructs and persists revision without calling candidate integrity evaluation, loads mutable quotation outside repeatable transaction, and omits agreementStatus/version predicates in WHERE",
+      "evidenceClass": "CONFIRMED_SOURCE",
+      "stage": "E4.3"
+    },
+    {
+      "id": "E41-ACCEPTANCE-001",
+      "severity": "High",
+      "confidence": "High",
+      "file": "apps/api/src/modules/quotations/quotations.service.ts",
+      "lines": "1851-1900",
+      "summary": "acceptMyPortalAgreement trusts stored revision.htmlSha256 without recalculating HTML SHA-256 or checking snapshot/PDF integrity, omits RepeatableRead inventory check, and RespondAgreementDto lacks commercialVersion",
+      "evidenceClass": "CONFIRMED_SOURCE",
+      "stage": "E4.4"
+    },
+    {
+      "id": "E41-REJECTION-001",
+      "severity": "High",
+      "confidence": "High",
+      "file": "apps/api/src/modules/quotations/quotations.service.ts",
+      "lines": "1913-1964",
+      "summary": "rejectMyPortalAgreement checks only revision.id existence, bypassing snapshot, HTML, and PDF verification (violates E-BP-02) and omits commercialVersion from RejectAgreementDto",
+      "evidenceClass": "CONFIRMED_SOURCE",
+      "stage": "E4.4"
+    },
+    {
+      "id": "E41-DELETION-001",
+      "severity": "High",
+      "confidence": "High",
+      "file": "apps/api/src/modules/quotations/quotations.service.ts",
+      "lines": "1966-1979",
+      "summary": "remove(id) allows soft-deleting ACCEPTED quotations via where: { id } without accepted-state check or HTTP 409 guard (violates E-BP-04 and creates RACE-09 vs acceptance)",
+      "evidenceClass": "CONFIRMED_SOURCE",
+      "stage": "E4.5"
+    },
+    {
+      "id": "E41-NOTIFICATION-001",
+      "severity": "High",
+      "confidence": "High",
+      "file": "apps/api/src/modules/quotations/quotations.service.ts",
+      "lines": "2665-2710",
+      "summary": "manuallySendQuotationEmail unconditionally mutates quotation.customerEmail (even when ACCEPTED, violating E-BP-05) and attaches unverified customPdfBase64 or regenerated quotation PDF instead of verified agreement PDF",
+      "evidenceClass": "CONFIRMED_SOURCE",
+      "stage": "E4.5"
+    },
+    {
+      "id": "E41-CONTRACT-001",
+      "severity": "Medium",
+      "confidence": "High",
+      "file": "apps/web/src/pages/admin/customer-requests.tsx",
+      "lines": "1203-1225",
+      "summary": "Admin UI client generates agreement pdfBase64 and passes it to initiateAgreement(), which server rejects (line 1301) whenever client PDF builds",
+      "evidenceClass": "CONFIRMED_SOURCE",
+      "stage": "E4.3 / Frontend alignment"
+    },
+    {
+      "id": "E41-CONTRACT-002",
+      "severity": "Medium",
+      "confidence": "High",
+      "file": "apps/web/src/pages/customer/agreement.tsx",
+      "lines": "365-415",
+      "summary": "Portal agreement viewer tracks reviewedAgreement.agreementId only (without commercialVersion) and still renders summary panels from mutable myQuotationById",
+      "evidenceClass": "CONFIRMED_SOURCE",
+      "stage": "E4.4"
+    },
+    {
+      "id": "E41-CONCURRENCY-001",
+      "severity": "Medium",
+      "confidence": "High",
+      "file": "apps/api/src/modules/quotations/quotations.service.ts",
+      "lines": "428-455",
+      "summary": "updateCustomerRequestStatus lacks ACCEPTED agreement guard; setStatus lacks atomic agreementStatus WHERE predicate",
+      "evidenceClass": "CONFIRMED_SOURCE",
+      "stage": "E4.5"
+    },
+    {
+      "id": "E41-STORAGE-001",
+      "severity": "Low",
+      "confidence": "High",
+      "file": "apps/api/prisma/migrations/20261211000000_commercial_integrity/migration.sql",
+      "lines": "1-22",
+      "summary": "Quotation.activeAgreementId / acceptedAgreementId have no FK to AgreementRevision and AgreementRevision has no DB immutability trigger against direct SQL/scripts",
+      "evidenceClass": "CONFIRMED_SOURCE",
+      "stage": "Informational / Optional"
+    },
+    {
+      "id": "E41-AUTHORIZATION-001",
+      "severity": "Informational",
+      "confidence": "High",
+      "file": "apps/api/src/modules/quotations/quotations.controller.ts",
+      "lines": "110-141",
+      "summary": "GET :id/pdf-data, :id/pdf, and :id/print-html omit @Roles(Role.ADMIN) unlike agreement endpoints; intentional vs accidental confirmation noted",
+      "evidenceClass": "CONFIRMED_SOURCE",
+      "stage": "E4.5 / Clarification"
+    },
+    {
+      "id": "E41-VERIFICATION-001",
+      "severity": "Low",
+      "confidence": "High",
+      "file": "apps/api/src/modules/quotations/agreement-revision-retrieval.test.ts",
+      "lines": "1445-1620",
+      "summary": "E3-OBS-11: controlled concurrent draft callback tests capture/detachment only, not complete production Decimal rendering",
+      "evidenceClass": "RECORDED_RUNTIME_EVIDENCE",
+      "stage": "E4.6"
+    }
+  ]
+}

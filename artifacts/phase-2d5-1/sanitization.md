@@ -1,0 +1,3 @@
+# Sanitization
+
+All projection samples and verification artifacts under `artifacts/phase-2d5-1/` are generated from executed fictional tests. Customer names in exported projection artifacts are replaced with `[REDACTED FICTIONAL NAME]` after projection; contact details (`customerPhone`, `customerEmail`, `customerAddress`) are not part of `CustomerQuotationPresentationV1`. Fictional private operational notes and test markers (`private-marker`, `PRIVATE_MARKER_2D51`) are verified absent from all customer-facing projections and are never exported. PostgreSQL-backed fixture tests execute inside rollback-only transactions. Inventory artifacts contain only aggregate counts and SHA-256 fingerprints, with no credentials, `.env` files, database dumps, or raw customer records.

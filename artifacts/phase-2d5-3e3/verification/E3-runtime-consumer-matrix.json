@@ -1,0 +1,58 @@
+{
+  "reconciledAt": "2026-12-19T12:20:35.023Z",
+  "consumers": [
+    {
+      "consumer": "GET /quotations/:id/agreement-html",
+      "controller": "QuotationsController.agreementHtml:143-146",
+      "service": "QuotationsService.getAgreementHtml:654-669",
+      "operation": "RETRIEVE_HTML",
+      "targetE3Action": "Add @Roles(Role.ADMIN) + integrate protected retrieval + genuine draft preview fallback",
+      "deferredToE4": false
+    },
+    {
+      "consumer": "GET /quotations/:id/agreement-pdf",
+      "controller": "QuotationsController.downloadAgreementPdf:127-136",
+      "service": "QuotationsService.generatePdfStream(id, AGREEMENT):2280-2295",
+      "operation": "RETRIEVE_PDF",
+      "targetE3Action": "Add @Roles(Role.ADMIN) + integrate protected retrieval + genuine draft preview fallback",
+      "deferredToE4": false
+    },
+    {
+      "consumer": "GET /portal/quotations/my/:id/agreement-html",
+      "controller": "QuotationsPublicController.myQuotationAgreementHtml:150-157",
+      "service": "QuotationsService.getMyPortalAgreementHtml:1822-1837",
+      "operation": "RETRIEVE_HTML",
+      "targetE3Action": "Preserve CustomerPortalAuthGuard + phone ownership + integrate protected retrieval + no draft preview",
+      "deferredToE4": false
+    },
+    {
+      "consumer": "GET /portal/quotations/my/:id/agreement-pdf",
+      "controller": "QuotationsPublicController.downloadMyQuotationAgreementPdf:108-122",
+      "service": "QuotationsService.generatePortalPdfStream(phone, id, AGREEMENT):2297-2311",
+      "operation": "RETRIEVE_PDF",
+      "targetE3Action": "Preserve CustomerPortalAuthGuard + phone ownership + integrate protected retrieval + no draft preview",
+      "deferredToE4": false
+    },
+    {
+      "consumer": "notifyCustomerByEmail (AGREEMENT_INITIATED / AGREEMENT_ACCEPTED)",
+      "source": "QuotationsService.notifyCustomerByEmail:1357-1362,1890,2409-2430",
+      "operation": "EMAIL_PDF",
+      "targetE3Action": "Pass exact intendedAgreementId nonbehaviorally from initiateAgreement/acceptMyPortalAgreement and load/verify exact intended PDF via protected retrieval (never activeAgreementId or unverified providedPdfBuffer)",
+      "deferredToE4": false
+    },
+    {
+      "consumer": "manuallySendQuotationEmail",
+      "source": "QuotationsService.manuallySendQuotationEmail:2628-2656",
+      "operation": "QUOTATION_UPDATED email + overrideEmail customerEmail mutation",
+      "targetE3Action": "NONE — mixes QUOTATION_UPDATED attachment with deferred E-BP-05 accepted customerEmail mutation defect",
+      "deferredToE4": true
+    },
+    {
+      "consumer": "GET /quotations/:id/pdf & /portal/quotations/my/:id/pdf",
+      "source": "generatePdfStream(QUOTATION) & generatePortalPdfStream(QUOTATION)",
+      "operation": "QUOTATION PDF (not agreement)",
+      "targetE3Action": "Unchanged — distinct from issued agreement retrieval",
+      "deferredToE4": false
+    }
+  ]
+}

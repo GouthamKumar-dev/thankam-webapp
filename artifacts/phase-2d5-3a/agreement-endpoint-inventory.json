@@ -1,0 +1,44 @@
+[
+  {
+    "method": "GET",
+    "path": "/quotations/:id/agreement-html",
+    "controller": "quotations.controller.ts:143",
+    "auth": "JWT+ADMIN"
+  },
+  {
+    "method": "GET",
+    "path": "/quotations/:id/agreement-pdf",
+    "controller": "quotations.controller.ts:127",
+    "auth": "JWT+ADMIN"
+  },
+  {
+    "method": "POST",
+    "path": "/quotations/:id/agreement/initiate",
+    "controller": "quotations.controller.ts:148",
+    "auth": "JWT+ADMIN"
+  },
+  {
+    "method": "GET",
+    "path": "/portal/quotations/my/:id/agreement-html",
+    "controller": "quotations-public.controller.ts:150",
+    "auth": "PortalOTP+Phone"
+  },
+  {
+    "method": "GET",
+    "path": "/portal/quotations/my/:id/agreement-pdf",
+    "controller": "quotations-public.controller.ts:108",
+    "auth": "PortalOTP+Phone"
+  },
+  {
+    "method": "POST",
+    "path": "/portal/quotations/my/:id/agreement/accept",
+    "controller": "quotations-public.controller.ts:159",
+    "auth": "PortalOTP+Phone"
+  },
+  {
+    "method": "POST",
+    "path": "/portal/quotations/my/:id/agreement/reject",
+    "controller": "quotations-public.controller.ts:169",
+    "auth": "PortalOTP+Phone"
+  }
+]

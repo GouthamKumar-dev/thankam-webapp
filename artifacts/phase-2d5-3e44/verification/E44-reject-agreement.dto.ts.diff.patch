@@ -1,0 +1,54 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\reject-agreement.dto.e44base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\dto\\reject-agreement.dto.ts"
+index 94ccc13..12b42f0 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\reject-agreement.dto.e44base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\dto\\reject-agreement.dto.ts"
+@@ -1,11 +1,46 @@
+-import { IsString, MinLength } from 'class-validator';
++import {
++  IsInt,
++  IsString,
++  IsUUID,
++  Max,
++  Min,
++  MinLength,
++  registerDecorator,
++  type ValidationOptions,
++} from 'class-validator';
++
++function IsNonBlankMinLength(min: number, options?: ValidationOptions) {
++  return function (target: object, propertyName: string) {
++    registerDecorator({
++      name: 'isNonBlankMinLength',
++      target: target.constructor,
++      propertyName,
++      constraints: [min],
++      options: {
++        message: `${propertyName} must contain at least ${min} non-whitespace characters`,
++        ...options,
++      },
++      validator: {
++        validate(value: unknown) {
++          return typeof value === 'string' && value.trim().length >= min;
++        },
++      },
++    });
++  };
++}
+ 
+ export class RejectAgreementDto {
+-  @IsString()
+-  @MinLength(1)
++  @IsUUID('all')
+   agreementId!: string;
++
++  @IsInt()
++  @Min(1)
++  @Max(2147483647)
++  commercialVersion!: number;
++
+   @IsString()
+   @MinLength(3)
++  @IsNonBlankMinLength(3)
+   reason!: string;
+ }
+ 

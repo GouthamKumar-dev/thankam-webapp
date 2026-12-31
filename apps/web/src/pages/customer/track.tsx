@@ -1,3 +1,5 @@
+import { requiresNewPresentation } from '@/features/quotations/presentation-compatibility';
+import { CommercialBreakdown } from '@/features/quotations/commercial-breakdown';
 import {
   ArrowRight,
   Edit3,
@@ -50,8 +52,16 @@ type Quotation = {
   requestStatus?: string | null;
   createdAt: string;
   notes?: string | null;
+  terms?: string | null;
+  paymentPolicyMode?: string | null;
+  applicableTerms?: {
+    schemaVersion?: 1;
+    source: 'SAVED_QUOTATION_TERMS' | 'EXPLICIT_APPROVED_TERMS' | 'EXPLICIT_NONE';
+    content: string;
+  } | null;
   instructions?: string | null;
   agreementStatus?: string | null;
+  reviewVersion: number;
   items?: any[];
 };
 
@@ -174,6 +184,7 @@ function isPerPerson(item: any) {
 }
 
 function splitItems(rawItems: any[]) {
+  if (requiresNewPresentation(rawItems)) return { regular: [], foodItems: [], serviceItems: [], perPerson: null, isPP: false };
   const foodItems: any[] = [];
   const serviceItems: any[] = [];
   let perPerson: { rate: number; guests: number; total: number } | null = null;
@@ -264,7 +275,9 @@ export function CustomerTrackPage() {
 
   /* Customer Response Modal */
   const [respOpen, setRespOpen] = useState(false);
+  const [responseReviewVersion, setResponseReviewVersion] = useState<number | null>(null);
   const [quotationPreviewOpen, setQuotationPreviewOpen] = useState(false);
+  const [savedQuotationHtml, setSavedQuotationHtml] = useState<string | null>(null);
   const [respAction, setRespAction] = useState<'ACCEPT' | 'DECLINE' | 'INTERESTED'>('ACCEPT');
   const [respReason, setRespReason] = useState('');
   const [respLoading, setRespLoading] = useState(false);
@@ -389,6 +402,7 @@ export function CustomerTrackPage() {
         selected.id,
         respAction,
         respReason.trim() || undefined,
+        responseReviewVersion ?? undefined,
       );
       toast.success(res.message);
       if (res.adminContact) setAdminContact(res.adminContact);
@@ -397,14 +411,31 @@ export function CustomerTrackPage() {
       await load();
       await onOpen(selected.id);
     } catch (e: any) {
+      if (e?.response?.status === 409) {
+        setRespOpen(false);
+        toast.error('This quotation has been updated. Please review the latest details before responding.');
+        await load();
+        await onOpen(selected.id);
+        return;
+      }
       toast.error(e?.response?.data?.message ?? 'Failed to submit response');
     } finally {
       setRespLoading(false);
     }
   };
 
+  const openQuotationPreview = async () => {
+    if (!token || !selected) return;
+    if (!requiresNewPresentation(selected.items ?? [])) { setQuotationPreviewOpen(true); return; }
+    try {
+      const document = await customerPortalService.myQuotationHtml(token, selected.id);
+      setSavedQuotationHtml(document.html);
+    } catch (e: any) { toast.error(e?.response?.data?.message ?? 'Could not open quotation'); }
+  };
+
   const billing = selected ? computeBilling(selected) : null;
   const items = selected ? splitItems(selected.items ?? []) : { regular: [], foodItems: [], serviceItems: [], perPerson: null, isPP: false };
+  const presentationUnavailable = requiresNewPresentation(selected?.items ?? []);
   const grouped = useMemo(() => groupItems(items.regular, lookup), [items.regular, lookup]);
 
   const st = uiStatus(selected?.requestStatus);
@@ -415,6 +446,7 @@ export function CustomerTrackPage() {
 
   const customerPdfInput: any = useMemo(() => {
     if (!selected || !billing) return null;
+    if (requiresNewPresentation(selected.items ?? [])) return null;
     const ppLine = (selected.items ?? []).find((i: any) => isPerPerson(i));
     const isPP = Boolean(ppLine && Number(ppLine?.unitPrice || 0) > 0);
     return {
@@ -456,7 +488,8 @@ export function CustomerTrackPage() {
       rejectionHistory: rejectionHistory.length > 0 ? rejectionHistory : undefined,
       companyName: company?.name,
       companyTagline: company?.tagline,
-      companyLogoUrl: company?.logoUrl || '/assets/img/Thankam_Logo.png',
+      companyLogoUrl: company?.logoUrl ? toMediaUrl(company.logoUrl) : '/assets/img/Thankam_Logo.png',
+      applicableTerms: selected.applicableTerms ?? null,
     };
   }, [selected, billing, items, lookup, rejectionHistory, company]);
 
@@ -551,14 +584,24 @@ export function CustomerTrackPage() {
                       </div>
                     </div>
                     <div className="customer-record-actions">
-                      <button type="button" className="customer-button customer-button-primary" onClick={() => setQuotationPreviewOpen(true)}>
+                      <button type="button" className="customer-button customer-button-primary" onClick={() => void openQuotationPreview()}>
                         <Eye size={15} aria-hidden="true" /> Preview quotation
                       </button>
+                      {presentationUnavailable && (
+                        <button
+                          type="button"
+                          className="customer-button customer-button-secondary"
+                          onClick={() => void customerPortalService.downloadMyPdf(token, selected.id, `Quotation-${selected.quotationNumber}.pdf`)}
+                        >
+                          Download PDF
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="customer-button customer-button-secondary"
                         onClick={() => {
                           setRespAction('ACCEPT');
+                          setResponseReviewVersion(selected.reviewVersion);
                           setRespReason('');
                           setRespOpen(true);
                         }}
@@ -570,6 +613,7 @@ export function CustomerTrackPage() {
                         className="customer-button customer-button-secondary customer-record-decline"
                         onClick={() => {
                           setRespAction('DECLINE');
+                          setResponseReviewVersion(selected.reviewVersion);
                           setRespReason('');
                           setRespOpen(true);
                         }}
@@ -586,9 +630,20 @@ export function CustomerTrackPage() {
                     <h3 className="customer-record-section-title">Event details</h3>
                     <div className="customer-record-actions">
                       {st !== 'QUOTED' && hasQuotedPricing && billing && billing.grand > 0 && (
-                        <button type="button" className="customer-button customer-button-secondary" onClick={() => setQuotationPreviewOpen(true)}>
-                          <Eye size={14} aria-hidden="true" /> Preview quotation
-                        </button>
+                        <>
+                          <button type="button" className="customer-button customer-button-secondary" onClick={() => void openQuotationPreview()}>
+                            <Eye size={14} aria-hidden="true" /> Preview quotation
+                          </button>
+                          {presentationUnavailable && (
+                            <button
+                              type="button"
+                              className="customer-button customer-button-secondary"
+                              onClick={() => void customerPortalService.downloadMyPdf(token, selected.id, `Quotation-${selected.quotationNumber}.pdf`)}
+                            >
+                              Download PDF
+                            </button>
+                          )}
+                        </>
                       )}
                       {st === 'REQUESTED' && (
                         <button type="button" className="customer-button customer-button-secondary" onClick={() => navigate('/customer/portal?edit=' + encodeURIComponent(selected.id))}>
@@ -612,6 +667,7 @@ export function CustomerTrackPage() {
                 </div>
 
                 {/* ── 5. FOOD MENU (Thankam Itemized Receipt Style) ── */}
+                {presentationUnavailable && (((selected as any)?.structuredPresentation || (selected as any)?.presentation) ? <CommercialBreakdown presentation={(selected as any).structuredPresentation ?? (selected as any).presentation} quotationId={selected.id} /> : <p role="status" className="customer-record-panel p-4">The detailed quotation breakdown is not available here yet. Please contact the catering desk.</p>)}
                 {items.regular.length > 0 && (
                   <div className="customer-record-panel p-5 sm:p-6 space-y-3">
                     <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
@@ -687,7 +743,7 @@ export function CustomerTrackPage() {
                 )}
 
                 {/* ── 5b. Decor, Production & Event Rentals ── */}
-                <div className="customer-record-panel p-5 sm:p-6 space-y-4">
+                {!presentationUnavailable && <div className="customer-record-panel p-5 sm:p-6 space-y-4">
                   <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
                     <div className="flex items-center gap-2">
                       <PartyPopper size={16} className="text-[#D4AF37]" />
@@ -766,8 +822,9 @@ export function CustomerTrackPage() {
                   )}
                 </div>
 
+                }
                 {/* ── 6. BILL DETAILS (Thankam Style Receipt Card) ── */}
-                {hasQuotedPricing && billing && billing.grand > 0 && (
+                {!presentationUnavailable && hasQuotedPricing && billing && billing.grand > 0 && (
                   <div className="customer-record-panel p-5 sm:p-6 space-y-3">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-800 border-b border-neutral-100 pb-2.5">
                       Bill Details
@@ -822,8 +879,25 @@ export function CustomerTrackPage() {
                     </div>
 
                     <div className="rounded-xl bg-neutral-50 border border-neutral-100 p-2.5 text-center text-[11px] text-neutral-500 font-medium">
-                      ✓ Final quote with 5% GST included. No hidden charges.
+                      ✓ Final quote with {billing.gstPct.toFixed(1).replace(/\.0$/, '')}% GST included. No hidden charges.
                     </div>
+                  </div>
+                )}
+
+                {!presentationUnavailable && selected.applicableTerms && (
+                  <div className="customer-record-panel p-5 sm:p-6 space-y-2.5">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-800 border-b border-neutral-100 pb-2">
+                      Applicable Payment &amp; Agreement Terms
+                    </h3>
+                    {selected.applicableTerms.source === 'EXPLICIT_NONE' || !selected.applicableTerms.content.trim() ? (
+                      <p className="text-xs text-amber-800 bg-amber-50/70 border border-amber-200 rounded-lg px-3 py-2">
+                        Payment schedule is pending final confirmation before agreement issuance.
+                      </p>
+                    ) : (
+                      <div className="text-xs text-neutral-700 whitespace-pre-line leading-relaxed">
+                        {selected.applicableTerms.content}
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -994,6 +1068,7 @@ export function CustomerTrackPage() {
       )}
 
       {/* ── QUOTATION PREVIEW MODAL ── */}
+      {savedQuotationHtml && selected && <div role="dialog" aria-modal="true" aria-label="Saved quotation" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"><div className="flex h-[90vh] w-full max-w-5xl flex-col rounded-xl bg-white"><div className="flex items-center justify-between gap-3 border-b p-4"><strong>Saved quotation</strong><div className="flex gap-2"><button type="button" onClick={() => void customerPortalService.downloadMyPdf(token, selected.id)} className="customer-button customer-button-secondary">Download PDF</button><button type="button" onClick={() => setSavedQuotationHtml(null)} className="customer-button customer-button-secondary">Close</button></div></div><iframe title="Saved quotation" sandbox="" srcDoc={savedQuotationHtml} className="w-full flex-1" /></div></div>}
       {selected && (
         <QuotationPreviewModal
           isOpen={quotationPreviewOpen}

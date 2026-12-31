@@ -1,0 +1,51 @@
+﻿=== API item-alias-http test (non-DB HTTP guard check) (exit=0) ===
+✔ alias write endpoint enforces the real JWT and administrator role guards (2360.2375ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8187.0733
+
+=== API item-aliases test (rollback-only) (exit=0) ===
+✔ normalization handles Unicode, punctuation, case and whitespace without fuzzy substitutions (1.9011ms)
+✔ late rename failure rolls back the automatically created historical alias (284.0664ms)
+✔ rollback-only: rename, aliases, search, shared aliases and saved references preserve identities (411.8409ms)
+✔ rollback-only: four referenced Mandhi items retain IDs and saved-menu membership (360.2401ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5015.5631
+
+=== Web affected unit tests (16 pure unit tests) (exit=0) ===
+✔ quotation picker finds all approved items by current and historical names (3.8538ms)
+✔ catalog search reaches all items and filters by category (5.1585ms)
+✔ duplicated groups have independent identity and dishes (0.2351ms)
+✔ alias search retains separate matching item identities without duplicate rows (0.7899ms)
+✔ secondary category visibility filters accurately without returning duplicate canonical item IDs (0.2504ms)
+✔ excludes retired/inactive items and enforces Food-only filtering for live counter pickers (M4-F01) (0.2024ms)
+✔ serializes complete headings, patch lines, explicit unsectioning and removals (1.6479ms)
+✔ identity mapping remaps parents and placements and prevents accidental duplicate creation (0.619ms)
+✔ section deletion unsections its items and promotes children without changing commercial membership (0.1894ms)
+✔ rejects third-level headings and orphan included dishes (0.6048ms)
+✔ ₹56,175 mixed fixture remains unchanged when presentation placement changes (0.373ms)
+✔ menu collision detection prevents accidental repeats but allows distinct sections and pricing groups (0.1841ms)
+✔ partial updates omit unchanged optional customer fields (0.1928ms)
+✔ internal review uses edited root, child, line and unsectioned order without mutating pricing or state (0.8616ms)
+✔ internal review uses stable identity tie breaks for equal and missing presentation order (0.2322ms)
+✔ service details retain scope and private notes by line identity without leaking UI keys into payload (0.4341ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 405.3338
+

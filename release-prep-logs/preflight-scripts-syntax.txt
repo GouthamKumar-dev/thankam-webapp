@@ -1,0 +1,9 @@
+deploy/scripts/staging-backup.sh bash -n exit=0
+deploy/scripts/staging-deploy.sh bash -n exit=0
+deploy/scripts/staging-rollback.sh bash -n exit=0
+staging-backup.sh --dry-run exit=0 :: [Gate B] DRY RUN MODE: no service stop, pg_dump, or network transfer will run.
+staging-deploy.sh --dry-run exit=0 :: [Staging Deploy] DRY RUN MODE: checks validated conceptually without host mutations.
+staging-rollback.sh --level=1 --dry-run exit=0 :: [Staging Rollback] DRY RUN MODE for Level 1 validated.
+staging-rollback.sh --level=2 --dry-run exit=0 :: [Staging Rollback] DRY RUN MODE for Level 2 validated.
+staging-rollback.sh --level=3 --dry-run exit=0 :: [Staging Rollback] DRY RUN MODE for Level 3 validated.
+staging-rollback.sh --level=4 --dry-run exit=0 :: [Staging Rollback] DRY RUN MODE for Level 4 validated.

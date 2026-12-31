@@ -1,0 +1,35 @@
+{
+  "verifiedAt": "2026-12-19T12:34:46.383Z",
+  "observations": [
+    {
+      "id": "E2-OBS-09",
+      "status": "RESOLVED_IN_E3",
+      "detail": "validateInventoryRecordConsistency validates id, quotationId, commercialVersion, unique IDs, and normalized issuedAt between inventory and loaded revision record."
+    },
+    {
+      "id": "E2-OBS-08",
+      "status": "DEFERRED_TO_E4",
+      "detail": "Candidate issuance non-empty incomplete inventory tightening applies to E.4 issuance paths and remains untouched per E.3 scope."
+    },
+    {
+      "id": "E-BP-01",
+      "status": "RESOLVED_IN_E3",
+      "detail": "AgreementIntegrityConflictException maps integrity and lifecycle failures to sanitized HTTP 409 responses."
+    },
+    {
+      "id": "E-BP-03",
+      "status": "RESOLVED_IN_E3",
+      "detail": "@Roles(Role.ADMIN) enforced on GET /quotations/:id/agreement-html and GET /quotations/:id/agreement-pdf."
+    },
+    {
+      "id": "E-BP-04",
+      "status": "RESOLVED_IN_E3",
+      "detail": "Normalized customer phone ownership verified BEFORE exposing agreement integrity diagnostics (404 first)."
+    },
+    {
+      "id": "E-BP-05",
+      "status": "IN_SCOPE_COMPLETED_PLUS_E4_DEFERRAL",
+      "detail": "AGREEMENT_INITIATED and AGREEMENT_ACCEPTED bound strictly to intendedAgreementId using EMAIL_PDF; manuallySendQuotationEmail explicitly deferred to E.4."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "comparedAt": "2026-12-22T12:57:45.638Z",
+  "startingFileCount": 677,
+  "endingFileCount": 680,
+  "authorizedModifiedFiles": [
+    {
+      "path": "apps/api/scripts/render-issued-samples.ts",
+      "startSha256": "4b85f7a5eddaacafe26e103cfacb86cecc8e6cf69582ad93a8f1fa5434a8957c",
+      "endSha256": "2402226fe023d32b0b9626e0ef5e5c8e2fd5f0d13cdc201211be5da5d9fc16a4"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-protected-initiation.test.ts",
+      "startSha256": "5cb18a856519a8a06b966fd4949cbbb0c86a5a824c624c5c71e52d2500f020d4",
+      "endSha256": "11a929b67ba6b316fe6b56c794d6464ad03e85c5d65c9387bba40d840b4cb661"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-protected-initiation.ts",
+      "startSha256": "be55aba8da5280adc107a3be50c6dace63a07d2f2bfbdcf2ac0b67a31c1b37d8",
+      "endSha256": "631d21a10e04af872137f3a44ceef4194cd3f14262a12bd34bc5107d44203661"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-concurrency.test.ts",
+      "startSha256": "c3a39a08e487c1ebec37125717c5516eda964899b3ac126c180a38495020918c",
+      "endSha256": "fc07ba2101b4b5ed5393e55eb3f44a1fb7cd1f644512aea4899ec4d46107ab37"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-integrity.test.ts",
+      "startSha256": "9ae1397ceda5302b8842a890045854394b5dafe9826aa5a3dfa60f67e155886f",
+      "endSha256": "ada0e6c4c93694c8c8c7523d4b124f8d55ca2357e2ec433c668c12135bd44535"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-lifecycle.test.ts",
+      "startSha256": "0b5e4a5fa2fa8005900cb5ad232d823bcb93f00e99e2da7048e52a74f20a4751",
+      "endSha256": "12be27d0842a58b6d4315bdf264c9b6a06986e3de102b34aadc90b61701ab41d"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.service.ts",
+      "startSha256": "c5c3b17a6b1062ce5c6a19bfdfd62f4e9ff56b9eed19838c1b69cfc971c85fa3",
+      "endSha256": "20ac77464ee6adefeaaeac8f359c37aaacd0358e223a87e98ec54707fad82857"
+    }
+  ],
+  "authorizedAddedFiles": [
+    {
+      "path": "PHASE-2D5-3E43P-E44-ACCEPTANCE-REJECTION-HANDOVER.md",
+      "sha256": "fd4e81b204cfe1cc5a61efedcd9d1dde561c7ed74f8cb4f0558279bae47a4e64",
+      "bytes": 2872
+    },
+    {
+      "path": "PHASE-2D5-3E43P-PROTECTED-INITIATION-CORRECTIVE-REPORT.md",
+      "sha256": "1f26c545dcca107e949d2fde76d84194c465b8f63231a4a604bb48d083c044ea",
+      "bytes": 5632
+    },
+    {
+      "path": "PHASE-2D5-3E43P-VERIFIED-PERSISTENCE-AND-TRANSACTION-ARCHITECTURE.md",
+      "sha256": "6e14f351e654af52c3d4da0e0f545245fee2366f30936b6d9cabd3d2d1ec44cf",
+      "bytes": 3470
+    }
+  ],
+  "unexpectedChangeCount": 0,
+  "unexpectedChanges": [],
+  "allUnrelatedSourceUnchanged": true
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "component": "QuotationsService",
+    "file": "apps/api/src/modules/quotations/quotations.service.ts",
+    "readsMutable": true,
+    "readsPreserved": true,
+    "writesBusiness": true,
+    "customerFacing": true,
+    "structuredBlocked": true
+  },
+  {
+    "component": "QuotationPdfService",
+    "file": "apps/api/src/modules/quotations/quotation-pdf.service.ts",
+    "readsMutable": true,
+    "readsPreserved": false,
+    "writesBusiness": false,
+    "customerFacing": true,
+    "structuredBlocked": true
+  },
+  {
+    "component": "makeAgreementSnapshot",
+    "file": "apps/api/src/modules/quotations/agreement-snapshot.ts",
+    "readsMutable": true,
+    "readsPreserved": false,
+    "writesBusiness": false,
+    "customerFacing": false,
+    "structuredBlocked": true
+  },
+  {
+    "component": "customerQuotation",
+    "file": "apps/api/src/modules/quotations/customer-projection.ts",
+    "readsMutable": true,
+    "readsPreserved": false,
+    "writesBusiness": false,
+    "customerFacing": true,
+    "structuredBlocked": false
+  },
+  {
+    "component": "CustomerAgreementPage",
+    "file": "apps/web/src/pages/customer/agreement.tsx",
+    "readsMutable": true,
+    "readsPreserved": true,
+    "writesBusiness": true,
+    "customerFacing": true,
+    "structuredBlocked": true
+  },
+  {
+    "component": "AdminQuotationsPage",
+    "file": "apps/web/src/pages/admin/quotations.tsx",
+    "readsMutable": true,
+    "readsPreserved": true,
+    "writesBusiness": true,
+    "customerFacing": false,
+    "structuredBlocked": true
+  }
+]

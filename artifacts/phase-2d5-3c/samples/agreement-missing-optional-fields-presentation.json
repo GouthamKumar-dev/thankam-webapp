@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "documentType": "AGREEMENT",
+  "identity": {
+    "agreementId": "c9999999-9999-4999-8999-999999999999",
+    "quotationId": "q-min",
+    "quotationReference": "Q-2030-MINIMAL",
+    "commercialVersion": 1,
+    "issuedAt": "2026-12-17T10:00:00.000Z"
+  },
+  "presentation": {
+    "projectionSchemaVersion": 1,
+    "presentationMode": "STRUCTURED",
+    "quotation": {
+      "reference": "Q-2030-MINIMAL",
+      "status": "FINALIZED",
+      "date": "2026-12-15T10:00:00.000Z"
+    },
+    "customer": {
+      "name": "Minimal Host"
+    },
+    "event": {
+      "date": "2030-08-01T00:00:00.000Z",
+      "type": "Private Dinner",
+      "venue": "TBD",
+      "guestCount": 0
+    },
+    "sections": [],
+    "unsectionedEntries": [
+      {
+        "id": "s",
+        "name": "Consultation Service",
+        "kind": "SERVICE",
+        "packageId": null,
+        "serviceDetails": null
+      }
+    ],
+    "commercialPackages": [],
+    "commercialSummary": {
+      "rows": [
+        {
+          "id": "s",
+          "name": "Consultation Service",
+          "kind": "SERVICE",
+          "packageId": null,
+          "quantity": "1",
+          "unit": "service",
+          "rate": "5000",
+          "amount": "5000"
+        }
+      ],
+      "subtotal": "5000",
+      "discount": "0",
+      "extraCharges": "0",
+      "taxable": "5000.00",
+      "gstPercent": "0",
+      "gst": "0",
+      "total": "5000"
+    },
+    "terms": {
+      "notes": null,
+      "terms": null
+    },
+    "review": {
+      "commercialVersion": 1,
+      "reviewVersion": 1
+    }
+  },
+  "branding": {
+    "name": "Thankam Events",
+    "legalName": "Thankam Events Management",
+    "tagline": null,
+    "website": null,
+    "contact": null,
+    "altContact": null,
+    "email": null,
+    "address": null,
+    "gstNumber": null,
+    "logoDataUri": null
+  },
+  "applicableTerms": {
+    "schemaVersion": 1,
+    "source": "EXPLICIT_NONE",
+    "content": ""
+  }
+}

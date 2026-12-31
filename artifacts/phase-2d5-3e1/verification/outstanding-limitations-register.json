@@ -1,0 +1,15 @@
+{
+  "limitations": [
+    "Metadata-region content accounting limitation in PDF verifier (retained from D+)",
+    "PDF terms paragraph vertical-spacing reconstruction dependency (retained from D+)",
+    "Custom PDF parser scoped to generated PDFs rather than arbitrary external PDFs (retained from D+)",
+    "WinRT PDF check is Windows-specific (retained from D+)",
+    "Checkpoint C+ HTML verifier limitations (retained)",
+    "D+ working-tree untracked diff note (retained)",
+    "Original Fixture B & C full-scope recovery (retained)",
+    "8 MiB AgreementSnapshotEnvelopeV2 capacity ceiling (retained)",
+    "Zero historical AgreementRevision rows in local DB; empirical compatibility against pre-existing rows unavailable in E.1",
+    "Legacy contradictory payment terms, legacy HTML escaping, obsolete Item.basePrice scripts, unrelated TypeScript findings (retained)",
+    "Customer-facing structured renderer activation, reference images, authenticated UI QA, live structured issuance deferred to Phase 2D.5.4"
+  ]
+}

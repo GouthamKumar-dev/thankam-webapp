@@ -1,0 +1,41 @@
+{
+  "verifiedAt": "2026-12-22T12:57:46.179Z",
+  "observations": [
+    {
+      "id": "E42-OBS-01",
+      "disposition": "Resolved",
+      "evidence": "E43P-operation-matrix-current-run.json",
+      "note": "Live 300-case operation matrix executed on current source with runId, timestamps, command, and source SHA-256."
+    },
+    {
+      "id": "E42-OBS-02",
+      "disposition": "Preserved",
+      "evidence": "agreement-revision-integrity.test.ts",
+      "note": "Historical E.2/E.4.2 property names preserved without silent schema alteration."
+    },
+    {
+      "id": "E42-OBS-03",
+      "disposition": "Resolved",
+      "evidence": "E43P-complete-regression-results.json",
+      "note": "Exact per-file commands, durations, counts, and complete raw runner output exported."
+    },
+    {
+      "id": "E42-OBS-04",
+      "disposition": "Resolved",
+      "evidence": "E43P-fixture-cleanup-verification.json",
+      "note": "Fresh E43+ committed fixture cleanup verified with exact zero residual counts."
+    },
+    {
+      "id": "E42-OBS-05",
+      "disposition": "Resolved",
+      "evidence": "E43P-explicit-undefined-completeness.json",
+      "note": "Explicit present `isComplete: undefined` key verified separately from omitted key via Object.prototype.hasOwnProperty."
+    },
+    {
+      "id": "E42-OBS-06",
+      "disposition": "Resolved",
+      "evidence": "agreement-protected-initiation.test.ts",
+      "note": "All newly exported scenario outcomes derive directly from executed assertions and queried database state."
+    }
+  ]
+}

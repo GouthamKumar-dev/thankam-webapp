@@ -44,7 +44,21 @@ export type PdfQuoteInput = {
   companyName?: string;
   companyTagline?: string;
   companyLogoUrl?: string;
+  applicableTerms?: {
+    schemaVersion?: 1;
+    source: 'SAVED_QUOTATION_TERMS' | 'EXPLICIT_APPROVED_TERMS' | 'EXPLICIT_NONE';
+    content: string;
+  } | null;
 };
+
+function escPdfHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 function fmt(d?: string) {
   if (!d) return '—';
@@ -866,20 +880,19 @@ tr { break-inside: avoid; }
 ${tableHtml}
 
 <div class="cards-grid">
-  <!-- Left Card: Milestones & Catering Standards -->
+  <!-- Left Card: Applicable Payment & Catering Standards -->
   <div class="card left-card">
-    <div class="card-header">PAYMENT MILESTONES &amp; CATERING STANDARDS</div>
+    <div class="card-header">PAYMENT SCHEDULE &amp; CATERING STANDARDS</div>
     <div class="card-body">
+      ${
+        q.applicableTerms && q.applicableTerms.source !== 'EXPLICIT_NONE' && q.applicableTerms.content.trim()
+          ? `<div class="milestone-item"><strong>Applicable Payment Terms:</strong><span style="white-space:pre-line;">${escPdfHtml(q.applicableTerms.content.trim())}</span></div>`
+          : q.applicableTerms?.source === 'EXPLICIT_NONE'
+            ? `<div class="milestone-item"><strong>Payment Schedule Status:</strong><span>Pending confirmation prior to agreement issuance.</span></div>`
+            : `<div class="milestone-item"><strong>Payment Schedule:</strong><span>50% advance on confirmation, 40% on event date morning, 10% upon event completion.</span></div>`
+      }
       <div class="milestone-item">
-        <strong>1. Advance Deposit (50%):</strong>
-        <span>Required to confirm date &amp; reserve kitchen slot.</span>
-      </div>
-      <div class="milestone-item">
-        <strong>2. Balance Settlement (50%):</strong>
-        <span>Due on event date upon banquet delivery.</span>
-      </div>
-      <div class="milestone-item">
-        <strong>3. Guest Count Policy:</strong>
+        <strong>Guest Count Policy:</strong>
         <span>Final head count must be locked 72 hrs prior.</span>
       </div>
       <div class="card-divider-dotted"></div>
@@ -920,13 +933,14 @@ ${tableHtml}
 
 <!-- Booking Conditions & Execution Notes -->
 <div class="notes-box">
-  <div class="notes-title">GENERAL BOOKING CONDITIONS &amp; EXECUTION NOTES</div>
-  <div class="notes-content">
-    1. 50% advance payment required upon quote acceptance to confirm booking.<br/>
-    2. Final guest count must be locked 72 hours prior to the event.<br/>
-    3. Pure cow ghee and certified culinary ingredients used in all preparations.<br/>
-    4. Host venue must provide uninterrupted running water, power, and setup access.
-  </div>
+  <div class="notes-title">APPLICABLE TERMS &amp; BOOKING CONDITIONS</div>
+  <div class="notes-content" style="white-space:pre-line;">${
+    q.applicableTerms && q.applicableTerms.source !== 'EXPLICIT_NONE' && q.applicableTerms.content.trim()
+      ? escPdfHtml(q.applicableTerms.content.trim())
+      : q.applicableTerms?.source === 'EXPLICIT_NONE'
+        ? 'Payment obligations pending final confirmation before agreement issuance.\nFinal guest count must be locked 72 hours prior to the event.\nHost venue must provide uninterrupted running water, power, and setup access.'
+        : '1. 50% advance on confirmation, 40% on event date morning, 10% upon event completion.\n2. Final guest count must be locked 72 hours prior to the event.\n3. Pure cow ghee and certified culinary ingredients used in all preparations.\n4. Host venue must provide uninterrupted running water, power, and setup access.'
+  }</div>
 </div>
 
 <!-- Dual Signatures Block -->

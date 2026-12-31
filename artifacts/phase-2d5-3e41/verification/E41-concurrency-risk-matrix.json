@@ -1,0 +1,131 @@
+{
+  "totalScenarios": 18,
+  "scenarios": [
+    {
+      "id": "RACE-01",
+      "competingOperations": "Initiation vs initiation",
+      "currentState": "updatedAt predicate likely causes 1 P2025 failure, but without inventory check or explicit agreementStatus predicate in WHERE",
+      "classification": "CONFIRMED_SOURCE_GAP",
+      "recommendedStage": "E4.3/E4.6"
+    },
+    {
+      "id": "RACE-02",
+      "competingOperations": "Initiation vs commercial update",
+      "currentState": "updatedAt rejects one; explicit commercialVersion & agreementStatus predicate needed in initiation WHERE",
+      "classification": "SOURCE_DERIVED_CONCERN",
+      "recommendedStage": "E4.3"
+    },
+    {
+      "id": "RACE-03",
+      "competingOperations": "Initiation vs review version change",
+      "currentState": "reviewVersion not checked inside initiation WHERE",
+      "classification": "SOURCE_DERIVED_CONCERN",
+      "recommendedStage": "E4.3"
+    },
+    {
+      "id": "RACE-04",
+      "competingOperations": "Initiation vs deletion",
+      "currentState": "remove() only checks { id }! Concurrent remove() can mark deleted right before/after initiation",
+      "classification": "CONFIRMED_SOURCE_GAP",
+      "recommendedStage": "E4.5/E4.6"
+    },
+    {
+      "id": "RACE-05",
+      "competingOperations": "Acceptance vs acceptance",
+      "currentState": "Atomic WHERE checks updatedAt + agreementStatus=INITIATED + activeAgreementId",
+      "classification": "MITIGATED_BY_WHERE_NEEDS_REVALIDATION",
+      "recommendedStage": "E4.4/E4.6"
+    },
+    {
+      "id": "RACE-06",
+      "competingOperations": "Acceptance vs rejection",
+      "currentState": "Atomic WHERE prevents both succeeding (proven in quotation-concurrency.test.ts)",
+      "classification": "EXISTING_TEST_MITIGATED_TO_EXTEND",
+      "recommendedStage": "E4.4/E4.6"
+    },
+    {
+      "id": "RACE-07",
+      "competingOperations": "Acceptance vs commercial update",
+      "currentState": "Commercial update blocks on FINALIZED/INITIATED + accepts checks commercialVersion",
+      "classification": "MITIGATED_NEEDS_REVALIDATION",
+      "recommendedStage": "E4.4"
+    },
+    {
+      "id": "RACE-08",
+      "competingOperations": "Acceptance vs revision replacement",
+      "currentState": "activeAgreementId check in WHERE blocks stale acceptance; lacks TOCTOU check inside tx",
+      "classification": "SOURCE_DERIVED_CONCERN",
+      "recommendedStage": "E4.4/E4.6"
+    },
+    {
+      "id": "RACE-09",
+      "competingOperations": "Acceptance vs soft deletion",
+      "currentState": "remove() checks { id } only without agreementStatus/updatedAt; deletion can win or hide ACCEPTED quotation immediately after accept!",
+      "classification": "CONFIRMED_CRITICAL_GAP",
+      "recommendedStage": "E4.5/E4.6"
+    },
+    {
+      "id": "RACE-10",
+      "competingOperations": "Rejection vs rejection",
+      "currentState": "Atomic WHERE agreementStatus=INITIATED blocks double rejection",
+      "classification": "MITIGATED_NEEDS_INTEGRITY_GATE",
+      "recommendedStage": "E4.4"
+    },
+    {
+      "id": "RACE-11",
+      "competingOperations": "Rejection vs commercial update",
+      "currentState": "Atomic WHERE checks commercialVersion",
+      "classification": "MITIGATED_NEEDS_EBP02",
+      "recommendedStage": "E4.4"
+    },
+    {
+      "id": "RACE-12",
+      "competingOperations": "Rejection vs reissuance",
+      "currentState": "Initiation rejects INITIATED status; updatedAt guards reissuance",
+      "classification": "SOURCE_DERIVED_CONCERN",
+      "recommendedStage": "E4.3/E4.4"
+    },
+    {
+      "id": "RACE-13",
+      "competingOperations": "Reissuance vs reissuance (on REJECTED)",
+      "currentState": "Two admins reissuing REJECTED concurrently: updatedAt blocks second, explicit agreementStatus=REJECTED predicate needed",
+      "classification": "SOURCE_DERIVED_CONCERN",
+      "recommendedStage": "E4.3/E4.6"
+    },
+    {
+      "id": "RACE-14",
+      "competingOperations": "Verified artifact vs concurrent artifact modification",
+      "currentState": "No RepeatableRead revalidation inside accept/reject tx",
+      "classification": "THEORETICAL_CONCERN_WITHOUT_TX_REVAL",
+      "recommendedStage": "E4.4"
+    },
+    {
+      "id": "RACE-15",
+      "competingOperations": "Notification delivery vs revision replacement",
+      "currentState": "Protected E.3 EMAIL_PDF checks intendedAgreementId under RepeatableRead and fails closed",
+      "classification": "MITIGATED_BY_E3",
+      "recommendedStage": "E4.6"
+    },
+    {
+      "id": "RACE-16",
+      "competingOperations": "Alternate-email delivery vs accepted-state mutation",
+      "currentState": "manuallySendQuotationEmail unconditionally mutates customerEmail",
+      "classification": "CONFIRMED_DEFECT",
+      "recommendedStage": "E4.5"
+    },
+    {
+      "id": "RACE-17",
+      "competingOperations": "Candidate inventory read vs new revision creation",
+      "currentState": "Candidate verification + E2-OBS-08 isComplete check must revalidate inside tx",
+      "classification": "CONFIRMED_SOURCE_GAP",
+      "recommendedStage": "E4.2/E4.3"
+    },
+    {
+      "id": "RACE-18",
+      "competingOperations": "Verified revision read vs transactional lifecycle mutation",
+      "currentState": "E.3 RepeatableRead read isolates retrieval; mutation boundary needs matching isolation",
+      "classification": "MITIGATED_IN_E3_REQUIRED_IN_E4",
+      "recommendedStage": "E4.4/E4.6"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "totalCases": 6,
+  "allPassed": true,
+  "cases": [
+    {
+      "id": "matching_inventory_and_record",
+      "expectedConsistent": true,
+      "passed": true
+    },
+    {
+      "id": "duplicate_revision_id_in_inventory",
+      "expectedConsistent": false,
+      "passed": true
+    },
+    {
+      "id": "commercial_version_mismatch_between_inventory_and_record",
+      "expectedConsistent": false,
+      "passed": true
+    },
+    {
+      "id": "issuedAt_mismatch_between_inventory_and_record",
+      "expectedConsistent": false,
+      "passed": true
+    },
+    {
+      "id": "quotationId_mismatch_between_inventory_and_record",
+      "expectedConsistent": false,
+      "passed": true
+    },
+    {
+      "id": "missing_expected_revision_in_inventory",
+      "expectedConsistent": false,
+      "passed": true
+    }
+  ]
+}

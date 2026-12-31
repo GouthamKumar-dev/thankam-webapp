@@ -1,0 +1,47 @@
+{
+  "noCtx": {
+    "status": "NOT_CHECKED",
+    "fields": {
+      "agreementId": "NOT_SUPPLIED",
+      "quotationId": "NOT_SUPPLIED",
+      "commercialVersion": "NOT_SUPPLIED",
+      "issuedAt": "NOT_SUPPLIED"
+    }
+  },
+  "emptyCtx": {
+    "status": "NOT_CHECKED",
+    "fields": {
+      "agreementId": "NOT_SUPPLIED",
+      "quotationId": "NOT_SUPPLIED",
+      "commercialVersion": "NOT_SUPPLIED",
+      "issuedAt": "NOT_SUPPLIED"
+    }
+  },
+  "agrOnly": {
+    "status": "PARTIALLY_VERIFIED",
+    "fields": {
+      "agreementId": "MATCHED",
+      "quotationId": "NOT_SUPPLIED",
+      "commercialVersion": "NOT_SUPPLIED",
+      "issuedAt": "NOT_SUPPLIED"
+    }
+  },
+  "full": {
+    "status": "VERIFIED",
+    "fields": {
+      "agreementId": "MATCHED",
+      "quotationId": "MATCHED",
+      "commercialVersion": "MATCHED",
+      "issuedAt": "MATCHED"
+    }
+  },
+  "v1Unavailable": {
+    "status": "PARTIALLY_VERIFIED",
+    "fields": {
+      "agreementId": "MATCHED",
+      "quotationId": "UNAVAILABLE_HISTORICAL",
+      "commercialVersion": "UNAVAILABLE_HISTORICAL",
+      "issuedAt": "MATCHED"
+    }
+  }
+}

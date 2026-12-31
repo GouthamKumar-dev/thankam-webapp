@@ -1,0 +1,20 @@
+{
+  "route": "POST /api/quotations/:id/agreement/initiate",
+  "role": "ADMIN",
+  "body": {
+    "pdfBase64": "optional string (throws BadRequestException if non-empty)",
+    "pdfFilename": "optional string"
+  },
+  "snapshotVersionCreated": 1,
+  "structuredIssuanceEnabled": false,
+  "usesCandidateIntegrityValidator": false,
+  "transactionBoundary": "Single prisma.quotation.update (outside RepeatableRead; findOne read precedes rendering)",
+  "missingWherePredicates": [
+    "agreementStatus IN (NOT_INITIATED, REJECTED)",
+    "commercialVersion",
+    "reviewVersion",
+    "activeAgreementId",
+    "acceptedAgreementId IS NULL"
+  ],
+  "frontendConflictObserved": "apps/web/src/pages/admin/customer-requests.tsx:1203 generates client pdfBase64 and passes it to initiateAgreement(), which backend line 1301 rejects with 400."
+}

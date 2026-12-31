@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "modelName": "AgreementSnapshotV2",
+  "embeds": "CustomerQuotationPresentationV1",
+  "freezes": [
+    "DocumentBranding",
+    "applicableTerms",
+    "agreementMeta (agreementId, quotationReference, commercialVersion, issuedAt)"
+  ],
+  "dbMigrationRequired": false,
+  "featureGate": "QUOTATION_PRESENTATION_FOUNDATION remains default-off"
+}

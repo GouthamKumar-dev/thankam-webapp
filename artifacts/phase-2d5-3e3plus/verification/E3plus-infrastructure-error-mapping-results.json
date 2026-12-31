@@ -1,0 +1,76 @@
+{
+  "findingId": "E3-REV-04",
+  "totalScenarios": 9,
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "REV04-01-inconsistent-evidence-409",
+      "findingId": "E3-REV-04",
+      "expectedHttpStatus": 409,
+      "actualHttpStatus": 409,
+      "noInternalLeakVerified": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV04-02-missing-historical-409",
+      "findingId": "E3-REV-04",
+      "expectedHttpStatus": 409,
+      "actualHttpStatus": 409,
+      "noInternalLeakVerified": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV04-03-db-connection-failure-500",
+      "findingId": "E3-REV-04",
+      "expectedHttpStatus": 500,
+      "actualHttpStatus": 500,
+      "noInternalLeakVerified": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV04-04-transaction-failure-500",
+      "findingId": "E3-REV-04",
+      "expectedHttpStatus": 500,
+      "actualHttpStatus": 500,
+      "noInternalLeakVerified": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV04-05-unexpected-inventory-query-exception-500",
+      "findingId": "E3-REV-04",
+      "expectedHttpStatus": 500,
+      "actualHttpStatus": 500,
+      "noInternalLeakVerified": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV04-06a-unauthenticated-401",
+      "findingId": "E3-REV-04",
+      "expectedHttpStatus": 401,
+      "actualHttpStatus": 401,
+      "noInternalLeakVerified": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV04-06b-staff-forbidden-403",
+      "findingId": "E3-REV-04",
+      "expectedHttpStatus": 403,
+      "actualHttpStatus": 403,
+      "noInternalLeakVerified": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV04-06c-portal-wrong-phone-404",
+      "findingId": "E3-REV-04",
+      "expectedHttpStatus": 404,
+      "actualHttpStatus": 404,
+      "noInternalLeakVerified": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV04-07-no-raw-internal-details-in-public-errors",
+      "findingId": "E3-REV-04",
+      "passed": true
+    }
+  ]
+}

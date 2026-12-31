@@ -1,0 +1,33 @@
+{
+  "allPassed": true,
+  "checks": [
+    {
+      "check": "unauthenticated_401",
+      "passed": true
+    },
+    {
+      "check": "cross_customer_404_before_diagnostics",
+      "passed": true
+    },
+    {
+      "check": "genuine_draft_portal_400",
+      "passed": true
+    },
+    {
+      "check": "contradictory_draft_portal_409",
+      "passed": true
+    },
+    {
+      "check": "portal_v1_accepted_exact_html_presentation_and_pdf",
+      "passed": true
+    },
+    {
+      "check": "portal_v2_initiated_exact_html_presentation_and_pdf",
+      "passed": true
+    },
+    {
+      "check": "normalized_plus91_phone_ownership_match",
+      "passed": true
+    }
+  ]
+}

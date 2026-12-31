@@ -1,0 +1,10 @@
+# E2 Supporting Report — Outstanding Limitations & E.3/E.4 Handover
+
+Evidence files: [e1-findings-resolution-status.json](file:///e:/Thankam-Events/thankam_events/artifacts/phase-2d5-3e2/verification/e1-findings-resolution-status.json), [e1-review-observation-status.json](file:///e:/Thankam-Events/thankam_events/artifacts/phase-2d5-3e2/verification/e1-review-observation-status.json), [outstanding-limitations-register.json](file:///e:/Thankam-Events/thankam_events/artifacts/phase-2d5-3e2/verification/outstanding-limitations-register.json), [e3-e4-integration-handover.json](file:///e:/Thankam-Events/thankam_events/artifacts/phase-2d5-3e2/verification/e3-e4-integration-handover.json).
+
+## 1. Runtime Finding Status Distinction
+Implementing E.2 completes the internal verification foundation (`IMPLEMENTED_IN_E2`) for `E1-ARTIFACT-001`, `E1-RETRIEVAL-001`, `E1-RETRIEVAL-002`, `E1-RETRIEVAL-003`, `E1-SNAPSHOT-001`, `E1-ACCEPTANCE-001`, and `E1-REJECTION-001`, **while runtime endpoints remain intentionally unintegrated (`UNINTEGRATED_DEFERRED_E3_E4`)**. All `14` `LIM-*` limitation entries remain open and carried forward honestly.
+
+## 2. E.3 & E.4 Integration Handover
+- **Checkpoint E.3 (Retrieval & Access):** Query full quotation lifecycle + revision inventory + target revision (`acceptedAgreementId` when `ACCEPTED`), call `evaluateAgreementOperationIntegrity('RETRIEVE_HTML' | 'RETRIEVE_PDF' | 'EMAIL_PDF')`, allow admin preview fallback strictly for `GENUINE_DRAFT_PREVIEW`, map failures to HTTP `409 Conflict` (`E-BP-01`), restrict admin agreement HTML/PDF routes to `Role.ADMIN` (`E-BP-03`), and verify stored PDF attachments in `notifyCustomerByEmail()`.
+- **Checkpoint E.4 (Acceptance, Rejection, Locking):** Wrap acceptance/rejection inside interactive `$transaction` running `evaluateAgreementOperationIntegrity('ACCEPT_AGREEMENT' | 'REJECT_AGREEMENT')` + binding submitted `agreementId`/`commercialVersion`, harden `initiateAgreement()` conditional `WHERE` predicates, block `DELETE /quotations/:id` on `ACCEPTED` quotations (`E-BP-04`), and ensure alternate emails never mutate `ACCEPTED` `customerEmail` (`E-BP-05`).

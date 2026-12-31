@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-22T08:12:04.662Z",
+  "diffs": [
+    {
+      "file": "agreement-revision-integrity.ts",
+      "beforeSha256": "e2eebe3afe4d6c7002ddc9b0deb3a4a81752b71d3a8c508617a15ee00e0c9502",
+      "afterSha256": "75b042dcc16407ccdc6fd53c8989412de31c5f9b87544eb7acbe26d17575b85b",
+      "diffFile": "E42-agreement-revision-integrity.ts.diff.patch"
+    },
+    {
+      "file": "agreement-revision-integrity.test.ts",
+      "beforeSha256": "9772bfdd3e7bf078aa79613915a8d194b053b274021a39d27234406782c12413",
+      "afterSha256": "d4538dd1d32bfa65cf8c32990bcb2b23a004eaa2b0144f81c14bc02a792621aa",
+      "diffFile": "E42-agreement-revision-integrity.test.ts.diff.patch"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "comparedAt": "2026-12-22T08:12:04.235Z",
+  "startingFileCount": 725,
+  "endingFileCount": 727,
+  "modifiedInE42Scope": [
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts",
+      "startSha256": "9772bfdd3e7bf078aa79613915a8d194b053b274021a39d27234406782c12413",
+      "endSha256": "d4538dd1d32bfa65cf8c32990bcb2b23a004eaa2b0144f81c14bc02a792621aa"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.ts",
+      "startSha256": "e2eebe3afe4d6c7002ddc9b0deb3a4a81752b71d3a8c508617a15ee00e0c9502",
+      "endSha256": "75b042dcc16407ccdc6fd53c8989412de31c5f9b87544eb7acbe26d17575b85b"
+    }
+  ],
+  "addedReportsInScope": [
+    {
+      "path": "PHASE-2D5-3E42-CANDIDATE-ISSUANCE-INTEGRITY-FOUNDATION-REPORT.md",
+      "sha256": "8b2c98c609a18950c323f886fc427f67218d30d96f3a166cd7a53d73389baa90",
+      "bytes": 7800
+    },
+    {
+      "path": "PHASE-2D5-3E42-E43-PROTECTED-INITIATION-HANDOVER.md",
+      "sha256": "aabf598e5e1ccd6de3e87f092c17c7337dc0351aef5cd66aa4c47977ec02ade8",
+      "bytes": 3350
+    }
+  ],
+  "expectedRegressionTestWrittenArtifacts": [
+    {
+      "path": "artifacts/phase-2d2/duplicate-quotation-verification.json",
+      "reason": "REGENERATED_BY_EXISTING_REGRESSION_TESTS",
+      "startSha256": "d6d0b76d7c7a1761bde664f5d3a807b5763439be89a01e20ff30273440d7d83f",
+      "endSha256": "610061383fd8ca68432fe905850e0e2c2ced9223f782d406832fdfd3749cb717"
+    },
+    {
+      "path": "artifacts/phase-2d2/structured-quotation-response.json",
+      "reason": "REGENERATED_BY_EXISTING_REGRESSION_TESTS",
+      "startSha256": "d4aede68f9a8cf1eb123e159c63ce93eff8ab4e018cc8b66f05d28d140bb9e84",
+      "endSha256": "07e6df7c39a14f562353d8b10d56f09d526f522bcb8e02ccbcb154aa465d20f3"
+    },
+    {
+      "path": "artifacts/phase-2d3/structured-update-payload.json",
+      "reason": "REGENERATED_BY_EXISTING_REGRESSION_TESTS",
+      "startSha256": "7801f955c58093b3988199e18dc2239646b8b1f8372c3606cf4d58972ce9acd5",
+      "endSha256": "683b634150adb85b3d9140cb211c78b6abdbab1106832250680985273e8e4d71"
+    },
+    {
+      "path": "artifacts/phase-2d4/service-details-duplicate-evidence.json",
+      "reason": "REGENERATED_BY_EXISTING_REGRESSION_TESTS",
+      "startSha256": "a0c0ce56c7bbf95a16a5991fa301d489788e79434f0f9d6f1b31c5fed3d69ce6",
+      "endSha256": "d7adb74f01485ecccc20c94dedaf05e3be15db02502944dda4605b1632c929a9"
+    },
+    {
+      "path": "artifacts/phase-2d4/service-details-reload-evidence.json",
+      "reason": "REGENERATED_BY_EXISTING_REGRESSION_TESTS",
+      "startSha256": "01e1bc11704e9b763db7b2f9f85b80998f65b1271069f3e377b47bfc77f562ab",
+      "endSha256": "0ca5836224729b453f0cf9934c0748b0bec9bde5b1821c4e5f28bf043f75b1ab"
+    },
+    {
+      "path": "artifacts/phase-2d4/service-details-update-payload.json",
+      "reason": "REGENERATED_BY_EXISTING_REGRESSION_TESTS",
+      "startSha256": "efefd95ae93eea0ff64fd84286940c4230cbaa12de4f8b7e90bb45c78a8e49d8",
+      "endSha256": "6273d732f80f2c11d8127884510620069f698170172b187e08d34a0d4c287716"
+    }
+  ],
+  "unexpectedChangeCount": 0,
+  "unexpectedChanges": [],
+  "allUnrelatedSourceUnchanged": true
+}

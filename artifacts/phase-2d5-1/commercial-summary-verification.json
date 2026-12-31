@@ -1,0 +1,13 @@
+{
+  "total": "61000",
+  "rowCount": 6,
+  "chargeableLineIds": [
+    "g1",
+    "g2",
+    "g3",
+    "juice",
+    "s",
+    "z"
+  ],
+  "includedDishesExcludedFromRows": true
+}

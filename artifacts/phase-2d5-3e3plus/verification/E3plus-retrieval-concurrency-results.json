@@ -1,0 +1,24 @@
+{
+  "findingId": "E3-REV-06 / E3-OBS-08",
+  "expectedRev1Id": "583f5cec-8504-4d07-8a08-ea655bb3c301",
+  "actualSelectedRevisionId": "583f5cec-8504-4d07-8a08-ea655bb3c301",
+  "expectedRev1PdfSha256": "75113858b7ce9471b6b2d4715b032dcd4ae0bca7d10b1c0623cbe65d7c27ca71",
+  "actualPreMutationPdfSha256": "75113858b7ce9471b6b2d4715b032dcd4ae0bca7d10b1c0623cbe65d7c27ca71",
+  "actualPostMutationPdfSha256": "89100a5512cc3836167ef4fdf5814a6eed3b08b5ed001144b30e2e390cd355d7",
+  "expectedRev2Id": "84cf8a5b-3760-4aa7-a99b-014bf8490d5a",
+  "actualFreshReadRevisionId": "84cf8a5b-3760-4aa7-a99b-014bf8490d5a",
+  "expectedFreshReadPdfSha256": "83c8c01be9ce36ae954478f9dfe23dcefd09a8d059c100fd02a1ec9408acea3c",
+  "actualFreshReadPdfSha256": "83c8c01be9ce36ae954478f9dfe23dcefd09a8d059c100fd02a1ec9408acea3c",
+  "assertionOutcomes": {
+    "repeatableReadRequested": true,
+    "noSilentSubstitutionToRev2DuringSnapshotRead": true,
+    "deliberateMutationAlteredReturnedCopy": true,
+    "freshReadAfterCommitSawRev2": true,
+    "subsequentDbRevisionBytesUnaffected": true,
+    "staleEmailForRev1BlockedAfterRev2Commit": true,
+    "verifiedEmailAttachmentIgnoredSpoofedBuffer": true,
+    "concurrentDraftCapturePreservedPreMutationName": true
+  },
+  "draftCallbackLimitationNote": "Controlled draft callback establishes transactional capture & detachment consistency only; full Decimal/nested-relation rendering compatibility remains covered by existing application renderer regression tests.",
+  "passed": true
+}

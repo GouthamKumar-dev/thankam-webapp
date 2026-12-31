@@ -1,0 +1,41 @@
+{
+  "dualVersionReader": {
+    "sourcePath": "apps/api/src/modules/quotations/agreement-snapshot-reader.ts",
+    "functionName": "readAgreementSnapshot",
+    "lineRange": "150-165",
+    "runtimeConnected": false
+  },
+  "versions": [
+    {
+      "version": 1,
+      "creator": "agreement-snapshot.ts:5",
+      "reader": "agreement-snapshot-reader.ts:55-140",
+      "integrityStatus": "LEGACY_SNAPSHOT_WITHOUT_CHECKSUM",
+      "malformedV2DowngradeBlocked": true,
+      "unavailable": [
+        "Payload SHA-256 checksum",
+        "Guaranteed quotation.id / commercialVersion"
+      ]
+    },
+    {
+      "version": 2,
+      "creator": "agreement-snapshot-v2.ts:793-925",
+      "verifier": "agreement-snapshot-v2.ts:930-1067",
+      "adapter": "agreement-snapshot-v2.ts:1073-1096",
+      "integrityStatus": "SNAPSHOT_CHECKSUM_VERIFIED",
+      "canonicalization": "CANONICAL_JSON_V1",
+      "hashAlgorithm": "SHA-256",
+      "maxEnvelopeBytes": 8388608,
+      "contextStates": [
+        "NOT_CHECKED",
+        "PARTIALLY_VERIFIED",
+        "VERIFIED"
+      ],
+      "fieldStates": [
+        "MATCHED",
+        "NOT_SUPPLIED",
+        "UNAVAILABLE_HISTORICAL"
+      ]
+    }
+  ]
+}

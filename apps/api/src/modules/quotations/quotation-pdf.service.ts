@@ -2,6 +2,9 @@ import { Injectable, Logger } from '@nestjs/common';
 import type * as PDFKitTypes from 'pdfkit';
 import * as fs from 'fs';
 import * as path from 'path';
+import { presentQuotation } from './quotation-presentation';
+import type { CommercialPresentation } from './quotation-commercial-renderer';
+import { resolveApplicableAgreementTerms } from './agreement-snapshot-v2';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const PDFDocument: typeof PDFKitTypes = require('pdfkit');
@@ -97,6 +100,46 @@ function isServiceItem(name: string, category?: string): boolean {
   return serviceKeywords.some((kw) => combined.includes(kw));
 }
 
+/** Draws persisted section amounts without recalculating prices. */
+function drawCommercialSections(doc: any, presentation: CommercialPresentation, margin: number, width: number, ensureSpace: (height: number) => void) {
+  presentation.sections.forEach((section, index) => {
+    ensureSpace(60);
+    doc.font('Helvetica-Bold').fontSize(10).fillColor('#0F1B3C').text(`${index + 1}. ${section.name}`, margin, doc.y, { width, lineGap: 2 });
+    doc.font('Helvetica').fontSize(8).fillColor('#475569');
+    if (section.description) doc.text(section.description, margin + 10, doc.y + 2, { width: width - 10 });
+    const calculation = section.basis === 'PER_PERSON'
+      ? `${section.guestCount} people x ${fmtInr(section.rate)} per person`
+      : section.basis === 'FIXED' ? 'Fixed group amount'
+      : `${section.quantity} ${section.unit || 'units'} x ${fmtInr(section.rate)}${section.basis === 'LEGACY' ? ' (original line)' : ''}`;
+    doc.text(calculation, margin + 10, doc.y + 2, { width: width - 10 });
+    doc.font('Helvetica-Bold').fillColor('#1E293B').text(`Amount: ${fmtInr(section.amount)}`, margin + 10, doc.y + 2, { width: width - 10 });
+    if (section.includedDishes.length) {
+      ensureSpace(24);
+      doc.font('Helvetica').fillColor('#64748B').text('Included dishes:', margin + 10, doc.y + 3, { width: width - 10 });
+      for (const dish of section.includedDishes) {
+        ensureSpace(18);
+        doc.font('Helvetica').fontSize(8).fillColor('#1E293B').text(`- ${dish.name}`, margin + 20, doc.y + 1, { width: width - 20, lineGap: 1 });
+      }
+    }
+    doc.y += 8;
+  });
+}
+
+function drawCommercialTotals(doc: any, presentation: CommercialPresentation, margin: number, width: number, ensureSpace: (height: number) => void) {
+  ensureSpace(105);
+  doc.font('Helvetica-Bold').fontSize(9).fillColor('#0F1B3C').text('COMMERCIAL TOTALS', margin, doc.y, { width });
+  const rows = [
+    ['Subtotal', presentation.subtotal], ['Discount', presentation.discount],
+    ['Extra charges', presentation.extraCharges], ['Taxable amount', presentation.taxable],
+    [`GST (${presentation.gstPercent}%)`, presentation.gst], ['Grand total', presentation.total],
+  ];
+  for (const [label, amount] of rows) {
+    ensureSpace(15);
+    doc.font('Helvetica').fontSize(8).fillColor('#1E293B').text(`${label}: ${fmtInr(amount)}`, margin + 10, doc.y + 2, { width: width - 10 });
+  }
+  doc.y += 8;
+}
+
 @Injectable()
 export class QuotationPdfService {
   private readonly logger = new Logger(QuotationPdfService.name);
@@ -169,13 +212,24 @@ export class QuotationPdfService {
 
       const foodItems: any[] = [];
       const serviceItems: any[] = [];
+      const pricingGroups = new Map(rawItems.filter((item: any) => item.pricingKind === 'GROUP').map((item: any) => [item.pricingGroupId, item.name]));
 
       for (const it of rawItems) {
-        const name = String(it.item?.name || it.name || '').trim();
+        const name = String(it.name || it.item?.name || '').trim();
         const cat = String(it.item?.category?.name || it.category || '').trim();
         const unit = String(it.unit || '').toLowerCase();
         const price = Number(it.unitPrice || 0);
         const qty = Number(it.quantity || 1);
+
+        if (it.pricingKind === 'GROUP' || it.pricingKind === 'GROUP_DISH') {
+          foodItems.push({ ...it, cleanName: name, category: String(pricingGroups.get(it.pricingGroupId) || name) });
+          continue;
+        }
+        if (it.pricingKind === 'ITEM' || it.pricingKind === 'SERVICE') {
+          const target = it.pricingKind === 'SERVICE' ? serviceItems : foodItems;
+          target.push({ ...it, cleanName: name, category: cat || (it.pricingKind === 'SERVICE' ? 'Event Services' : 'Individual items') });
+          continue;
+        }
 
         if (name.toLowerCase().includes('per person') || unit === 'person') {
           isPerPerson = true;
@@ -392,6 +446,14 @@ export class QuotationPdfService {
 
       doc.y = boxY + totalBoxH + 14;
 
+      const hasStructuredPricing = rawItems.some((item: any) => item.pricingKind);
+      if (hasStructuredPricing) {
+        ensureSpace(40);
+        doc.font('Times-Bold').fontSize(11).fillColor(primaryNavy).text('1. FOOD & SERVICES', margin, doc.y, { width: contentWidth });
+        doc.y += 8;
+        drawCommercialSections(doc, presentQuotation(quotation), margin, contentWidth, ensureSpace);
+      } else {
+
       // ── 3. Section Title: Food Menu ────────────────────────────
       ensureSpace(40);
       doc
@@ -457,7 +519,7 @@ export class QuotationPdfService {
           currentY = doc.y;
 
           const { title, subtitle } = formatServiceLineTitle(it.cleanName);
-          const qty = Number(it.quantity || 1);
+          const qty = Number(it.quantity ?? 1);
           const unit = it.unit || 'plate';
           const unitPrice = Number(it.unitPrice || 0);
           const amount = Number(it.amount ?? qty * unitPrice);
@@ -490,9 +552,9 @@ export class QuotationPdfService {
 
           if (!isPerPerson) {
             doc.font('Helvetica-Bold').fontSize(8).fillColor('#0F172A');
-            const qtyText = formatFoodMenuQtyAndUnit(qty, unit);
+            const qtyText = it.pricingKind === 'GROUP_DISH' ? 'Included' : it.pricingKind === 'GROUP' ? (it.groupPricingMode === 'FIXED' ? 'Fixed' : `${qty} people`) : it.pricingKind === 'ITEM' ? `${qty} ${unit}` : formatFoodMenuQtyAndUnit(qty, unit);
             doc.text(qtyText, colX2, currentY + 5, { width: colW2, align: 'center' });
-            doc.text(unitPrice > 0 ? fmtInr(unitPrice) : '—', colX3, currentY + 5, { width: colW3, align: 'right' });
+            doc.text(it.groupPricingMode === 'FIXED' ? '—' : unitPrice > 0 ? fmtInr(unitPrice) : '—', colX3, currentY + 5, { width: colW3, align: 'right' });
             doc.font('Helvetica-Bold').fontSize(8.5).fillColor('#050814').text(amount > 0 ? fmtInr(amount) : 'Included', colX4, currentY + 5, {
               width: colW4,
               align: 'right',
@@ -615,16 +677,21 @@ export class QuotationPdfService {
       }
 
       // ── 5. Balanced Side-by-Side Summary & Terms Block ─────────
+      }
       ensureSpace(230);
       doc.y += 12;
       const cardY = doc.y;
       const cardH = 138;
 
-      const subTotal = Number(quotation.subTotal || quotation.grandTotal || 0);
+      const subTotal = Number(quotation.subTotal ?? quotation.grandTotal ?? 0);
       const discount = Number(quotation.discountAmount || 0);
       const extra = Number(quotation.extraChargesAmount || 0);
       const gst = Number(quotation.gstAmount || 0);
-      const grandTotal = Number(quotation.grandTotal || subTotal);
+      const grandTotal = Number(quotation.grandTotal ?? subTotal);
+      const resolvedTerms = resolveApplicableAgreementTerms(quotation, company, {
+        failClosedOnMissing: false,
+        quotationTotal: quotation.grandTotal ?? subTotal,
+      });
 
       // Left Column: Payment Milestones & Quality Standards Card
       const leftCardX = margin;
@@ -638,18 +705,23 @@ export class QuotationPdfService {
         .font('Helvetica-Bold')
         .fontSize(7.5)
         .fillColor('#FFFFFF')
-        .text('PAYMENT MILESTONES & CATERING STANDARDS', leftCardX + 10, cardY + 6);
+        .text('PAYMENT SCHEDULE & CATERING STANDARDS', leftCardX + 10, cardY + 6);
 
       let lcy = cardY + 28;
-      doc.font('Helvetica-Bold').fontSize(7.5).fillColor(primaryNavy).text('1. Advance Deposit (50%):', leftCardX + 10, lcy);
-      doc.font('Helvetica').fontSize(7.5).fillColor(textDark).text('Required to confirm date & reserve kitchen slot.', leftCardX + 10, lcy + 10);
-      lcy += 23;
+      doc.font('Helvetica-Bold').fontSize(7.5).fillColor(primaryNavy).text('1. Payment Policy:', leftCardX + 10, lcy);
+      const policySummary =
+        resolvedTerms.source !== 'EXPLICIT_NONE'
+          ? resolvedTerms.content.replace(/\s+/g, ' ').slice(0, 110) +
+            (resolvedTerms.content.length > 110 ? '...' : '')
+          : 'Pending payment schedule confirmation before agreement issuance.';
+      doc.font('Helvetica').fontSize(7).fillColor(textDark).text(policySummary, leftCardX + 10, lcy + 10, {
+        width: leftCardW - 20,
+        height: 36,
+        ellipsis: true,
+      });
+      lcy += 46;
 
-      doc.font('Helvetica-Bold').fontSize(7.5).fillColor(primaryNavy).text('2. Balance Settlement (50%):', leftCardX + 10, lcy);
-      doc.font('Helvetica').fontSize(7.5).fillColor(textDark).text('Due on event date upon banquet delivery.', leftCardX + 10, lcy + 10);
-      lcy += 23;
-
-      doc.font('Helvetica-Bold').fontSize(7.5).fillColor(primaryNavy).text('3. Guest Count Policy:', leftCardX + 10, lcy);
+      doc.font('Helvetica-Bold').fontSize(7.5).fillColor(primaryNavy).text('2. Guest Count Policy:', leftCardX + 10, lcy);
       doc.font('Helvetica').fontSize(7.5).fillColor(textDark).text('Final head count must be locked 72 hrs prior.', leftCardX + 10, lcy + 10);
       lcy += 23;
 
@@ -700,7 +772,13 @@ export class QuotationPdfService {
         rcy += 15;
       }
 
-      const gstPct = Number(quotation.gstPercent || 5);
+      if (hasStructuredPricing) {
+        doc.font('Helvetica').fontSize(8).fillColor(textMuted).text('Taxable amount:', labelX, rcy);
+        doc.font('Helvetica-Bold').fontSize(8).fillColor(textDark).text(fmtInr(presentQuotation(quotation).taxable), valX, rcy, { width: valW, align: 'right' });
+        rcy += 15;
+      }
+
+      const gstPct = Number(quotation.gstPercent ?? 5);
       if (gst > 0) {
         doc.font('Helvetica').fontSize(8).fillColor(textMuted).text(`Applicable GST (${gstPct}%):`, labelX, rcy);
         doc.font('Helvetica-Bold').fontSize(8).fillColor(textDark).text(fmtInr(gst), valX, rcy, { width: valW, align: 'right' });
@@ -734,9 +812,10 @@ export class QuotationPdfService {
         .fillColor(goldColor)
         .text('GENERAL BOOKING CONDITIONS & EXECUTION NOTES', margin + 10, termsY + 6);
 
-      const defaultTerms =
-        '1. 50% advance payment required upon quote acceptance to confirm booking. 2. Final guest count must be locked 72 hours prior to the event. 3. Pure cow ghee and certified culinary ingredients used in all preparations. 4. Host venue must provide uninterrupted running water, power, and setup access.';
-      const termsText = quotation.terms?.trim() || defaultTerms;
+      const termsText =
+        resolvedTerms.source !== 'EXPLICIT_NONE'
+          ? resolvedTerms.content
+          : 'Payment schedule pending confirmation prior to agreement issuance.';
 
       doc
         .font('Helvetica')
@@ -908,32 +987,39 @@ export class QuotationPdfService {
 
       // Clause 3: Commercial Terms & Payment Schedule
       ensureSpace(80);
-      doc.font('Helvetica-Bold').fontSize(8.5).fillColor(primaryNavy).text('3. COMMERCIAL CONSIDERATIONS & PAYMENT TERMS', margin, doc.y);
+      doc.font('Helvetica-Bold').fontSize(8.5).fillColor(primaryNavy).text('3. COMMERCIAL CONSIDERATIONS & APPLICABLE TERMS', margin, doc.y);
       doc.y += 4;
 
       const commY = doc.y;
       const gTot = Number(quotation.grandTotal || quotation.subTotal || 0);
-      const advance = Math.round(gTot * 0.5);
-      const balance = gTot - advance;
+      const resolvedAgreementTerms = resolveApplicableAgreementTerms(quotation, company, { failClosedOnMissing: false });
+      const paymentTermsLine =
+        resolvedAgreementTerms.source !== 'EXPLICIT_NONE'
+          ? resolvedAgreementTerms.content
+          : 'No separate payment schedule specified; governed by the saved quotation total above.';
+      const termsHeight = doc.font('Helvetica').fontSize(7.5).heightOfString(paymentTermsLine, {
+        width: contentWidth - 190,
+        lineGap: 1.5,
+      });
+      const commBoxH = Math.max(48, Math.ceil(termsHeight) + 26);
+      ensureSpace(commBoxH + 8);
 
-      doc.roundedRect(margin, commY, contentWidth, 48, 4).fill(warmBoxBg).stroke(warmBorder);
+      doc.roundedRect(margin, commY, contentWidth, commBoxH, 4).fill(warmBoxBg).stroke(warmBorder);
 
       doc.font('Helvetica-Bold').fontSize(8).fillColor(goldColor);
       doc.text('TOTAL CONTRACT VALUE', margin + 10, commY + 6);
-      doc.text('50% ADVANCE (CONFIRMATION)', margin + 180, commY + 6);
-      doc.text('50% FINAL BALANCE (PRE-DEPLOYMENT)', margin + 350, commY + 6);
+      doc.text('APPLICABLE PAYMENT & AGREEMENT TERMS', margin + 180, commY + 6);
 
       doc.font('Helvetica-Bold').fontSize(11).fillColor(primaryNavy);
       doc.text(fmtInr(gTot), margin + 10, commY + 18);
-      doc.text(fmtInr(advance), margin + 180, commY + 18);
-      doc.text(fmtInr(balance), margin + 350, commY + 18);
 
-      doc.font('Helvetica').fontSize(7).fillColor(textMuted);
-      doc.text('Inclusive of all applicable taxes', margin + 10, commY + 34);
-      doc.text('Due within 3 business days of signing', margin + 180, commY + 34);
-      doc.text('Due at least 3 days prior to event', margin + 350, commY + 34);
+      doc.font('Helvetica').fontSize(7.5).fillColor(textDark);
+      doc.text(paymentTermsLine, margin + 180, commY + 18, {
+        width: contentWidth - 190,
+        lineGap: 1.5,
+      });
 
-      doc.y = commY + 56;
+      doc.y = commY + commBoxH + 8;
 
       // Clause 4: Menu Deliverables Summary
       ensureSpace(60);
@@ -941,10 +1027,10 @@ export class QuotationPdfService {
       doc.y += 4;
 
       const items: any[] = Array.isArray(quotation.items) ? quotation.items : [];
+      const hasFlexiblePricing = items.some((item: any) => item.pricingKind);
       const foodNames = items
         .filter((i: any) => !isServiceItem(i.name, i.category) && !String(i.name).toLowerCase().includes('per person'))
-        .map((i: any) => i.name)
-        .slice(0, 15);
+        .map((i: any) => i.name);
 
       const menuSummary = foodNames.length > 0 ? foodNames.join(' • ') : 'Standard celebratory catering spread';
 
@@ -953,7 +1039,9 @@ export class QuotationPdfService {
         .fontSize(7.5)
         .fillColor(textDark)
         .text(
-          `The Company will prepare and serve the agreed menu for ${quotation.guestCount || '—'} guests: ${menuSummary}. All dishes will be cooked fresh using pure cow ghee and authentic ingredients.`,
+          hasFlexiblePricing
+            ? 'The Company will provide the following food and services at the agreed quantities and rates.'
+            : `The Company will prepare and serve the agreed menu for ${quotation.guestCount || '—'} guests: ${menuSummary}. All dishes will be cooked fresh using pure cow ghee and authentic ingredients.`,
           margin,
           doc.y,
           { width: contentWidth, lineGap: 1.5 },
@@ -961,6 +1049,11 @@ export class QuotationPdfService {
 
       doc.y += 10;
 
+      if (hasFlexiblePricing) {
+        const presentation = presentQuotation(quotation);
+        drawCommercialSections(doc, presentation, margin, contentWidth, ensureSpace);
+        drawCommercialTotals(doc, presentation, margin, contentWidth, ensureSpace);
+      }
       // Clause 5: Cancellation & Refund Policy (Full Schedule)
       ensureSpace(90);
       doc.font('Helvetica-Bold').fontSize(8.5).fillColor(primaryNavy).text('5. CANCELLATION & REFUND POLICY', margin, doc.y);

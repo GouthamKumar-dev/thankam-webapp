@@ -1,0 +1,7 @@
+{
+  "localAgreementRevisionCount": 0,
+  "v1SnapshotSupported": true,
+  "portalRequiresActiveAgreementId": true,
+  "backfillAllowed": false,
+  "controlledFixtureRequiredInCheckpointE": true
+}

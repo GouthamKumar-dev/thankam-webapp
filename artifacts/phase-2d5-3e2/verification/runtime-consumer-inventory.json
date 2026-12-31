@@ -1,0 +1,7 @@
+{
+  "scannedFileCount": 274,
+  "consumers": [
+    "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts"
+  ],
+  "nonTestRuntimeConsumers": []
+}

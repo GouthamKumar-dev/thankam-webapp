@@ -1,0 +1,37 @@
+{
+  "blockedByUpdateAndWriteStructured": [
+    "customerName",
+    "customerPhone",
+    "customerEmail (via PATCH)",
+    "eventDate",
+    "venue",
+    "guestCount",
+    "commercial pricing/discounts/extraCharges/GST/terms/notes",
+    "sections/items/serviceDetails/privateOperationalNotes"
+  ],
+  "bypassesWhenAccepted": [
+    {
+      "path": "DELETE /quotations/:id -> remove()",
+      "defect": "Sets isDeleted=true on ACCEPTED quotation cleanly hiding accepted agreement",
+      "severity": "HIGH",
+      "policy": "E-BP-04",
+      "targetStage": "E4.5"
+    },
+    {
+      "path": "POST /quotations/:id/send-email -> manuallySendQuotationEmail()",
+      "defect": "Overwrites quotation.customerEmail when overrideEmail is passed and sends unverified PDF or regenerated quotation PDF",
+      "severity": "HIGH",
+      "policy": "E-BP-05",
+      "targetStage": "E4.5"
+    },
+    {
+      "path": "PATCH /quotations/:id/request-status -> updateCustomerRequestStatus()",
+      "defect": "Lacks agreementStatus === ACCEPTED guard; mutates requestStatus and increments reviewVersion on portal ACCEPTED quotations",
+      "severity": "MEDIUM",
+      "targetStage": "E4.5"
+    }
+  ],
+  "clarificationNeeded": [
+    "Whether privateOperationalNotes updates on ACCEPTED quotations must remain blocked or receive a narrower admin-only path (Section 16 & 34)"
+  ]
+}

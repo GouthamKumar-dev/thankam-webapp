@@ -1,0 +1,14 @@
+# E2 Supporting Report — Lifecycle Classification & Revision Identity
+
+Evidence files: [agreement-lifecycle-classification-matrix.json](file:///e:/Thankam-Events/thankam_events/artifacts/phase-2d5-3e2/verification/agreement-lifecycle-classification-matrix.json) (`23/23` passed) and [agreement-revision-identity-test-results.json](file:///e:/Thankam-Events/thankam_events/artifacts/phase-2d5-3e2/verification/agreement-revision-identity-test-results.json) (`10/10` passed).
+
+## 1. Lifecycle Classification Rules
+- **`GENUINE_DRAFT_PREVIEW`:** Permitted ONLY when `agreementStatus === 'NOT_INITIATED'`, valid non-contradictory `revisionInventory.totalRevisions === 0`, and all `8` issuance/acceptance/rejection markers (`activeAgreementId`, `acceptedAgreementId`, `acceptedCommercialVersion`, `acceptedByPhone`, `acceptedDocumentSha256`, `agreementAcceptedAt`, `agreementRejectReason`, `agreementUpdatedAt`) are `null`/`undefined`. Sets `draftPreviewEligible: true` solely for `RETRIEVE_HTML`/`RETRIEVE_PDF` while keeping `eligibility.permitted: false` (never reports verified issued artifacts).
+- **`ISSUED_REVISION_PRESENT`:** Selected ID resolves to `activeAgreementId` for `INITIATED`/`REJECTED` (must have `0` acceptance evidence markers), or `acceptedAgreementId` for `ACCEPTED` (must equal `activeAgreementId`, require non-empty acceptance evidence, and match `acceptedCommercialVersion === revision.commercialVersion`).
+- **`MISSING_HISTORICAL_ORIGINAL`:** Returned when `INITIATED`/`REJECTED` lacks `activeAgreementId`, `ACCEPTED` lacks both revision IDs, or the selected revision row is absent from `revisionInventory`.
+- **`INCONSISTENT_AGREEMENT_STATE`:** Returned on `INVENTORY_UNAVAILABLE` (`null`/invalid inventory), count vs list contradiction, foreign/duplicate inventory entries, `NOT_INITIATED` with historical markers/revisions, contradictory `activeAgreementId` vs `acceptedAgreementId`, missing/malformed acceptance evidence on `ACCEPTED`, or unsupported status.
+
+## 2. Revision Identity Verification Rules
+- Enforces `revision != null`, non-empty `revision.id`, `revision.quotationId === quotation.id` (`AGREEMENT_REVISION_OWNERSHIP_MISMATCH`), `revision.id === expectedRevisionId`, positive integer `commercialVersion`, and valid ISO `issuedAt`.
+- Historical `RETRIEVE_HTML`, `RETRIEVE_PDF`, and `EMAIL_PDF` respect the frozen revision's own `commercialVersion` (allowing preserved older historical versions unless contradicted by `acceptedCommercialVersion`).
+- Active mutations (`ACCEPT_AGREEMENT`, `REJECT_AGREEMENT`) require `agreementStatus === 'INITIATED'` and `revision.commercialVersion === quotation.commercialVersion`. Candidate `VERIFY_NEW_ISSUANCE` requires `NOT_INITIATED` or `REJECTED` and `revision.commercialVersion === quotation.commercialVersion`. Optional `submittedContext` (`agreementId`, `commercialVersion`) must match when supplied.

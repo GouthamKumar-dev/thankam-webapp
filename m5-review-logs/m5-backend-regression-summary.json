@@ -1,0 +1,299 @@
+{
+  "executedAt": "2026-12-29T11:15:57.758Z",
+  "fileCount": 32,
+  "failedFiles": 0,
+  "totalTests": 147,
+  "totalPass": 147,
+  "totalFail": 0,
+  "totalSkipped": 0,
+  "perFile": [
+    {
+      "file": "src/modules/items/catalog-milestone4.test.ts",
+      "exitCode": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 13991
+    },
+    {
+      "file": "src/modules/items/item-alias-http.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 5297
+    },
+    {
+      "file": "src/modules/items/item-aliases.test.ts",
+      "exitCode": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 4677
+    },
+    {
+      "file": "src/modules/quotations/agreement-lifecycle-milestone1.test.ts",
+      "exitCode": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 10473
+    },
+    {
+      "file": "src/modules/quotations/agreement-milestone2-integration.test.ts",
+      "exitCode": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 37576
+    },
+    {
+      "file": "src/modules/quotations/agreement-milestone3.test.ts",
+      "exitCode": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 27341
+    },
+    {
+      "file": "src/modules/quotations/agreement-protected-initiation.test.ts",
+      "exitCode": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 12795
+    },
+    {
+      "file": "src/modules/quotations/agreement-protected-response.test.ts",
+      "exitCode": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 10657
+    },
+    {
+      "file": "src/modules/quotations/agreement-revision-integrity.test.ts",
+      "exitCode": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 30182
+    },
+    {
+      "file": "src/modules/quotations/agreement-revision-retrieval.test.ts",
+      "exitCode": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 12142
+    },
+    {
+      "file": "src/modules/quotations/agreement-snapshot-v2.test.ts",
+      "exitCode": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 6890
+    },
+    {
+      "file": "src/modules/quotations/agreement-structured-html-renderer.test.ts",
+      "exitCode": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 8514
+    },
+    {
+      "file": "src/modules/quotations/agreement-structured-pdf-renderer.test.ts",
+      "exitCode": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 105747
+    },
+    {
+      "file": "src/modules/quotations/quotation-builder-update.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 6769
+    },
+    {
+      "file": "src/modules/quotations/quotation-concurrency.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 6897
+    },
+    {
+      "file": "src/modules/quotations/quotation-customer-presentation.test.ts",
+      "exitCode": 0,
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 7266
+    },
+    {
+      "file": "src/modules/quotations/quotation-http.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 7226
+    },
+    {
+      "file": "src/modules/quotations/quotation-integrity.test.ts",
+      "exitCode": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 6699
+    },
+    {
+      "file": "src/modules/quotations/quotation-lifecycle.test.ts",
+      "exitCode": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 7038
+    },
+    {
+      "file": "src/modules/quotations/quotation-persistence.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 6922
+    },
+    {
+      "file": "src/modules/quotations/quotation-presentation-controller.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 6896
+    },
+    {
+      "file": "src/modules/quotations/quotation-pricing.test.ts",
+      "exitCode": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 3132
+    },
+    {
+      "file": "src/modules/quotations/quotation-renderer.test.ts",
+      "exitCode": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 21043
+    },
+    {
+      "file": "src/modules/quotations/quotation-sections.test.ts",
+      "exitCode": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 4221
+    },
+    {
+      "file": "src/modules/quotations/quotation-semantic-parity.test.ts",
+      "exitCode": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 28652
+    },
+    {
+      "file": "src/modules/quotations/quotation-state.test.ts",
+      "exitCode": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 10993
+    },
+    {
+      "file": "src/modules/quotations/quotation-structured-http.test.ts",
+      "exitCode": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 12403
+    },
+    {
+      "file": "src/modules/quotations/quotation-structured-pdf-renderer.test.ts",
+      "exitCode": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 15403
+    },
+    {
+      "file": "src/modules/quotations/quotation-structured-persistence.test.ts",
+      "exitCode": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 13625
+    },
+    {
+      "file": "src/modules/quotations/quotation-structured-renderer.test.ts",
+      "exitCode": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 7088
+    },
+    {
+      "file": "src/modules/quotations/service-details-persistence.test.ts",
+      "exitCode": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 12254
+    },
+    {
+      "file": "src/modules/quotations/service-details.test.ts",
+      "exitCode": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 4346
+    }
+  ]
+}

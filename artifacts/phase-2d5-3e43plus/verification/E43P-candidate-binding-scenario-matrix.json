@@ -1,0 +1,108 @@
+{
+  "checkpoint": "E.4.3+",
+  "verifiedAt": "2026-12-29T14:30:43.175Z",
+  "totalScenarios": 20,
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "BIND-01",
+      "description": "Valid unchanged candidate persists exact verified payload",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-02",
+      "description": "Alternate top-level html ignored",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-03",
+      "description": "Alternate top-level pdf ignored",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-04",
+      "description": "Alternate top-level snapshot ignored",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-05",
+      "description": "Alternate top-level htmlSha256 ignored",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-06",
+      "description": "Alternate top-level pdfSha256 ignored",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-07",
+      "description": "Authoritative candidate HTML corruption rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-08",
+      "description": "Authoritative candidate PDF corruption rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-09",
+      "description": "Authoritative candidate snapshot corruption rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-10",
+      "description": "Candidate UUID mismatch rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-11",
+      "description": "Candidate quotation UUID mismatch rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-12",
+      "description": "Candidate commercialVersion mismatch rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-13",
+      "description": "Candidate issuance timestamp mismatch rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-14",
+      "description": "Caller mutates PDF buffer during async reload -> original owned bytes persist",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-15",
+      "description": "Caller mutates snapshot object during async reload -> original owned snapshot persists",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-16",
+      "description": "Caller mutates context during async reload -> original owned identity persists",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-17",
+      "description": "PDF supplied via bounded typed-array view preserves exact slice bytes without ArrayBuffer bleed",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-18",
+      "description": "Caller mutation after persistence leaves persisted artifact bytes unchanged",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-19",
+      "description": "Valid rejected-state reissuance preserves prior revision",
+      "passed": true
+    },
+    {
+      "scenarioId": "BIND-20",
+      "description": "Incomplete equal-count inventory remains blocked before persistence",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "checkpoint": "E.4.4",
+  "reconciledAt": "2026-12-24T08:13:55.089Z",
+  "previousE43PlusBaseline": {
+    "activeTestFiles": 28,
+    "totalTests": 116
+  },
+  "newTestFileAddedInE44": "apps/api/src/modules/quotations/agreement-protected-response.test.ts",
+  "actualActiveFiles": 29,
+  "actualTotalTests": 121,
+  "actualPassedTests": 121,
+  "actualFailedTests": 0,
+  "reconciledExactMatch": true
+}

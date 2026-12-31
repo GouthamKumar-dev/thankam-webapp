@@ -1,0 +1,9 @@
+{
+  "fontDirRemovedFromPublicOptions": true,
+  "approvedAssetRootsEnforced": true,
+  "bundledVariants": ["NotoSans-Regular.ttf", "NotoSans-Medium.ttf", "NotoSans-SemiBold.ttf", "NotoSans-Bold.ttf"],
+  "license": "SIL Open Font License 1.1",
+  "rupeeGlyphSupported": true,
+  "unsupportedGlyphPolicy": "Fail-closed BadRequestException via fontkit hasGlyphForCodePoint",
+  "compiledDistResolutionVerified": true
+}

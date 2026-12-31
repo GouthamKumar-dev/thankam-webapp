@@ -1,0 +1,63 @@
+{
+  "globalPrefix": null,
+  "routes": [
+    {
+      "method": "GET",
+      "route": "/quotations/:id/agreement-pdf",
+      "controller": "QuotationsController.downloadAgreementPdf:127-136",
+      "serviceMethod": "generatePdfStream:2280-2295",
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "rolesAllowed": [
+        "ADMIN",
+        "STAFF"
+      ],
+      "revisionSelection": "activeAgreementId",
+      "checksumVerified": false,
+      "fallback": "LIVE_REGENERATION"
+    },
+    {
+      "method": "GET",
+      "route": "/quotations/:id/agreement-html",
+      "controller": "QuotationsController.agreementHtml:143-146",
+      "serviceMethod": "getAgreementHtml:654-669",
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "rolesAllowed": [
+        "ADMIN",
+        "STAFF"
+      ],
+      "revisionSelection": "activeAgreementId",
+      "checksumVerified": false,
+      "fallback": "LIVE_REGENERATION"
+    },
+    {
+      "method": "GET",
+      "route": "/portal/quotations/my/:id/agreement-pdf",
+      "controller": "QuotationsPublicController.downloadMyQuotationAgreementPdf:108-122",
+      "serviceMethod": "generatePortalPdfStream:2297-2311",
+      "guards": [
+        "CustomerPortalAuthGuard"
+      ],
+      "revisionSelection": "activeAgreementId",
+      "checksumVerified": false,
+      "fallback": "CONFLICT_EXCEPTION"
+    },
+    {
+      "method": "GET",
+      "route": "/portal/quotations/my/:id/agreement-html",
+      "controller": "QuotationsPublicController.myQuotationAgreementHtml:150-157",
+      "serviceMethod": "getMyPortalAgreementHtml:1822-1837",
+      "guards": [
+        "CustomerPortalAuthGuard"
+      ],
+      "revisionSelection": "activeAgreementId",
+      "checksumVerified": false,
+      "fallback": "CONFLICT_LEGACY_AGREEMENT"
+    }
+  ]
+}

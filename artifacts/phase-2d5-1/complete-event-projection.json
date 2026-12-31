@@ -1,0 +1,292 @@
+{
+  "projectionSchemaVersion": 1,
+  "presentationMode": "STRUCTURED",
+  "quotation": {
+    "reference": "PHASE2D4-1798555011003-0",
+    "status": "DRAFT",
+    "date": "2026-12-29T14:36:51.013Z"
+  },
+  "customer": {
+    "name": "[REDACTED FICTIONAL NAME]"
+  },
+  "event": {
+    "date": "2030-01-01T00:00:00.000Z",
+    "type": "Test",
+    "venue": "Test",
+    "guestCount": 150
+  },
+  "sections": [
+    {
+      "id": "829011a9-9ee6-498b-b1ef-5322cc2e9084",
+      "title": "Catering",
+      "description": null,
+      "sortOrder": 0,
+      "entries": [
+        {
+          "id": "4e6ea335-60c2-4798-8715-91a966906e07",
+          "name": "Catering",
+          "kind": "PACKAGE",
+          "packageId": "food-group",
+          "serviceDetails": null
+        },
+        {
+          "id": "30bb8990-5056-42dc-bded-8d44cf9da252",
+          "name": "Fictional snack",
+          "kind": "INCLUDED_DISH",
+          "packageId": "food-group",
+          "serviceDetails": null
+        },
+        {
+          "id": "c1060b32-8803-4daa-900f-0cfdaf99fd5e",
+          "name": "Premium Wedding Stage",
+          "kind": "SERVICE",
+          "packageId": null,
+          "serviceDetails": {
+            "schemaVersion": 1,
+            "description": "Elegant wedding stage",
+            "specifications": [
+              {
+                "label": "Lighting",
+                "value": "Warm white"
+              },
+              {
+                "label": "Backdrop",
+                "value": "Fabric and floral"
+              },
+              {
+                "label": "Theme",
+                "value": "Ivory & Gold"
+              },
+              {
+                "label": "Dimensions",
+                "value": "30 × 15 ft"
+              }
+            ],
+            "components": [
+              {
+                "name": "Carpet",
+                "description": null,
+                "quantity": "288",
+                "unit": "sq. ft.",
+                "notes": null
+              },
+              {
+                "name": "LED uplights",
+                "description": null,
+                "quantity": "10",
+                "unit": "Nos",
+                "notes": null
+              },
+              {
+                "name": "Floral arrangements",
+                "description": null,
+                "quantity": "6",
+                "unit": "Nos",
+                "notes": null
+              },
+              {
+                "name": "Bridal sofa",
+                "description": null,
+                "quantity": "1",
+                "unit": "Nos",
+                "notes": null
+              },
+              {
+                "name": "Stage platform",
+                "description": null,
+                "quantity": "1",
+                "unit": "Set",
+                "notes": null
+              }
+            ],
+            "inclusions": [
+              "Installation",
+              "Dismantling",
+              "Transportation"
+            ],
+            "exclusions": [
+              "Venue rental",
+              "Generator backup"
+            ],
+            "customerNotes": "Final design subject to customer approval"
+          }
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "030969ec-9a98-4bbd-a482-d438fb12c40f",
+      "title": "Stage & Decoration",
+      "description": null,
+      "sortOrder": 1,
+      "entries": [
+        {
+          "id": "9a4e6140-9061-488e-843e-6432533b4359",
+          "name": "Entrance",
+          "kind": "SERVICE",
+          "packageId": null,
+          "serviceDetails": null
+        },
+        {
+          "id": "15f61c5b-b5cd-4e47-ac1a-ca09b2c82b09",
+          "name": "Sound",
+          "kind": "SERVICE",
+          "packageId": null,
+          "serviceDetails": null
+        },
+        {
+          "id": "88e43364-d134-4e63-aac4-fffb41715617",
+          "name": "Furniture",
+          "kind": "SERVICE",
+          "packageId": null,
+          "serviceDetails": null
+        },
+        {
+          "id": "1e4d547e-64c3-49af-923d-2a5f3554be3b",
+          "name": "Thattukada setup",
+          "kind": "SERVICE",
+          "packageId": null,
+          "serviceDetails": {
+            "schemaVersion": 1,
+            "description": "Fictional live counter",
+            "specifications": [
+              {
+                "label": "Counter style",
+                "value": "Traditional Kerala"
+              },
+              {
+                "label": "Operating duration",
+                "value": "4 hours"
+              }
+            ],
+            "components": [
+              {
+                "name": "Traditional counter setup",
+                "description": null,
+                "quantity": null,
+                "unit": null,
+                "notes": null
+              },
+              {
+                "name": "Tea preparation equipment",
+                "description": null,
+                "quantity": null,
+                "unit": null,
+                "notes": null
+              },
+              {
+                "name": "Serving utensils",
+                "description": null,
+                "quantity": null,
+                "unit": null,
+                "notes": null
+              }
+            ],
+            "inclusions": [],
+            "exclusions": [],
+            "customerNotes": null
+          }
+        }
+      ],
+      "children": []
+    }
+  ],
+  "unsectionedEntries": [],
+  "commercialPackages": [
+    {
+      "id": "food-group",
+      "lineId": "4e6ea335-60c2-4798-8715-91a966906e07",
+      "name": "Catering",
+      "displayReference": "Package A",
+      "pricingMode": "PER_PERSON",
+      "quantity": "150",
+      "unit": "person",
+      "rate": "850",
+      "amount": "127500",
+      "includedEntryIds": [
+        "30bb8990-5056-42dc-bded-8d44cf9da252"
+      ],
+      "sectionId": "829011a9-9ee6-498b-b1ef-5322cc2e9084",
+      "serviceDetails": null
+    }
+  ],
+  "commercialSummary": {
+    "rows": [
+      {
+        "id": "4e6ea335-60c2-4798-8715-91a966906e07",
+        "name": "Catering",
+        "kind": "GROUP",
+        "packageId": "food-group",
+        "quantity": "150",
+        "unit": "person",
+        "rate": "850",
+        "amount": "127500"
+      },
+      {
+        "id": "c1060b32-8803-4daa-900f-0cfdaf99fd5e",
+        "name": "Premium Wedding Stage",
+        "kind": "SERVICE",
+        "packageId": null,
+        "quantity": "1",
+        "unit": "set",
+        "rate": "45000",
+        "amount": "45000"
+      },
+      {
+        "id": "9a4e6140-9061-488e-843e-6432533b4359",
+        "name": "Entrance",
+        "kind": "SERVICE",
+        "packageId": null,
+        "quantity": "1",
+        "unit": null,
+        "rate": "15000",
+        "amount": "15000"
+      },
+      {
+        "id": "15f61c5b-b5cd-4e47-ac1a-ca09b2c82b09",
+        "name": "Sound",
+        "kind": "SERVICE",
+        "packageId": null,
+        "quantity": "1",
+        "unit": null,
+        "rate": "25000",
+        "amount": "25000"
+      },
+      {
+        "id": "88e43364-d134-4e63-aac4-fffb41715617",
+        "name": "Furniture",
+        "kind": "SERVICE",
+        "packageId": null,
+        "quantity": "1",
+        "unit": null,
+        "rate": "18000",
+        "amount": "18000"
+      },
+      {
+        "id": "1e4d547e-64c3-49af-923d-2a5f3554be3b",
+        "name": "Thattukada setup",
+        "kind": "SERVICE",
+        "packageId": null,
+        "quantity": "1",
+        "unit": null,
+        "rate": "5000",
+        "amount": "5000"
+      }
+    ],
+    "subtotal": "235500",
+    "discount": "5000",
+    "extraCharges": "2000",
+    "taxable": "232500.00",
+    "gstPercent": "5",
+    "gst": "11625",
+    "total": "244125"
+  },
+  "terms": {
+    "notes": null,
+    "terms": null
+  },
+  "review": {
+    "commercialVersion": 2,
+    "reviewVersion": 2
+  }
+}

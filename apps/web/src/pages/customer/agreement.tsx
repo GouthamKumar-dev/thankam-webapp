@@ -1,3 +1,5 @@
+import { requiresNewPresentation } from '@/features/quotations/presentation-compatibility';
+import { CommercialBreakdown, type CommercialPresentation } from '@/features/quotations/commercial-breakdown';
 import {
   Check,
   CheckCircle2,
@@ -20,11 +22,19 @@ import { customerWorkflowEvents, useCustomerAccount } from './customer-account';
 import { CustomerEventFacts, CustomerRecordPicker, CustomerRecordProgress, CustomerRecordStatus, formatCustomerEventDate, type RecordTone } from './customer-records';
 import { toast } from 'sonner';
 import { Textarea } from '@/components/ui/textarea';
+import {
+  buildAgreementAcceptSubmission,
+  buildAgreementRejectSubmission,
+  createViewedAgreementSnapshot,
+  handleAgreementResponseConflict,
+  isCurrentSelectionResponse,
+  type ViewedAgreementSnapshot,
+} from '@/features/customer-portal/agreement-response-state';
 import { customerPortalService } from '@/features/customer-portal/customer-portal.service';
 import { formatInr } from '@/utils/currency';
 import { CardListSkeleton } from '@/components/common/skeleton';
 import { isVegDish } from '@/utils/dietary';
-import { generateAgreementHtml, downloadAgreementPdf, AgreementInput } from '@/utils/agreement-pdf';
+import { AgreementInput } from '@/utils/agreement-pdf';
 import { toMediaUrl } from '@/utils/media-url';
 import {
   isEventServiceItem,
@@ -148,6 +158,7 @@ function isPerPerson(item: any) {
 }
 
 function splitItems(rawItems: any[]) {
+  if (requiresNewPresentation(rawItems)) return { regular: [], foodItems: [], serviceItems: [], perPerson: null, isPP: false };
   const foodItems: any[] = [];
   const serviceItems: any[] = [];
   let perPerson: { rate: number; guests: number; total: number } | null = null;
@@ -201,14 +212,19 @@ export function CustomerAgreementPage() {
   const [rows, setRows] = useState<Quotation[]>([]);
   const [selected, setSelected] = useState<Quotation | null>(null);
   const [selectedDetail, setSelectedDetail] = useState<any | null>(null);
+  const [issuedPresentation, setIssuedPresentation] = useState<{ quotationId: string; presentation: CommercialPresentation } | null>(null);
   const [loading, setLoading] = useState(true);
   const [company, setCompany] = useState<any>(null);
 
   /* Viewer */
   const [viewOpen, setViewOpen] = useState(false);
   const [viewHtml, setViewHtml] = useState('');
+  const [reviewedAgreement, setReviewedAgreement] = useState<ViewedAgreementSnapshot | null>(null);
   const [viewLoading, setViewLoading] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const selectSeqRef = useRef(0);
+  const viewSeqRef = useRef(0);
+  const activeQuotationIdRef = useRef<string | null>(null);
 
   /* Correction */
   const [corrOpen, setCorrOpen] = useState(false);
@@ -226,6 +242,19 @@ export function CustomerAgreementPage() {
 
   /* Select quotation */
   const onSelect = async (id: string, list?: Quotation[]) => {
+    const seq = ++selectSeqRef.current;
+    const switchedQuotation = activeQuotationIdRef.current !== id;
+    activeQuotationIdRef.current = id;
+    if (switchedQuotation) {
+      viewSeqRef.current += 1;
+      setReviewedAgreement(null);
+      setViewOpen(false);
+      setViewHtml('');
+      setAcptOpen(false);
+      setCorrOpen(false);
+      setIssuedPresentation(null);
+      setSelectedDetail(null);
+    }
     const pool = list && list.length > 0 ? list : rows;
     const q = pool.find((r) => r.id === id) ?? null;
     if (q) {
@@ -234,10 +263,43 @@ export function CustomerAgreementPage() {
     if (!token || !id) return;
     try {
       const detail = await customerPortalService.myQuotationById(token, id);
+      if (!isCurrentSelectionResponse(seq, selectSeqRef.current, id, activeQuotationIdRef.current)) {
+        return;
+      }
       setSelectedDetail(detail);
       setSelected((prev) => ({ ...(prev ?? {}), ...detail }));
+      if (detail.agreementStatus && detail.agreementStatus !== 'NOT_INITIATED') {
+        const issued = await customerPortalService.myAgreementHtml(token, id);
+        if (!isCurrentSelectionResponse(seq, selectSeqRef.current, id, activeQuotationIdRef.current)) {
+          return;
+        }
+        const snapshot = createViewedAgreementSnapshot(id, issued);
+        if (snapshot?.presentation) {
+          setIssuedPresentation({ quotationId: id, presentation: snapshot.presentation });
+        } else if (issued.presentation) {
+          setIssuedPresentation({ quotationId: id, presentation: issued.presentation });
+        } else {
+          setIssuedPresentation(null);
+        }
+        setReviewedAgreement((prev) => {
+          if (!snapshot) return prev?.quotationId === id ? prev : null;
+          if (
+            prev &&
+            prev.quotationId === id &&
+            prev.agreementId === snapshot.agreementId &&
+            prev.commercialVersion === snapshot.commercialVersion
+          ) {
+            return snapshot;
+          }
+          return prev?.quotationId === id ? null : null;
+        });
+      } else {
+        setIssuedPresentation(null);
+      }
     } catch (err) {
-      console.error('Failed to load quotation detail', err);
+      if (isCurrentSelectionResponse(seq, selectSeqRef.current, id, activeQuotationIdRef.current)) {
+        console.error('Failed to load quotation detail', err);
+      }
     }
   };
 
@@ -330,6 +392,7 @@ export function CustomerAgreementPage() {
 
   /* Build Agreement Data Input */
   const buildAgreementInput = (detail: any): AgreementInput => {
+    if (requiresNewPresentation(detail.items ?? [])) throw new Error('This agreement breakdown is not yet supported');
     const ppLine = (detail.items ?? []).find(
       (l: any) =>
         l.unit === 'person' ||
@@ -381,26 +444,32 @@ export function CustomerAgreementPage() {
   };
 
   /* Build HTML */
-  const buildAgreementHtml = (detail: any): string => {
-    return generateAgreementHtml(buildAgreementInput(detail));
-  };
-
   /* View (inline preview) */
   const onView = async () => {
     if (!token || !selected?.id) return;
+    const targetId = selected.id;
     if (parseStep(selected.agreementStatus) === 'not_initiated') {
       toast.info('Agreement will be available once admin initiates it.');
       return;
     }
+    const seq = ++viewSeqRef.current;
     try {
       setViewLoading(true);
-      let detail = selectedDetail;
-      if (!detail || detail.id !== selected.id) {
-        detail = await customerPortalService.myQuotationById(token, selected.id);
-        setSelectedDetail(detail);
+      const issued = await customerPortalService.myAgreementHtml(token, targetId);
+      if (!isCurrentSelectionResponse(seq, viewSeqRef.current, targetId, activeQuotationIdRef.current)) {
+        return;
       }
-      const html = buildAgreementHtml(detail);
-      setViewHtml(html);
+      const snapshot = createViewedAgreementSnapshot(targetId, issued);
+      if (!snapshot) {
+        setReviewedAgreement(null);
+        toast.error('Agreement identity is incomplete. Please refresh and try again.');
+        return;
+      }
+      setReviewedAgreement(snapshot);
+      if (snapshot.presentation) {
+        setIssuedPresentation({ quotationId: targetId, presentation: snapshot.presentation });
+      }
+      setViewHtml(snapshot.html);
       setViewOpen(true);
     } catch (e: any) {
       toast.error(e?.response?.data?.message ?? 'Failed to open agreement');
@@ -412,14 +481,33 @@ export function CustomerAgreementPage() {
   /* Accept agreement */
   const onAccept = async () => {
     if (!token || !selected?.id) return;
+    const submission = buildAgreementAcceptSubmission(selected.id, reviewedAgreement);
+    if (!submission) {
+      toast.error('Please open and review the latest agreement before responding.');
+      return;
+    }
     try {
       setAcptLoading(true);
-      await customerPortalService.acceptAgreement(token, selected.id);
+      await customerPortalService.acceptAgreement(
+        token,
+        submission.quotationId,
+        submission.agreementId,
+        submission.commercialVersion,
+      );
       toast.success('Agreement successfully accepted and recorded!');
       setAcptOpen(false);
-      await load();
-      await onSelect(selected.id);
+      await load(submission.quotationId);
+      await onSelect(submission.quotationId);
     } catch (e: any) {
+      const conflict = handleAgreementResponseConflict(reviewedAgreement, e?.response?.status);
+      if (conflict.isConflict) {
+        setReviewedAgreement(conflict.clearedReviewed);
+        setAcptOpen(false);
+        setViewOpen(false);
+        toast.error('This agreement has changed. Please review the latest agreement before responding.');
+        await load(submission.quotationId);
+        return;
+      }
       toast.error(e?.response?.data?.message ?? 'Failed to accept agreement');
     } finally {
       setAcptLoading(false);
@@ -429,19 +517,39 @@ export function CustomerAgreementPage() {
   /* Request correction */
   const onCorrect = async () => {
     if (!token || !selected?.id) return;
-    if (!corrReason.trim()) {
-      toast.error('Please describe what needs correction');
+    if (!reviewedAgreement || reviewedAgreement.quotationId !== selected.id) {
+      toast.error('Please open and review the latest agreement before responding.');
+      return;
+    }
+    const submission = buildAgreementRejectSubmission(selected.id, reviewedAgreement, corrReason);
+    if (!submission) {
+      toast.error('Please describe what needs correction (at least 3 characters).');
       return;
     }
     try {
       setCorrLoading(true);
-      await customerPortalService.rejectAgreement(token, selected.id, corrReason.trim());
+      await customerPortalService.rejectAgreement(
+        token,
+        submission.quotationId,
+        submission.reason,
+        submission.agreementId,
+        submission.commercialVersion,
+      );
       toast.success('Correction request submitted to admin');
       setCorrOpen(false);
       setCorrReason('');
-      await load();
-      await onSelect(selected.id);
+      await load(submission.quotationId);
+      await onSelect(submission.quotationId);
     } catch (e: any) {
+      const conflict = handleAgreementResponseConflict(reviewedAgreement, e?.response?.status);
+      if (conflict.isConflict) {
+        setReviewedAgreement(conflict.clearedReviewed);
+        setCorrOpen(false);
+        setViewOpen(false);
+        toast.error('This agreement has changed. Please review the latest agreement before responding.');
+        await load(submission.quotationId);
+        return;
+      }
       toast.error(e?.response?.data?.message ?? 'Failed to submit correction request');
     } finally {
       setCorrLoading(false);
@@ -452,13 +560,8 @@ export function CustomerAgreementPage() {
   const onDownload = async () => {
     if (!token || !selected?.id) return;
     try {
-      let detail = selectedDetail;
-      if (!detail || detail.id !== selected.id) {
-        detail = await customerPortalService.myQuotationById(token, selected.id);
-        setSelectedDetail(detail);
-      }
       toast.info('Generating official Agreement PDF...');
-      await downloadAgreementPdf(buildAgreementInput(detail));
+      await customerPortalService.downloadMyAgreementPdf(token, selected.id);
       toast.success('Agreement PDF downloaded successfully!');
     } catch (e: any) {
       toast.error(e?.response?.data?.message ?? 'Download failed');
@@ -469,12 +572,7 @@ export function CustomerAgreementPage() {
   const onShare = async () => {
     if (!token || !selected?.id) return;
     try {
-      let detail = selectedDetail;
-      if (!detail || detail.id !== selected.id) {
-        detail = await customerPortalService.myQuotationById(token, selected.id);
-        setSelectedDetail(detail);
-      }
-      const html = buildAgreementHtml(detail);
+      const { html } = await customerPortalService.myAgreementHtml(token, selected.id);
       const blob = new Blob([html], { type: 'text/html' });
       const file = new File([blob], `${selected.quotationNumber}-agreement.html`, {
         type: 'text/html',
@@ -497,6 +595,7 @@ export function CustomerAgreementPage() {
 
   /* Item & billing details */
   const activeDetail = selectedDetail?.id === selected?.id ? selectedDetail : selected;
+  const presentationUnavailable = requiresNewPresentation(activeDetail?.items ?? []);
   const billing = activeDetail ? computeBilling(activeDetail) : null;
   const items = activeDetail ? splitItems(activeDetail.items ?? []) : { regular: [], foodItems: [], serviceItems: [], perPerson: null, isPP: false };
   const grouped = useMemo(() => groupItems(items.regular), [items.regular]);
@@ -604,6 +703,9 @@ export function CustomerAgreementPage() {
                       <button type="button" className="customer-button customer-button-secondary" onClick={() => setAcptOpen(true)}>
                         <CheckCircle2 size={15} aria-hidden="true" /> Sign agreement
                       </button>
+                      <button type="button" className="customer-button customer-button-secondary" onClick={() => setCorrOpen(true)}>
+                        <RotateCcw size={15} aria-hidden="true" /> Request revision
+                      </button>
                       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="customer-button customer-button-secondary">
                         <MessageSquare size={15} aria-hidden="true" /> Discuss changes
                       </a>
@@ -660,6 +762,7 @@ export function CustomerAgreementPage() {
                   <h3 className="customer-record-section-title">Event details</h3>
                   <CustomerEventFacts eventType={selected.eventType} eventDate={selected.eventDate} guests={selected.guestCount} venue={selected.venue} />
                 </section>
+                {presentationUnavailable && (issuedPresentation?.quotationId === selected.id ? <CommercialBreakdown presentation={issuedPresentation.presentation} quotationId={selected.id} /> : (activeDetail as any)?.structuredPresentation ? <CommercialBreakdown presentation={(activeDetail as any).structuredPresentation} quotationId={selected.id} /> : <p role="status" className="customer-record-panel p-4">The issued agreement breakdown is unavailable. Please open the agreement or contact the catering desk.</p>)}
 
                 {/* ── 6. BOOKED FOOD MENU (Itemized Receipt List) ── */}
                 {items.regular.length > 0 && (
@@ -787,7 +890,7 @@ export function CustomerAgreementPage() {
                 )}
 
                 {/* ── 8. AGREED BILL DETAILS (Thankam Receipt Card) ── */}
-                {billing && billing.grand > 0 && (
+                {!presentationUnavailable && billing && billing.grand > 0 && (
                   <div className="customer-record-panel p-5 sm:p-6 space-y-3">
                     <h3 className="customer-record-section-title border-b border-neutral-100 pb-2.5">
                       Pricing breakdown
@@ -929,6 +1032,7 @@ export function CustomerAgreementPage() {
           <iframe
             ref={iframeRef}
             srcDoc={viewHtml}
+            sandbox=""
             title="Agreement Document Preview"
             className="mx-auto h-full w-full max-w-5xl flex-1 border-0 bg-[#f6f3ed]"
           />

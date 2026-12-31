@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-12-22T10:00:12.864Z",
+  "protectedInitiationEntrypoint": "QuotationsService.initiateAgreement -> POST /quotations/:id/agreement/initiate",
+  "persistedRevisionGuarantee": "Initiation now guarantees complete revision inventory, verified V1 snapshot + HTML/PDF SHA-256 checksums, and atomic AgreementRevision creation",
+  "e44Requirements": [
+    "Add mandatory viewed agreementId and commercialVersion to acceptance/rejection DTOs and frontend submissions (E4-BC-01)",
+    "Return commercialVersion in GET portal agreement-html endpoint",
+    "Execute ACCEPT_AGREEMENT and REJECT_AGREEMENT through RepeatableRead + Serializable evaluateAgreementOperationIntegrity checks requiring Snapshot + HTML + PDF integrity (E-BP-02)",
+    "Verify full RACE-E44 acceptance/rejection concurrency matrix"
+  ]
+}

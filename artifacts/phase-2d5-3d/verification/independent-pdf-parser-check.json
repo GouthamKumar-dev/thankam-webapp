@@ -1,0 +1,127 @@
+{
+  "parser": "Windows.Data.Pdf.PdfDocument (WinRT)",
+  "totalFiles": 15,
+  "allReadable": true,
+  "results": [
+    {
+      "file": "agreement-structured-56175.pdf",
+      "readable": true,
+      "pageCount": 2,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-complete-event-244125.pdf",
+      "readable": true,
+      "pageCount": 3,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-multiple-packages-61000.pdf",
+      "readable": true,
+      "pageCount": 2,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-premium-wedding-431550.pdf",
+      "readable": true,
+      "pageCount": 6,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-simple-catering.pdf",
+      "readable": true,
+      "pageCount": 1,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-old-kerala-thattukada.pdf",
+      "readable": true,
+      "pageCount": 2,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-stage-and-decoration.pdf",
+      "readable": true,
+      "pageCount": 2,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-large-menu-100.pdf",
+      "readable": true,
+      "pageCount": 3,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-missing-optional-fields.pdf",
+      "readable": true,
+      "pageCount": 1,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-explicit-none-terms.pdf",
+      "readable": true,
+      "pageCount": 1,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-explicit-alternative-terms.pdf",
+      "readable": true,
+      "pageCount": 1,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-security-escaped-content.pdf",
+      "readable": true,
+      "pageCount": 1,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-oversized-service-scope.pdf",
+      "readable": true,
+      "pageCount": 5,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-commercial-stress.pdf",
+      "readable": true,
+      "pageCount": 2,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    },
+    {
+      "file": "agreement-multipage-stress.pdf",
+      "readable": true,
+      "pageCount": 4,
+      "widthPt": 793.71,
+      "heightPt": 1122.52,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+﻿{
+    "webBuild":  {
+                     "exitCode":  0,
+                     "command":  "npm run build",
+                     "durationMs":  48643
+                 },
+    "webTsc":  {
+                   "exitCode":  0,
+                   "command":  "npx tsc -p tsconfig.app.json --noEmit",
+                   "durationMs":  17619
+               },
+    "apiBuild":  {
+                     "exitCode":  0,
+                     "command":  "npm run build",
+                     "durationMs":  8902
+                 },
+    "apiTsc":  {
+                   "exitCode":  0,
+                   "command":  "npx tsc -p tsconfig.build.json --noEmit",
+                   "durationMs":  6508
+               }
+}

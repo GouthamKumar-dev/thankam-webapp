@@ -1,0 +1,1100 @@
+diff --git a/apps/api/prisma/schema.prisma b/apps/api/prisma/schema.prisma
+index b0da455..5fdca86 100644
+--- a/apps/api/prisma/schema.prisma
++++ b/apps/api/prisma/schema.prisma
+@@ -114,7 +114,6 @@ model Item {
+   name        String
+   description String?
+   unit        String?
+-  basePrice   Decimal  @db.Decimal(12, 2)
+   imageUrl    String?
+   isActive    Boolean  @default(true)
+   categoryId  String
+@@ -123,11 +122,24 @@ model Item {
+   category    Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+   menuItems   MenuItem[]
+   quotationItems QuotationItem[]
++  aliases ItemAlias[]
+ 
+   @@index([categoryId])
+   @@unique([categoryId, name])
+ }
+ 
++model ItemAlias {
++  id String @id @default(uuid())
++  itemId String
++  alias String
++  normalizedAlias String
++  createdAt DateTime @default(now())
++  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
++
++  @@unique([itemId, normalizedAlias])
++  @@index([normalizedAlias])
++}
++
+ model Menu {
+   id          String     @id @default(uuid())
+   name        String
+@@ -165,6 +177,14 @@ model Quotation {
+   agreementRejectReason String?
+   agreementUpdatedAt DateTime?
+   agreementAcceptedAt DateTime?
++  commercialVersion Int @default(1)
++  reviewVersion Int @default(1)
++  activeAgreementId String?
++  acceptedAgreementId String?
++  acceptedCommercialVersion Int?
++  acceptedByPhone String?
++  acceptedDocumentSha256 String?
++  presentationSchemaVersion Int?
+   templateStyle      TemplateStyle    @default(MODERN_MINIMAL)
+   customerName       String
+   customerPhone      String
+@@ -190,12 +210,29 @@ model Quotation {
+   menu               Menu?            @relation(fields: [menuId], references: [id], onDelete: SetNull)
+   createdBy          User             @relation(fields: [createdById], references: [id], onDelete: Restrict)
+   items              QuotationItem[]
++  sections           QuotationSection[]
++  agreementRevisions AgreementRevision[]
+ 
+   @@index([createdById])
+   @@index([eventDate])
+   @@index([source, requestStatus])
+ }
+ 
++model AgreementRevision {
++  id String @id
++  quotationId String
++  commercialVersion Int
++  snapshot Json
++  html String @db.Text
++  htmlSha256 String
++  pdf Bytes
++  pdfSha256 String
++  issuedAt DateTime @default(now())
++  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Restrict)
++
++  @@index([quotationId])
++}
++
+ model CustomerPortalOtp {
+   id        String   @id @default(uuid())
+   phone     String
+@@ -209,22 +246,53 @@ model CustomerPortalOtp {
+   @@index([expiresAt])
+ }
+ 
++model QuotationSection {
++  id          String  @id @default(uuid())
++  quotationId String
++  parentId    String?
++  title       String
++  description String?
++  sortOrder   Int     @default(0)
++  quotation   Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
++  parent      QuotationSection? @relation("QuotationSectionHierarchy", fields: [parentId], references: [id], onDelete: NoAction)
++  children    QuotationSection[] @relation("QuotationSectionHierarchy")
++  items       QuotationItem[]
++
++  @@unique([quotationId, id])
++  @@index([quotationId, parentId, sortOrder])
++}
++
+ model QuotationItem {
+   id          String    @id @default(uuid())
+   quotationId String
+   itemId      String?
+   name        String
++  pricingGroupId String?
++  pricingKind String?
++  groupPricingMode String?
+   quantity    Decimal   @default(1) @db.Decimal(10, 2)
+   unit        String?
+   unitPrice   Decimal   @default(0) @db.Decimal(12, 2)
+   amount      Decimal   @default(0) @db.Decimal(12, 2)
+   sortOrder   Int       @default(0)
++  sectionId   String?
++  presentationSortOrder Int?
++  serviceDetails Json?
+   createdAt   DateTime  @default(now())
+   quotation   Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+   item        Item?     @relation(fields: [itemId], references: [id], onDelete: SetNull)
++  section     QuotationSection? @relation(fields: [sectionId], references: [id], onDelete: NoAction)
++  privateNote QuotationItemPrivateNote?
+ 
+   @@index([quotationId])
+   @@index([itemId])
++  @@index([sectionId])
++}
++
++model QuotationItemPrivateNote {
++  quotationItemId String @id
++  note String @db.Text
++  item QuotationItem @relation(fields: [quotationItemId], references: [id], onDelete: Cascade)
+ }
+ 
+ model Media {
+diff --git a/apps/api/src/modules/quotations/quotations-public.controller.ts b/apps/api/src/modules/quotations/quotations-public.controller.ts
+index 60a98a0..c3ef996 100644
+--- a/apps/api/src/modules/quotations/quotations-public.controller.ts
++++ b/apps/api/src/modules/quotations/quotations-public.controller.ts
+@@ -1,14 +1,17 @@
+-import { Body, Controller, Get, Param, Patch, Post, Res, UseGuards } from '@nestjs/common';
++import { BadRequestException, Body, Controller, Get, Param, Patch, Post, Res, UseGuards } from '@nestjs/common';
+ import type { Response } from 'express';
+ import { CategoriesService } from '../categories/categories.service';
+ import { CreateQuotationDto } from './dto/create-quotation.dto';
+ import { RejectAgreementDto } from './dto/reject-agreement.dto';
++import { RespondAgreementDto } from './dto/respond-agreement.dto';
+ import { RespondPortalQuotationDto } from './dto/respond-portal-quotation.dto';
+ import { RequestCustomerOtpDto } from './dto/request-customer-otp.dto';
+ import { VerifyCustomerOtpDto } from './dto/verify-customer-otp.dto';
+ import { CurrentCustomerPhone } from './decorators/current-customer-phone.decorator';
+ import { CustomerPortalAuthGuard } from './guards/customer-portal-auth.guard';
+ import { QuotationsService } from './quotations.service';
++import { presentQuotation } from './quotation-presentation';
++import { customerQuotation } from './customer-projection';
+ 
+ @Controller('portal')
+ export class QuotationsPublicController {
+@@ -64,17 +67,20 @@ export class QuotationsPublicController {
+ 
+   @Get('quotations/my')
+   @UseGuards(CustomerPortalAuthGuard)
+-  myQuotations(@CurrentCustomerPhone() phone: string) {
+-    return this.quotationsService.getMyPortalQuotations(phone);
++  async myQuotations(@CurrentCustomerPhone() phone: string) {
++    const quotations = await this.quotationsService.getMyPortalQuotations(phone);
++    return quotations.filter(quotation => quotation.presentationSchemaVersion == null).map(quotation => ({ ...customerQuotation(quotation), presentation: presentQuotation(quotation) }));
+   }
+ 
+   @Get('quotations/my/:id')
+   @UseGuards(CustomerPortalAuthGuard)
+-  myQuotationById(
++  async myQuotationById(
+     @CurrentCustomerPhone() phone: string,
+     @Param('id') id: string,
+   ) {
+-    return this.quotationsService.getMyPortalQuotationById(phone, id);
++    const quotation = await this.quotationsService.getMyPortalQuotationById(phone, id);
++    if (quotation.presentationSchemaVersion != null) throw new BadRequestException('Structured quotation presentation is not yet available');
++    return { ...customerQuotation(quotation), presentation: presentQuotation(quotation) };
+   }
+ 
+   @Get('quotations/my/:id/pdf')
+@@ -93,6 +99,12 @@ export class QuotationsPublicController {
+     res.end(buffer);
+   }
+ 
++  @Get('quotations/my/:id/html')
++  @UseGuards(CustomerPortalAuthGuard)
++  myQuotationHtml(@CurrentCustomerPhone() phone: string, @Param('id') id: string) {
++    return this.quotationsService.getMyPortalQuotationHtml(phone, id);
++  }
++
+   @Get('quotations/my/:id/agreement-pdf')
+   @UseGuards(CustomerPortalAuthGuard)
+   async downloadMyQuotationAgreementPdf(
+@@ -131,6 +143,7 @@ export class QuotationsPublicController {
+       id,
+       dto.action,
+       dto.reason,
++      dto.reviewVersion,
+     );
+   }
+ 
+@@ -148,8 +161,9 @@ export class QuotationsPublicController {
+   acceptMyQuotationAgreement(
+     @CurrentCustomerPhone() phone: string,
+     @Param('id') id: string,
++    @Body() dto: RespondAgreementDto,
+   ) {
+-    return this.quotationsService.acceptMyPortalAgreement(phone, id);
++    return this.quotationsService.acceptMyPortalAgreement(phone, id, dto.agreementId);
+   }
+ 
+   @Post('quotations/my/:id/agreement/reject')
+@@ -159,6 +173,6 @@ export class QuotationsPublicController {
+     @Param('id') id: string,
+     @Body() dto: RejectAgreementDto,
+   ) {
+-    return this.quotationsService.rejectMyPortalAgreement(phone, id, dto.reason);
++    return this.quotationsService.rejectMyPortalAgreement(phone, id, dto.reason, dto.agreementId);
+   }
+ }
+diff --git a/apps/api/src/modules/quotations/quotations.controller.ts b/apps/api/src/modules/quotations/quotations.controller.ts
+index 0849968..ea62602 100644
+--- a/apps/api/src/modules/quotations/quotations.controller.ts
++++ b/apps/api/src/modules/quotations/quotations.controller.ts
+@@ -23,6 +23,7 @@ import { CreateQuotationDto } from './dto/create-quotation.dto';
+ import { UpdateCustomerRequestStatusDto } from './dto/update-customer-request-status.dto';
+ import { UpdateQuotationDto } from './dto/update-quotation.dto';
+ import { QuotationsService } from './quotations.service';
++import { presentQuotation } from './quotation-presentation';
+ 
+ @Controller('quotations')
+ @UseGuards(JwtAuthGuard, RolesGuard)
+@@ -51,15 +52,30 @@ export class QuotationsController {
+     return this.quotationsService.getTemplates();
+   }
+ 
++  @Get('presentation-capability')
++  @Roles(Role.ADMIN)
++  presentationCapability() {
++    return { structuredDrafts: process.env.QUOTATION_PRESENTATION_FOUNDATION === 'true', schemaVersion: 1 };
++  }
++
+   @Get(':id')
+-  findOne(@Param('id') id: string) {
+-    return this.quotationsService.findOne(id);
++  async findOne(@Param('id') id: string, @CurrentUser() user?: JwtUser) {
++    const quotation = await this.quotationsService.findOne(id);
++    const notes = quotation.presentationSchemaVersion === 1 && user?.role === Role.ADMIN && process.env.QUOTATION_PRESENTATION_FOUNDATION === 'true' ? await this.quotationsService.getAdminPrivateNotes(id) : [];
++    const items = quotation.items.map(item => ({ ...item, ...(notes.some(note => note.quotationItemId === item.id) ? { privateOperationalNotes: notes.find(note => note.quotationItemId === item.id)!.note } : {}) }));
++    const quotationStructure = quotation.presentationSchemaVersion === 1 ? {
++      schemaVersion: 1,
++      sections: quotation.sections.map(({ id, parentId, title, description, sortOrder }) => ({ id, parentId, title, description, sortOrder })),
++      placements: quotation.items.map(({ id, sectionId, presentationSortOrder }) => ({ quotationItemId: id, sectionId, presentationSortOrder })),
++    } : null;
++    return { ...quotation, items, presentation: presentQuotation(quotation), quotationStructure };
+   }
+ 
+   @Patch(':id')
+   @Roles(Role.ADMIN)
+   update(@Param('id') id: string, @Body() dto: UpdateQuotationDto) {
+-    return this.quotationsService.update(id, dto);
++    const { expectedUpdatedAt, ...changes } = dto;
++    return this.quotationsService.update(id, changes, expectedUpdatedAt ? new Date(expectedUpdatedAt) : undefined);
+   }
+ 
+   @Patch(':id/request-status')
+diff --git a/apps/api/src/modules/quotations/quotations.service.ts b/apps/api/src/modules/quotations/quotations.service.ts
+index aa44f10..1db4381 100644
+--- a/apps/api/src/modules/quotations/quotations.service.ts
++++ b/apps/api/src/modules/quotations/quotations.service.ts
+@@ -1,6 +1,7 @@
+ import {
+   BadGatewayException,
+   BadRequestException,
++  ConflictException,
+   Injectable,
+   Logger,
+   NotFoundException,
+@@ -28,6 +29,12 @@ import {
+ } from './dto/create-quotation.dto';
+ import { UpdateQuotationDto } from './dto/update-quotation.dto';
+ import { QuotationsWorkflowGateway } from './quotations-workflow.gateway';
++import { priceQuotationLines, calculateQuotationTotals } from './quotation-pricing';
++import { presentQuotation } from './quotation-presentation';
++import { renderCommercialSectionsHtml, renderCommercialTotalsHtml } from './quotation-commercial-renderer';
++import { createHash, randomUUID } from 'crypto';
++import { makeAgreementSnapshot } from './agreement-snapshot';
++import { writeStructured } from './structured-quotation';
+ 
+ @Injectable()
+ export class QuotationsService {
+@@ -48,8 +55,15 @@ export class QuotationsService {
+     dto: CreateQuotationDto,
+     createdById: string,
+     source: QuotationSource = QuotationSource.ADMIN,
++    preserveExistingItems = false,
+   ) {
+-    const normalized = await this.normalizeItems(dto.items, dto.menuId);
++    if (dto.presentationSchemaVersion !== undefined || dto.presentationSections !== undefined) {
++      if (source !== QuotationSource.ADMIN) throw new BadRequestException('Structured presentation is unavailable for customer requests');
++      const result = await writeStructured(this.prisma, dto, { createdById, quotationNumber: await this.generateQuotationNumber() });
++      return { ...result.quotation, presentationIdentityMap: { sections: result.sectionIds, items: result.itemIds } };
++    }
++    if (dto.items?.some(item => item.id !== undefined || item.clientId !== undefined || item.sectionId !== undefined || item.presentationSortOrder !== undefined || item.serviceDetails !== undefined || item.privateOperationalNotes !== undefined) || dto.removeItemIds !== undefined) throw new BadRequestException('Structured line fields require presentation schema version 1');
++    const normalized = await this.normalizeItems(dto.items, preserveExistingItems ? undefined : dto.menuId);
+     const totals = this.calculateTotals(normalized, dto);
+     const resolvedEmail =
+       dto.customerEmail?.trim().toLowerCase() ||
+@@ -89,6 +103,9 @@ export class QuotationsService {
+               items: {
+                 create: normalized.map((item, index) => ({
+                   itemId: item.itemId,
++                  pricingGroupId: item.pricingGroupId,
++                  pricingKind: item.pricingKind,
++                  groupPricingMode: item.groupPricingMode,
+                   name: item.name,
+                   quantity: item.quantity,
+                   unit: item.unit,
+@@ -268,6 +285,7 @@ export class QuotationsService {
+     const quotation = await this.prisma.quotation.findFirst({
+       where: { id, isDeleted: false },
+       include: {
++        sections: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] },
+         items: {
+           orderBy: { sortOrder: 'asc' },
+           include: {
+@@ -297,18 +315,38 @@ export class QuotationsService {
+     });
+   }
+ 
+-  async update(id: string, dto: UpdateQuotationDto) {
++  async getAdminPrivateNotes(quotationId: string) {
++    if (process.env.QUOTATION_PRESENTATION_FOUNDATION !== 'true') throw new BadRequestException('Structured presentation is unavailable');
++    return this.prisma.quotationItemPrivateNote.findMany({ where: { item: { quotationId } }, select: { quotationItemId: true, note: true } });
++  }
++
++  async update(id: string, dto: UpdateQuotationDto, expectedUpdatedAt?: Date) {
+     const existing = await this.findOne(id);
+ 
++    if (existing.presentationSchemaVersion != null) {
++      const result = await writeStructured(this.prisma, dto, { id, expectedUpdatedAt });
++      return { ...result.quotation, presentationIdentityMap: { sections: result.sectionIds, items: result.itemIds } };
++    }
++    if (dto.presentationSchemaVersion !== undefined || dto.presentationSections !== undefined || dto.removeItemIds !== undefined || dto.items?.some(item => item.id !== undefined || item.clientId !== undefined || item.sectionId !== undefined || item.presentationSortOrder !== undefined || item.serviceDetails !== undefined || item.privateOperationalNotes !== undefined)) throw new BadRequestException('Legacy quotations cannot be implicitly converted');
++
++    if (expectedUpdatedAt && existing.updatedAt.getTime() !== expectedUpdatedAt.getTime()) throw new ConflictException('Quotation changed; reload before editing');
++
++    if (Object.keys(dto).length > 0 && (existing.status === QuotationStatus.FINALIZED || existing.agreementStatus === AgreementStatus.INITIATED || existing.agreementStatus === AgreementStatus.ACCEPTED)) {
++      throw new BadRequestException('Commercial details cannot be changed while a quotation is finalized or an agreement is active or accepted');
++    }
++
+     const itemsInput = dto.items ?? existing.items.map((item) => ({
+       itemId: item.itemId ?? undefined,
++      pricingGroupId: item.pricingGroupId ?? undefined,
++      pricingKind: item.pricingKind ?? undefined,
++      groupPricingMode: item.groupPricingMode ?? undefined,
+       name: item.name,
+       quantity: Number(item.quantity),
+       unit: item.unit ?? undefined,
+       unitPrice: Number(item.unitPrice),
+     }));
+ 
+-    const normalized = await this.normalizeItems(itemsInput, dto.menuId ?? existing.menuId ?? undefined);
++    const normalized = await this.normalizeItems(itemsInput, dto.menuId);
+ 
+     const totals = this.calculateTotals(normalized, {
+       ...dto,
+@@ -324,15 +362,24 @@ export class QuotationsService {
+     const resolvedUpdateEmail =
+       dto.customerEmail !== undefined
+         ? (dto.customerEmail ? dto.customerEmail.trim().toLowerCase() : null)
+-        : existing.customerEmail ||
+-          this.extractCustomerEmail(
+-            dto.notes ?? existing.notes,
+-            dto.customerAddress ?? existing.customerAddress,
+-          );
++        : existing.customerEmail;
++
++    // Notes appear on customer documents, so editing them changes reviewed terms.
++    const commercialKeys = ['customerName', 'customerPhone', 'customerEmail', 'customerAddress', 'eventDate', 'eventType', 'venue', 'guestCount', 'menuId', 'notes', 'terms', 'templateStyle', 'discountAmount', 'extraChargesAmount', 'gstPercent'] as const;
++    const commercialChanged = commercialKeys.some(key => {
++      const incoming = dto[key];
++      if (incoming === undefined) return false;
++      const previous = existing[key];
++      if (key === 'eventDate') return new Date(String(incoming)).getTime() !== new Date(String(previous)).getTime();
++      if (['discountAmount', 'extraChargesAmount', 'gstPercent', 'guestCount'].includes(key)) return Number(incoming) !== Number(previous);
++      return (incoming ?? null) !== (previous ?? null);
++    }) || (dto.items !== undefined && JSON.stringify(normalized.map((item: any) => [item.itemId ?? null, item.pricingGroupId ?? null, item.pricingKind ?? null, item.groupPricingMode ?? null, item.name, String(item.quantity), item.unit ?? null, String(item.unitPrice)])) !== JSON.stringify(existing.items.map(item => [item.itemId ?? null, item.pricingGroupId ?? null, item.pricingKind ?? null, item.groupPricingMode ?? null, item.name, String(item.quantity), item.unit ?? null, String(item.unitPrice)])));
+ 
+     const updated = await this.prisma.quotation.update({
+-      where: { id },
++      where: { id, updatedAt: existing.updatedAt, isDeleted: false },
+       data: {
++        commercialVersion: commercialChanged ? { increment: 1 } : undefined,
++        reviewVersion: commercialChanged ? { increment: 1 } : undefined,
+         customerName: dto.customerName,
+         customerPhone: dto.customerPhone,
+         customerEmail: resolvedUpdateEmail,
+@@ -345,16 +392,19 @@ export class QuotationsService {
+         notes: dto.notes,
+         terms: dto.terms,
+         templateStyle: dto.templateStyle,
+-        discountAmount: totals.discountAmount,
+-        extraChargesAmount: totals.extraChargesAmount,
+-        gstPercent: totals.gstPercent,
+-        subTotal: totals.subTotal,
+-        gstAmount: totals.gstAmount,
+-        grandTotal: totals.grandTotal,
+-        items: {
++        discountAmount: commercialChanged ? totals.discountAmount : undefined,
++        extraChargesAmount: commercialChanged ? totals.extraChargesAmount : undefined,
++        gstPercent: commercialChanged ? totals.gstPercent : undefined,
++        subTotal: commercialChanged ? totals.subTotal : undefined,
++        gstAmount: commercialChanged ? totals.gstAmount : undefined,
++        grandTotal: commercialChanged ? totals.grandTotal : undefined,
++        items: commercialChanged && (dto.items !== undefined || dto.menuId !== undefined) ? {
+           deleteMany: {},
+           create: normalized.map((item, index) => ({
+             itemId: item.itemId,
++            pricingGroupId: item.pricingGroupId,
++            pricingKind: item.pricingKind,
++            groupPricingMode: item.groupPricingMode,
+             name: item.name,
+             quantity: item.quantity,
+             unit: item.unit,
+@@ -362,13 +412,13 @@ export class QuotationsService {
+             amount: item.amount,
+             sortOrder: index,
+           })),
+-        },
++        } : undefined,
+       },
+       include: {
+         items: { orderBy: { sortOrder: 'asc' } },
+         menu: true,
+       },
+-    });
++    }).catch((error: unknown) => this.rethrowWriteConflict(error));
+ 
+     this.workflowGateway.emitRequestUpdated({
+       quotationId: updated.id,
+@@ -383,12 +433,16 @@ export class QuotationsService {
+   }
+ 
+   async setStatus(id: string, status: QuotationStatus) {
+-    await this.findOne(id);
++    const existing = await this.findOne(id);
++    if (status === QuotationStatus.FINALIZED) this.assertDocumentCompatible(existing);
++    if (status === QuotationStatus.DRAFT && (existing.agreementStatus === AgreementStatus.INITIATED || existing.agreementStatus === AgreementStatus.ACCEPTED)) {
++      throw new BadRequestException('An active or accepted agreement cannot be returned to draft');
++    }
+ 
+     const updated = await this.prisma.quotation.update({
+-      where: { id },
+-      data: { status },
+-    });
++      where: { id, updatedAt: existing.updatedAt, isDeleted: false },
++      data: { status, reviewVersion: status !== existing.status ? { increment: 1 } : undefined },
++    }).catch((error: unknown) => this.rethrowWriteConflict(error));
+     this.workflowGateway.emitQuotationStatusUpdated({
+       quotationId: updated.id,
+       quotationNumber: updated.quotationNumber,
+@@ -412,14 +466,16 @@ export class QuotationsService {
+     }
+ 
+     const mappedRequestStatus = this.mapPublicRequestStatusToDb(requestStatus);
++    if (mappedRequestStatus === CustomerRequestStatus.QUOTED) this.assertDocumentCompatible(existing);
+ 
+     const updated = await this.prisma.quotation.update({
+-      where: { id },
++      where: { id, updatedAt: existing.updatedAt, isDeleted: false },
+       data: {
+         requestStatus: mappedRequestStatus,
++        reviewVersion: mappedRequestStatus !== existing.requestStatus ? { increment: 1 } : undefined,
+         requestStatusUpdatedAt: new Date(),
+       },
+-    });
++    }).catch((error: unknown) => this.rethrowWriteConflict(error));
+     this.workflowGateway.emitRequestStatusUpdated({
+       quotationId: updated.id,
+       quotationNumber: updated.quotationNumber,
+@@ -437,6 +493,20 @@ export class QuotationsService {
+   async duplicate(id: string, createdById: string) {
+     const quotation = await this.findOne(id);
+ 
++    if (quotation.presentationSchemaVersion === 1) {
++      const groupIds = new Map(quotation.items.filter(item => item.pricingKind === 'GROUP' && item.pricingGroupId).map(item => [item.pricingGroupId!, randomUUID()]));
++      const structured = {
++        customerName: quotation.customerName, customerPhone: quotation.customerPhone, customerEmail: quotation.customerEmail, customerAddress: quotation.customerAddress,
++        eventDate: quotation.eventDate.toISOString(), eventType: quotation.eventType, venue: quotation.venue, guestCount: quotation.guestCount, menuId: quotation.menuId,
++        notes: quotation.notes, terms: quotation.terms, templateStyle: quotation.templateStyle,
++        discountAmount: Number(quotation.discountAmount), extraChargesAmount: Number(quotation.extraChargesAmount), gstPercent: Number(quotation.gstPercent), presentationSchemaVersion: 1,
++        presentationSections: quotation.sections.map(section => ({ clientId: section.id, parentId: section.parentId, title: section.title, description: section.description, sortOrder: section.sortOrder })),
++        items: quotation.items.map(item => ({ clientId: item.id, itemId: item.itemId, name: item.name, pricingKind: item.pricingKind, pricingGroupId: item.pricingGroupId ? groupIds.get(item.pricingGroupId) : null, groupPricingMode: item.groupPricingMode, quantity: Number(item.quantity), unit: item.unit, unitPrice: Number(item.unitPrice), sectionId: item.sectionId, presentationSortOrder: item.presentationSortOrder, serviceDetails: item.serviceDetails })),
++      };
++      const result = await writeStructured(this.prisma, structured, { createdById, quotationNumber: await this.generateQuotationNumber() });
++      return { ...result.quotation, presentationIdentityMap: { sections: result.sectionIds, items: result.itemIds } };
++    }
++
+     const dto: CreateQuotationDto = {
+       customerName: quotation.customerName,
+       customerPhone: quotation.customerPhone,
+@@ -454,6 +524,9 @@ export class QuotationsService {
+       terms: quotation.terms ?? undefined,
+       items: quotation.items.map((item) => ({
+         itemId: item.itemId ?? undefined,
++        pricingGroupId: item.pricingGroupId ?? undefined,
++        pricingKind: item.pricingKind ?? undefined,
++        groupPricingMode: item.groupPricingMode ?? undefined,
+         name: item.name,
+         quantity: Number(item.quantity),
+         unit: item.unit ?? undefined,
+@@ -461,15 +534,17 @@ export class QuotationsService {
+       })),
+     };
+ 
+-    return this.create(dto, createdById);
++    return this.create(dto, createdById, QuotationSource.ADMIN, true);
+   }
+ 
+   async getPdfData(id: string) {
+     const quotation = await this.findOne(id);
++    this.assertDocumentCompatible(quotation);
+     const settings = await this.prisma.setting.findMany();
+ 
+     return {
+       quotation,
++      presentation: presentQuotation(quotation),
+       settings,
+       generatedAt: new Date().toISOString(),
+       print: {
+@@ -482,21 +557,29 @@ export class QuotationsService {
+ 
+   async getPrintableHtml(id: string) {
+     const quotation = await this.findOne(id);
++    this.assertDocumentCompatible(quotation);
+     const company = await this.getCompanyBranding();
++    return this.renderPrintableHtml(quotation, company);
++  }
++
++  renderPrintableHtml(quotation: Awaited<ReturnType<QuotationsService['findOne']>>, company: Awaited<ReturnType<QuotationsService['getCompanyBranding']>>) {
++    const structured = quotation.items.some(item => item.pricingKind);
++    const presentation = presentQuotation(quotation);
+     const styles = this.getTemplateStyleCss(quotation.templateStyle);
+     const companyLogoMarkup = company.logoUrl
+       ? `<img src="${this.escapeHtml(company.logoUrl)}" alt="${this.escapeHtml(company.logoName || company.name)}" style="max-height:54px;max-width:140px;object-fit:contain;" />`
+       : this.escapeHtml(company.logoName || 'Logo');
++    const printableGroups = new Map(quotation.items.filter((item) => item.pricingKind === 'GROUP').map((item) => [item.pricingGroupId, item.name]));
+     const rows = quotation.items
+       .map(
+         (item, index) => `
+         <tr>
+           <td>${index + 1}</td>
+-          <td>${item.name}</td>
+-          <td>${item.quantity}</td>
+-          <td>${item.unit ?? '-'}</td>
+-          <td>${item.unitPrice}</td>
+-          <td>${item.amount}</td>
++          <td>${this.escapeHtml(item.pricingKind === 'GROUP_DISH' ? `${printableGroups.get(item.pricingGroupId) ?? 'Group'} — ${item.name}` : item.name)}</td>
++          <td>${item.pricingKind === 'GROUP_DISH' ? 'Included' : item.groupPricingMode === 'FIXED' ? 'Fixed' : item.quantity}</td>
++          <td>${item.pricingKind === 'GROUP_DISH' || item.groupPricingMode === 'FIXED' ? '-' : this.escapeHtml(item.unit ?? '-')}</td>
++          <td>${item.pricingKind === 'GROUP_DISH' || item.groupPricingMode === 'FIXED' ? '-' : item.unitPrice}</td>
++          <td>${item.pricingKind === 'GROUP_DISH' ? '-' : item.amount}</td>
+         </tr>`,
+       )
+       .join('');
+@@ -538,7 +621,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     <p><strong>Venue:</strong> ${quotation.venue}</p>
+     <p><strong>Guests:</strong> ${quotation.guestCount}</p>
+   </div>
+-  <table>
++  ${structured ? renderCommercialSectionsHtml(presentation) : `<table>
+     <thead>
+       <tr>
+         <th>#</th>
+@@ -550,14 +633,14 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+       </tr>
+     </thead>
+     <tbody>${rows}</tbody>
+-  </table>
+-  <div class="summary">
++  </table>`}
++  ${structured ? renderCommercialTotalsHtml(presentation) : `<div class="summary">
+     <p>Sub Total: ${quotation.subTotal}</p>
+     <p>Discount: ${quotation.discountAmount}</p>
+     <p>Extra Charges: ${quotation.extraChargesAmount}</p>
+     <p>GST (${quotation.gstPercent}%): ${quotation.gstAmount}</p>
+     <p><strong>Grand Total: ${quotation.grandTotal}</strong></p>
+-  </div>
++  </div>`}
+   <div style="margin-top: 20px;">
+     <p><strong>Notes:</strong> ${quotation.notes ?? '-'}</p>
+     <p><strong>Terms:</strong> ${quotation.terms ?? '-'}</p>
+@@ -570,6 +653,12 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+ 
+   async getAgreementHtml(id: string) {
+     const quotation = await this.findOne(id);
++    if (quotation.activeAgreementId) {
++      const revision = await this.prisma.agreementRevision.findFirst({ where: { id: quotation.activeAgreementId, quotationId: id }, select: { html: true } });
++      if (!revision) throw new ConflictException('Issued agreement content is unavailable');
++      return { html: revision.html };
++    }
++    this.assertDocumentCompatible(quotation);
+     if (quotation.status !== QuotationStatus.FINALIZED) {
+       throw new BadRequestException(
+         'Agreement can be generated only for finalized quotations',
+@@ -577,6 +666,12 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     }
+ 
+     const company = await this.getCompanyBranding();
++    return this.renderAgreementHtml(quotation, company);
++  }
++
++  renderAgreementHtml(quotation: Awaited<ReturnType<QuotationsService['findOne']>>, company: Awaited<ReturnType<QuotationsService['getCompanyBranding']>>) {
++    const structured = quotation.items.some(item => item.pricingKind);
++    const presentation = presentQuotation(quotation);
+     const companyName = company.name;
+     const companyWebsite = company.website;
+     const companyContact = company.contact;
+@@ -597,21 +692,22 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+       }>
+     >();
+ 
++    const pricingGroupNames = new Map(quotation.items.filter((line) => line.pricingKind === 'GROUP').map((line) => [line.pricingGroupId, line.name]));
+     for (const line of quotation.items) {
+-      const categoryName = line.item?.category?.name ?? 'General';
++      const categoryName = line.pricingGroupId ? pricingGroupNames.get(line.pricingGroupId) ?? 'Dish group' : line.item?.category?.name ?? (line.pricingKind === 'SERVICE' ? 'Services' : 'Individual items');
+       if (!categoryMap.has(categoryName)) {
+         categoryMap.set(categoryName, []);
+       }
+       categoryMap.get(categoryName)?.push({
+         name: line.name,
+-        quantity: Number(line.quantity).toFixed(2),
+-        unit: line.unit ?? '-',
+-        unitPrice: Number(line.unitPrice).toFixed(2),
+-        amount: Number(line.amount).toFixed(2),
++        quantity: line.pricingKind === 'GROUP_DISH' ? 'Included' : line.groupPricingMode === 'FIXED' ? 'Fixed' : Number(line.quantity).toFixed(2),
++        unit: line.pricingKind === 'GROUP_DISH' || line.groupPricingMode === 'FIXED' ? '-' : line.unit ?? '-',
++        unitPrice: line.pricingKind === 'GROUP_DISH' || line.groupPricingMode === 'FIXED' ? '-' : Number(line.unitPrice).toFixed(2),
++        amount: line.pricingKind === 'GROUP_DISH' ? '-' : Number(line.amount).toFixed(2),
+       });
+     }
+ 
+-    const categorySections = Array.from(categoryMap.entries())
++    const categorySections = structured ? renderCommercialSectionsHtml(presentation) : Array.from(categoryMap.entries())
+       .map(([category, items]) => {
+         const rows = items
+           .map(
+@@ -1086,6 +1182,8 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     <!-- ── Pricing Summary ── -->
+     <div class="section">
+       <div class="section-title">Pricing Summary</div>
++      ${structured ? `${renderCommercialTotalsHtml(presentation)}<p>Advance paid: ₹${advanceAmount.toFixed(2)}</p><p>Balance due: ₹${balanceAmount.toFixed(2)}</p>` : ''}
++      ${structured ? '' : `
+       <table class="pricing-table">
+         <thead>
+           <tr>
+@@ -1094,18 +1192,19 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+           </tr>
+         </thead>
+         <tbody>
+-          <tr><td>Rate Per Plate</td><td style="text-align:right;">₹${ratePerPlate.toFixed(2)}</td></tr>
++          ${structured ? '' : `<tr><td>Rate Per Plate</td><td style="text-align:right;">₹${ratePerPlate.toFixed(2)}</td></tr>`}
+           <tr><td>Guest Count</td><td style="text-align:right;">${this.escapeHtml(String(quotation.guestCount))}</td></tr>
+           <tr><td>Subtotal</td><td style="text-align:right;">₹${Number(quotation.subTotal).toFixed(2)}</td></tr>
+           <tr><td>Addons / Additional Charges</td><td style="text-align:right;">+ ₹${Number(quotation.extraChargesAmount).toFixed(2)}</td></tr>
+           <tr><td>Discount</td><td style="text-align:right;">− ₹${Number(quotation.discountAmount).toFixed(2)}</td></tr>
+-          <tr class="row-total"><td>Taxable Amount</td><td style="text-align:right;">₹${(Number(quotation.subTotal) + Number(quotation.extraChargesAmount) - Number(quotation.discountAmount)).toFixed(2)}</td></tr>
++          <tr class="row-total"><td>Taxable Amount</td><td style="text-align:right;">₹${presentation.taxable}</td></tr>
+           <tr><td>GST (${Number(quotation.gstPercent).toFixed(2)}%)</td><td style="text-align:right;">₹${Number(quotation.gstAmount).toFixed(2)}</td></tr>
+           <tr class="row-grand"><td>Grand Total</td><td style="text-align:right;">₹${Number(quotation.grandTotal).toFixed(2)}</td></tr>
+           <tr class="row-balance"><td>Advance Paid</td><td style="text-align:right;">₹${advanceAmount.toFixed(2)}</td></tr>
+           <tr class="row-balance"><td>Balance Due</td><td style="text-align:right; font-weight:700; color:#0F1B3C;">₹${balanceAmount.toFixed(2)}</td></tr>
+         </tbody>
+       </table>
++      `}
+     </div>
+ 
+     <!-- ── Payment Terms ── -->
+@@ -1189,6 +1288,11 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     customPdfFilename?: string,
+   ) {
+     const quotation = await this.findOne(id);
++    this.assertDocumentCompatible(quotation);
++    if (customPdfBase64?.trim()) throw new BadRequestException('Custom agreement attachments cannot yet be issued as a verified agreement');
++    if (quotation.agreementStatus === AgreementStatus.INITIATED || quotation.agreementStatus === AgreementStatus.ACCEPTED) {
++      throw new BadRequestException('An active or accepted agreement cannot be re-initiated');
++    }
+     if (
+       quotation.source === 'CUSTOMER_PORTAL' &&
+       quotation.requestStatus !== CustomerRequestStatus.CONVERTED
+@@ -1206,14 +1310,29 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+       );
+     }
+ 
++    const company = await this.getCompanyBranding();
++    const agreementId = randomUUID();
++    const issuedAt = new Date();
++    const html = this.renderAgreementHtml(quotation, company).html;
++    const htmlSha256 = createHash('sha256').update(html, 'utf8').digest('hex');
++    const pdf = await this.pdfService.generateAgreementPdf(quotation, company);
++    const pdfSha256 = createHash('sha256').update(pdf).digest('hex');
++    const snapshot = makeAgreementSnapshot(quotation, company, agreementId, issuedAt) as Prisma.InputJsonValue;
++
+     const updated = await this.prisma.quotation.update({
+-      where: { id },
++      where: { id, updatedAt: quotation.updatedAt, isDeleted: false },
+       data: {
+         status: QuotationStatus.FINALIZED,
+         agreementStatus: AgreementStatus.INITIATED,
+         agreementRejectReason: null,
+         agreementAcceptedAt: null,
+         agreementUpdatedAt: new Date(),
++        activeAgreementId: agreementId,
++        acceptedAgreementId: null,
++        acceptedCommercialVersion: null,
++        acceptedByPhone: null,
++        acceptedDocumentSha256: null,
++        agreementRevisions: { create: { id: agreementId, commercialVersion: quotation.commercialVersion, snapshot, html, htmlSha256, pdf: Uint8Array.from(pdf), pdfSha256, issuedAt } },
+       },
+       select: {
+         id: true,
+@@ -1221,7 +1340,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+         customerPhone: true,
+         status: true,
+       },
+-    });
++    }).catch((error: unknown) => this.rethrowWriteConflict(error));
+ 
+     if (quotation.status !== QuotationStatus.FINALIZED) {
+       this.workflowGateway.emitQuotationStatusUpdated({
+@@ -1238,20 +1357,10 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+       customerPhone: updated.customerPhone,
+     });
+ 
+-    const customPdfBuffer =
+-      customPdfBase64 && customPdfBase64.trim()
+-        ? Buffer.from(
+-            customPdfBase64.includes(',')
+-              ? customPdfBase64.split(',')[1].trim()
+-              : customPdfBase64.trim(),
+-            'base64',
+-          )
+-        : undefined;
+-
+     void this.notifyCustomerByEmail(
+       updated.id,
+       'AGREEMENT_INITIATED',
+-      customPdfBuffer,
++      pdf,
+       customPdfFilename,
+     );
+ 
+@@ -1260,6 +1369,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+       quotationId: updated.id,
+       quotationNumber: updated.quotationNumber,
+       agreementStatus: AgreementStatus.INITIATED,
++      agreementId,
+     };
+   }
+ 
+@@ -1617,7 +1727,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+         'This quotation can no longer be edited as it is already under review',
+       );
+     }
+-    const updated = await this.update(id, dto);
++    const updated = await this.update(id, dto, quotation.updatedAt);
+     this.workflowGateway.emitRequestUpdated({
+       quotationId: updated.id,
+       quotationNumber: updated.quotationNumber,
+@@ -1632,8 +1742,11 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     id: string,
+     action: 'ACCEPT' | 'DECLINE' | 'INTERESTED',
+     reason?: string,
++    reviewVersion?: number,
+   ) {
+     const quotation = await this.getMyPortalQuotationById(phone, id);
++    this.assertDocumentCompatible(quotation);
++    if (!Number.isInteger(reviewVersion) || reviewVersion !== quotation.reviewVersion) throw new ConflictException({ code: 'STALE_QUOTATION', message: 'This quotation has been updated. Please review the latest details before responding.' });
+     if ((quotation.requestStatus ?? 'NEW') !== CustomerRequestStatus.QUOTED) {
+       throw new BadRequestException(
+         'Customer response is allowed only after admin marks it as quoted',
+@@ -1659,7 +1772,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     );
+ 
+     const updated = await this.prisma.quotation.update({
+-      where: { id: quotation.id },
++      where: { id: quotation.id, updatedAt: quotation.updatedAt, reviewVersion, requestStatus: CustomerRequestStatus.QUOTED, isDeleted: false },
+       data: {
+         requestStatus: nextStatus,
+         requestStatusUpdatedAt: new Date(),
+@@ -1671,7 +1784,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+         customerPhone: true,
+         requestStatus: true,
+       },
+-    });
++    }).catch((error: unknown) => this.rethrowWriteConflict(error));
+ 
+     this.workflowGateway.emitRequestStatusUpdated({
+       quotationId: updated.id,
+@@ -1716,36 +1829,54 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+         'Agreement has not been initiated by admin yet',
+       );
+     }
+-    return this.getAgreementHtml(id);
++    if (!quotation.activeAgreementId) throw new ConflictException({ code: 'LEGACY_AGREEMENT', message: 'This historical agreement has no verified issued document. Please contact the catering desk.' });
++    const revision = await this.prisma.agreementRevision.findFirst({ where: { id: quotation.activeAgreementId, quotationId: id }, select: { id: true, html: true, snapshot: true } });
++    if (!revision) throw new ConflictException('Issued agreement content is unavailable');
++    const snapshot = revision.snapshot as { presentation?: unknown };
++    return { html: revision.html, agreementId: revision.id, presentation: snapshot.presentation };
+   }
+ 
+-  async acceptMyPortalAgreement(phone: string, id: string) {
++  async getMyPortalQuotationHtml(phone: string, id: string) {
+     const quotation = await this.getMyPortalQuotationById(phone, id);
++    this.assertDocumentCompatible(quotation);
++    return this.renderPrintableHtml(quotation as Awaited<ReturnType<QuotationsService['findOne']>>, await this.getCompanyBranding());
++  }
++
++  async acceptMyPortalAgreement(phone: string, id: string, agreementId?: string) {
++    const quotation = await this.getMyPortalQuotationById(phone, id);
++    this.assertDocumentCompatible(quotation);
++    if (!agreementId || agreementId !== quotation.activeAgreementId) throw new ConflictException({ code: 'STALE_AGREEMENT', message: 'This agreement has changed. Please review the latest agreement before responding.' });
++    const revision = await this.prisma.agreementRevision.findFirst({ where: { id: agreementId, quotationId: id, commercialVersion: quotation.commercialVersion }, select: { id: true, htmlSha256: true } });
++    if (!revision) throw new ConflictException({ code: 'STALE_AGREEMENT', message: 'This agreement is no longer available for acceptance.' });
+     if (quotation.status !== QuotationStatus.FINALIZED) {
+       throw new BadRequestException(
+         'Only finalized quotations can be accepted as agreement',
+       );
+     }
+-    if (quotation.agreementStatus === AgreementStatus.NOT_INITIATED) {
++    if (quotation.agreementStatus !== AgreementStatus.INITIATED) {
+       throw new BadRequestException(
+         'Agreement has not been initiated by admin yet',
+       );
+     }
+ 
+     const updated = await this.prisma.quotation.update({
+-      where: { id: quotation.id },
++      where: { id: quotation.id, updatedAt: quotation.updatedAt, activeAgreementId: agreementId, commercialVersion: quotation.commercialVersion, status: QuotationStatus.FINALIZED, agreementStatus: AgreementStatus.INITIATED, isDeleted: false },
+       data: {
+         agreementStatus: AgreementStatus.ACCEPTED,
+         agreementRejectReason: null,
+         agreementAcceptedAt: new Date(),
+         agreementUpdatedAt: new Date(),
++        acceptedAgreementId: agreementId,
++        acceptedCommercialVersion: quotation.commercialVersion,
++        acceptedByPhone: this.normalizePhone(phone),
++        acceptedDocumentSha256: revision.htmlSha256,
+       },
+       select: {
+         id: true,
+         quotationNumber: true,
+         customerPhone: true,
+       },
+-    });
++    }).catch((error: unknown) => this.rethrowWriteConflict(error));
+ 
+     this.workflowGateway.emitAgreementFeedback({
+       quotationId: updated.id,
+@@ -1762,26 +1893,30 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     };
+   }
+ 
+-  async rejectMyPortalAgreement(phone: string, id: string, reason: string) {
++  async rejectMyPortalAgreement(phone: string, id: string, reason: string, agreementId?: string) {
+     const trimmedReason = reason.trim();
+     if (!trimmedReason) {
+       throw new BadRequestException('Rejection reason is required');
+     }
+ 
+     const quotation = await this.getMyPortalQuotationById(phone, id);
++    this.assertDocumentCompatible(quotation);
++    if (!agreementId || agreementId !== quotation.activeAgreementId) throw new ConflictException({ code: 'STALE_AGREEMENT', message: 'This agreement has changed. Please review the latest agreement before responding.' });
++    const revision = await this.prisma.agreementRevision.findFirst({ where: { id: agreementId, quotationId: id, commercialVersion: quotation.commercialVersion }, select: { id: true } });
++    if (!revision) throw new ConflictException({ code: 'STALE_AGREEMENT', message: 'This agreement is no longer available for review.' });
+     if (quotation.status !== QuotationStatus.FINALIZED) {
+       throw new BadRequestException(
+         'Only finalized quotations can be reviewed for agreement',
+       );
+     }
+-    if (quotation.agreementStatus === AgreementStatus.NOT_INITIATED) {
++    if (quotation.agreementStatus !== AgreementStatus.INITIATED) {
+       throw new BadRequestException(
+         'Agreement has not been initiated by admin yet',
+       );
+     }
+ 
+     const updated = await this.prisma.quotation.update({
+-      where: { id: quotation.id },
++      where: { id: quotation.id, updatedAt: quotation.updatedAt, activeAgreementId: agreementId, commercialVersion: quotation.commercialVersion, status: QuotationStatus.FINALIZED, agreementStatus: AgreementStatus.INITIATED, isDeleted: false },
+       data: {
+         agreementStatus: AgreementStatus.REJECTED,
+         agreementRejectReason: trimmedReason,
+@@ -1793,7 +1928,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+         quotationNumber: true,
+         customerPhone: true,
+       },
+-    });
++    }).catch((error: unknown) => this.rethrowWriteConflict(error));
+ 
+     this.workflowGateway.emitAgreementFeedback({
+       quotationId: updated.id,
+@@ -1827,81 +1962,55 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     return { message: 'Quotation deleted' };
+   }
+ 
++  private assertDocumentCompatible(quotation: { presentationSchemaVersion?: number | null; items?: Array<{ pricingKind?: string | null; pricingGroupId?: string | null; groupPricingMode?: string | null }> }) {
++    if (quotation.presentationSchemaVersion != null) throw new BadRequestException('Structured quotation presentation is not yet supported by customer documents or acceptance');
++    const items = quotation.items ?? [];
++    const groups = items.filter(item => item.pricingKind === 'GROUP');
++    const ids = groups.map(group => group.pricingGroupId);
++    if (ids.some(id => !id) || new Set(ids).size !== ids.length || groups.some(group => group.groupPricingMode && !['FIXED', 'PER_PERSON'].includes(group.groupPricingMode)) || items.some(item => item.pricingKind === 'GROUP_DISH' && (!item.pricingGroupId || !ids.includes(item.pricingGroupId)))) {
++      throw new BadRequestException('Quotation contains ambiguous group rows that require review before issuing documents');
++    }
++  }
++
++  private rethrowWriteConflict(error: unknown): never {
++    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
++      throw new ConflictException({ code: 'STALE_REVIEW', message: 'Quotation or agreement changed; reload and review before trying again.' });
++    }
++    throw error;
++  }
++
+   private async normalizeItems(items: QuotationLineDto[], menuId?: string) {
+     const resolvedItems = [...items];
+-
+     if (menuId) {
+       const menu = await this.prisma.menu.findUnique({
+         where: { id: menuId },
+-        include: {
+-          menuItems: {
+-            include: { item: true },
+-            orderBy: { sortOrder: 'asc' },
+-          },
+-        },
++        include: { menuItems: { include: { item: true }, orderBy: { sortOrder: 'asc' } } },
+       });
+-
+-      if (!menu) {
+-        throw new BadRequestException('Invalid menu selected');
+-      }
+-
+-      const existingItemIds = new Set(resolvedItems.map((i) => i.itemId).filter(Boolean));
++      if (!menu) throw new BadRequestException('Invalid menu selected');
++      const existingItemIds = new Set(resolvedItems.map((item) => item.itemId).filter(Boolean));
++      const typed = items.some((item) => Boolean(item.pricingKind));
+       for (const menuItem of menu.menuItems) {
+         if (!existingItemIds.has(menuItem.itemId)) {
+           resolvedItems.push({
+-            itemId: menuItem.itemId,
+-            name: menuItem.item.name,
+-            quantity: 1,
+-            unit: menuItem.item.unit ?? undefined,
+-            unitPrice: Number(menuItem.item.basePrice),
++            itemId: menuItem.itemId, name: menuItem.item.name, quantity: 1,
++            unit: menuItem.item.unit ?? undefined, unitPrice: 0,
++            pricingKind: typed ? 'ITEM' : undefined,
+           });
+         }
+       }
+     }
+-
+-    return resolvedItems.map((item) => {
+-      const quantity = Number(item.quantity ?? 0);
+-      const unitPrice = Number(item.unitPrice ?? 0);
+-      return {
+-        itemId: item.itemId,
+-        name: item.name,
+-        quantity,
+-        unit: item.unit,
+-        unitPrice,
+-        amount: quantity * unitPrice,
+-      };
+-    });
++    return priceQuotationLines(resolvedItems);
+   }
+ 
+   private calculateTotals(
+-    items: Array<{ amount: number }>,
+-    dto: {
+-      discountAmount?: number;
+-      extraChargesAmount?: number;
+-      gstPercent?: number;
+-    },
++    items: Array<{ amount: Prisma.Decimal }>,
++    dto: { discountAmount?: number; extraChargesAmount?: number; gstPercent?: number },
+   ) {
+-    const subTotal = items.reduce((sum, item) => sum + item.amount, 0);
+-    const discountAmount = dto.discountAmount ?? 0;
+-    const extraChargesAmount = dto.extraChargesAmount ?? 0;
+-    const rawGst =
+-      dto.gstPercent !== undefined
+-        ? Number(dto.gstPercent)
+-        : Number(process.env.GST_PERCENT_DEFAULT ?? 5);
+-    const gstPercent = Math.max(Number.isFinite(rawGst) ? rawGst : 0, 0);
+-
+-    const taxable = Math.max(subTotal - discountAmount + extraChargesAmount, 0);
+-    const gstAmount = gstPercent > 0 ? (taxable * gstPercent) / 100 : 0;
+-    const grandTotal = taxable + gstAmount;
+-
+-    return {
+-      subTotal: this.toDecimal(subTotal),
+-      discountAmount: this.toDecimal(discountAmount),
+-      extraChargesAmount: this.toDecimal(extraChargesAmount),
+-      gstPercent: this.toDecimal(gstPercent),
+-      gstAmount: this.toDecimal(gstAmount),
+-      grandTotal: this.toDecimal(grandTotal),
+-    };
++    const fallback = Number(process.env.GST_PERCENT_DEFAULT ?? 5);
++    return calculateQuotationTotals(items, {
++      ...dto,
++      gstPercent: dto.gstPercent ?? (Number.isFinite(fallback) ? fallback : 5),
++    });
+   }
+ 
+   private mapPublicRequestStatusToDb(status: string): CustomerRequestStatus {
+@@ -2170,8 +2279,13 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+ 
+   async generatePdfStream(id: string, type: 'QUOTATION' | 'AGREEMENT') {
+     const quotation = await this.findOne(id);
++    if (type === 'AGREEMENT' && quotation.activeAgreementId) {
++        const revision = await this.prisma.agreementRevision.findFirst({ where: { id: quotation.activeAgreementId, quotationId: id }, select: { pdf: true } });
++        if (!revision) throw new ConflictException('Issued agreement content is unavailable');
++        return { buffer: Buffer.from(revision.pdf), filename: `Agreement-${quotation.quotationNumber}.pdf` };
++    }
++    this.assertDocumentCompatible(quotation);
+     const company = await this.getCompanyBranding();
+-
+     if (type === 'AGREEMENT') {
+       const buffer = await this.pdfService.generateAgreementPdf(quotation, company);
+       return { buffer, filename: `Agreement-${quotation.quotationNumber}.pdf` };
+@@ -2182,12 +2296,14 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+ 
+   async generatePortalPdfStream(phone: string, id: string, type: 'QUOTATION' | 'AGREEMENT') {
+     const quotation = await this.getMyPortalQuotationById(phone, id);
+-    const company = await this.getCompanyBranding();
+-
+     if (type === 'AGREEMENT') {
+-      const buffer = await this.pdfService.generateAgreementPdf(quotation, company);
+-      return { buffer, filename: `Agreement-${quotation.quotationNumber}.pdf` };
++      if (!quotation.activeAgreementId) throw new ConflictException('This historical agreement has no verified issued document');
++      const revision = await this.prisma.agreementRevision.findFirst({ where: { id: quotation.activeAgreementId, quotationId: id }, select: { pdf: true } });
++      if (!revision) throw new ConflictException('Issued agreement content is unavailable');
++      return { buffer: Buffer.from(revision.pdf), filename: `Agreement-${quotation.quotationNumber}.pdf` };
+     }
++    this.assertDocumentCompatible(quotation);
++    const company = await this.getCompanyBranding();
+     const buffer = await this.pdfService.generateQuotationPdf(quotation, company);
+     return { buffer, filename: `Quotation-${quotation.quotationNumber}.pdf` };
+   }
+@@ -2238,6 +2354,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+         include: { items: true, menu: true },
+       });
+       if (!quotation) return;
++      this.assertDocumentCompatible(quotation);
+ 
+       let customerEmail = this.extractCustomerEmail(
+         quotation.notes,
+@@ -2249,10 +2366,6 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+       if (!customerEmail && quotation.customerPhone) {
+         customerEmail = await this.findMostRecentCustomerEmail(quotation.customerPhone);
+         if (customerEmail) {
+-          await this.prisma.quotation.update({
+-            where: { id: quotation.id },
+-            data: { customerEmail },
+-          });
+         }
+       }
+ 
+@@ -2304,7 +2417,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+         portalUrl = 'https://thankamevents.in/customer/agreement';
+         buttonText = 'Review & Accept Agreement';
+         if (!providedPdfBuffer || providedPdfBuffer.length === 0) {
+-          pdfBuffer = await this.pdfService.generateAgreementPdf(quotation, company);
++          pdfBuffer = (await this.generatePdfStream(quotation.id, 'AGREEMENT')).buffer;
+           pdfFilename = `Agreement-${quotation.quotationNumber}.pdf`;
+         }
+       } else if (eventType === 'AGREEMENT_ACCEPTED') {
+@@ -2315,7 +2428,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+         portalUrl = 'https://thankamevents.in/customer/agreement';
+         buttonText = 'View Locked Agreement';
+         if (!providedPdfBuffer || providedPdfBuffer.length === 0) {
+-          pdfBuffer = await this.pdfService.generateAgreementPdf(quotation, company);
++          pdfBuffer = (await this.generatePdfStream(quotation.id, 'AGREEMENT')).buffer;
+           pdfFilename = `Signed-Agreement-${quotation.quotationNumber}.pdf`;
+         }
+       } else {
+@@ -2518,6 +2631,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     customPdfBase64?: string,
+     customPdfFilename?: string,
+   ) {
++    this.assertDocumentCompatible(await this.findOne(id));
+     const quotation = await this.prisma.quotation.findUnique({
+       where: { id },
+     });

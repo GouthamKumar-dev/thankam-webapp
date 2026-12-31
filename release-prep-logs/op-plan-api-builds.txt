@@ -1,0 +1,23 @@
+=== api tsc -p tsconfig.build.json --noEmit (exit=0) ===
+=== api npm run build (exit=0) ===
+
+> @thankam/api@1.0.0 build
+> prisma generate && nest build
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to .\..\..\node_modules\@prisma\client in 226ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+=== api tsc --noEmit full (expected legacy scripts failure, exit=1) ===
+scripts/normalize-sadya-common-names.ts(73,11): error TS2353: Object literal may only specify known properties, and 'basePrice' does not exist in type 'Without<ItemCreateInput, ItemUncheckedCreateInput> & ItemUncheckedCreateInput'.
+scripts/seed-category-missing-items.ts(740,13): error TS2353: Object literal may only specify known properties, and 'basePrice' does not exist in type '(Without<ItemUpdateInput, ItemUncheckedUpdateInput> & ItemUncheckedUpdateInput) | (Without<...> & ItemUpdateInput)'.
+scripts/seed-category-missing-items.ts(754,13): error TS2353: Object literal may only specify known properties, and 'basePrice' does not exist in type 'Without<ItemCreateInput, ItemUncheckedCreateInput> & ItemUncheckedCreateInput'.
+scripts/seed-missing-items.ts(267,9): error TS2353: Object literal may only specify known properties, and 'basePrice' does not exist in type '(Without<ItemUpdateInput, ItemUncheckedUpdateInput> & ItemUncheckedUpdateInput) | (Without<...> & ItemUpdateInput)'.
+scripts/seed-missing-items.ts(276,9): error TS2353: Object literal may only specify known properties, and 'basePrice' does not exist in type 'Without<ItemCreateInput, ItemUncheckedCreateInput> & ItemUncheckedCreateInput'.
+scripts/seed-sadya-thodukari.ts(47,9): error TS2353: Object literal may only specify known properties, and 'basePrice' does not exist in type '(Without<ItemUpdateInput, ItemUncheckedUpdateInput> & ItemUncheckedUpdateInput) | (Without<...> & ItemUpdateInput)'.
+scripts/seed-sadya-thodukari.ts(56,9): error TS2353: Object literal may only specify known properties, and 'basePrice' does not exist in type 'Without<ItemCreateInput, ItemUncheckedCreateInput> & ItemUncheckedCreateInput'.

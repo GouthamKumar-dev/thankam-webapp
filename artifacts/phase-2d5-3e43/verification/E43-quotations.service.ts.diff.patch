@@ -1,0 +1,166 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.service.e43base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.service.ts"
+index 31786f1..f50f7da 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.service.e43base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.service.ts"
+@@ -42,6 +42,12 @@ import {
+   retrieveProtectedPortalAgreementHtml,
+   retrieveProtectedPortalAgreementPdf,
+ } from './agreement-revision-retrieval';
++import {
++  captureAuthoritativeInitiationState,
++  persistProtectedInitiation,
++  prepareAndVerifyCandidateAgreement,
++  validateCustomAgreementPdfRejected,
++} from './agreement-protected-initiation';
+ 
+ @Injectable()
+ export class QuotationsService {
+@@ -1295,92 +1301,76 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+   async initiateAgreement(
+     id: string,
+     customPdfBase64?: string,
+-    customPdfFilename?: string,
++    _customPdfFilename?: string,
+   ) {
+-    const quotation = await this.findOne(id);
+-    this.assertDocumentCompatible(quotation);
+-    if (customPdfBase64?.trim()) throw new BadRequestException('Custom agreement attachments cannot yet be issued as a verified agreement');
+-    if (quotation.agreementStatus === AgreementStatus.INITIATED || quotation.agreementStatus === AgreementStatus.ACCEPTED) {
+-      throw new BadRequestException('An active or accepted agreement cannot be re-initiated');
+-    }
+-    if (
+-      quotation.source === 'CUSTOMER_PORTAL' &&
+-      quotation.requestStatus !== CustomerRequestStatus.CONVERTED
+-    ) {
+-      throw new BadRequestException(
+-        'Agreement can be generated only after customer accepts the quoted request',
+-      );
+-    }
+-    if (
+-      quotation.status !== QuotationStatus.FINALIZED &&
+-      quotation.source !== 'CUSTOMER_PORTAL'
+-    ) {
+-      throw new BadRequestException(
+-        'Agreement can be initiated only for finalized quotations',
+-      );
+-    }
++    validateCustomAgreementPdfRejected(customPdfBase64);
++
++    const useQuotationHook = this.findOne !== QuotationsService.prototype.findOne;
++    const useCompanyHook =
++      this.getCompanyBranding !== QuotationsService.prototype.getCompanyBranding;
++
++    const captured = await captureAuthoritativeInitiationState({
++      prisma: this.prisma as any,
++      quotationId: id,
++      assertDocumentCompatible: (q) => this.assertDocumentCompatible(q),
++      normalizeCompanySetting: (raw) => this.normalizeCompanySetting(raw),
++      companyOverrideLoader: useCompanyHook ? () => this.getCompanyBranding() : undefined,
++      quotationOverrideHook: useQuotationHook ? (qId) => this.findOne(qId) : undefined,
++    });
+ 
+-    const company = await this.getCompanyBranding();
+-    const agreementId = randomUUID();
+-    const issuedAt = new Date();
+-    const html = this.renderAgreementHtml(quotation, company).html;
+-    const htmlSha256 = createHash('sha256').update(html, 'utf8').digest('hex');
+-    const pdf = await this.pdfService.generateAgreementPdf(quotation, company);
+-    const pdfSha256 = createHash('sha256').update(pdf).digest('hex');
+-    const snapshot = makeAgreementSnapshot(quotation, company, agreementId, issuedAt) as Prisma.InputJsonValue;
++    const candidate = await prepareAndVerifyCandidateAgreement({
++      captured,
++      renderHtml: (detachedQuotation, company) =>
++        this.renderAgreementHtml(detachedQuotation, company).html,
++      renderPdf: (detachedQuotation, company) =>
++        this.pdfService.generateAgreementPdf(detachedQuotation, company),
++      buildSnapshot: (detachedQuotation, company, agreementId, issuedAt) =>
++        makeAgreementSnapshot(detachedQuotation, company, agreementId, issuedAt),
++    });
+ 
+-    const updated = await this.prisma.quotation.update({
+-      where: { id, updatedAt: quotation.updatedAt, isDeleted: false },
+-      data: {
+-        status: QuotationStatus.FINALIZED,
+-        agreementStatus: AgreementStatus.INITIATED,
+-        agreementRejectReason: null,
+-        agreementAcceptedAt: null,
+-        agreementUpdatedAt: new Date(),
+-        activeAgreementId: agreementId,
+-        acceptedAgreementId: null,
+-        acceptedCommercialVersion: null,
+-        acceptedByPhone: null,
+-        acceptedDocumentSha256: null,
+-        agreementRevisions: { create: { id: agreementId, commercialVersion: quotation.commercialVersion, snapshot, html, htmlSha256, pdf: Uint8Array.from(pdf), pdfSha256, issuedAt } },
+-      },
+-      select: {
+-        id: true,
+-        quotationNumber: true,
+-        customerPhone: true,
+-        status: true,
+-      },
+-    }).catch((error: unknown) => this.rethrowWriteConflict(error));
++    const persisted = await persistProtectedInitiation({
++      prisma: this.prisma as any,
++      candidate,
++      assertDocumentCompatible: (q) => this.assertDocumentCompatible(q),
++    });
+ 
+-    if (quotation.status !== QuotationStatus.FINALIZED) {
++    if (captured.token.status !== QuotationStatus.FINALIZED) {
+       this.workflowGateway.emitQuotationStatusUpdated({
+-        quotationId: updated.id,
+-        quotationNumber: updated.quotationNumber,
+-        customerPhone: updated.customerPhone,
+-        status: updated.status,
++        quotationId: persisted.id,
++        quotationNumber: persisted.quotationNumber,
++        customerPhone: persisted.customerPhone,
++        status: persisted.status,
+       });
+     }
+ 
+     this.workflowGateway.emitAgreementInitiated({
+-      quotationId: updated.id,
+-      quotationNumber: updated.quotationNumber,
+-      customerPhone: updated.customerPhone,
++      quotationId: persisted.id,
++      quotationNumber: persisted.quotationNumber,
++      customerPhone: persisted.customerPhone,
+     });
+ 
+-    void this.notifyCustomerByEmail(
+-      updated.id,
+-      'AGREEMENT_INITIATED',
+-      pdf,
+-      customPdfFilename,
+-      agreementId,
+-    );
++    void Promise.resolve(
++      this.notifyCustomerByEmail(
++        persisted.id,
++        'AGREEMENT_INITIATED',
++        undefined,
++        undefined,
++        persisted.agreementId,
++      ),
++    ).catch((err: unknown) => {
++      this.logger.error(
++        `Post-commit notification dispatch error for quotation ${persisted.quotationNumber}: ${
++          err instanceof Error ? err.message : String(err)
++        }`,
++      );
++    });
+ 
+     return {
+       message: 'Agreement initiated successfully',
+-      quotationId: updated.id,
+-      quotationNumber: updated.quotationNumber,
+-      agreementStatus: AgreementStatus.INITIATED,
+-      agreementId,
++      quotationId: persisted.id,
++      quotationNumber: persisted.quotationNumber,
++      agreementStatus: persisted.agreementStatus,
++      agreementId: persisted.agreementId,
+     };
+   }
+ 

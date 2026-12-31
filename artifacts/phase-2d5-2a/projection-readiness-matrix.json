@@ -1,0 +1,36 @@
+{
+  "projectionType": "CustomerQuotationPresentationV1",
+  "sourceFile": "apps/api/src/modules/quotations/quotation-customer-presentation.ts",
+  "readyFields": [
+    "projectionSchemaVersion",
+    "presentationMode",
+    "quotation.reference",
+    "quotation.status",
+    "quotation.date",
+    "customer.name",
+    "event.date",
+    "event.type",
+    "event.venue",
+    "event.guestCount",
+    "sections[].id|title|description|sortOrder|entries|children",
+    "unsectionedEntries[]",
+    "commercialPackages[].id|lineId|name|displayReference|pricingMode|quantity|unit|rate|amount|includedEntryIds|sectionId|serviceDetails",
+    "commercialSummary.rows[]|subtotal|discount|extraCharges|taxable|gstPercent|gst|total",
+    "terms.notes|terms",
+    "review.commercialVersion|reviewVersion"
+  ],
+  "externalToProjectionByDesign": [
+    {
+      "field": "companyBranding",
+      "source": "QuotationsService.getCompanyBranding()",
+      "classification": "Available through existing approved branding configuration"
+    }
+  ],
+  "missingPersistedFields": [
+    {
+      "field": "quotationValidityDate",
+      "classification": "Missing persisted business requirement",
+      "behavior": "Omit when absent; do not invent validity dates"
+    }
+  ]
+}

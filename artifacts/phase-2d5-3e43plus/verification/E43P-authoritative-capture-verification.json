@@ -1,0 +1,8 @@
+{
+  "checkpoint": "E.4.3+",
+  "verifiedAt": "2026-12-29T14:30:43.438Z",
+  "quotationLoadedInCaptureTx": true,
+  "companySettingLoadedInCaptureTx": true,
+  "overrideHooksBypassedCompletely": true,
+  "passed": true
+}

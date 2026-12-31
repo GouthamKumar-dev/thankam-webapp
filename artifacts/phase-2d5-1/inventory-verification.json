@@ -1,0 +1,32 @@
+{
+  "target": {
+    "database": "thankam_events",
+    "schema": "public",
+    "port": 5432
+  },
+  "counts": {
+    "items": 660,
+    "categories": 50,
+    "aliases": 10,
+    "menuItems": 4,
+    "quotationItems": 14,
+    "quotations": 4,
+    "agreements": 0,
+    "activeFoodItems": 627,
+    "foodCategories": 34,
+    "sections": 0,
+    "privateNotes": 0
+  },
+  "countsMatch": true,
+  "fingerprintsMatch": {
+    "items": true,
+    "categories": true,
+    "aliases": true,
+    "menuItems": true,
+    "quotationItems": true,
+    "quotations": true,
+    "agreements": true,
+    "sections": true,
+    "privateNotes": true
+  }
+}

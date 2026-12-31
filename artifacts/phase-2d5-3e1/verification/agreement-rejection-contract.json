@@ -1,0 +1,10 @@
+{
+  "route": "POST /portal/quotations/my/:id/agreement/reject",
+  "dto": "RejectAgreementDto { agreementId, reason }",
+  "serviceMethod": "quotations.service.ts:1897-1949",
+  "preservationBehavior": "Preserves AgreementRevision untouched; leaves activeAgreementId until next initiateAgreement",
+  "gaps": [
+    "No snapshot/checksum verification",
+    "No email notification"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "enumValues": [
+    "NOT_INITIATED",
+    "INITIATED",
+    "REJECTED",
+    "ACCEPTED"
+  ],
+  "transitions": [
+    {
+      "from": "NOT_INITIATED",
+      "op": "initiateAgreement:1285-1370",
+      "actor": "ADMIN",
+      "to": "INITIATED",
+      "revisionCreated": true
+    },
+    {
+      "from": "REJECTED",
+      "op": "initiateAgreement:1285-1370",
+      "actor": "ADMIN",
+      "to": "INITIATED",
+      "revisionCreated": true,
+      "priorRevisionPreserved": true
+    },
+    {
+      "from": "INITIATED",
+      "op": "acceptMyPortalAgreement:1845-1895",
+      "actor": "CUSTOMER",
+      "to": "ACCEPTED",
+      "acceptedFieldsWritten": [
+        "acceptedAgreementId",
+        "acceptedCommercialVersion",
+        "acceptedByPhone",
+        "acceptedDocumentSha256",
+        "agreementAcceptedAt"
+      ]
+    },
+    {
+      "from": "INITIATED",
+      "op": "rejectMyPortalAgreement:1897-1949",
+      "actor": "CUSTOMER",
+      "to": "REJECTED",
+      "priorRevisionPreserved": true
+    },
+    {
+      "from": "ACCEPTED",
+      "op": "Locked against edit/initiate/accept/reject/draft",
+      "gap": "remove() and manuallySendQuotationEmail(overrideEmail) bypass ACCEPTED lock"
+    }
+  ]
+}

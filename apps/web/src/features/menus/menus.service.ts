@@ -12,10 +12,10 @@ export type MenuRow = {
     item: {
       id: string;
       name: string;
-      basePrice: string;
       unit?: string;
       imageUrl?: string;
       description?: string;
+      isActive?: boolean;
     };
   }>;
 };

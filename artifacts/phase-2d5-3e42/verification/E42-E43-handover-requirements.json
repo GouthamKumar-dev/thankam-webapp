@@ -1,0 +1,10 @@
+{
+  "handoverReport": "PHASE-2D5-3E42-E43-PROTECTED-INITIATION-HANDOVER.md",
+  "requiredE43Integrations": [
+    "Load authoritative quotation + full complete revision inventory (isComplete: true) + company branding inside RepeatableRead",
+    "Establish independent candidate UUID and issuedAt plus captured commercialVersion/reviewVersion",
+    "Render HTML/PDF + construct snapshot outside long DB write transaction, then validate VERIFY_NEW_ISSUANCE",
+    "Revalidate lifecycle, versions, and inventory inside atomic RepeatableRead/Serializable transaction before persisting revision + transition",
+    "Bind post-commit notification explicitly to persisted agreementId and remove client pdfBase64 generation per E4-BC-03"
+  ]
+}

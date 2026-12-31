@@ -1,0 +1,11 @@
+{
+  "allPassed": true,
+  "agreementStatus": "ACCEPTED",
+  "schemaVersion": 1,
+  "payloadChecksumInvented": false,
+  "adminHtmlMatch": true,
+  "adminPdfMatch": true,
+  "portalHtmlMatch": true,
+  "portalPdfMatch": true,
+  "portalPresentationSections": 5
+}

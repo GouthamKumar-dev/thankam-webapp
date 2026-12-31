@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-12-22T08:12:04.518Z",
+  "cleanupSourceRecord": "artifacts/phase-2d5-3e3plus/verification/E3plus-final-fixture-cleanup-results.json",
+  "cleanedQuotationIds": [
+    "fd7f6a12-dcbc-407b-ba78-0987f8be370c",
+    "c7db5f0a-716f-4e81-b1c4-4bec63b50e38"
+  ],
+  "cleanedRevisionIds": [
+    "85a315be-b8bb-44fb-be8d-2d268c1d7516",
+    "3894a9a9-be9c-4af8-b9f5-1454dd6a9b4e"
+  ],
+  "liveResidualQuotationsCount": 0,
+  "liveResidualAgreementRevisionsCount": 0,
+  "verifiedZeroResidualRows": true
+}

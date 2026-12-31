@@ -1,0 +1,264 @@
+{
+  "totalNegativeScenarios": 25,
+  "htmlOnlyCount": 11,
+  "pdfOnlyCount": 14,
+  "allRejected": true,
+  "scenarios": [
+    {
+      "scenario": "html_1_incorrect_package_ref",
+      "modifiedFormat": "HTML",
+      "htmlPassed": false,
+      "pdfPassed": true,
+      "expectedFailureReason": "HTML menu[0] mismatch",
+      "actualFailureReasons": [
+        "HTML menu[0] mismatch: expected \"Appam [Package A]\", got \"Appam [Package B]\""
+      ]
+    },
+    {
+      "scenario": "html_2_duplicated_package_scope",
+      "modifiedFormat": "HTML",
+      "htmlPassed": false,
+      "pdfPassed": true,
+      "expectedFailureReason": "HTML package scope count mismatch",
+      "actualFailureReasons": [
+        "HTML service-details block count mismatch: expected 1, got 2",
+        "HTML package scope count mismatch: expected 1, got 2"
+      ]
+    },
+    {
+      "scenario": "html_3_duplicated_commercial_row",
+      "modifiedFormat": "HTML",
+      "htmlPassed": false,
+      "pdfPassed": true,
+      "expectedFailureReason": "HTML commercial row count mismatch",
+      "actualFailureReasons": [
+        "HTML commercial row count mismatch: expected 6, got 7"
+      ]
+    },
+    {
+      "scenario": "html_4_unexpected_commercial_row",
+      "modifiedFormat": "HTML",
+      "htmlPassed": false,
+      "pdfPassed": true,
+      "expectedFailureReason": "HTML commercial row count mismatch",
+      "actualFailureReasons": [
+        "HTML commercial row count mismatch: expected 6, got 7"
+      ]
+    },
+    {
+      "scenario": "html_5_incorrect_commercial_qty",
+      "modifiedFormat": "HTML",
+      "htmlPassed": false,
+      "pdfPassed": true,
+      "expectedFailureReason": "HTML commercial[0] qty mismatch",
+      "actualFailureReasons": [
+        "HTML commercial[0] qty mismatch: expected \"150\", got \"151\""
+      ]
+    },
+    {
+      "scenario": "html_6_incorrect_commercial_unit",
+      "modifiedFormat": "HTML",
+      "htmlPassed": false,
+      "pdfPassed": true,
+      "expectedFailureReason": "HTML commercial[0] unit mismatch",
+      "actualFailureReasons": [
+        "HTML commercial[0] unit mismatch: expected \"person\", got \"plate\""
+      ]
+    },
+    {
+      "scenario": "html_7_incorrect_commercial_rate",
+      "modifiedFormat": "HTML",
+      "htmlPassed": false,
+      "pdfPassed": true,
+      "expectedFailureReason": "HTML commercial[0] rate mismatch",
+      "actualFailureReasons": [
+        "HTML commercial[0] rate mismatch: expected \"₹850.00\", got \"₹851.00\""
+      ]
+    },
+    {
+      "scenario": "html_8_incorrect_commercial_amount",
+      "modifiedFormat": "HTML",
+      "htmlPassed": false,
+      "pdfPassed": true,
+      "expectedFailureReason": "HTML commercial[0] amount mismatch",
+      "actualFailureReasons": [
+        "HTML commercial[0] amount mismatch: expected \"₹1,27,500.00\", got \"₹1,27,501.00\""
+      ]
+    },
+    {
+      "scenario": "html_9_incorrect_gst_percent",
+      "modifiedFormat": "HTML",
+      "htmlPassed": false,
+      "pdfPassed": true,
+      "expectedFailureReason": "HTML total[4] mismatch",
+      "actualFailureReasons": [
+        "HTML total[4] mismatch: expected \"GST (5%): ₹11,625.00\", got \"GST (18%): ₹11,625.00\""
+      ]
+    },
+    {
+      "scenario": "html_10_incorrect_total_label_assoc",
+      "modifiedFormat": "HTML",
+      "htmlPassed": false,
+      "pdfPassed": true,
+      "expectedFailureReason": "HTML total[0] mismatch",
+      "actualFailureReasons": [
+        "HTML total[0] mismatch: expected \"Subtotal: ₹2,35,500.00\", got \"Subtotal: ₹2,32,500.00\""
+      ]
+    },
+    {
+      "scenario": "html_11_private_note_leakage",
+      "modifiedFormat": "HTML",
+      "htmlPassed": false,
+      "pdfPassed": true,
+      "expectedFailureReason": "HTML leaked forbidden marker",
+      "actualFailureReasons": [
+        "HTML leaked forbidden marker \"PRIVATE_HTML_LEAK\""
+      ]
+    },
+    {
+      "scenario": "pdf_1_duplicated_commercial_row",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF commercial row count mismatch",
+      "actualFailureReasons": [
+        "PDF commercial row count mismatch: expected 6, got 7"
+      ]
+    },
+    {
+      "scenario": "pdf_2_unexpected_commercial_row",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF commercial row count mismatch",
+      "actualFailureReasons": [
+        "PDF commercial row count mismatch: expected 6, got 7"
+      ]
+    },
+    {
+      "scenario": "pdf_3_incorrect_quantity",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF commercial[0] qty mismatch",
+      "actualFailureReasons": [
+        "PDF commercial[0] qty mismatch: expected \"150\", got \"151\""
+      ]
+    },
+    {
+      "scenario": "pdf_4_incorrect_unit",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF commercial[0] unit mismatch",
+      "actualFailureReasons": [
+        "PDF commercial[0] unit mismatch: expected \"person\", got \"plate\""
+      ]
+    },
+    {
+      "scenario": "pdf_5_incorrect_rate",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF commercial[0] rate mismatch",
+      "actualFailureReasons": [
+        "PDF commercial[0] rate mismatch: expected \"₹850.00\", got \"₹851.00\""
+      ]
+    },
+    {
+      "scenario": "pdf_6_incorrect_amount",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF commercial[0] amount mismatch",
+      "actualFailureReasons": [
+        "PDF commercial[0] amount mismatch: expected \"₹1,27,500.00\", got \"₹1,27,501.00\""
+      ]
+    },
+    {
+      "scenario": "pdf_7_incorrect_gst_percent",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF total[4] mismatch",
+      "actualFailureReasons": [
+        "PDF total[4] mismatch: expected \"GST (5%): ₹11,625.00\", got \"GST (18.00%): ₹11,625.00\""
+      ]
+    },
+    {
+      "scenario": "pdf_8_incorrect_total_label_assoc",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF total[0] mismatch",
+      "actualFailureReasons": [
+        "PDF total[0] mismatch: expected \"Subtotal: ₹2,35,500.00\", got \"Subtotal: ₹2,32,500.00\""
+      ]
+    },
+    {
+      "scenario": "pdf_9_duplicated_package_scope",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF package scope count mismatch",
+      "actualFailureReasons": [
+        "PDF service-details block count mismatch: expected 1, got 2",
+        "PDF package scope count mismatch: expected 1, got 2"
+      ]
+    },
+    {
+      "scenario": "pdf_10_unexpected_menu_occurrence",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF menu count mismatch",
+      "actualFailureReasons": [
+        "PDF menu count mismatch: expected 1, got 2"
+      ]
+    },
+    {
+      "scenario": "pdf_11_missing_menu_occurrence",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF menu count mismatch",
+      "actualFailureReasons": [
+        "PDF menu count mismatch: expected 1, got 0",
+        "PDF section/entry placement: missing or out-of-order \"pazhampori\""
+      ]
+    },
+    {
+      "scenario": "pdf_12_incorrect_package_ref",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF menu[0] mismatch",
+      "actualFailureReasons": [
+        "PDF menu[0] mismatch: expected \"Appam [Package A]\", got \"Appam [Package B]\"",
+        "PDF section/entry placement: missing or out-of-order \"appam [package a]\""
+      ]
+    },
+    {
+      "scenario": "pdf_13_unexpected_heading",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF heading count mismatch",
+      "actualFailureReasons": [
+        "PDF heading count mismatch: expected 3, got 4",
+        "PDF commercial row count mismatch: expected 6, got 7"
+      ]
+    },
+    {
+      "scenario": "pdf_14_private_note_leakage",
+      "modifiedFormat": "PDF",
+      "htmlPassed": true,
+      "pdfPassed": false,
+      "expectedFailureReason": "PDF leaked forbidden marker",
+      "actualFailureReasons": [
+        "PDF customer notes: missing or out-of-order \"Arrive 2 hours prior.\"",
+        "PDF leaked forbidden marker \"PRIVATE_PDF_LEAK\""
+      ]
+    }
+  ]
+}

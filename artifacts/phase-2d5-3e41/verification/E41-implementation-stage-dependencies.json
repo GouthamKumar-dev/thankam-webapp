@@ -1,0 +1,41 @@
+{
+  "stages": [
+    {
+      "stage": "E4.2",
+      "goal": "Fix E2-OBS-08 isComplete===true in candidate integrity foundation + pure tests",
+      "dependsOn": [
+        "E4.1"
+      ]
+    },
+    {
+      "stage": "E4.3",
+      "goal": "Integrate candidate verification + atomic persistence + notifications in initiateAgreement",
+      "dependsOn": [
+        "E4.2"
+      ]
+    },
+    {
+      "stage": "E4.4",
+      "goal": "Enforce ACCEPT_AGREEMENT / REJECT_AGREEMENT integrity, transactional revalidation, and DTO/frontend commercialVersion binding",
+      "dependsOn": [
+        "E4.2"
+      ]
+    },
+    {
+      "stage": "E4.5",
+      "goal": "Block ACCEPTED deletion (E-BP-04), fix alternate-email customerEmail mutation (E-BP-05), tighten accepted mutations",
+      "dependsOn": [
+        "E4.4"
+      ]
+    },
+    {
+      "stage": "E4.6",
+      "goal": "Full multi-connection PostgreSQL concurrency (RACE-01..18) + complete regression + preservation package",
+      "dependsOn": [
+        "E4.3",
+        "E4.4",
+        "E4.5"
+      ]
+    }
+  ]
+}

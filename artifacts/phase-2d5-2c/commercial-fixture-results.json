@@ -1,0 +1,26 @@
+{
+  "fixtureA_legacy_58275": {
+    "expectedTotal": "₹58,275.00",
+    "structuredPdfRendererBehavior": "Rejected with BadRequestException (STRUCTURED presentationMode required)",
+    "legacyPdfPathPreserved": true
+  },
+  "fixtureB_structured_56175": {
+    "expectedTotal": "₹56,175.00",
+    "sampleFile": "quotation-structured-56175.pdf",
+    "pageCount": 1,
+    "verified": true
+  },
+  "fixtureC_complete_event_244125": {
+    "expectedTotal": "₹2,44,125.00",
+    "sampleFile": "quotation-complete-event-244125.pdf",
+    "pageCount": 3,
+    "chargeableRowCount": 6,
+    "verified": true
+  },
+  "fixtureD_multiple_packages_61000": {
+    "expectedTotal": "₹61,000.00",
+    "sampleFile": "quotation-multiple-packages-61000.pdf",
+    "pageCount": 2,
+    "verified": true
+  }
+}

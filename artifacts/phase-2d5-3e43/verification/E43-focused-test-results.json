@@ -1,0 +1,110 @@
+{
+  "executedAt": "2026-12-22T10:00:10.864Z",
+  "workingDirectory": "E:\\Thankam-Events\\thankam_events\\apps\\api",
+  "command": "node -r ts-node/register --test --test-concurrency=1 src/modules/quotations/agreement-protected-initiation.test.ts src/modules/quotations/agreement-revision-integrity.test.ts src/modules/quotations/agreement-revision-retrieval.test.ts src/modules/quotations/quotation-concurrency.test.ts",
+  "exitCode": 0,
+  "tests": 19,
+  "pass": 19,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "durationMs": 51682.3261,
+  "testsList": [
+    {
+      "name": "Stage B: authoritative capture, complete inventory establishment, and candidate verification enforce strict boundaries",
+      "status": "PASS",
+      "durationMs": 178.4327
+    },
+    {
+      "name": "Stage B rollback-only PostgreSQL capture on fictional quotation leaves zero residual rows",
+      "status": "PASS",
+      "durationMs": 218.9134
+    },
+    {
+      "name": "Stage C: transactional persistence revalidates state, enforces predicates, rejects stale TX-01..TX-16, and rolls back atomically",
+      "status": "PASS",
+      "durationMs": 488.5908
+    },
+    {
+      "name": "Stage E: initiation eligibility matrix (INIT-01..INIT-14) and candidate integrity matrix (INT-01..INT-18)",
+      "status": "PASS",
+      "durationMs": 390.443
+    },
+    {
+      "name": "Stage E: post-commit notification binding and failure isolation (NOTIFY-01..NOTIFY-09)",
+      "status": "PASS",
+      "durationMs": 733.8484
+    },
+    {
+      "name": "Stage E: real 2-connection PostgreSQL concurrency (RACE-E43-01..05) and strict verified fixture cleanup",
+      "status": "PASS",
+      "durationMs": 796.7284
+    },
+    {
+      "name": "Stage E: NestJS HTTP initiation contract, ValidationPipe forbidNonWhitelisted, auth, and frontend source contract",
+      "status": "PASS",
+      "durationMs": 371.4084
+    },
+    {
+      "name": "E.2B lifecycle classification covers all 23 deterministic draft, issued, missing, and inconsistent scenarios",
+      "status": "PASS",
+      "durationMs": 3.2656
+    },
+    {
+      "name": "E.2B revision identity & V1/V2 snapshot verification enforce strict binding and accurate unavailable semantics",
+      "status": "PASS",
+      "durationMs": 336.622
+    },
+    {
+      "name": "E.2C HTML and PDF artifact checks enforce exact UTF-8 and Uint8Array slice byte hashes without mutation",
+      "status": "PASS",
+      "durationMs": 2.8481
+    },
+    {
+      "name": "E.2D systematic operation policy matrix, 8 controlled fixtures, negative sensitivity, and immutability",
+      "status": "PASS",
+      "durationMs": 22279.6992
+    },
+    {
+      "name": "E2-REV-01 to E2-REV-03 candidate issuance validation covers all 26 required candidate and lifecycle scenarios",
+      "status": "PASS",
+      "durationMs": 848.7631
+    },
+    {
+      "name": "E2-REV-04 accepted-evidence consistency covers all 12 scenarios preserving PDF/HTML operation independence",
+      "status": "PASS",
+      "durationMs": 228.3371
+    },
+    {
+      "name": "E2-REV-05 deep-frozen operation policy cannot be mutated and lower-level helpers reject unknown operations",
+      "status": "PASS",
+      "durationMs": 87.1368
+    },
+    {
+      "name": "E4.2 pure candidate inventory completeness (E2-OBS-08), boundary cases (CAND-01..22), and noncandidate preservation",
+      "status": "PASS",
+      "durationMs": 1430.0537
+    },
+    {
+      "name": "E.3+ unit: typed authoritative query builder, consistent read, E2-OBS-09 inventory consistency, and filename sanitization",
+      "status": "PASS",
+      "durationMs": 3.4469
+    },
+    {
+      "name": "E.3+ PostgreSQL rollback + real Nest HTTP integration: REV-01..REV-05 complete verification matrix",
+      "status": "PASS",
+      "durationMs": 2404.0339
+    },
+    {
+      "name": "E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownership boundary (REV-06)",
+      "status": "PASS",
+      "durationMs": 1096.7747
+    },
+    {
+      "name": "independent PostgreSQL connections resolve competing quotation and agreement responses",
+      "status": "PASS",
+      "durationMs": 838.4534
+    }
+  ]
+}

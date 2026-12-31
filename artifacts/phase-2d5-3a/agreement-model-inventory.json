@@ -1,0 +1,48 @@
+{
+  "Quotation": {
+    "file": "apps/api/prisma/schema.prisma",
+    "lines": "169-219",
+    "agreementFields": [
+      "agreementStatus",
+      "agreementRejectReason",
+      "agreementUpdatedAt",
+      "agreementAcceptedAt",
+      "commercialVersion",
+      "reviewVersion",
+      "activeAgreementId",
+      "acceptedAgreementId",
+      "acceptedCommercialVersion",
+      "acceptedByPhone",
+      "acceptedDocumentSha256",
+      "presentationSchemaVersion"
+    ]
+  },
+  "AgreementRevision": {
+    "file": "apps/api/prisma/schema.prisma",
+    "lines": "221-234",
+    "fields": [
+      "id",
+      "quotationId",
+      "commercialVersion",
+      "snapshot",
+      "html",
+      "htmlSha256",
+      "pdf",
+      "pdfSha256",
+      "issuedAt"
+    ],
+    "onDelete": "Restrict"
+  },
+  "QuotationSection": {
+    "file": "apps/api/prisma/schema.prisma",
+    "lines": "249-263"
+  },
+  "QuotationItem": {
+    "file": "apps/api/prisma/schema.prisma",
+    "lines": "265-290"
+  },
+  "QuotationItemPrivateNote": {
+    "file": "apps/api/prisma/schema.prisma",
+    "lines": "292-296"
+  }
+}

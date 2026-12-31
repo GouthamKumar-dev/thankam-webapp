@@ -1,0 +1,34 @@
+{
+  "capturedAt": "2026-12-19T08:50:52.133Z",
+  "readOnlyTransaction": true,
+  "target": {
+    "database": "thankam_events",
+    "schema": "public",
+    "port": 5432
+  },
+  "totalQuotations": 4,
+  "activeQuotations": 4,
+  "softDeletedQuotations": 0,
+  "totalAgreementRevisions": 0,
+  "agreementStatusDistribution": {
+    "NOT_INITIATED": 4
+  },
+  "quotationsWithActiveAgreementId": 0,
+  "quotationsWithAcceptedAgreementId": 0,
+  "quotationsWithAgreementAcceptedAt": 0,
+  "snapshotVersions": {
+    "v1Count": 0,
+    "v2Count": 0,
+    "unknownVerCount": 0,
+    "missingVerCount": 0
+  },
+  "artifactCompleteness": {
+    "missingHtml": 0,
+    "missingPdf": 0,
+    "missingHtmlSha": 0,
+    "malformedHtmlSha": 0,
+    "missingPdfSha": 0,
+    "malformedPdfSha": 0
+  },
+  "empiricalHistoricalCompatibilityNote": "Zero historical AgreementRevision rows exist in local database; historical V1/V2 empirical runtime evidence cannot be demonstrated against existing rows."
+}

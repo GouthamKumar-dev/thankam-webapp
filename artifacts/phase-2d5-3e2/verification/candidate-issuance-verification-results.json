@@ -1,0 +1,371 @@
+{
+  "totalCases": 26,
+  "allPassed": true,
+  "cases": [
+    {
+      "scenarioId": "01_valid_candidate_genuine_draft",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": true,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": null,
+      "actualCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "02_valid_candidate_consistent_rejected",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": true,
+      "lifecycle": "ISSUED_REVISION_PRESENT",
+      "expectedCode": null,
+      "actualCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "03_not_initiated_with_revisions",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "INCONSISTENT_AGREEMENT_STATE",
+      "expectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "04_not_initiated_with_accepted_id",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "INCONSISTENT_AGREEMENT_STATE",
+      "expectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "05_not_initiated_with_acceptance_evidence",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "INCONSISTENT_AGREEMENT_STATE",
+      "expectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "06_not_initiated_with_active_id",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "INCONSISTENT_AGREEMENT_STATE",
+      "expectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "07_not_initiated_unavailable_inventory",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "INCONSISTENT_AGREEMENT_STATE",
+      "expectedCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+      "actualCodes": [
+        "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "08_rejected_missing_historical_original",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "MISSING_HISTORICAL_ORIGINAL",
+      "expectedCode": "AGREEMENT_HISTORICAL_ORIGINAL_MISSING",
+      "actualCodes": [
+        "AGREEMENT_HISTORICAL_ORIGINAL_MISSING",
+        "AGREEMENT_REVISION_MISSING"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "09_rejected_contradictory_acceptance_evidence",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "INCONSISTENT_AGREEMENT_STATE",
+      "expectedCode": "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT",
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "10_rejected_inconsistent_inventory",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "INCONSISTENT_AGREEMENT_STATE",
+      "expectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "11_initiated_quotation_blocked",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "ISSUED_REVISION_PRESENT",
+      "expectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "12_accepted_quotation_blocked",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "ISSUED_REVISION_PRESENT",
+      "expectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "13_missing_trusted_candidate_context",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": "AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE",
+      "actualCodes": [
+        "AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "14_candidate_agreement_uuid_mismatch",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+        "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "15_candidate_quotation_uuid_mismatch",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": "AGREEMENT_REVISION_OWNERSHIP_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_REVISION_OWNERSHIP_MISMATCH",
+        "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "16_candidate_commercial_version_mismatch",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+        "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "17_candidate_issued_timestamp_mismatch",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+        "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "18_candidate_uuid_collides_with_inventory",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "ISSUED_REVISION_PRESENT",
+      "expectedCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+        "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "19_candidate_snapshot_payload_tamper",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": "AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "20_candidate_snapshot_context_mismatch",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "21_candidate_corrupted_html",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": "AGREEMENT_HTML_CHECKSUM_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_HTML_CHECKSUM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "22_candidate_corrupted_pdf",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": "AGREEMENT_PDF_CHECKSUM_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_PDF_CHECKSUM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "23_candidate_missing_html",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": "AGREEMENT_HTML_MISSING",
+      "actualCodes": [
+        "AGREEMENT_HTML_MISSING"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "24_candidate_missing_pdf",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": "AGREEMENT_PDF_MISSING",
+      "actualCodes": [
+        "AGREEMENT_PDF_MISSING"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "25_candidate_malformed_checksum",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": false,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": "AGREEMENT_PDF_CHECKSUM_MALFORMED",
+      "actualCodes": [
+        "AGREEMENT_PDF_CHECKSUM_MALFORMED"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "26_candidate_success_never_claims_persisted",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "verificationContext": "CANDIDATE_REVISION",
+      "issuedArtifactVerified": false,
+      "candidateArtifactVerified": true,
+      "lifecycle": "GENUINE_DRAFT_PREVIEW",
+      "expectedCode": null,
+      "actualCodes": [],
+      "passed": true
+    }
+  ]
+}

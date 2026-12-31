@@ -1,0 +1,27 @@
+{
+  "executedAt": "2026-12-29T13:05:53.244Z",
+  "migrationName": "20261229000000_add_quotation_customer_email",
+  "freshDatabase": {
+    "migrationsApplied": 14,
+    "customerEmailColumn": {
+      "column_name": "customerEmail",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    "quotationCrudAndAgreementWithEmailVerified": true,
+    "customFksIntact": true
+  },
+  "existingCloneDatabase": {
+    "migrationsApplied": 14,
+    "all15TablesByteIdentical": true,
+    "customerEmailRowsPreserved": 4,
+    "customFksByteIdentical": true
+  },
+  "incompatibleDriftCheck": {
+    "failedClosedAsExpected": true,
+    "errorExcerpt": "ERROR:  Incompatible existing Quotation.customerEmail column definition (data_type=integer, is_nullable=NO)\r"
+  },
+  "freshDeployOutput": "Prisma schema loaded from prisma\\schema.prisma\nDatasource \"db\": PostgreSQL database \"thankam_events_f01_fresh\", schema \"public\" at \"localhost:5432\"\n\n14 migrations found in prisma/migrations\n\nApplying migration `20260508151411_initial_db_setup`\nApplying migration `20260509103000_customer_portal_otp_and_request_queue`\nApplying migration `20260509144443_agreement_workflow`\nApplying migration `20260520183222_add_event_media`\nApplying migration `20261208000000_remove_catalog_base_price`\nApplying migration `20261208010000_quotation_pricing_groups`\nApplying migration `20261210000000_add_group_pricing_mode`\nApplying migration `20261211000000_commercial_integrity`\nApplying migration `20261212000000_item_aliases`\nApplying migration `20261214000000_quotation_presentation_foundation`\nApplying migration `20261215000000_quotation_service_details`\nApplying migration `20261226000000_milestone3_reference_images_and_templates`\nApplying migration `20261226010000_milestone4_catalog_and_services`\nApplying migration `20261229000000_add_quotation_customer_email`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20260508151411_initial_db_setup/\n    └─ migration.sql\n  └─ 20260509103000_customer_portal_otp_and_request_queue/\n    └─ migration.sql\n  └─ 20260509144443_agreement_workflow/\n    └─ migration.sql\n  └─ 20260520183222_add_event_media/\n    └─ migration.sql\n  └─ 20261208000000_remove_catalog_base_price/\n    └─ migration.sql\n  └─ 20261208010000_quotation_pricing_groups/\n    └─ migration.sql\n  └─ 20261210000000_add_group_pricing_mode/\n    └─ migration.sql\n  └─ 20261211000000_commercial_integrity/\n    └─ migration.sql\n  └─ 20261212000000_item_aliases/\n    └─ migration.sql\n  └─ 20261214000000_quotation_presentation_foundation/\n    └─ migration.sql\n  └─ 20261215000000_quotation_service_details/\n    └─ migration.sql\n  └─ 20261226000000_milestone3_reference_images_and_templates/\n    └─ migration.sql\n  └─ 20261226010000_milestone4_catalog_and_services/\n    └─ migration.sql\n  └─ 20261229000000_add_quotation_customer_email/\n    └─ migration.sql\n      \nAll migrations have been successfully applied.\nEnvironment variables loaded from .env",
+  "cloneDeployOutput": "Prisma schema loaded from prisma\\schema.prisma\nDatasource \"db\": PostgreSQL database \"thankam_events_f01_clone\", schema \"public\" at \"localhost:5432\"\n\n14 migrations found in prisma/migrations\n\nApplying migration `20261229000000_add_quotation_customer_email`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261229000000_add_quotation_customer_email/\n    └─ migration.sql\n      \nAll migrations have been successfully applied.\nEnvironment variables loaded from .env"
+}

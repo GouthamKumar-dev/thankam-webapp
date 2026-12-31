@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-19T12:34:46.381Z",
+  "diffs": [
+    {
+      "file": "quotations.controller.ts",
+      "changedFromE3Baseline": true,
+      "baselineSha256": "f93c1b6618e34c5c26dae17ad0ebafe5a26d7b11b084db0cc0b609aa6f189122",
+      "currentSha256": "2a42d68048c912812722112677fd2c583703a550ddb8932a055528b69ebda74c",
+      "unifiedDiffLines": 21
+    },
+    {
+      "file": "quotations.service.ts",
+      "changedFromE3Baseline": true,
+      "baselineSha256": "efd8992164e1efab216cdbb35113f9d3dd8326377dc1caa4c828a7343b6492c2",
+      "currentSha256": "30cf5b2739ed0b2eba8e53fd99a62b55085f8aaa454b8a0ce9f4c0e50dce034a",
+      "unifiedDiffLines": 227
+    },
+    {
+      "file": "quotations-public.controller.ts",
+      "changedFromE3Baseline": false,
+      "baselineSha256": "a1d8f52ceb62352f502fa8a1b06cc582b85373e2597ec2da49db129859946bc2",
+      "currentSha256": "a1d8f52ceb62352f502fa8a1b06cc582b85373e2597ec2da49db129859946bc2",
+      "unifiedDiffLines": 0
+    },
+    {
+      "file": "agreement-revision-integrity.ts",
+      "changedFromE3Baseline": false,
+      "baselineSha256": "e2eebe3afe4d6c7002ddc9b0deb3a4a81752b71d3a8c508617a15ee00e0c9502",
+      "currentSha256": "e2eebe3afe4d6c7002ddc9b0deb3a4a81752b71d3a8c508617a15ee00e0c9502",
+      "unifiedDiffLines": 0
+    }
+  ]
+}

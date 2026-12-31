@@ -1,0 +1,50 @@
+{
+  "findingId": "E3-REV-03",
+  "consistencyBoundary": "Genuine draft classification, full draft quotation graph, and company setting row are captured and detached within the same consistent read before transaction close; rendering executes outside the transaction using only captured input.",
+  "totalScenarios": 6,
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "REV03-01-genuine-draft-renders-cleanly",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "htmlRenderCount": 1,
+      "pdfRenderCount": 1,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV03-02-missing-historical-never-invokes-renderer",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "rendererInvoked": false,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV03-03-contradictory-state-never-invokes-renderer",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "rendererInvoked": false,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV03-04-post-classification-mutation-does-not-affect-captured-draft",
+      "rendererSawPreMutationName": "Fictional E3+ Client",
+      "renderedFromCapturedStateOnly": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV03-05-deleted-draft-denied-404",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "rendererInvoked": false,
+      "passed": true
+    },
+    {
+      "scenarioId": "REV03-06-structured-compatibility-guard-active",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "rendererInvoked": false,
+      "passed": true
+    }
+  ]
+}

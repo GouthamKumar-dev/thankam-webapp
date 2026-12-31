@@ -1,0 +1,119 @@
+{
+  "executedAt": "2026-12-29T14:30:52.233Z",
+  "scenarios": [
+    {
+      "scenarioId": "DTO-01",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-02",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-03",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-04",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-05",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-06",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-07",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-08",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-09",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-10",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-11",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-12",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-12B",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-13",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-14",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-15",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-16",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-17",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "scenarioId": "DTO-18",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "logoFile": {
+    "path": "apps/web/public/assets/img/Thankam_Logo.png",
+    "format": "PNG",
+    "bytes": 1288565,
+    "backendLookupPaths": 5,
+    "fallback": "company.logoName || company.name"
+  },
+  "companySetting": {
+    "source": "PostgreSQL Setting (key='company') via QuotationsService.getCompanyBranding()",
+    "existsLocally": true,
+    "observedFields": ["app", "name", "email", "address", "contact", "logoUrl", "tagline", "website", "logoName", "gstNumber", "legalName", "altContact", "faviconUrl", "defaultTerms", "defaultGstPercent", "authorizedSignatory"],
+    "observedValuesSanitized": {
+      "name": "Thankam Events",
+      "legalName": "Thankam Events Management",
+      "tagline": "Celebrations Crafted"
+    }
+  },
+  "observedColors": {
+    "webPrimary": "#B8860B (apps/web/src/index.css --primary: 43 74% 42%)",
+    "pdfPrimaryNavy": "#0F1B3C",
+    "pdfGold": "#B8860B",
+    "pdfTextDark": "#1E293B",
+    "pdfTextMuted": "#64748B",
+    "pdfWarmBg": "#FBFBF9",
+    "pdfWarmBorder": "#E2DDD5"
+  }
+}

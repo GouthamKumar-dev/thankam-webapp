@@ -1,0 +1,54 @@
+{
+  "verifiedAt": "2026-12-22T12:57:46.181Z",
+  "findings": [
+    {
+      "id": "E43-FIND-01",
+      "severity": "High",
+      "disposition": "Resolved",
+      "file": "apps/api/src/modules/quotations/agreement-protected-initiation.ts",
+      "evidence": "E43P-candidate-representation-reconciliation.json, E43P-candidate-binding-scenario-matrix.json"
+    },
+    {
+      "id": "E43-FIND-02",
+      "severity": "Medium",
+      "disposition": "Resolved",
+      "file": "apps/api/src/modules/quotations/agreement-protected-initiation.ts",
+      "evidence": "E43P-transaction-capability-verification.json, E43P-transaction-isolation-verification.json"
+    },
+    {
+      "id": "E43-FIND-03",
+      "severity": "Medium",
+      "disposition": "Resolved",
+      "file": "apps/api/src/modules/quotations/agreement-protected-initiation.ts",
+      "evidence": "E43P-prisma-error-classification-matrix.json"
+    },
+    {
+      "id": "E43-FIND-04",
+      "severity": "Medium",
+      "disposition": "Resolved",
+      "file": "apps/api/src/modules/quotations/quotations.service.ts, quotation-concurrency.test.ts",
+      "evidence": "E43P-production-test-hook-removal-verification.json"
+    },
+    {
+      "id": "E43-FIND-05",
+      "severity": "Medium",
+      "disposition": "Resolved",
+      "file": "apps/api/src/modules/quotations/agreement-protected-initiation.test.ts",
+      "evidence": "E43P-postgresql-concurrency-results.json"
+    },
+    {
+      "id": "E43-FIND-06",
+      "severity": "Medium",
+      "disposition": "Resolved",
+      "file": "apps/api/src/modules/quotations/agreement-protected-initiation.test.ts",
+      "evidence": "E43P-protected-persistence-failure-results.json, E43P-atomic-rollback-verification.json"
+    },
+    {
+      "id": "E43-FIND-07",
+      "severity": "Medium",
+      "disposition": "Resolved",
+      "file": "apps/api/src/modules/quotations/quotations.service.ts",
+      "evidence": "E43P-notification-failure-matrix.json"
+    }
+  ]
+}

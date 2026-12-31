@@ -1,0 +1,13 @@
+{
+  "prismaSchemaPath": "apps/api/prisma/schema.prisma",
+  "agreementRevisionConstraints": {
+    "primaryKey": "id",
+    "foreignKey": "AgreementRevision_quotationId_fkey -> Quotation(id) ON DELETE RESTRICT ON UPDATE CASCADE",
+    "index": "AgreementRevision_quotationId_idx (quotationId)",
+    "uniqueVersionConstraintPresent": false,
+    "activeAcceptedFkPresent": false,
+    "immutabilityTriggerPresent": false
+  },
+  "schemaChangeRecommendedForE4": false,
+  "optionalFutureHardening": "Foreign key or partial trigger preventing DELETE/UPDATE on AgreementRevision can be evaluated separately if needed; not required to implement E.4.2-E.4.6."
+}

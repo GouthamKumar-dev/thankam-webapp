@@ -1,0 +1,63 @@
+{
+  "checkpoint": "E.4.3+",
+  "verifiedAt": "2026-12-29T14:30:43.788Z",
+  "totalScenarios": 10,
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "PFAIL-01",
+      "verificationMethod": "ACTUAL_POSTGRESQL_PROTECTED_PERSISTENCE",
+      "passed": true
+    },
+    {
+      "scenarioId": "PFAIL-07",
+      "verificationMethod": "ACTUAL_POSTGRESQL_FAULT_INJECTED_PROTECTED_TX",
+      "attemptedCandidateId": "c50ea62d-2d81-4393-bc7d-d8faf324d72f",
+      "candidateExists": false,
+      "originalRevisionPreserved": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "PFAIL-09",
+      "verificationMethod": "ACTUAL_POSTGRESQL_PROTECTED_PERSISTENCE",
+      "passed": true
+    },
+    {
+      "scenarioId": "PFAIL-04",
+      "verificationMethod": "ACTUAL_POSTGRESQL_FAULT_INJECTED_PROTECTED_TX",
+      "nestedWrittenBeforeAbort": true,
+      "remainingRevsAfterAbort": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "PFAIL-02",
+      "verificationMethod": "ACTUAL_POSTGRESQL_REAL_WRITE_TIME_P2002",
+      "passed": true
+    },
+    {
+      "scenarioId": "PFAIL-03",
+      "verificationMethod": "CONTROLLED_MOCKED_TX_WITH_REAL_ROW",
+      "passed": true
+    },
+    {
+      "scenarioId": "PFAIL-05",
+      "verificationMethod": "CONTROLLED_TX_ESTABLISHMENT_FAILURE",
+      "passed": true
+    },
+    {
+      "scenarioId": "PFAIL-06",
+      "verificationMethod": "CONTROLLED_INFRA_FAILURE",
+      "passed": true
+    },
+    {
+      "scenarioId": "PFAIL-08",
+      "verificationMethod": "ACTUAL_POSTGRESQL_PROTECTED_PERSISTENCE",
+      "passed": true
+    },
+    {
+      "scenarioId": "PFAIL-10",
+      "verificationMethod": "ACTUAL_POSTGRESQL_SERVICE_FAILURE",
+      "passed": true
+    }
+  ]
+}

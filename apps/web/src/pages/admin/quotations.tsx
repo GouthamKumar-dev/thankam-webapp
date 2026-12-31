@@ -1,3 +1,6 @@
+import { QuotationBuilder } from '@/pages/admin/quotation-builder';
+import { StructuredQuotationBuilder } from '@/pages/admin/structured-quotation-builder';
+import { EventTemplatesModal } from '@/components/quotations/event-templates-modal';
 import {
   ArrowLeft,
   ArrowRight,
@@ -127,9 +130,12 @@ type CatalogItem = {
   id: string;
   name: string;
   unit?: string | null;
-  basePrice: number;
   categoryName: string;
+  secondaryCategoryNames?: string[];
+  isActive?: boolean;
+  isFood?: boolean;
   imageUrl?: string | null;
+  aliases?: Array<{ alias: string; normalizedAlias: string }>;
 };
 
 const EVENT_TYPES = [
@@ -255,22 +261,53 @@ function inWords(amount: number): string {
 }
 
 function flattenCatalog(nodes: CategoryNode[], path: string[] = []): CatalogItem[] {
-  const out: CatalogItem[] = [];
-  for (const node of nodes) {
-    const p = [...path, node.name];
-    for (const item of node.items) {
-      out.push({
-        id: item.id,
-        name: item.name,
-        unit: item.unit,
-        basePrice: Number(item.basePrice ?? 0),
-        imageUrl: item.imageUrl,
-        categoryName: node.name,
-      });
+  const byId = new Map<string, CatalogItem>();
+  const walk = (branch: CategoryNode[], curPath: string[]) => {
+    for (const node of branch) {
+      const p = [...curPath, node.name];
+      const pathStr = p.join(' › ');
+      const isFoodBranch = p[0] === 'Food';
+      for (const item of node.items) {
+        if (item.isActive === false) continue;
+        const existing = byId.get(item.id);
+        if (!existing) {
+          byId.set(item.id, {
+            id: item.id,
+            name: item.name,
+            unit: item.unit,
+            imageUrl: item.imageUrl,
+            aliases: item.aliases,
+            isActive: true,
+            isFood: isFoodBranch,
+            categoryName: pathStr,
+            secondaryCategoryNames: [],
+          });
+        } else if (item.isSecondaryVisibility) {
+          if (pathStr !== existing.categoryName && !(existing.secondaryCategoryNames ?? []).includes(pathStr)) {
+            existing.secondaryCategoryNames = [...(existing.secondaryCategoryNames ?? []), pathStr];
+          }
+        } else {
+          // Canonical primary placement overrides an earlier secondary appearance
+          const prevPrimary = existing.categoryName;
+          existing.categoryName = pathStr;
+          existing.isFood = isFoodBranch;
+          if (prevPrimary !== pathStr && !(existing.secondaryCategoryNames ?? []).includes(prevPrimary)) {
+            existing.secondaryCategoryNames = [...(existing.secondaryCategoryNames ?? []), prevPrimary];
+          }
+        }
+      }
+      walk(node.children, p);
     }
-    out.push(...flattenCatalog(node.children, p));
-  }
-  return out;
+  };
+  walk(nodes, path);
+  return Array.from(byId.values());
+}
+
+async function loadAllCatalogItems() {
+  const first = await itemsService.list(1, 100);
+  const count = Math.ceil(first.meta.total / first.meta.limit);
+  const rest = await Promise.all(Array.from({ length: Math.max(0, count - 1) }, (_, index) => itemsService.list(index + 2, first.meta.limit)));
+  return { ...first, data: [...first.data, ...rest.flatMap(page => page.data)] };
 }
 
 function sanitizeUnit(u?: string | null): string {
@@ -564,6 +601,11 @@ export function QuotationsPage() {
   /* selection */
   const [selectedRow, setSelectedRow] = useState<QuotationRow | null>(null);
   const [isNew, setIsNew] = useState(false);
+  const [isFlexible, setIsFlexible] = useState(false);
+  const [isStructured, setIsStructured] = useState(false);
+  const [structuredAvailable, setStructuredAvailable] = useState(false);
+  const [eventTemplatesOpen, setEventTemplatesOpen] = useState(false);
+  useEffect(() => { let mounted = true; void quotationsService.presentationCapability().then(result => { if (mounted) setStructuredAvailable(result.structuredDrafts && result.schemaVersion === 1); }).catch(() => { if (mounted) setStructuredAvailable(false); }); return () => { mounted = false; }; }, []);
 
   /* wizard navigation */
   const [activeStep, setActiveStep] = useState<1 | 2 | 3 | 4>(1);
@@ -623,6 +665,8 @@ export function QuotationsPage() {
   const onBackToList = () => {
     setSelectedRow(null);
     setIsNew(false);
+    setIsFlexible(false);
+    setIsStructured(false);
     if (searchParams.has('id')) {
       const next = new URLSearchParams(searchParams);
       next.delete('id');
@@ -698,35 +742,51 @@ export function QuotationsPage() {
         if (flat.length > 0) {
           setCatalog(flat);
         } else {
-          void itemsService.list(1, 500).then((res) => {
+          void loadAllCatalogItems().then((res) => {
             setCatalog(
-              res.data.map((item) => ({
-                id: item.id,
-                name: item.name,
-                unit: item.unit,
-                basePrice: Number(item.basePrice ?? 0),
-                imageUrl: (item as any).imageUrl,
-                categoryName: item.category?.name ?? 'Dishes',
-              })),
+              res.data
+                .filter((item) => item.isActive !== false)
+                .map((item) => ({
+                  id: item.id,
+                  name: item.name,
+                  unit: item.unit,
+                  isActive: item.isActive !== false,
+                  isFood:
+                    item.isFoodBranch !== undefined
+                      ? item.isFoodBranch
+                      : Boolean(item.categoryPath?.startsWith('Food')) ||
+                        item.category?.name === 'Food',
+                  imageUrl: (item as any).imageUrl,
+                  aliases: item.aliases,
+                  categoryName: item.categoryPath ?? item.category?.name ?? 'Dishes',
+                })),
             );
-          });
+          }).catch(() => toast.error('Could not load the dish catalog.'));
         }
       })
       .catch(() => {
-        void itemsService.list(1, 500).then((res) => {
+        void loadAllCatalogItems().then((res) => {
           setCatalog(
-            res.data.map((item) => ({
-              id: item.id,
-              name: item.name,
-              unit: item.unit,
-              basePrice: Number(item.basePrice ?? 0),
-              imageUrl: (item as any).imageUrl,
-              categoryName: item.category?.name ?? 'Dishes',
-            })),
+            res.data
+              .filter((item) => item.isActive !== false)
+              .map((item) => ({
+                id: item.id,
+                name: item.name,
+                unit: item.unit,
+                isActive: item.isActive !== false,
+                isFood:
+                  item.isFoodBranch !== undefined
+                    ? item.isFoodBranch
+                    : Boolean(item.categoryPath?.startsWith('Food')) ||
+                      item.category?.name === 'Food',
+                imageUrl: (item as any).imageUrl,
+                aliases: item.aliases,
+                categoryName: item.categoryPath ?? item.category?.name ?? 'Dishes',
+              })),
           );
-        });
+        }).catch(() => toast.error('Could not load the dish catalog.'));
       });
-    void menusService.list().then(setMenus);
+    void menusService.list().then(setMenus).catch(() => toast.error('Could not load saved menus.'));
     const loadCompany = () => {
       void settingsService
         .list()
@@ -792,8 +852,18 @@ export function QuotationsPage() {
 
   /* ── Select quotation ── */
   const onSelectRow = async (row: QuotationRow) => {
+    if (row.presentationSchemaVersion != null) {
+      try {
+        const capability = await quotationsService.presentationCapability();
+        if (!capability.structuredDrafts || row.presentationSchemaVersion !== capability.schemaVersion) throw new Error('The structured draft editor is unavailable for this account or server.');
+        setIsNew(false); setIsFlexible(false); setSelectedRow(row); setIsStructured(true);
+      } catch (e: any) { toast.error(e?.response?.data?.message ?? e?.message ?? 'Structured draft editor unavailable'); }
+      return;
+    }
     setSelectedRow(row);
     setIsNew(false);
+    setIsFlexible(false);
+    setIsStructured(false);
     setActiveStep(4);
     setShowDishesEditor(false);
     setCatSearch('');
@@ -805,6 +875,14 @@ export function QuotationsPage() {
     try {
       setLoading(true);
       const d = await quotationsService.getOne(row.id);
+      if (d.presentationSchemaVersion != null) {
+        const capability = await quotationsService.presentationCapability();
+        if (!capability.structuredDrafts || d.presentationSchemaVersion !== capability.schemaVersion) { setSelectedRow(null); throw new Error('The structured draft editor is unavailable for this account or server.'); }
+        setSelectedRow(d);
+        setIsStructured(true);
+        return;
+      }
+      setIsFlexible(d.items.some((item) => Boolean(item.pricingKind)));
       setForm(detailToForm(d));
       const { lines: ls, services: svs } = detailToLinesAndServices(d, catalog);
       setLines(ls);
@@ -822,7 +900,8 @@ export function QuotationsPage() {
         setPpRate(ppLine && num(ppLine.unitPrice) > 0 ? String(ppLine.unitPrice) : '');
       }
     } catch (e: any) {
-      toast.error(e?.response?.data?.message ?? 'Failed to load quotation');
+      setSelectedRow(null);
+      toast.error(e?.response?.data?.message ?? e?.message ?? 'Failed to load quotation');
     } finally {
       setLoading(false);
     }
@@ -843,6 +922,8 @@ export function QuotationsPage() {
   const onNew = () => {
     setSelectedRow(null);
     setIsNew(true);
+    setIsFlexible(true);
+    setIsStructured(false);
     setActiveStep(1);
     setShowDishesEditor(false);
     setForm({
@@ -936,6 +1017,10 @@ export function QuotationsPage() {
   /* ── Delete ── */
   const onDelete = async (row: QuotationRow | null = selectedRow) => {
     if (!row) return;
+    if (row.agreementStatus === 'ACCEPTED') {
+      toast.error('Accepted agreements cannot be deleted.');
+      return;
+    }
     const ok = await confirm({
       title: 'Delete Quotation',
       description: `Delete ${row.quotationNumber} for ${row.customerName}? It will be removed from the quotation lists and customer portal.`,
@@ -1112,7 +1197,6 @@ export function QuotationsPage() {
             id: item.id,
             name: item.name,
             unit: item.unit,
-            basePrice: Number(item.basePrice ?? 0),
             imageUrl: (item as any).imageUrl,
             categoryName: item.category?.name ?? 'Dishes',
           }));
@@ -1633,14 +1717,38 @@ export function QuotationsPage() {
 
   const hasDetail = selectedRow || isNew;
 
+  if (isStructured && hasDetail) {
+    return <PageShell title={isNew ? 'New structured quotation' : selectedRow?.quotationNumber || 'Structured quotation'} subtitle="Organize the event and its pricing independently.">
+      <StructuredQuotationBuilder selected={selectedRow} catalog={catalog} menus={menus} onBack={onBackToList} onSaved={() => { void refresh(); }} />
+    </PageShell>;
+  }
+
+  if (isFlexible && hasDetail) {
+    return <PageShell title={isNew ? 'New quotation' : selectedRow?.quotationNumber || 'Quotation'} subtitle="Build your quotation with flexible pricing.">
+      <QuotationBuilder selected={selectedRow} catalog={catalog} menus={menus} onBack={onBackToList} onSaved={(row) => { void refresh(); void onSelectRow(row); }} />
+    </PageShell>;
+  }
+
   return (
     <PageShell
       title={hasDetail ? (isNew ? "New quotation" : selectedRow?.quotationNumber || "Quotation details") : "Quotations"}
       icon={FileText}
       subtitle={hasDetail ? "Manage event details, menu items, services, and pricing." : "Create proposals and manage quotations, agreements, and invoices."}
-      actions={!hasDetail && <button type="button" className="workspace-action" onClick={onNew}><Plus size={16} aria-hidden="true" /> New quotation</button>}
+      actions={!hasDetail && <div className="flex flex-wrap gap-2">{structuredAvailable && <button type="button" className="workspace-action" onClick={() => setEventTemplatesOpen(true)}><Layers3 size={16} aria-hidden="true" /> Event templates</button>}{structuredAvailable && <button type="button" className="workspace-action" onClick={() => { setSelectedRow(null); setIsNew(true); setIsFlexible(false); setIsStructured(true); }}><Plus size={16} aria-hidden="true" /> New structured draft</button>}<button type="button" className="workspace-action" onClick={onNew}><Plus size={16} aria-hidden="true" /> New quotation</button></div>}
     >
       {confirmModal}
+      <EventTemplatesModal
+        open={eventTemplatesOpen}
+        onClose={() => setEventTemplatesOpen(false)}
+        onAppliedQuotation={(res) => {
+          setEventTemplatesOpen(false);
+          void refresh();
+          setSelectedRow(res.quotation);
+          setIsNew(false);
+          setIsFlexible(false);
+          setIsStructured(true);
+        }}
+      />
 
       {!hasDetail ? (
         /* ═══════════════════════════════════════════════════════════════
@@ -1981,9 +2089,15 @@ export function QuotationsPage() {
                         <button
                           type="button"
                           aria-label={`Delete quotation ${row.quotationNumber}`}
-                          title="Delete quotation"
+                          title={row.agreementStatus === 'ACCEPTED' ? 'Accepted agreements cannot be deleted' : 'Delete quotation'}
+                          disabled={row.agreementStatus === 'ACCEPTED'}
                           onClick={(event) => { event.stopPropagation(); void onDelete(row); }}
-                          className="ml-1 inline-grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                          className={cn(
+                            'ml-1 inline-grid h-8 w-8 place-items-center rounded-lg border',
+                            row.agreementStatus === 'ACCEPTED'
+                              ? 'border-slate-100 text-slate-300 cursor-not-allowed'
+                              : 'border-slate-200 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-700',
+                          )}
                         >
                           <Trash2 size={14} />
                         </button>
@@ -2038,8 +2152,15 @@ export function QuotationsPage() {
                         <button
                           type="button"
                           aria-label={`Delete quotation ${row.quotationNumber}`}
+                          title={row.agreementStatus === 'ACCEPTED' ? 'Accepted agreements cannot be deleted' : 'Delete quotation'}
+                          disabled={row.agreementStatus === 'ACCEPTED'}
                           onClick={(event) => { event.stopPropagation(); void onDelete(row); }}
-                          className="inline-grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-slate-500 hover:bg-red-50 hover:text-red-700"
+                          className={cn(
+                            'inline-grid h-8 w-8 place-items-center rounded-lg border',
+                            row.agreementStatus === 'ACCEPTED'
+                              ? 'border-slate-100 text-slate-300 cursor-not-allowed'
+                              : 'border-slate-200 text-slate-500 hover:bg-red-50 hover:text-red-700',
+                          )}
                         >
                           <Trash2 size={14} />
                         </button>
@@ -2175,6 +2296,7 @@ export function QuotationsPage() {
 
               {/* Action Toolbar */}
               <div className="flex items-center gap-2 flex-wrap">
+                {!isNew && <button type="button" className="workspace-action" onClick={() => setIsFlexible(true)}>Use flexible pricing</button>}
                 {!isNew && (
                   <>
                     {/* Tax Invoice Modal Button */}
@@ -2219,8 +2341,14 @@ export function QuotationsPage() {
                     <button
                       type="button"
                       onClick={() => void onDelete()}
-                      className="grid h-8 w-8 place-items-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors"
-                      title="Delete quotation"
+                      disabled={selectedRow?.agreementStatus === 'ACCEPTED'}
+                      className={cn(
+                        'grid h-8 w-8 place-items-center rounded-xl border transition-colors',
+                        selectedRow?.agreementStatus === 'ACCEPTED'
+                          ? 'border-slate-200 bg-slate-100 text-slate-300 cursor-not-allowed'
+                          : 'border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100',
+                      )}
+                      title={selectedRow?.agreementStatus === 'ACCEPTED' ? 'Accepted agreements cannot be deleted' : 'Delete quotation'}
                     >
                       <Trash2 size={13} />
                     </button>
@@ -3681,7 +3809,7 @@ export function QuotationsPage() {
             className="flex-1 w-full border-0"
             srcDoc={agHtml}
             title={`Agreement — ${selectedRow?.quotationNumber}`}
-            sandbox="allow-same-origin allow-scripts allow-popups"
+            sandbox=""
           />
         </div>
       )}

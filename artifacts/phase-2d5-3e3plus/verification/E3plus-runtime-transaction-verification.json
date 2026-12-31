@@ -1,0 +1,8 @@
+{
+  "findingId": "E3-REV-06",
+  "runtimeIsolationRequested": "RepeatableRead",
+  "realPostgreSqlTwoConnectionTestExecuted": true,
+  "transactionClientPassThroughContractDocumented": true,
+  "callerResponsibilityNote": "When an already-open Prisma TransactionClient is passed to runConsistentRead(), the caller is responsible for establishing the transaction isolation level.",
+  "passed": true
+}

@@ -1,0 +1,44 @@
+{
+  "total": 5,
+  "allPassed": true,
+  "results": [
+    {
+      "scenario": "v1_valid_available_context",
+      "status": "HISTORICAL_V1_COMPATIBLE",
+      "payloadChecksumVerified": false,
+      "unavailable": [
+        "SNAPSHOT_PAYLOAD_CHECKSUM"
+      ]
+    },
+    {
+      "scenario": "v1_legitimately_unavailable_context",
+      "status": "HISTORICAL_V1_COMPATIBLE",
+      "unavailable": [
+        "SNAPSHOT_PAYLOAD_CHECKSUM",
+        "V1_SNAPSHOT_QUOTATION_ID",
+        "V1_SNAPSHOT_COMMERCIAL_VERSION"
+      ]
+    },
+    {
+      "scenario": "v1_contradictory_quotation_id",
+      "status": "SNAPSHOT_CONTEXT_MISMATCH",
+      "codes": [
+        "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+      ]
+    },
+    {
+      "scenario": "v1_malformed_blank_quotation_id",
+      "status": "SNAPSHOT_MALFORMED",
+      "codes": [
+        "AGREEMENT_SNAPSHOT_INVALID"
+      ]
+    },
+    {
+      "scenario": "v1_missing_snapshot",
+      "status": "SNAPSHOT_MISSING",
+      "codes": [
+        "AGREEMENT_SNAPSHOT_MISSING"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "modifiedE2Files": [
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.ts",
+      "beforeE2PlusSha256": "4456bb7ead7fe8fd27d90291b9ff44ddf0e734cab62ca3f219d3f29ca97e285b",
+      "afterE2PlusSha256": "e2eebe3afe4d6c7002ddc9b0deb3a4a81752b71d3a8c508617a15ee00e0c9502",
+      "bytes": 44351
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts",
+      "beforeE2PlusSha256": "9af548ef464bdadfcd94bd9f326e94a6cbfa38f370bc641fda1d07bda8e39f76",
+      "afterE2PlusSha256": "9772bfdd3e7bf078aa79613915a8d194b053b274021a39d27234406782c12413",
+      "bytes": 70095
+    }
+  ],
+  "modifiedTrackedFilesByE2Plus": []
+}

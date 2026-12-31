@@ -1,0 +1,42 @@
+{
+  "multiplePackagesInOneHeading": true,
+  "onePackageSpanningMultipleHeadings": true,
+  "identicallyNamedPackagesDistinct": true,
+  "unsectionedPackageAndMembersPreserved": true,
+  "commercialPackages": [
+    {
+      "id": "one",
+      "name": "Gold Package",
+      "displayReference": "Package A",
+      "pricingMode": "PER_PERSON",
+      "sectionId": "shared",
+      "includedEntryIds": [
+        "d1",
+        "d1-extra"
+      ],
+      "amount": "25000"
+    },
+    {
+      "id": "two",
+      "name": "Gold Package",
+      "displayReference": "Package B",
+      "pricingMode": "PER_PERSON",
+      "sectionId": "shared",
+      "includedEntryIds": [
+        "d2"
+      ],
+      "amount": "21000"
+    },
+    {
+      "id": "three",
+      "name": "Fixed Snacks Package",
+      "displayReference": "Package C",
+      "pricingMode": "FIXED",
+      "sectionId": null,
+      "includedEntryIds": [
+        "d3"
+      ],
+      "amount": "8000"
+    }
+  ]
+}

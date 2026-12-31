@@ -1,0 +1,179 @@
+{
+  "manifestVersion": 1,
+  "manifestId": "THANKAM-M4-STEP3-DRY-RUN-6-DECISIONS",
+  "dryRunOnly": true,
+  "approvedScopeNote": "Step 3 Dry-Run Manifest covering 3 live-counter conversion candidates (CONVERT_TO_LIVE_COUNTER with requireCustomerPortalDiscovery: true hard gate) and 3 in-place Food updates (COMPOUND_UPDATE). Chocolate Fountain, 5 held duplicate groups (D004, D011, D015, D018, D019), and all deferred actions remain untouched.",
+  "scopeCounts": {
+    "conversionCandidates": 3,
+    "inPlaceFoodUpdates": 3,
+    "totalManifestEntries": 6,
+    "heldDuplicateGroups": 5,
+    "chocolateFountainTouched": false
+  },
+  "preservedDecisions": {
+    "sourceDescriptionsAndImages": "All 3 conversion candidates currently have description=null and imageUrl=null; converted EventServiceCatalogItem rows store explicit non-empty service descriptions and linkedFoodItemIds=[] with zero catalog prices. All 3 in-place Food updates preserve existing units, descriptions, and imageUrls verbatim.",
+    "nonMergedItems": {
+      "filterCoffeeNotMergedWithMilkTea": "ff32cbe7-77fc-47cb-8bd7-b6e86cd96bf3",
+      "teaNotMergedWithMilkTea": "ff32cbe7-77fc-47cb-8bd7-b6e86cd96bf3",
+      "puttuNotMergedWithCombinationDishes": true
+    },
+    "untouchedItems": {
+      "chocolateFountain": "11663f46-26b2-48d7-b6fe-a1401bde82e7",
+      "heldDuplicateGroups": {
+        "D004": [
+          "2782731f-186a-4f67-9a17-4e22a2bbd5c1",
+          "fccb138f-9f43-41a5-a51e-f0e29a2661c4"
+        ],
+        "D011": [
+          "59e793b2-9d09-4f0d-9d6c-44a1f8c2ee99",
+          "7a330a1b-70bb-4531-8e2b-bad424f99901",
+          "0e04ba3b-3f41-40f0-8d43-af5970e146a4"
+        ],
+        "D015": [
+          "e5bda959-05ba-4ebe-be96-549fb9a1ef24",
+          "a4cec2af-8390-4020-886e-ee6c5c95c62a"
+        ],
+        "D018": [
+          "84b43413-4469-40a4-9efb-b923f2fe10e6",
+          "127921a2-cdfc-4d43-af93-39c82c5b2af5"
+        ],
+        "D019": [
+          "e1073852-5138-41e8-9506-3e9cef7fe492",
+          "850b3e94-0ef1-496e-85f1-7d570cd52535"
+        ]
+      }
+    }
+  },
+  "entries": [
+    {
+      "itemId": "ec870438-baf3-4d13-b1dd-eeba61e12b87",
+      "expectedCurrentName": "Beeda / Paan Counter",
+      "expectedCategoryId": "05702947-a7cf-49c9-af90-9b3748bcc1e7",
+      "approvalStatus": "APPROVED",
+      "action": "CONVERT_TO_LIVE_COUNTER",
+      "targetServiceCode": "LIVE_COUNTER_BEEDA_PAAN_COUNTER",
+      "targetServiceName": "Beeda / Paan Counter",
+      "targetServiceUnit": "counter",
+      "targetServiceDescription": "Beeda / Paan live counter service with specifications and commercial pricing defined per quotation.",
+      "counterType": "Beeda / Paan Live Counter",
+      "linkedFoodItemIds": [],
+      "expectedCurrentUnit": "piece",
+      "expectedCurrentDescription": null,
+      "expectedCurrentImageUrl": null,
+      "approvedImageUrl": null,
+      "expectedMenuRefCount": 0,
+      "expectedQuotationRefCount": 0,
+      "expectedTemplateRefCount": 0,
+      "expectedEventServiceRefCount": 0,
+      "requireCustomerPortalDiscovery": true
+    },
+    {
+      "itemId": "969429ad-a46b-4c38-9530-89101abe2498",
+      "expectedCurrentName": "Live Noodles Counter",
+      "expectedCategoryId": "05702947-a7cf-49c9-af90-9b3748bcc1e7",
+      "approvalStatus": "APPROVED",
+      "action": "CONVERT_TO_LIVE_COUNTER",
+      "targetServiceCode": "LIVE_COUNTER_LIVE_NOODLES_COUNTER",
+      "targetServiceName": "Live Noodles Counter",
+      "targetServiceUnit": "counter",
+      "targetServiceDescription": "Live noodles preparation counter with dishes, sauces, accompaniments, specifications, and commercial pricing configured per quotation.",
+      "counterType": "Live Noodles Counter",
+      "linkedFoodItemIds": [],
+      "expectedCurrentUnit": "plate",
+      "expectedCurrentDescription": null,
+      "expectedCurrentImageUrl": null,
+      "approvedImageUrl": null,
+      "expectedMenuRefCount": 0,
+      "expectedQuotationRefCount": 0,
+      "expectedTemplateRefCount": 0,
+      "expectedEventServiceRefCount": 0,
+      "requireCustomerPortalDiscovery": true
+    },
+    {
+      "itemId": "d73923e3-dc1a-4406-a2f3-2dd1ef1e6045",
+      "expectedCurrentName": "Live Pasta Counter",
+      "expectedCategoryId": "05702947-a7cf-49c9-af90-9b3748bcc1e7",
+      "approvalStatus": "APPROVED",
+      "action": "CONVERT_TO_LIVE_COUNTER",
+      "targetServiceCode": "LIVE_COUNTER_LIVE_PASTA_COUNTER",
+      "targetServiceName": "Live Pasta Counter",
+      "targetServiceUnit": "counter",
+      "targetServiceDescription": "Live pasta preparation counter with pasta variants, sauces, accompaniments, specifications, and commercial pricing configured per quotation.",
+      "counterType": "Live Pasta Counter",
+      "linkedFoodItemIds": [],
+      "expectedCurrentUnit": "plate",
+      "expectedCurrentDescription": null,
+      "expectedCurrentImageUrl": null,
+      "approvedImageUrl": null,
+      "expectedMenuRefCount": 0,
+      "expectedQuotationRefCount": 0,
+      "expectedTemplateRefCount": 0,
+      "expectedEventServiceRefCount": 0,
+      "requireCustomerPortalDiscovery": true
+    },
+    {
+      "itemId": "72ad3698-f972-414b-b4d7-565cdbf46c4a",
+      "expectedCurrentName": "Filter Coffee (Live)",
+      "expectedCategoryId": "4b8555e2-5f95-4182-8979-072adb8d013f",
+      "approvalStatus": "APPROVED",
+      "action": "COMPOUND_UPDATE",
+      "approvedDisplayName": "Filter Coffee",
+      "targetCategoryId": "d33d8797-6025-49e3-8c80-39783ee923c7",
+      "secondaryCategoryIds": [],
+      "expectedCurrentUnit": "cup",
+      "approvedUnit": "cup",
+      "expectedCurrentDescription": "Freshly brewed aromatic South Indian filter kaapi served frothy and hot.",
+      "approvedDescription": "Freshly brewed aromatic South Indian filter kaapi served frothy and hot.",
+      "expectedCurrentImageUrl": "https://cdn.eypas.com/uploads/400x400_661e69797f69f26.webp",
+      "approvedImageUrl": "https://cdn.eypas.com/uploads/400x400_661e69797f69f26.webp",
+      "expectedMenuRefCount": 0,
+      "expectedQuotationRefCount": 0,
+      "expectedTemplateRefCount": 0,
+      "expectedEventServiceRefCount": 0
+    },
+    {
+      "itemId": "3fe4a4b0-3ca5-4051-a58e-e30305d5e39f",
+      "expectedCurrentName": "Puttu (Live)",
+      "expectedCategoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+      "approvalStatus": "APPROVED",
+      "action": "COMPOUND_UPDATE",
+      "approvedDisplayName": "Puttu",
+      "targetCategoryId": "ec312959-129b-4a3d-a448-bd2cd4c59ac5",
+      "secondaryCategoryIds": [
+        "91505fd1-8692-49da-9609-22ea775b589f"
+      ],
+      "expectedCurrentUnit": "plate",
+      "approvedUnit": "plate",
+      "expectedCurrentDescription": null,
+      "approvedDescription": null,
+      "expectedCurrentImageUrl": "https://cdn.eypas.com/uploads/400x400_6614bf9de5f1e26.webp",
+      "approvedImageUrl": "https://cdn.eypas.com/uploads/400x400_6614bf9de5f1e26.webp",
+      "expectedMenuRefCount": 0,
+      "expectedQuotationRefCount": 0,
+      "expectedTemplateRefCount": 0,
+      "expectedEventServiceRefCount": 0
+    },
+    {
+      "itemId": "7e38db47-4c86-41a1-8917-94bea803473d",
+      "expectedCurrentName": "Tea (Live)",
+      "expectedCategoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+      "approvalStatus": "APPROVED",
+      "action": "COMPOUND_UPDATE",
+      "approvedDisplayName": "Tea",
+      "targetCategoryId": "d33d8797-6025-49e3-8c80-39783ee923c7",
+      "secondaryCategoryIds": [
+        "91505fd1-8692-49da-9609-22ea775b589f"
+      ],
+      "expectedCurrentUnit": "plate",
+      "approvedUnit": "plate",
+      "expectedCurrentDescription": null,
+      "approvedDescription": null,
+      "expectedCurrentImageUrl": "https://cdn.eypas.com/uploads/400x400_6614c2ee6235926.webp",
+      "approvedImageUrl": "https://cdn.eypas.com/uploads/400x400_6614c2ee6235926.webp",
+      "expectedMenuRefCount": 0,
+      "expectedQuotationRefCount": 0,
+      "expectedTemplateRefCount": 0,
+      "expectedEventServiceRefCount": 0
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "applicationProductionCreates": [
+    {
+      "location": "apps/api/src/modules/quotations/quotations.service.ts:1351",
+      "operation": "nested agreementRevisions.create inside prisma.quotation.update"
+    }
+  ],
+  "applicationProductionUpdatesOrDeletes": [],
+  "testOnlyCreatesAndCleanups": [
+    {
+      "location": "apps/api/src/modules/items/item-aliases.test.ts:52",
+      "operation": "tx.agreementRevision.create (rollback-only)"
+    },
+    {
+      "location": "apps/api/src/modules/quotations/agreement-snapshot-v2.test.ts",
+      "operation": "tx.agreementRevision.create (rollback-only)"
+    },
+    {
+      "location": "apps/api/src/modules/quotations/agreement-revision-retrieval.test.ts",
+      "operation": "tx/dbA/dbB create + deleteMany isolated temporary UUID cleanup"
+    },
+    {
+      "location": "apps/api/src/modules/quotations/quotation-concurrency.test.ts",
+      "operation": "isolated test cleanup deleteMany"
+    }
+  ],
+  "schemaCascadeAndRestrictions": {
+    "quotationFkOnDelete": "RESTRICT",
+    "dbUpdateDeleteTriggerPresent": false,
+    "note": "No HTTP route modifies or deletes AgreementRevision rows, but PostgreSQL lacks immutability triggers against direct SQL/script writes."
+  }
+}

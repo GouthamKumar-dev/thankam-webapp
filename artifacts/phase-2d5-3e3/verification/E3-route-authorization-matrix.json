@@ -1,0 +1,54 @@
+{
+  "adminRoutes": [
+    {
+      "method": "GET",
+      "path": "/quotations/:id/agreement-html",
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "rolesBeforeE3": [
+        "ADMIN",
+        "STAFF"
+      ],
+      "rolesAfterE3": [
+        "ADMIN only (@Roles(Role.ADMIN))"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/quotations/:id/agreement-pdf",
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "rolesBeforeE3": [
+        "ADMIN",
+        "STAFF"
+      ],
+      "rolesAfterE3": [
+        "ADMIN only (@Roles(Role.ADMIN))"
+      ]
+    }
+  ],
+  "customerRoutes": [
+    {
+      "method": "GET",
+      "path": "/portal/quotations/my/:id/agreement-html",
+      "guards": [
+        "CustomerPortalAuthGuard"
+      ],
+      "ownership": "normalizedPhone + source=CUSTOMER_PORTAL + isDeleted=false",
+      "failureBeforeIntegrityCheck": "404 NotFoundException"
+    },
+    {
+      "method": "GET",
+      "path": "/portal/quotations/my/:id/agreement-pdf",
+      "guards": [
+        "CustomerPortalAuthGuard"
+      ],
+      "ownership": "normalizedPhone + source=CUSTOMER_PORTAL + isDeleted=false",
+      "failureBeforeIntegrityCheck": "404 NotFoundException"
+    }
+  ]
+}

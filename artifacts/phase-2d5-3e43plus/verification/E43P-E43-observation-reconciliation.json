@@ -1,0 +1,47 @@
+{
+  "verifiedAt": "2026-12-22T12:57:46.180Z",
+  "observations": [
+    {
+      "id": "E43-OBS-01",
+      "disposition": "Resolved",
+      "evidence": "E43P-E42-E43-manifest-reconciliation.json",
+      "note": "Exact path-level reconciliation of all 56 excluded historical/generated artifact entries (727 -> 671 -> 677)."
+    },
+    {
+      "id": "E43-OBS-02",
+      "disposition": "Resolved",
+      "evidence": "E43P-asynchronous-mutation-verification.json",
+      "note": "Initiation candidate snapshot, PDF typed-array slice, HTML, and context synchronously cloned into locally owned data before async persistence."
+    },
+    {
+      "id": "E43-OBS-03",
+      "disposition": "Resolved",
+      "evidence": "E43P-prisma-error-classification-matrix.json",
+      "note": "P2002 narrowed strictly to confirmed AgreementRevision.id PK collision after separating tx.agreementRevision.create inside Serializable tx."
+    },
+    {
+      "id": "E43-OBS-04",
+      "disposition": "Resolved",
+      "evidence": "E43P-postgresql-concurrency-results.json",
+      "note": "Distinguishes RACE-E43-01 simultaneous execution from RACE-E43-02..05 deterministic competing commits with full DB-derived assertions."
+    },
+    {
+      "id": "E43-OBS-05",
+      "disposition": "Resolved",
+      "evidence": "E43P-protected-persistence-failure-results.json",
+      "note": "Verified rollback through actual persistProtectedInitiation / persistProtectedInitiationInTransaction in PostgreSQL."
+    },
+    {
+      "id": "E43-OBS-06",
+      "disposition": "Preserved",
+      "evidence": "E43P-protected-source-preservation.json",
+      "note": "InitiateAgreementDto & frontend initiation contract unchanged byte-for-byte."
+    },
+    {
+      "id": "E43-OBS-07",
+      "disposition": "Resolved",
+      "evidence": "E43P-operation-matrix-current-run.json",
+      "note": "Current-run matrix, build, and 28-file per-file execution provenance recorded directly."
+    }
+  ]
+}

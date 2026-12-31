@@ -1,0 +1,59 @@
+{
+  "auditedAt": "2026-12-24T07:59:08.300Z",
+  "validationPipe": {
+    "file": "apps/api/src/main.ts",
+    "transform": true,
+    "whitelist": true,
+    "forbidNonWhitelisted": true
+  },
+  "existingDtos": {
+    "RespondAgreementDto": {
+      "file": "apps/api/src/modules/quotations/dto/respond-agreement.dto.ts",
+      "fields": [
+        "agreementId: string (@IsString @MinLength(1))"
+      ],
+      "gaps": [
+        "agreementId not validated as strict UUID",
+        "commercialVersion missing"
+      ]
+    },
+    "RejectAgreementDto": {
+      "file": "apps/api/src/modules/quotations/dto/reject-agreement.dto.ts",
+      "fields": [
+        "agreementId: string (@IsString @MinLength(1))",
+        "reason: string (@IsString @MinLength(3))"
+      ],
+      "gaps": [
+        "agreementId not validated as strict UUID",
+        "commercialVersion missing"
+      ]
+    }
+  },
+  "existingPortalHtmlContract": {
+    "service": "QuotationsService.getMyPortalAgreementHtml -> retrieveProtectedPortalAgreementHtml",
+    "returnedFields": [
+      "html",
+      "agreementId",
+      "presentation"
+    ],
+    "gaps": [
+      "commercialVersion omitted from portal HTML response",
+      "customer-portal.service.ts and agreement.tsx only track agreementId"
+    ]
+  },
+  "existingAcceptanceGaps": [
+    "Uses direct non-transactional prisma.quotation.update outside Serializable transaction",
+    "Loads AgreementRevision with { id: true, htmlSha256: true } only without evaluateAgreementOperationIntegrity(ACCEPT_AGREEMENT)",
+    "Does not verify V1/V2 snapshot integrity or original PDF/HTML SHA-256 bytes",
+    "Does not establish complete AgreementRevision inventory or detect contradictory accepted/active states",
+    "Accepts optional/unvalidated agreementId and omits mandatory commercialVersion check",
+    "Emits notifications without explicit channel-by-channel isolation guard"
+  ],
+  "existingRejectionGaps": [
+    "Uses direct non-transactional prisma.quotation.update outside Serializable transaction",
+    "Checks revision.id existence only without evaluateAgreementOperationIntegrity(REJECT_AGREEMENT)",
+    "Does not verify snapshot, original HTML bytes, or original PDF bytes (violates E-BP-02)",
+    "Accepts optional/unvalidated agreementId and omits mandatory commercialVersion check",
+    "Allows rejection even when revision history or snapshot/artifacts are missing/corrupted"
+  ]
+}

@@ -1,36 +1,52 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
-import { Role } from '@prisma/client';
+import { QuotationSource, Role } from '@prisma/client';
 import {
   ConnectedSocket,
   MessageBody,
   OnGatewayConnection,
+  OnGatewayInit,
   SubscribeMessage,
   WebSocketGateway,
   WebSocketServer,
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
+import {
+  createCorsOriginCallback,
+  createSocketAllowRequest,
+  isAllowedSocketHandshakeOrigin,
+  parseAllowedCorsOrigins,
+} from '../../common/utils/cors-config';
+import { maskPhoneForLog } from '../../common/utils/log-redaction.util';
+import { PrismaService } from '../../common/prisma/prisma.service';
 
 type AdminJwtPayload = {
   sub: string;
   role?: Role;
+  exp?: number;
 };
 
 type PortalJwtPayload = {
   phone: string;
   type: 'customer_portal';
+  exp?: number;
 };
+
+type VerifiedSocketAuth =
+  | { kind: 'customer'; phone: string; exp?: number }
+  | { kind: 'staff'; userId: string; role: Role; exp?: number };
 
 @Injectable()
 @WebSocketGateway({
   namespace: '/workflow',
   cors: {
-    origin: true,
+    origin: createCorsOriginCallback(),
     credentials: true,
   },
+  allowRequest: createSocketAllowRequest(),
 })
-export class QuotationsWorkflowGateway implements OnGatewayConnection {
+export class QuotationsWorkflowGateway implements OnGatewayInit, OnGatewayConnection {
   private readonly logger = new Logger(QuotationsWorkflowGateway.name);
 
   @WebSocketServer()
@@ -39,28 +55,51 @@ export class QuotationsWorkflowGateway implements OnGatewayConnection {
   constructor(
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
+    @Optional() private readonly prisma?: PrismaService,
   ) {}
 
-  async handleConnection(client: Socket) {
+  afterInit(server: Server) {
+    server.use(async (client: Socket, next: (err?: Error) => void) => {
+      const auth = await this.authenticateSocket(client);
+      if (!auth) {
+        next(new Error('Unauthorized'));
+        return;
+      }
+      client.data.auth = auth;
+      next();
+    });
+  }
+
+  private async authenticateSocket(client: Socket): Promise<VerifiedSocketAuth | null> {
+    try {
+      const originHeader = client.handshake?.headers?.origin;
+      const originStr = Array.isArray(originHeader) ? originHeader[0] : originHeader;
+      const corsCfg = parseAllowedCorsOrigins();
+      if (!isAllowedSocketHandshakeOrigin(originStr, corsCfg)) {
+        return null;
+      }
+    } catch {
+      return null;
+    }
+
     const token =
       (client.handshake.auth?.token as string | undefined) ??
       this.extractBearer(client.handshake.headers.authorization);
     if (!token) {
-      client.disconnect(true);
-      return;
+      return null;
     }
 
     const portalPayload = await this.verifyPortalToken(token);
     if (portalPayload?.phone) {
-      const rooms = this.customerRooms(portalPayload.phone);
-      for (const room of rooms) {
-        await client.join(room);
+      const normalized = this.normalizePhone(portalPayload.phone);
+      if (!/^\d{10}$/.test(normalized)) {
+        return null;
       }
-      this.logger.log(
-        `Customer connected (${portalPayload.phone}) -> joined rooms: ${rooms.join(', ')}`,
-      );
-      client.emit('workflow:connected', { role: 'customer', rooms });
-      return;
+      return {
+        kind: 'customer',
+        phone: normalized,
+        exp: portalPayload.exp,
+      };
     }
 
     const adminPayload = await this.verifyAdminToken(token);
@@ -68,15 +107,41 @@ export class QuotationsWorkflowGateway implements OnGatewayConnection {
       const isTeamMember =
         adminPayload.role === Role.ADMIN || adminPayload.role === Role.STAFF;
       if (!isTeamMember) {
-        client.disconnect(true);
-        return;
+        return null;
       }
-      await client.join('admin');
-      client.emit('workflow:connected', { role: 'admin', room: 'admin' });
+      return {
+        kind: 'staff',
+        userId: adminPayload.sub,
+        role: adminPayload.role,
+        exp: adminPayload.exp,
+      };
+    }
+
+    return null;
+  }
+
+  async handleConnection(client: Socket) {
+    const auth: VerifiedSocketAuth | null =
+      (client.data?.auth as VerifiedSocketAuth | undefined) ??
+      (await this.authenticateSocket(client));
+    if (!auth) {
+      client.disconnect(true);
+      return;
+    }
+    client.data.auth = auth;
+
+    if (auth.kind === 'customer') {
+      const rooms = this.customerRooms(auth.phone);
+      for (const room of rooms) {
+        await client.join(room);
+      }
+      this.logger.log(`Customer connected (${maskPhoneForLog(auth.phone)})`);
+      client.emit('workflow:connected', { role: 'customer', rooms });
       return;
     }
 
-    client.disconnect(true);
+    await client.join('admin');
+    client.emit('workflow:connected', { role: 'admin', room: 'admin' });
   }
 
   @SubscribeMessage('workflow:subscribeQuotation')
@@ -84,10 +149,51 @@ export class QuotationsWorkflowGateway implements OnGatewayConnection {
     @ConnectedSocket() client: Socket,
     @MessageBody() body: { quotationId?: string },
   ) {
-    if (!body?.quotationId) return;
-    const room = this.quotationRoom(body.quotationId);
+    const auth = client.data?.auth as VerifiedSocketAuth | undefined;
+    if (!auth || (typeof auth.exp === 'number' && Date.now() >= auth.exp * 1000)) {
+      client.disconnect(true);
+      return { ok: false, error: 'Authentication required' };
+    }
+
+    const quotationId = typeof body?.quotationId === 'string' ? body.quotationId.trim() : '';
+    if (!quotationId || quotationId.length > 128 || !/^[A-Za-z0-9_-]+$/.test(quotationId)) {
+      return { ok: false, error: 'Invalid quotation subscription request' };
+    }
+
+    if (!this.prisma) {
+      return { ok: false, error: 'Quotation subscription unavailable' };
+    }
+
+    const accessible =
+      auth.kind === 'customer'
+        ? await this.prisma.quotation.findFirst({
+            where: {
+              id: quotationId,
+              isDeleted: false,
+              source: QuotationSource.CUSTOMER_PORTAL,
+              OR: [
+                { customerPhone: auth.phone },
+                { customerPhone: { endsWith: auth.phone } },
+              ],
+            },
+            select: { id: true },
+          })
+        : await this.prisma.quotation.findFirst({
+            where: {
+              id: quotationId,
+              isDeleted: false,
+            },
+            select: { id: true },
+          });
+
+    if (!accessible) {
+      return { ok: false, error: 'Quotation subscription unavailable' };
+    }
+
+    const room = this.quotationRoom(accessible.id);
     await client.join(room);
-    client.emit('workflow:subscribed', { quotationId: body.quotationId });
+    client.emit('workflow:subscribed', { quotationId: accessible.id });
+    return { ok: true, quotationId: accessible.id };
   }
 
   emitRequestCreated(payload: {

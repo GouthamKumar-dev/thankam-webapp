@@ -1,0 +1,19 @@
+{
+  "immutability": {
+    "applicationEnforced": true,
+    "dbUpdateTrigger": false,
+    "dbDeleteRestrict": true
+  },
+  "checksums": {
+    "htmlSha256Stored": true,
+    "pdfSha256Stored": true,
+    "snapshotSha256Stored": false,
+    "verifiedOnDownload": false,
+    "verifiedOnAcceptance": false
+  },
+  "acceptanceBinding": {
+    "bindsActiveAgreementId": true,
+    "bindsCommercialVersion": true,
+    "storesAcceptedDocumentSha256": true
+  }
+}

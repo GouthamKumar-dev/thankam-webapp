@@ -1,0 +1,62 @@
+[
+  {
+    "sample": "quotation-simple-catering.pdf",
+    "renderMs": 1208.96,
+    "bytes": 1125912,
+    "pageCount": 2
+  },
+  {
+    "sample": "quotation-structured-56175.pdf",
+    "renderMs": 1208.93,
+    "bytes": 1124085,
+    "pageCount": 1
+  },
+  {
+    "sample": "quotation-complete-event-244125.pdf",
+    "renderMs": 1253.11,
+    "bytes": 1129915,
+    "pageCount": 3
+  },
+  {
+    "sample": "quotation-multiple-packages-61000.pdf",
+    "renderMs": 1205.63,
+    "bytes": 1126760,
+    "pageCount": 2
+  },
+  {
+    "sample": "quotation-old-kerala-thattukada.pdf",
+    "renderMs": 1024.17,
+    "bytes": 1125682,
+    "pageCount": 2
+  },
+  {
+    "sample": "quotation-stage-only.pdf",
+    "renderMs": 1104.24,
+    "bytes": 1122940,
+    "pageCount": 1
+  },
+  {
+    "sample": "quotation-large-content.pdf",
+    "renderMs": 1528.09,
+    "bytes": 1135824,
+    "pageCount": 7
+  },
+  {
+    "sample": "quotation-missing-optional-fields.pdf",
+    "renderMs": 205.02,
+    "bytes": 16298,
+    "pageCount": 1
+  },
+  {
+    "sample": "quotation-security-escaped-content.pdf",
+    "renderMs": 802.41,
+    "bytes": 1123355,
+    "pageCount": 1
+  },
+  {
+    "sample": "quotation-premium-wedding-full-menu.pdf",
+    "renderMs": 1286.39,
+    "bytes": 1136473,
+    "pageCount": 5
+  }
+]

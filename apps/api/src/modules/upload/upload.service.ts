@@ -36,15 +36,16 @@ export class UploadService {
    */
   async isFileInUse(filename: string): Promise<boolean> {
     try {
-      const [mediaCount, itemCount, categoryCount, reviewCount] =
+      const [mediaRows, itemCount, categoryCount, reviewCount] =
         await Promise.all([
-          this.prisma.media.count({
+          this.prisma.media.findMany({
             where: {
               OR: [
                 { url: { contains: filename } },
                 { thumbnailUrl: { contains: filename } },
               ],
             },
+            select: { id: true },
           }),
           this.prisma.item.count({
             where: { imageUrl: { contains: filename } },
@@ -57,10 +58,18 @@ export class UploadService {
           }),
         ]);
 
-      return mediaCount + itemCount + categoryCount + reviewCount > 0;
+      const mediaIds = mediaRows.map((m) => m.id);
+      const refAssetCount =
+        mediaIds.length > 0
+          ? await this.prisma.referenceImageAsset.count({
+              where: { sourceMediaId: { in: mediaIds } },
+            })
+          : 0;
+
+      return mediaRows.length + itemCount + categoryCount + reviewCount + refAssetCount > 0;
     } catch (err) {
-      this.logger.warn(`Error checking if file is in use (${filename}):`, err);
-      return false;
+      this.logger.warn(`Fail-closed: unable to verify if file is in use (${filename}):`, err);
+      return true;
     }
   }
 

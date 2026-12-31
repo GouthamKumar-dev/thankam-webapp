@@ -1,0 +1,60 @@
+{
+  "checkpoint": "E.4.3+",
+  "verifiedAt": "2026-12-29T14:30:43.437Z",
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "TXB-01",
+      "description": "Production persist establishes Serializable isolation",
+      "observedIsolation": "Serializable",
+      "passed": true
+    },
+    {
+      "scenarioId": "TXB-02",
+      "description": "Missing $transaction on capture fails closed before query",
+      "passed": true
+    },
+    {
+      "scenarioId": "TXB-03",
+      "description": "Direct write client without $transaction cannot bypass production Serializable guard",
+      "passed": true
+    },
+    {
+      "scenarioId": "TXB-04",
+      "description": "Explicit transaction-bound rollback helper succeeds only through explicit *InTransaction entrypoint",
+      "actualPgCaptureIso": "repeatable read",
+      "actualPgWriteIso": "serializable",
+      "passed": true
+    },
+    {
+      "scenarioId": "TXB-05",
+      "description": "Transaction establishment failure throws controlled 500 without fallback",
+      "passed": true
+    },
+    {
+      "scenarioId": "TXB-06",
+      "description": "Transaction callback failure throws controlled 500 with zero persisted revisions",
+      "passed": true
+    },
+    {
+      "scenarioId": "TXB-07",
+      "description": "Production capture uses RepeatableRead consistent-read tx without findOne hook",
+      "passed": true
+    },
+    {
+      "scenarioId": "TXB-08",
+      "description": "Company settings captured in same RepeatableRead tx without getCompanyBranding hook",
+      "passed": true
+    },
+    {
+      "scenarioId": "TXB-09",
+      "description": "Production prototype override comparison completely removed from initiateAgreement",
+      "passed": true
+    },
+    {
+      "scenarioId": "TXB-10",
+      "description": "Existing protected retrieval behavior preserved across agreement-revision-retrieval.test.ts",
+      "passed": true
+    }
+  ]
+}

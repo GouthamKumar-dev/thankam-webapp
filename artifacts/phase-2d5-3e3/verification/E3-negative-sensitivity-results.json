@@ -1,0 +1,107 @@
+{
+  "totalNegativeCases": 10,
+  "allFailedClosed": true,
+  "cases": [
+    {
+      "name": "tampered_html_bytes",
+      "expectedCode": "AGREEMENT_HTML_CHECKSUM_MISMATCH",
+      "actualCode": "AGREEMENT_HTML_CHECKSUM_MISMATCH",
+      "allCodes": [
+        "AGREEMENT_HTML_CHECKSUM_MISMATCH"
+      ],
+      "statusCode": 409,
+      "passed": true
+    },
+    {
+      "name": "empty_html_rejected",
+      "expectedCode": "AGREEMENT_HTML_EMPTY",
+      "actualCode": "AGREEMENT_HTML_EMPTY",
+      "allCodes": [
+        "AGREEMENT_HTML_EMPTY"
+      ],
+      "statusCode": 409,
+      "passed": true
+    },
+    {
+      "name": "missing_html_checksum",
+      "expectedCode": "AGREEMENT_HTML_CHECKSUM_MISSING",
+      "actualCode": "AGREEMENT_HTML_CHECKSUM_MISSING",
+      "allCodes": [
+        "AGREEMENT_HTML_CHECKSUM_MISSING"
+      ],
+      "statusCode": 409,
+      "passed": true
+    },
+    {
+      "name": "tampered_pdf_bytes",
+      "expectedCode": "AGREEMENT_PDF_CHECKSUM_MISMATCH",
+      "actualCode": "AGREEMENT_PDF_CHECKSUM_MISMATCH",
+      "allCodes": [
+        "AGREEMENT_PDF_CHECKSUM_MISMATCH"
+      ],
+      "statusCode": 409,
+      "passed": true
+    },
+    {
+      "name": "empty_pdf_rejected",
+      "expectedCode": "AGREEMENT_PDF_EMPTY",
+      "actualCode": "AGREEMENT_PDF_EMPTY",
+      "allCodes": [
+        "AGREEMENT_PDF_EMPTY"
+      ],
+      "statusCode": 409,
+      "passed": true
+    },
+    {
+      "name": "v2_snapshot_tampered_customer_name",
+      "expectedCode": "AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH",
+      "actualCode": "AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH",
+      "allCodes": [
+        "AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH"
+      ],
+      "statusCode": 409,
+      "passed": true
+    },
+    {
+      "name": "v2_snapshot_unsupported_version",
+      "expectedCode": "AGREEMENT_SNAPSHOT_VERSION_UNSUPPORTED",
+      "actualCode": "AGREEMENT_SNAPSHOT_VERSION_UNSUPPORTED",
+      "allCodes": [
+        "AGREEMENT_SNAPSHOT_VERSION_UNSUPPORTED"
+      ],
+      "statusCode": 409,
+      "passed": true
+    },
+    {
+      "name": "inventory_record_cv_mismatch",
+      "expectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualCode": "AGREEMENT_STATE_INCONSISTENT",
+      "allCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "statusCode": 409,
+      "passed": true
+    },
+    {
+      "name": "accepted_contradictory_active_and_accepted_ids",
+      "expectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualCode": "AGREEMENT_STATE_INCONSISTENT",
+      "allCodes": [
+        "AGREEMENT_STATE_INCONSISTENT",
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT"
+      ],
+      "statusCode": 409,
+      "passed": true
+    },
+    {
+      "name": "accepted_corrupted_pdf_fails_closed",
+      "expectedCode": "AGREEMENT_PDF_CHECKSUM_MISMATCH",
+      "actualCode": "AGREEMENT_PDF_CHECKSUM_MISMATCH",
+      "allCodes": [
+        "AGREEMENT_PDF_CHECKSUM_MISMATCH"
+      ],
+      "statusCode": 409,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "observations": [
+    {
+      "id": "E1-REV-01",
+      "status": "ADDRESSED_IN_E2",
+      "note": "HISTORICAL_V1_COMPATIBLE explicitly marks payloadChecksumVerified=false and unavailableGuarantees"
+    },
+    {
+      "id": "E1-REV-02",
+      "status": "SUPPORT_READY_DEFERRED_E4_2D54",
+      "note": "verifyAgreementRevisionIdentity accepts optional submittedContext"
+    },
+    {
+      "id": "E1-REV-03",
+      "status": "ADDRESSED_IN_E2",
+      "note": "classifyAgreementLifecycle inspects all 8 quotation lifecycle markers + inventory"
+    },
+    {
+      "id": "E1-REV-04",
+      "status": "ADDRESSED_IN_E2",
+      "note": "Contradictory active/accepted IDs return INCONSISTENT_AGREEMENT_STATE"
+    },
+    {
+      "id": "E1-REV-05",
+      "status": "ADDRESSED_IN_E2",
+      "note": "Exhaustive 6-operation policy matrix implemented and tested (300 matrix cases)"
+    },
+    {
+      "id": "E1-REV-06",
+      "status": "DEFERRED_E4"
+    },
+    {
+      "id": "E1-REV-07",
+      "status": "ADDRESSED_IN_E2",
+      "note": "All 14 authoritative E1-* identifiers retained"
+    },
+    {
+      "id": "E1-REV-08",
+      "status": "PRESERVED",
+      "note": "Zero schema changes"
+    },
+    {
+      "id": "E1-REV-09",
+      "status": "ADDRESSED_IN_E2",
+      "note": "Comprehensive before/after SHA-256 hashes captured for 530 pre-existing files"
+    },
+    {
+      "id": "E1-REV-10",
+      "status": "ADDRESSED_IN_E2",
+      "note": "Stable LIM-* IDs used in outstanding-limitations-register.json"
+    },
+    {
+      "id": "E1-REV-11",
+      "status": "ADDRESSED_IN_E2",
+      "note": "All 26 executed test files enumerated in unique-test-inventory.json"
+    },
+    {
+      "id": "E1-REV-12",
+      "status": "DEFERRED_E5",
+      "note": "E.2 test specifications executed cleanly; E.5 DB lifecycle regression deferred"
+    },
+    {
+      "id": "E1-REV-13",
+      "status": "ADDRESSED_IN_E2",
+      "note": "E2 ZIP includes actual E.2 source, test source, helper references, and scoped manifest/diff"
+    }
+  ]
+}

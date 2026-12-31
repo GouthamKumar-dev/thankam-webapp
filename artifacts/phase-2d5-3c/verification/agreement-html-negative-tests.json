@@ -1,0 +1,310 @@
+{
+  "totalNegativeScenarios": 38,
+  "allFailedAsExpected": true,
+  "scenarios": [
+    {
+      "scenarioId": "1_incorrect_agreement_uuid",
+      "description": "Wrong Agreement UUID",
+      "expectedFailureReason": "IDENTITY: Agreement ID",
+      "actualFailureReason": "IDENTITY: Metadata \"Agreement ID\" mismatch: expected \"22222222-2222-4222-8222-222222222222\", got \"99999999-9999-4999-8999-999999999999\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "2_incorrect_quotation_ref",
+      "description": "Wrong quotation ref",
+      "expectedFailureReason": "IDENTITY: Quotation Reference",
+      "actualFailureReason": "IDENTITY: Metadata \"Quotation Reference\" mismatch: expected \"Q-2030-AGR-244125\", got \"Q-WRONG\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "3_incorrect_commercial_version",
+      "description": "Wrong commercial version",
+      "expectedFailureReason": "IDENTITY: Commercial Version",
+      "actualFailureReason": "IDENTITY: Metadata \"Commercial Version\" mismatch: expected \"v2\", got \"v99\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "4_incorrect_issued_timestamp",
+      "description": "Wrong issued timestamp",
+      "expectedFailureReason": "IDENTITY: Issued At",
+      "actualFailureReason": "IDENTITY: Metadata \"Issued At\" mismatch: expected \"2026-12-17 10:00:00 UTC\", got \"2026-12-18 10:00:00 UTC\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "5_incorrect_customer_name",
+      "description": "Wrong customer name",
+      "expectedFailureReason": "METADATA: Customer",
+      "actualFailureReason": "METADATA: Metadata \"Customer\" mismatch: expected \"Fictional Agreement Client\", got \"Wrong Client\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "6_incorrect_event_metadata",
+      "description": "Wrong venue",
+      "expectedFailureReason": "METADATA: Venue",
+      "actualFailureReason": "METADATA: Metadata \"Venue\" mismatch: expected \"Fictional Grand Auditorium\", got \"Wrong Venue\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "7_unexpected_heading",
+      "description": "Extra root heading",
+      "expectedFailureReason": "HIERARCHY: Heading count mismatch",
+      "actualFailureReason": "HIERARCHY: Heading count mismatch: expected 3, got 4",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "8_missing_heading",
+      "description": "Missing child heading",
+      "expectedFailureReason": "HIERARCHY: Heading count mismatch",
+      "actualFailureReason": "HIERARCHY: Heading count mismatch: expected 3, got 2",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "9_incorrect_heading_hierarchy",
+      "description": "Child heading changed to root h2",
+      "expectedFailureReason": "HIERARCHY: Heading[1] mismatch",
+      "actualFailureReason": "HIERARCHY: Heading[1] mismatch: expected level-2 \"Old Kerala Style Thattukada\" (section=thattu, parent=cat), got level-1 \"Old Kerala Style Thattukada\" (section=thattu, parent=cat)",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "10_missing_menu_occurrence",
+      "description": "Missing dish",
+      "expectedFailureReason": "MENU: Menu count mismatch",
+      "actualFailureReason": "MENU: Menu count mismatch: expected 1, got 0",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "11_duplicate_menu_occurrence",
+      "description": "Duplicated dish",
+      "expectedFailureReason": "MENU: Menu count mismatch",
+      "actualFailureReason": "MENU: Menu count mismatch: expected 1, got 2",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "12_menu_wrong_section",
+      "description": "Menu moved to wrong section",
+      "expectedFailureReason": "MENU: section mismatch",
+      "actualFailureReason": "MENU: Menu[0] \"Pazhampori\" section mismatch: expected \"Old Kerala Style Thattukada\", got \"Stage & Decoration\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "13_incorrect_package_ref",
+      "description": "Incorrect package badge on dish",
+      "expectedFailureReason": "MENU: Menu[0] mismatch",
+      "actualFailureReason": "MENU: Menu[0] mismatch: expected \"Pazhampori\", got \"Pazhampori [Package Z]\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "14_duplicate_package_scope",
+      "description": "Duplicated package scope block",
+      "expectedFailureReason": "SCOPE: Package scope count mismatch",
+      "actualFailureReason": "SCOPE: Package scope count mismatch: expected 1, got 2",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "15_missing_package_scope",
+      "description": "Missing package scope",
+      "expectedFailureReason": "SCOPE: Package scope count mismatch",
+      "actualFailureReason": "SCOPE: Package scope count mismatch: expected 1, got 0",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "16_service_scope_wrong_owner",
+      "description": "Wrong service owner title",
+      "expectedFailureReason": "SCOPE: owner mismatch",
+      "actualFailureReason": "SCOPE: Service block[1] owner mismatch: expected \"Premium Wedding Stage\", got \"Wrong Service Name\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "17_incorrect_spec_value",
+      "description": "Wrong specification value",
+      "expectedFailureReason": "SCOPE: spec[0] mismatch",
+      "actualFailureReason": "SCOPE: Service \"Premium Wedding Stage\" spec[0] mismatch",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "18_incorrect_component_qty",
+      "description": "Wrong component qty",
+      "expectedFailureReason": "SCOPE: qty/unit",
+      "actualFailureReason": "SCOPE: Service \"Premium Wedding Stage\" component[0] qty/unit mismatch: expected \"1 Set\", got \"9 Set\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "19_incorrect_component_unit",
+      "description": "Wrong component unit",
+      "expectedFailureReason": "SCOPE: qty/unit",
+      "actualFailureReason": "SCOPE: Service \"Premium Wedding Stage\" component[0] qty/unit mismatch: expected \"1 Set\", got \"1 Box\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "20_inclusion_moved_to_exclusions",
+      "description": "Inclusion moved to exclusions",
+      "expectedFailureReason": "SCOPE: inclusions mismatch",
+      "actualFailureReason": "SCOPE: Service \"Premium Wedding Stage\" inclusions mismatch",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "21_missing_customer_service_note",
+      "description": "Missing customer-visible service note",
+      "expectedFailureReason": "SCOPE: customer note mismatch",
+      "actualFailureReason": "SCOPE: Service \"Premium Wedding Stage\" customer note mismatch: expected \"Handover 2 hours prior.\", got \"\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "22_duplicate_commercial_row",
+      "description": "Duplicated commercial row",
+      "expectedFailureReason": "COMMERCIAL: Commercial row count mismatch",
+      "actualFailureReason": "COMMERCIAL: Commercial row count mismatch: expected 6, got 7",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "23_unexpected_commercial_row",
+      "description": "Unexpected commercial row",
+      "expectedFailureReason": "COMMERCIAL: Commercial row count mismatch",
+      "actualFailureReason": "COMMERCIAL: Commercial row count mismatch: expected 6, got 7",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "24_incorrect_commercial_qty",
+      "description": "Wrong commercial qty",
+      "expectedFailureReason": "COMMERCIAL: Commercial[0] qty mismatch",
+      "actualFailureReason": "COMMERCIAL: Commercial[0] qty mismatch: expected \"150\", got \"151\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "25_incorrect_commercial_unit",
+      "description": "Wrong commercial unit",
+      "expectedFailureReason": "COMMERCIAL: Commercial[0] unit mismatch",
+      "actualFailureReason": "COMMERCIAL: Commercial[0] unit mismatch: expected \"person\", got \"plate\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "26_incorrect_commercial_rate",
+      "description": "Wrong commercial rate",
+      "expectedFailureReason": "COMMERCIAL: Commercial[0] rate mismatch",
+      "actualFailureReason": "COMMERCIAL: Commercial[0] rate mismatch: expected \"₹850.00\", got \"₹851.00\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "27_incorrect_commercial_amount",
+      "description": "Wrong commercial amount",
+      "expectedFailureReason": "COMMERCIAL: Commercial[0] amount mismatch",
+      "actualFailureReason": "COMMERCIAL: Commercial[0] amount mismatch: expected \"₹1,27,500.00\", got \"₹1,27,501.00\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "28_incorrect_gst_percent",
+      "description": "Wrong GST percentage",
+      "expectedFailureReason": "TOTALS: Total[4] mismatch",
+      "actualFailureReason": "TOTALS: Total[4] mismatch: expected \"GST (5%): ₹11,625.00\", got \"GST (18%): ₹11,625.00\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "29_incorrect_total_label",
+      "description": "Wrong total label association",
+      "expectedFailureReason": "TOTALS: Total[0] mismatch",
+      "actualFailureReason": "TOTALS: Total[0] mismatch: expected \"Subtotal: ₹2,35,500.00\", got \"Subtotal: ₹2,32,500.00\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "30_incorrect_agreement_total",
+      "description": "Wrong Agreement Total",
+      "expectedFailureReason": "TOTALS: Total[5] mismatch",
+      "actualFailureReason": "TOTALS: Total[5] mismatch: expected \"Agreement Total: ₹2,44,125.00\", got \"Agreement Total: ₹2,44,126.00\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "31_missing_applicable_terms",
+      "description": "Missing terms box",
+      "expectedFailureReason": "TERMS: Expected exactly 1 applicable terms box",
+      "actualFailureReason": "TERMS: Expected exactly 1 applicable terms box, got 0",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "32_modified_applicable_terms",
+      "description": "Modified terms wording",
+      "expectedFailureReason": "TERMS: Applicable terms content mismatch",
+      "actualFailureReason": "TERMS: Applicable terms content mismatch (exact wording/whitespace)",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "33_duplicate_applicable_terms",
+      "description": "Duplicated terms box",
+      "expectedFailureReason": "TERMS: Expected exactly 1 applicable terms box",
+      "actualFailureReason": "TERMS: Expected exactly 1 applicable terms box, got 2",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "34_unauthorized_payment_clause",
+      "description": "Unauthorized 50% advance clause",
+      "expectedFailureReason": "TERMS: Unauthorized payment schedule",
+      "actualFailureReason": "TERMS: Unauthorized payment schedule or advance/balance wording detected outside approved terms",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "35_private_note_leakage",
+      "description": "Private operational note leaked",
+      "expectedFailureReason": "PRIVACY: Forbidden marker leaked",
+      "actualFailureReason": "PRIVACY: Forbidden marker leaked in HTML: \"SECRET_OP_NOTE\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "36_acceptance_evidence_leakage",
+      "description": "Dynamic acceptance evidence leaked",
+      "expectedFailureReason": "PRIVACY: Forbidden marker leaked",
+      "actualFailureReason": "PRIVACY: Forbidden marker leaked in HTML: \"acceptedAt\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "37_incorrect_frozen_branding",
+      "description": "Wrong company name",
+      "expectedFailureReason": "BRANDING: Company name mismatch",
+      "actualFailureReason": "BRANDING: Company name mismatch: expected \"Thankam Events\", got \"Other Caterers\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "38_unexpected_remote_resource",
+      "description": "Remote script/image injected",
+      "expectedFailureReason": "SECURITY: Unexpected script, iframe, event handler, or remote resource",
+      "actualFailureReason": "SECURITY: Unexpected script, iframe, event handler, or remote resource (form/CSS/unsafe URL/hidden content) detected",
+      "status": "FAILED",
+      "assertionPassed": true
+    }
+  ]
+}

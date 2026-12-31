@@ -1,0 +1,34 @@
+{
+    "capturedAt":  "2026-12-19T15:20:18.9441818+05:30",
+    "checks":  [
+                   {
+                       "app":  "apps/api",
+                       "command":  "npx tsc -p tsconfig.build.json --noEmit",
+                       "exitCode":  0,
+                       "durationSec":  4.03,
+                       "passed":  true
+                   },
+                   {
+                       "app":  "apps/api",
+                       "command":  "npm run build",
+                       "exitCode":  0,
+                       "durationSec":  7.34,
+                       "passed":  true
+                   },
+                   {
+                       "app":  "apps/web",
+                       "command":  "npx tsc -p tsconfig.app.json --noEmit",
+                       "exitCode":  0,
+                       "durationSec":  14.38,
+                       "passed":  true
+                   },
+                   {
+                       "app":  "apps/web",
+                       "command":  "npm run build",
+                       "exitCode":  0,
+                       "durationSec":  37.99,
+                       "passed":  true
+                   }
+               ],
+    "caveat":  "Application tsconfig.build.json / tsconfig.app.json only; obsolete root scripts referencing removed Item.basePrice remain excluded."
+}

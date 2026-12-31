@@ -1,0 +1,8 @@
+{
+  "privateMarkerExcludedFromHtml": true,
+  "privateMarkerExcludedFromPdfTextAndMetadata": true,
+  "htmlEscapingVerified": true,
+  "cspMetaRetained": true,
+  "remoteLogoRejected": true,
+  "arbitraryFontDirRejected": true
+}

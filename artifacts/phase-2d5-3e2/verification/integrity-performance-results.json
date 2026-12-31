@@ -1,0 +1,109 @@
+{
+  "environment": {
+    "platform": "win32",
+    "node": "v24.12.0"
+  },
+  "localBenchmarkCaveat": "Local development timings only; not a production SLA guarantee.",
+  "results": [
+    {
+      "fixture": "small_v1_accepted",
+      "operation": "RETRIEVE_HTML",
+      "snapshotJsonBytes": 5336,
+      "htmlBytes": 73,
+      "pdfBytes": 65536,
+      "iterations": 15,
+      "medianMs": 0.131,
+      "maxMs": 0.799
+    },
+    {
+      "fixture": "small_v1_accepted",
+      "operation": "RETRIEVE_PDF",
+      "snapshotJsonBytes": 5336,
+      "htmlBytes": 73,
+      "pdfBytes": 65536,
+      "iterations": 15,
+      "medianMs": 0.177,
+      "maxMs": 0.307
+    },
+    {
+      "fixture": "normal_v2_initiated_1mb_pdf",
+      "operation": "RETRIEVE_HTML",
+      "snapshotJsonBytes": 1722145,
+      "htmlBytes": 1733407,
+      "pdfBytes": 1131594,
+      "iterations": 15,
+      "medianMs": 43.233,
+      "maxMs": 53.48
+    },
+    {
+      "fixture": "normal_v2_initiated_1mb_pdf",
+      "operation": "RETRIEVE_PDF",
+      "snapshotJsonBytes": 1722145,
+      "htmlBytes": 1733407,
+      "pdfBytes": 1131594,
+      "iterations": 15,
+      "medianMs": 40.181,
+      "maxMs": 75.775
+    },
+    {
+      "fixture": "normal_v2_initiated_1mb_pdf",
+      "operation": "ACCEPT_AGREEMENT",
+      "snapshotJsonBytes": 1722145,
+      "htmlBytes": 1733407,
+      "pdfBytes": 1131594,
+      "iterations": 15,
+      "medianMs": 48.837,
+      "maxMs": 68.689
+    },
+    {
+      "fixture": "large_v2_accepted_500_dishes_2mb_pdf",
+      "operation": "RETRIEVE_HTML",
+      "snapshotJsonBytes": 1772783,
+      "htmlBytes": 91,
+      "pdfBytes": 2097152,
+      "iterations": 15,
+      "medianMs": 45.577,
+      "maxMs": 62.98
+    },
+    {
+      "fixture": "large_v2_accepted_500_dishes_2mb_pdf",
+      "operation": "RETRIEVE_PDF",
+      "snapshotJsonBytes": 1772783,
+      "htmlBytes": 91,
+      "pdfBytes": 2097152,
+      "iterations": 15,
+      "medianMs": 48.469,
+      "maxMs": 100.082
+    },
+    {
+      "fixture": "near_capacity_v2_3000_dishes",
+      "operation": "RETRIEVE_HTML",
+      "snapshotJsonBytes": 2043784,
+      "htmlBytes": 91,
+      "pdfBytes": 2097152,
+      "iterations": 15,
+      "medianMs": 77.329,
+      "maxMs": 85.326
+    },
+    {
+      "fixture": "near_capacity_v2_3000_dishes",
+      "operation": "RETRIEVE_PDF",
+      "snapshotJsonBytes": 2043784,
+      "htmlBytes": 91,
+      "pdfBytes": 2097152,
+      "iterations": 15,
+      "medianMs": 80.19,
+      "maxMs": 98.195
+    },
+    {
+      "fixture": "near_capacity_v2_3000_dishes",
+      "operation": "ACCEPT_AGREEMENT",
+      "snapshotJsonBytes": 2043784,
+      "htmlBytes": 91,
+      "pdfBytes": 2097152,
+      "iterations": 15,
+      "medianMs": 77.062,
+      "maxMs": 86.713
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotation-integrity.test.e43pbase.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotation-integrity.test.ts"
+index d991d06..2c6d384 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotation-integrity.test.e43pbase.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotation-integrity.test.ts"
+@@ -33,7 +33,7 @@ test('rollback-only PostgreSQL: versioned response and immutable issued agreemen
+     await assert.rejects(db.$transaction(async tx => {
+       const admin = await tx.user.findFirstOrThrow({ where: { role: Role.ADMIN }, select: { id: true } });
+       const service: any = Object.create(QuotationsService.prototype);
+-      service.prisma = tx;
++      service.prisma = new Proxy(tx as any, { get(target, key) { return key === '$transaction' ? async (fn: any) => fn(tx) : target[key]; } });
+       service.pdfService = new QuotationPdfService();
+       service.getCompanyBranding = async () => sampleCompany;
+       service.notifyCustomerByEmail = async () => undefined;

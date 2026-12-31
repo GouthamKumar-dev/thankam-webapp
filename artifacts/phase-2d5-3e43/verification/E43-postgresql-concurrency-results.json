@@ -1,0 +1,131 @@
+{
+  "executedAt": "2026-12-29T14:30:42.566Z",
+  "testRunId": "E43-RACE-47d3943c-6e24-4bfa-a220-13c543628f53",
+  "totalScenarios": 5,
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "RACE-E43-01",
+      "verificationMethod": "ACTUAL_POSTGRESQL_TWO_CONNECTION_SIMULTANEOUS_EXECUTION",
+      "testRunId": "E43-RACE-47d3943c-6e24-4bfa-a220-13c543628f53",
+      "fixtureQuotationId": "1903de9a-ff0d-443b-8987-518d1ef97dc3",
+      "isolationLevel": "Serializable (write) / RepeatableRead (capture)",
+      "fulfilledCount": 1,
+      "rejectedCount": 1,
+      "rejectedStatus": 409,
+      "rejectedCode": "STALE_REVIEW",
+      "persistedRevisionIds": [
+        "c69e9f4b-dddb-4bfc-b580-8f47ceae26cd"
+      ],
+      "committedRevisionCount": 1,
+      "finalQuotationState": {
+        "status": "FINALIZED",
+        "agreementStatus": "INITIATED",
+        "activeAgreementId": "c69e9f4b-dddb-4bfc-b580-8f47ceae26cd",
+        "acceptedAgreementId": null
+      },
+      "persistedHtmlSha256": "d874b621f0fdad83b9a0405caaf2a2e2d19b06242b2123f6aa2b63e27c502fe6",
+      "recalculatedHtmlSha256": "d874b621f0fdad83b9a0405caaf2a2e2d19b06242b2123f6aa2b63e27c502fe6",
+      "persistedPdfSha256": "fc9800485b4b979a6f91e090b69a2b499a11cf5f48e838672b1dee445179ba44",
+      "recalculatedPdfSha256": "fc9800485b4b979a6f91e090b69a2b499a11cf5f48e838672b1dee445179ba44",
+      "winningNotifications": 1,
+      "losingNotifications": 0,
+      "notifiedAgreementId": "c69e9f4b-dddb-4bfc-b580-8f47ceae26cd",
+      "passed": true
+    },
+    {
+      "scenarioId": "RACE-E43-02",
+      "verificationMethod": "ACTUAL_POSTGRESQL_TWO_CONNECTION_DETERMINISTIC_COMPETING_COMMIT",
+      "testRunId": "E43-RACE-47d3943c-6e24-4bfa-a220-13c543628f53",
+      "fixtureQuotationId": "6419d8f5-8d44-477d-80e2-9842db6900d0",
+      "rejectedStatus": 409,
+      "rejectedCode": "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+      "actualPersistedRevisionIds": [],
+      "competingRevisionId": null,
+      "derivedNonCompetingCandidateRevisionsCount": 0,
+      "finalQuotationState": {
+        "status": "FINALIZED",
+        "agreementStatus": "NOT_INITIATED",
+        "commercialVersion": 2,
+        "reviewVersion": 1,
+        "activeAgreementId": null,
+        "acceptedAgreementId": null,
+        "isDeleted": false
+      },
+      "notificationInvocations": 0,
+      "dbInvariantOk": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "RACE-E43-03",
+      "verificationMethod": "ACTUAL_POSTGRESQL_TWO_CONNECTION_DETERMINISTIC_COMPETING_COMMIT",
+      "testRunId": "E43-RACE-47d3943c-6e24-4bfa-a220-13c543628f53",
+      "fixtureQuotationId": "ee56cb70-55a7-466d-83fe-200feac69865",
+      "rejectedStatus": 409,
+      "rejectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualPersistedRevisionIds": [],
+      "competingRevisionId": null,
+      "derivedNonCompetingCandidateRevisionsCount": 0,
+      "finalQuotationState": {
+        "status": "FINALIZED",
+        "agreementStatus": "NOT_INITIATED",
+        "commercialVersion": 1,
+        "reviewVersion": 2,
+        "activeAgreementId": null,
+        "acceptedAgreementId": null,
+        "isDeleted": false
+      },
+      "notificationInvocations": 0,
+      "dbInvariantOk": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "RACE-E43-04",
+      "verificationMethod": "ACTUAL_POSTGRESQL_TWO_CONNECTION_DETERMINISTIC_COMPETING_COMMIT",
+      "testRunId": "E43-RACE-47d3943c-6e24-4bfa-a220-13c543628f53",
+      "fixtureQuotationId": "bc9faa15-619a-40d7-b3d7-afec93567810",
+      "rejectedStatus": 409,
+      "rejectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualPersistedRevisionIds": [],
+      "competingRevisionId": null,
+      "derivedNonCompetingCandidateRevisionsCount": 0,
+      "finalQuotationState": {
+        "status": "FINALIZED",
+        "agreementStatus": "NOT_INITIATED",
+        "commercialVersion": 1,
+        "reviewVersion": 1,
+        "activeAgreementId": null,
+        "acceptedAgreementId": null,
+        "isDeleted": true
+      },
+      "notificationInvocations": 0,
+      "dbInvariantOk": true,
+      "passed": true
+    },
+    {
+      "scenarioId": "RACE-E43-05",
+      "verificationMethod": "ACTUAL_POSTGRESQL_TWO_CONNECTION_DETERMINISTIC_COMPETING_COMMIT",
+      "testRunId": "E43-RACE-47d3943c-6e24-4bfa-a220-13c543628f53",
+      "fixtureQuotationId": "e7dfadb0-ccf2-42da-b9aa-86f552757b48",
+      "rejectedStatus": 409,
+      "rejectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualPersistedRevisionIds": [
+        "c7f42abb-7322-4c3a-839e-624d477ef706"
+      ],
+      "competingRevisionId": "c7f42abb-7322-4c3a-839e-624d477ef706",
+      "derivedNonCompetingCandidateRevisionsCount": 0,
+      "finalQuotationState": {
+        "status": "FINALIZED",
+        "agreementStatus": "INITIATED",
+        "commercialVersion": 1,
+        "reviewVersion": 1,
+        "activeAgreementId": "c7f42abb-7322-4c3a-839e-624d477ef706",
+        "acceptedAgreementId": null,
+        "isDeleted": false
+      },
+      "notificationInvocations": 0,
+      "dbInvariantOk": true,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "totalScenarios": 32,
+  "groups": {
+    "SNAPSHOT": 9,
+    "ARTIFACT": 11,
+    "LIFECYCLE": 12
+  },
+  "scenarios": [
+    {
+      "group": "SNAPSHOT",
+      "scenario": "Valid historical V1 snapshot",
+      "current": "NOT_CONNECTED (raw snapshot.presentation read)",
+      "target": "readAgreementSnapshot -> LEGACY_SNAPSHOT_WITHOUT_CHECKSUM",
+      "checkpoint": "E.2/E.3"
+    },
+    {
+      "group": "SNAPSHOT",
+      "scenario": "V1 with unavailable context",
+      "current": "Reader marks UNAVAILABLE_HISTORICAL",
+      "target": "Allow compatible historical read without inventing fields",
+      "checkpoint": "E.2/E.3"
+    },
+    {
+      "group": "SNAPSHOT",
+      "scenario": "Malformed V1 snapshot",
+      "current": "Raw read unchecked",
+      "target": "INVALID_SNAPSHOT_STRUCTURE fail closed",
+      "checkpoint": "E.2/E.3"
+    },
+    {
+      "group": "SNAPSHOT",
+      "scenario": "Valid V2 snapshot with full context",
+      "current": "Unit/rollback verified; disconnected from runtime",
+      "target": "SNAPSHOT_CHECKSUM_VERIFIED + contextVerification=VERIFIED",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "group": "SNAPSHOT",
+      "scenario": "V2 context mismatch",
+      "current": "Unchecked at runtime",
+      "target": "Fail closed (*_MISMATCH)",
+      "checkpoint": "E.2/E.4"
+    },
+    {
+      "group": "SNAPSHOT",
+      "scenario": "V2 payload checksum mismatch",
+      "current": "Unchecked at runtime",
+      "target": "SNAPSHOT_CHECKSUM_MISMATCH fail closed",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "group": "SNAPSHOT",
+      "scenario": "Malformed V2 snapshot",
+      "current": "Unchecked at runtime (downgrade blocked in reader)",
+      "target": "INVALID_SNAPSHOT_STRUCTURE fail closed",
+      "checkpoint": "E.2"
+    },
+    {
+      "group": "SNAPSHOT",
+      "scenario": "Unsupported snapshot version",
+      "current": "Unchecked at runtime",
+      "target": "UNSUPPORTED_SNAPSHOT_VERSION fail closed",
+      "checkpoint": "E.2"
+    },
+    {
+      "group": "SNAPSHOT",
+      "scenario": "Missing snapshot",
+      "current": "Unchecked on PDF retrieval; undefined presentation on HTML",
+      "target": "Fail closed",
+      "checkpoint": "E.2/E.3"
+    },
+    {
+      "group": "ARTIFACT",
+      "scenario": "Valid HTML and PDF with valid checksums",
+      "current": "Returned without verifying checksums",
+      "target": "Verify SHA-256 and return verbatim",
+      "checkpoint": "E.2/E.3"
+    },
+    {
+      "group": "ARTIFACT",
+      "scenario": "Missing HTML",
+      "current": "Returns null/empty unverified",
+      "target": "ARTIFACT_MISSING fail closed",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "group": "ARTIFACT",
+      "scenario": "Missing PDF",
+      "current": "Throws Buffer error / empty",
+      "target": "ARTIFACT_MISSING fail closed",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "group": "ARTIFACT",
+      "scenario": "Empty HTML",
+      "current": "Returned verbatim",
+      "target": "ARTIFACT_MISSING fail closed",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "group": "ARTIFACT",
+      "scenario": "Empty PDF",
+      "current": "Returned verbatim",
+      "target": "ARTIFACT_MISSING fail closed",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "group": "ARTIFACT",
+      "scenario": "Missing HTML checksum",
+      "current": "Ignored; acceptance copies empty string",
+      "target": "CHECKSUM_MISSING fail closed",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "group": "ARTIFACT",
+      "scenario": "Missing PDF checksum",
+      "current": "Ignored",
+      "target": "CHECKSUM_MISSING fail closed",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "group": "ARTIFACT",
+      "scenario": "Malformed checksum",
+      "current": "Ignored",
+      "target": "CHECKSUM_MALFORMED fail closed",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "group": "ARTIFACT",
+      "scenario": "HTML checksum mismatch",
+      "current": "Corrupted HTML served and accepted",
+      "target": "CHECKSUM_MISMATCH fail closed",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "group": "ARTIFACT",
+      "scenario": "PDF checksum mismatch",
+      "current": "Corrupted PDF served and accepted",
+      "target": "CHECKSUM_MISMATCH fail closed",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "group": "ARTIFACT",
+      "scenario": "Both artifacts corrupted",
+      "current": "Corrupted artifacts served",
+      "target": "Fail closed",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "group": "LIFECYCLE",
+      "scenario": "Genuine never-issued draft",
+      "current": "Admin renders live preview; Portal blocks",
+      "target": "Allowed only when NOT_INITIATED + 0 revisions + no accepted/updated markers",
+      "checkpoint": "E.3"
+    },
+    {
+      "group": "LIFECYCLE",
+      "scenario": "Initiated agreement with valid original",
+      "current": "Served unverified",
+      "target": "Verified verbatim delivery",
+      "checkpoint": "E.3/E.4"
+    },
+    {
+      "group": "LIFECYCLE",
+      "scenario": "Initiated agreement with missing revision",
+      "current": "Admin falls back to live render if activeAgreementId=null; Conflict otherwise",
+      "target": "MISSING_HISTORICAL_ORIGINAL fail closed",
+      "checkpoint": "E.3"
+    },
+    {
+      "group": "LIFECYCLE",
+      "scenario": "Rejected agreement with preserved revision",
+      "current": "Served unverified via activeAgreementId",
+      "target": "Preserved; verified read; re-initiation creates new UUID",
+      "checkpoint": "E.3/E.4"
+    },
+    {
+      "group": "LIFECYCLE",
+      "scenario": "Reissued agreement with superseded revision",
+      "current": "Prior revision kept untouched in DB",
+      "target": "Prior immutable; active points to latest",
+      "checkpoint": "E.3/E.4"
+    },
+    {
+      "group": "LIFECYCLE",
+      "scenario": "Accepted agreement with valid acceptance evidence",
+      "current": "Served via activeAgreementId without checksum check",
+      "target": "Select acceptedAgreementId, verify integrity & consistency",
+      "checkpoint": "E.3/E.4"
+    },
+    {
+      "group": "LIFECYCLE",
+      "scenario": "Accepted agreement with incomplete acceptance evidence",
+      "current": "Served unverified",
+      "target": "INCONSISTENT_AGREEMENT_STATE fail closed",
+      "checkpoint": "E.3/E.4"
+    },
+    {
+      "group": "LIFECYCLE",
+      "scenario": "Accepted agreement with missing original artifact",
+      "current": "Admin falls back to live render if activeAgreementId=null",
+      "target": "Fail closed (no live regeneration)",
+      "checkpoint": "E.3"
+    },
+    {
+      "group": "LIFECYCLE",
+      "scenario": "Active and accepted revision mismatch",
+      "current": "Uses activeAgreementId ignoring acceptedAgreementId",
+      "target": "Fail closed / select acceptedAgreementId",
+      "checkpoint": "E.3/E.4"
+    },
+    {
+      "group": "LIFECYCLE",
+      "scenario": "Stale commercial version",
+      "current": "Checked via quotation.commercialVersion in accept WHERE",
+      "target": "Transactional version + revision binding",
+      "checkpoint": "E.4"
+    },
+    {
+      "group": "LIFECYCLE",
+      "scenario": "Stale agreement UUID",
+      "current": "409 STALE_AGREEMENT",
+      "target": "Preserved + transactional binding",
+      "checkpoint": "E.4"
+    },
+    {
+      "group": "LIFECYCLE",
+      "scenario": "Cross-customer access",
+      "current": "404 NotFoundException",
+      "target": "Preserved 404 isolation",
+      "checkpoint": "E.3/E.4"
+    }
+  ]
+}

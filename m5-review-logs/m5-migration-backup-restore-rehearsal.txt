@@ -1,0 +1,73 @@
+=== Step A: Clean-Slate Prisma Migrate Deploy Rehearsal ===
+clean-slate prisma migrate deploy exit=0
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "thankam_events_m5_qa", schema "public" at "localhost:5432"
+
+13 migrations found in prisma/migrations
+
+Applying migration `20260508151411_initial_db_setup`
+Applying migration `20260509103000_customer_portal_otp_and_request_queue`
+Applying migration `20260509144443_agreement_workflow`
+Applying migration `20260520183222_add_event_media`
+Applying migration `20261208000000_remove_catalog_base_price`
+Applying migration `20261208010000_quotation_pricing_groups`
+Applying migration `20261210000000_add_group_pricing_mode`
+Applying migration `20261211000000_commercial_integrity`
+Applying migration `20261212000000_item_aliases`
+Applying migration `20261214000000_quotation_presentation_foundation`
+Applying migration `20261215000000_quotation_service_details`
+Applying migration `20261226000000_milestone3_reference_images_and_templates`
+Applying migration `20261226010000_milestone4_catalog_and_services`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260508151411_initial_db_setup/
+    └─ migration.sql
+  └─ 20260509103000_customer_portal_otp_and_request_queue/
+    └─ migration.sql
+  └─ 20260509144443_agreement_workflow/
+    └─ migration.sql
+  └─ 20260520183222_add_event_media/
+    └─ migration.sql
+  └─ 20261208000000_remove_catalog_base_price/
+    └─ migration.sql
+  └─ 20261208010000_quotation_pricing_groups/
+    └─ migration.sql
+  └─ 20261210000000_add_group_pricing_mode/
+    └─ migration.sql
+  └─ 20261211000000_commercial_integrity/
+    └─ migration.sql
+  └─ 20261212000000_item_aliases/
+    └─ migration.sql
+  └─ 20261214000000_quotation_presentation_foundation/
+    └─ migration.sql
+  └─ 20261215000000_quotation_service_details/
+    └─ migration.sql
+  └─ 20261226000000_milestone3_reference_images_and_templates/
+    └─ migration.sql
+  └─ 20261226010000_milestone4_catalog_and_services/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+clean-slate prisma migrate status exit=0
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "thankam_events_m5_qa", schema "public" at "localhost:5432"
+
+13 migrations found in prisma/migrations
+
+Database schema is up to date!
+
+=== Step B: Non-Destructive pg_dump Backup of localhost/thankam_events ===
+Backup created: C:\Users\vivom\.gemini\antigravity\brain\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\scratch\thankam_events_m5_backup.dump (198432 bytes, sha256=e1b44bf02ea0942bd45bb973d10e4f1e2283d63f858808d80477f51cf447981e)
+
+=== Step C: Full pg_restore + Idempotent Migrate + Byte-Identical 15-Table Verification ===
+pg_restore exit=0
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "thankam_events_m5_qa", schema "public" at "localhost:5432"
+
+13 migrations found in prisma/migrations
+
+Database schema is up to date!
+Restored DB matches all 15/15 live raw SQL fingerprints & 13 migrations byte-for-byte!
+Real localhost/thankam_events 15/15 raw SQL fingerprints remain 100% untouched.

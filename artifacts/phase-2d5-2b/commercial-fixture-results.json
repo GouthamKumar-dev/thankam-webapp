@@ -1,0 +1,59 @@
+{
+  "fixtureA_legacy_58275": {
+    "total": "58275",
+    "htmlBytes": 1337,
+    "legacyPathPreserved": true
+  },
+  "samples": [
+    {
+      "filename": "quotation-simple-catering.html",
+      "bytes": 1728528,
+      "total": "36750"
+    },
+    {
+      "filename": "quotation-structured-56175.html",
+      "bytes": 1728574,
+      "total": "56175"
+    },
+    {
+      "filename": "quotation-complete-event-244125.html",
+      "bytes": 1731980,
+      "total": "244125"
+    },
+    {
+      "filename": "quotation-multiple-packages-61000.html",
+      "bytes": 1730230,
+      "total": "61000"
+    },
+    {
+      "filename": "quotation-old-kerala-thattukada.html",
+      "bytes": 1728743,
+      "total": "25000"
+    },
+    {
+      "filename": "quotation-stage-only.html",
+      "bytes": 1728590,
+      "total": "45000"
+    },
+    {
+      "filename": "quotation-large-content.html",
+      "bytes": 1741957,
+      "total": "250000"
+    },
+    {
+      "filename": "quotation-missing-optional-fields.html",
+      "bytes": 8965,
+      "total": "5000"
+    },
+    {
+      "filename": "quotation-security-escaped-content.html",
+      "bytes": 1728133,
+      "total": "2500"
+    },
+    {
+      "filename": "quotation-premium-wedding-full-menu.html",
+      "bytes": 1741574,
+      "total": "431550"
+    }
+  ]
+}

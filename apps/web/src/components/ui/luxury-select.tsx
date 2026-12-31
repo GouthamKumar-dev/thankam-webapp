@@ -235,15 +235,16 @@ export function LuxurySelect({
                 filteredOptions.map((opt) => {
                   const isSelected = opt.value === value;
                   return (
-                    <div
+                    <button
                       key={opt.value}
+                      type="button"
                       role="option"
                       aria-selected={isSelected}
                       onClick={() => {
                         onChange(opt.value);
                         setIsOpen(false);
                       }}
-                      className={`flex items-center justify-between px-3.5 py-2.5 text-xs sm:text-sm font-medium cursor-pointer transition-colors ${
+                      className={`w-full text-left flex items-center justify-between px-3.5 py-2.5 text-xs sm:text-sm font-medium cursor-pointer transition-colors ${
                         isSelected
                           ? "bg-amber-50 text-amber-900 font-bold"
                           : "text-slate-700 hover:bg-slate-100/80 hover:text-slate-900"
@@ -255,7 +256,7 @@ export function LuxurySelect({
                       {isSelected && (
                         <Check size={14} className="text-[#B8860B] shrink-0 stroke-[2.5]" />
                       )}
-                    </div>
+                    </button>
                   );
                 })
               )}

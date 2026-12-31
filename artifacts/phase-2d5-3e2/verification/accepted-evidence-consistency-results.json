@@ -1,0 +1,160 @@
+{
+  "totalCases": 12,
+  "allPassed": true,
+  "cases": [
+    {
+      "scenarioId": "01_valid_accepted_and_matching_evidence",
+      "operation": "RETRIEVE_HTML",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "htmlStatus": "VERIFIED",
+      "pdfStatus": "NOT_CHECKED",
+      "expectedCode": null,
+      "actualCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "02_contradictory_active_accepted_ids",
+      "operation": "RETRIEVE_HTML",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "htmlStatus": "NOT_CHECKED",
+      "pdfStatus": "NOT_CHECKED",
+      "expectedCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_STATE_INCONSISTENT",
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "03_accepted_commercial_version_mismatch",
+      "operation": "RETRIEVE_PDF",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "htmlStatus": "NOT_CHECKED",
+      "pdfStatus": "NOT_CHECKED",
+      "expectedCode": "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "04_missing_accepted_document_sha256",
+      "operation": "RETRIEVE_PDF",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "htmlStatus": "NOT_CHECKED",
+      "pdfStatus": "NOT_CHECKED",
+      "expectedCode": "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT",
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "05_malformed_accepted_document_sha256",
+      "operation": "RETRIEVE_PDF",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "htmlStatus": "NOT_CHECKED",
+      "pdfStatus": "NOT_CHECKED",
+      "expectedCode": "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT",
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "06_valid_format_accepted_sha256_differs_from_htmlSha256",
+      "operation": "RETRIEVE_PDF",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "htmlStatus": "NOT_CHECKED",
+      "pdfStatus": "VERIFIED",
+      "expectedCode": "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "07_consistent_metadata_valid_html_and_pdf",
+      "operation": "RETRIEVE_PDF",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "htmlStatus": "NOT_CHECKED",
+      "pdfStatus": "VERIFIED",
+      "expectedCode": null,
+      "actualCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "08_consistent_metadata_corrupted_html_valid_pdf_allows_pdf",
+      "operation": "RETRIEVE_PDF",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "htmlStatus": "NOT_CHECKED",
+      "pdfStatus": "VERIFIED",
+      "expectedCode": null,
+      "actualCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "09_consistent_metadata_valid_html_corrupted_pdf_allows_html",
+      "operation": "RETRIEVE_HTML",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "htmlStatus": "VERIFIED",
+      "pdfStatus": "NOT_CHECKED",
+      "expectedCode": null,
+      "actualCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "10_inconsistent_metadata_blocks_valid_artifacts",
+      "operation": "RETRIEVE_HTML",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "htmlStatus": "CHECKSUM_MISMATCH",
+      "pdfStatus": "NOT_CHECKED",
+      "expectedCode": "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT",
+      "actualCodes": [
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT",
+        "AGREEMENT_HTML_CHECKSUM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "11_accepted_revision_foreign_quotation",
+      "operation": "RETRIEVE_PDF",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "htmlStatus": "NOT_CHECKED",
+      "pdfStatus": "VERIFIED",
+      "expectedCode": "AGREEMENT_REVISION_OWNERSHIP_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_REVISION_OWNERSHIP_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "12_missing_accepted_historical_revision",
+      "operation": "RETRIEVE_PDF",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "htmlStatus": "NOT_CHECKED",
+      "pdfStatus": "NOT_CHECKED",
+      "expectedCode": "AGREEMENT_HISTORICAL_ORIGINAL_MISSING",
+      "actualCodes": [
+        "AGREEMENT_HISTORICAL_ORIGINAL_MISSING",
+        "AGREEMENT_REVISION_MISSING"
+      ],
+      "passed": true
+    }
+  ]
+}

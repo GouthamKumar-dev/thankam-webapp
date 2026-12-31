@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "canonicalization": "CANONICAL_JSON_V1",
+  "algorithm": "SHA-256",
+  "payloadSections": [
+    "identity",
+    "presentation",
+    "branding",
+    "applicableTerms"
+  ],
+  "maxSections": 500,
+  "maxEntries": 5000,
+  "maxServiceItems": 500,
+  "maxEnvelopeBytes": 8388608
+}

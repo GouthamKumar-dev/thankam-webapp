@@ -1,0 +1,24 @@
+{
+  "verifiedAt": "2026-12-29T14:30:40.633Z",
+  "previousPredicates": [
+    "id",
+    "updatedAt",
+    "isDeleted"
+  ],
+  "enforcedPredicates": [
+    "id",
+    "updatedAt",
+    "commercialVersion",
+    "reviewVersion",
+    "status",
+    "agreementStatus",
+    "activeAgreementId",
+    "acceptedAgreementId",
+    "acceptedCommercialVersion",
+    "isDeleted",
+    "source",
+    "requestStatus",
+    "presentationSchemaVersion"
+  ],
+  "nullableNullSemanticsPreserved": true
+}

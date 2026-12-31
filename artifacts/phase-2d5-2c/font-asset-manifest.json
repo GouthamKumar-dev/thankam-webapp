@@ -1,0 +1,12 @@
+{
+  "fontFamily": "Noto Sans (Static TrueType, Unhinted)",
+  "license": "SIL Open Font License 1.1 (OFL-1.1)",
+  "source": "https://github.com/notofonts/notofonts.github.io/tree/main/fonts/NotoSans/unhinted/ttf",
+  "files": [
+    { "name": "NotoSans-Regular.ttf", "bytes": 431364, "sha256": "F3961A9CDE016D41A4879AECDA1474D3A36D6BF54FA0E4643DE029CC2248B0E8" },
+    { "name": "NotoSans-Medium.ttf", "bytes": 431176, "sha256": "220E74546AEE1B9A17CD50025DD917A064D0224E653F562287446C2328E4160B" },
+    { "name": "NotoSans-SemiBold.ttf", "bytes": 431500, "sha256": "A7AF8D4A11E8E49FEA9A19786A6469210B512CD4061413E8036BDD2425722795" },
+    { "name": "NotoSans-Bold.ttf", "bytes": 432376, "sha256": "87CB2D84472A7D66DA659EE47B6CDB9552326E8C128245231F191B6AC72529D9" },
+    { "name": "OFL.txt", "bytes": 4396, "sha256": "CEE9892F9F0CC8FE882C9E9537EE6A89621D86EE7CEAF70B02E2B2B1C25C061A" }
+  ]
+}

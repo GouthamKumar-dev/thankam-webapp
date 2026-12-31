@@ -1,0 +1,108 @@
+{
+  "totalDecisions": 35,
+  "totalBusinessPolicies": 6,
+  "stageAssignments": {
+    "E4.1": [
+      1
+    ],
+    "E4.2": [
+      2,
+      3,
+      4
+    ],
+    "E4.3": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      29,
+      30
+    ],
+    "E4.4": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      27,
+      29,
+      30
+    ],
+    "E4.5": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "E4.6": [
+      28,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "CROSS_STAGE": [
+      5,
+      6
+    ]
+  },
+  "businessPolicies": [
+    {
+      "id": "E-BP-01",
+      "name": "Sanitized HTTP 409 conflict mapping",
+      "targetStages": [
+        "E4.2",
+        "E4.3",
+        "E4.4",
+        "E4.5"
+      ]
+    },
+    {
+      "id": "E-BP-02",
+      "name": "Fail-closed customer rejection integrity",
+      "targetStages": [
+        "E4.4"
+      ]
+    },
+    {
+      "id": "E-BP-03",
+      "name": "Endpoint-specific authorization audit preservation",
+      "targetStages": [
+        "E4.3",
+        "E4.4",
+        "E4.5"
+      ]
+    },
+    {
+      "id": "E-BP-04",
+      "name": "Accepted quotation deletion blocking (HTTP 409)",
+      "targetStages": [
+        "E4.5"
+      ]
+    },
+    {
+      "id": "E-BP-05",
+      "name": "Alternate email delivery without customerEmail mutation",
+      "targetStages": [
+        "E4.5"
+      ]
+    },
+    {
+      "id": "E-BP-06",
+      "name": "No automatic historical regeneration/recovery/state-reset",
+      "targetStages": [
+        "E4.3",
+        "E4.4",
+        "E4.5"
+      ]
+    }
+  ]
+}

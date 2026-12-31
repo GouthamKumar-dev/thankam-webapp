@@ -1,0 +1,68 @@
+{
+  "reconciledAt": "2026-12-22T09:41:51.760Z",
+  "findings": [
+    {
+      "id": "E41-CANDIDATE-001",
+      "alias": "E2-OBS-08",
+      "status": "ALREADY_MITIGATED_IN_E42",
+      "inE43Scope": false,
+      "note": "Resolved in agreement-revision-integrity.ts line 622 by enforcing inv.isComplete !== true."
+    },
+    {
+      "id": "E41-ISSUANCE-001",
+      "status": "STILL_PRESENT_PRE_E43",
+      "inE43Scope": true,
+      "target": "QuotationsService.initiateAgreement()",
+      "gaps": [
+        "Uses findOne outside transaction without complete revision inventory",
+        "Does not invoke VERIFY_NEW_ISSUANCE",
+        "Omits agreementStatus, commercialVersion, reviewVersion, activeAgreementId, acceptedAgreementId from WHERE predicate"
+      ]
+    },
+    {
+      "id": "E41-CONTRACT-001",
+      "status": "STILL_PRESENT_PRE_E43",
+      "inE43Scope": true,
+      "target": "apps/web/src/pages/admin/customer-requests.tsx & apps/web/src/features/quotations/quotations.service.ts",
+      "note": "Frontend still calls generateAgreementPdfBase64 and submits pdfBase64 to POST /quotations/:id/agreement/initiate where backend line 1301 rejects it (E4-BC-03)."
+    },
+    {
+      "id": "E41-CONCURRENCY-001",
+      "status": "STILL_PRESENT_PRE_E43",
+      "inE43Scope": true,
+      "target": "QuotationsService.initiateAgreement()",
+      "note": "No Serializable persistence boundary, transactional state/inventory reload, or complete optimistic WHERE predicates."
+    },
+    {
+      "id": "E41-NOTIFICATION-INIT-001",
+      "status": "MITIGATED_POST_COMMIT_BY_E3_RECONCILED_IN_E43",
+      "inE43Scope": true,
+      "target": "QuotationsService.notifyCustomerByEmail()",
+      "note": "Already runs post-commit with intendedAgreementId bound via E.3 EMAIL_PDF, but E4.3 must stop forwarding customPdfFilename or unverified buffers and test all NOTIFY-01..09 invariants."
+    },
+    {
+      "id": "E41-ACCEPTANCE-001",
+      "status": "STILL_PRESENT",
+      "inE43Scope": false,
+      "deferredTo": "E.4.4"
+    },
+    {
+      "id": "E41-REJECTION-001",
+      "status": "STILL_PRESENT",
+      "inE43Scope": false,
+      "deferredTo": "E.4.4"
+    },
+    {
+      "id": "E41-DELETION-001",
+      "status": "STILL_PRESENT",
+      "inE43Scope": false,
+      "deferredTo": "E.4.5"
+    },
+    {
+      "id": "E41-NOTIFICATION-MANUAL-001",
+      "status": "STILL_PRESENT",
+      "inE43Scope": false,
+      "deferredTo": "E.4.5"
+    }
+  ]
+}

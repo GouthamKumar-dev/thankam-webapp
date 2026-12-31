@@ -1,0 +1,25 @@
+{
+  "paths": [
+    {
+      "name": "notifyCustomerByEmail(QUOTATION_CREATED / QUOTATION_UPDATED)",
+      "bindsIntendedRevision": false,
+      "mutatesCustomerEmail": false,
+      "usesProtectedE3Retrieval": false
+    },
+    {
+      "name": "notifyCustomerByEmail(AGREEMENT_INITIATED / AGREEMENT_ACCEPTED)",
+      "bindsIntendedRevision": true,
+      "mutatesCustomerEmail": false,
+      "usesProtectedE3Retrieval": true,
+      "preservesE3": true
+    },
+    {
+      "name": "manuallySendQuotationEmail()",
+      "bindsIntendedRevision": false,
+      "mutatesCustomerEmail": true,
+      "unverifiedCustomPdfOrRegenQuotationPdf": true,
+      "policyViolation": "E-BP-05",
+      "targetStage": "E4.5"
+    }
+  ]
+}

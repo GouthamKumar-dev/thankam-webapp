@@ -1,0 +1,45 @@
+[
+  {
+    "from": "NOT_INITIATED",
+    "to": "INITIATED",
+    "method": "initiateAgreement",
+    "actor": "ADMIN",
+    "requires": [
+      "FINALIZED or CUSTOMER_PORTAL+CONVERTED",
+      "assertDocumentCompatible"
+    ]
+  },
+  {
+    "from": "REJECTED",
+    "to": "INITIATED",
+    "method": "initiateAgreement",
+    "actor": "ADMIN",
+    "requires": [
+      "creates new AgreementRevision",
+      "overwrites activeAgreementId"
+    ]
+  },
+  {
+    "from": "INITIATED",
+    "to": "ACCEPTED",
+    "method": "acceptMyPortalAgreement",
+    "actor": "CUSTOMER",
+    "requires": [
+      "agreementId===activeAgreementId",
+      "commercialVersion match",
+      "updatedAt lock"
+    ]
+  },
+  {
+    "from": "INITIATED",
+    "to": "REJECTED",
+    "method": "rejectMyPortalAgreement",
+    "actor": "CUSTOMER",
+    "requires": [
+      "reason.trim()",
+      "agreementId===activeAgreementId",
+      "commercialVersion match",
+      "updatedAt lock"
+    ]
+  }
+]

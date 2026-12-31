@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DESIGN PROTOTYPE — Wireframe A: Simple Catering Quotation</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; background: #e2e8f0; margin: 0; padding: 24px; color: #1e293b; }
+  .page { width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; padding: 15mm 13mm; box-sizing: border-box; box-shadow: 0 4px 16px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+  .banner { background: #fef3c7; color: #92400e; font-size: 11px; padding: 4px 8px; margin-bottom: 10px; border-radius: 4px; text-align: center; }
+  .header { display: flex; justify-content: space-between; border-bottom: 2px solid #0f1b3c; padding-bottom: 10px; margin-bottom: 12px; }
+  .brand h1 { margin: 0; font-size: 18px; color: #0f1b3c; }
+  .brand p { margin: 2px 0 0; font-size: 11px; color: #64748b; }
+  .doc-meta { text-align: right; }
+  .doc-meta h2 { margin: 0; font-size: 16px; color: #b8860b; letter-spacing: 1px; }
+  .doc-meta p { margin: 2px 0 0; font-size: 11px; color: #475569; }
+  .card { background: #fbfbf9; border: 1px solid #e2ddd5; border-radius: 6px; padding: 10px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 11.5px; margin-bottom: 14px; }
+  .sec-title { font-size: 13px; font-weight: 700; color: #0f1b3c; border-bottom: 1px solid #b8860b; padding-bottom: 3px; margin: 12px 0 6px; text-transform: uppercase; }
+  .child-title { font-size: 11.5px; font-weight: 700; color: #1e293b; margin: 8px 0 4px; }
+  .dish-cols { columns: 2; column-gap: 24px; font-size: 11px; margin: 0 0 8px; padding-left: 16px; }
+  .dish-cols li { break-inside: avoid; margin-bottom: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
+  th { background: #0f1b3c; color: #fff; text-align: left; padding: 6px 8px; }
+  td { border-bottom: 1px solid #e2ddd5; padding: 6px 8px; }
+  .num { text-align: right; }
+  .totals { width: 260px; margin-left: auto; margin-top: 10px; font-size: 11.5px; }
+  .totals div { display: flex; justify-content: space-between; padding: 3px 0; }
+  .grand { background: #0f1b3c; color: #fff; padding: 6px 10px !important; border-left: 3px solid #b8860b; font-weight: 700; margin-top: 4px; }
+  .terms { margin-top: 14px; font-size: 10.5px; color: #475569; background: #fbfbf9; border: 1px solid #e2ddd5; padding: 8px 10px; }
+  .footer { margin-top: auto; border-top: 1px solid #cbd5e1; padding-top: 6px; display: flex; justify-content: space-between; font-size: 10px; color: #64748b; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="banner">DESIGN PROTOTYPE — WIREFRAME A (FICTIONAL DATA, NOT A PRODUCTION RENDERER)</div>
+  <div class="header">
+    <div class="brand"><h1>Thankam Events Management</h1><p>Celebrations Crafted • Kerala, India • https://thankamevents.in</p></div>
+    <div class="doc-meta"><h2>QUOTATION</h2><p>Ref: Q-2030-DEMO-A • Date: 15 Dec 2026</p></div>
+  </div>
+  <div class="card">
+    <div><strong>Prepared For:</strong> Fictional Guest</div><div><strong>Event Type:</strong> Traditional Kerala Sadya</div>
+    <div><strong>Event Date:</strong> 12 Jan 2030</div><div><strong>Guests:</strong> 100</div>
+    <div><strong>Venue:</strong> Fictional Banquet Hall</div><div></div>
+  </div>
+  <div class="sec-title">Catering — Traditional Sadya</div>
+  <div class="child-title">Main Course &amp; Accompaniments</div>
+  <ul class="dish-cols">
+    <li>Matta Rice</li><li>Parippu &amp; Ghee</li><li>Sambar</li><li>Avial</li>
+    <li>Thoran</li><li>Olan</li><li>Kalan</li><li>Pachadi</li>
+    <li>Inji Puli</li><li>Sharkara Upperi</li><li>Pappadam</li><li>Ada Pradhaman</li>
+  </ul>
+  <div class="sec-title">Commercial Summary</div>
+  <table>
+    <thead><tr><th>Particulars</th><th class="num">Qty</th><th>Unit</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+    <tbody><tr><td>Traditional Sadya Package</td><td class="num">100</td><td>person</td><td class="num">₹350.00</td><td class="num">₹35,000.00</td></tr></tbody>
+  </table>
+  <div class="totals">
+    <div><span>Subtotal</span><span>₹35,000.00</span></div>
+    <div><span>GST (5%)</span><span>₹1,750.00</span></div>
+    <div class="grand"><span>Grand Total</span><span>₹36,750.00</span></div>
+  </div>
+  <div class="terms"><strong>Terms:</strong> 50% advance upon confirmation. Final guest count 72 hours prior.</div>
+  <div class="footer"><span>Thankam Events Management • Q-2030-DEMO-A</span><span>Page 1 of 1</span></div>
+</div>
+</body>
+</html>

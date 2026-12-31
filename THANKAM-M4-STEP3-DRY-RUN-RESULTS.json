@@ -1,0 +1,848 @@
+{
+  "generatedAt": "2026-12-29T07:48:12.051Z",
+  "executionMode": "READ_ONLY_DRY_RUN_AND_ROLLED_BACK_SIMULATION",
+  "liveWritesExecuted": false,
+  "databaseTarget": "localhost/thankam_events",
+  "manifestFile": "THANKAM-M4-STEP3-APPROVED-MANIFEST.json",
+  "manifestSha256": "e967ec45e080061d62a8e14ae350f427a66ea61e49815c16146edeb7e9d96017",
+  "dryRunOutcome": {
+    "full6DecisionDryRun": {
+      "mode": "DRY_RUN",
+      "committed": false,
+      "readyCount": 3,
+      "appliedCount": 0,
+      "alreadyAppliedCount": 0,
+      "blockedCount": 3,
+      "entries": [
+        {
+          "itemId": "ec870438-baf3-4d13-b1dd-eeba61e12b87",
+          "action": "CONVERT_TO_LIVE_COUNTER",
+          "status": "BLOCKED",
+          "reason": "Customer portal workflow blocked: retiring \"Beeda / Paan Counter\" leaves category 05702947-a7cf-49c9-af90-9b3748bcc1e7 empty (hidden by CategoriesService.findPublicTree), and no public EventServiceCatalogItem discovery/request pathway exists."
+        },
+        {
+          "itemId": "969429ad-a46b-4c38-9530-89101abe2498",
+          "action": "CONVERT_TO_LIVE_COUNTER",
+          "status": "BLOCKED",
+          "reason": "Customer portal workflow blocked: retiring \"Live Noodles Counter\" leaves category 05702947-a7cf-49c9-af90-9b3748bcc1e7 empty (hidden by CategoriesService.findPublicTree), and no public EventServiceCatalogItem discovery/request pathway exists."
+        },
+        {
+          "itemId": "d73923e3-dc1a-4406-a2f3-2dd1ef1e6045",
+          "action": "CONVERT_TO_LIVE_COUNTER",
+          "status": "BLOCKED",
+          "reason": "Customer portal workflow blocked: retiring \"Live Pasta Counter\" leaves category 05702947-a7cf-49c9-af90-9b3748bcc1e7 empty (hidden by CategoriesService.findPublicTree), and no public EventServiceCatalogItem discovery/request pathway exists."
+        },
+        {
+          "itemId": "72ad3698-f972-414b-b4d7-565cdbf46c4a",
+          "action": "COMPOUND_UPDATE",
+          "status": "READY",
+          "reason": "Ready for compound update (\"Filter Coffee (Live)\" -> \"Filter Coffee\", category Tea & Coffee)."
+        },
+        {
+          "itemId": "3fe4a4b0-3ca5-4051-a58e-e30305d5e39f",
+          "action": "COMPOUND_UPDATE",
+          "status": "READY",
+          "reason": "Ready for compound update (\"Puttu (Live)\" -> \"Puttu\", category South Indian Breakfast)."
+        },
+        {
+          "itemId": "7e38db47-4c86-41a1-8917-94bea803473d",
+          "action": "COMPOUND_UPDATE",
+          "status": "READY",
+          "reason": "Ready for compound update (\"Tea (Live)\" -> \"Tea\", category Tea & Coffee)."
+        }
+      ]
+    },
+    "readySubBatch3DecisionDryRun": {
+      "mode": "DRY_RUN",
+      "committed": false,
+      "readyCount": 3,
+      "appliedCount": 0,
+      "alreadyAppliedCount": 0,
+      "blockedCount": 0,
+      "entries": [
+        {
+          "itemId": "72ad3698-f972-414b-b4d7-565cdbf46c4a",
+          "action": "COMPOUND_UPDATE",
+          "status": "READY",
+          "reason": "Ready for compound update (\"Filter Coffee (Live)\" -> \"Filter Coffee\", category Tea & Coffee)."
+        },
+        {
+          "itemId": "3fe4a4b0-3ca5-4051-a58e-e30305d5e39f",
+          "action": "COMPOUND_UPDATE",
+          "status": "READY",
+          "reason": "Ready for compound update (\"Puttu (Live)\" -> \"Puttu\", category South Indian Breakfast)."
+        },
+        {
+          "itemId": "7e38db47-4c86-41a1-8917-94bea803473d",
+          "action": "COMPOUND_UPDATE",
+          "status": "READY",
+          "reason": "Ready for compound update (\"Tea (Live)\" -> \"Tea\", category Tea & Coffee)."
+        }
+      ]
+    },
+    "applyAbortVerification": {
+      "abortedWithConflictException": true,
+      "statusCode": 409,
+      "code": "RECONCILIATION_BLOCKED",
+      "blockedCount": 3,
+      "blockedItemIds": [
+        "ec870438-baf3-4d13-b1dd-eeba61e12b87",
+        "969429ad-a46b-4c38-9530-89101abe2498",
+        "d73923e3-dc1a-4406-a2f3-2dd1ef1e6045"
+      ]
+    }
+  },
+  "liveTargetInspection": {
+    "sixStep3Items": [
+      {
+        "id": "ec870438-baf3-4d13-b1dd-eeba61e12b87",
+        "name": "Beeda / Paan Counter",
+        "isActive": true,
+        "categoryId": "05702947-a7cf-49c9-af90-9b3748bcc1e7",
+        "categoryName": "Chaat & Live Counters",
+        "unit": "piece",
+        "description": null,
+        "imageUrl": null,
+        "aliases": [],
+        "secondaryCategories": [],
+        "refs": {
+          "menuCount": 0,
+          "quoteCount": 0,
+          "templateCount": 0,
+          "serviceCount": 0
+        }
+      },
+      {
+        "id": "11663f46-26b2-48d7-b6fe-a1401bde82e7",
+        "name": "Chocolate Fountain",
+        "isActive": true,
+        "categoryId": "c368b1eb-feef-4ee4-8031-f99e8d3ad787",
+        "categoryName": "Kids",
+        "unit": "plate",
+        "description": null,
+        "imageUrl": "https://cdn.eypas.com/uploads/400x400_661dfbdf6be2626.webp",
+        "aliases": [],
+        "secondaryCategories": [],
+        "refs": {
+          "menuCount": 0,
+          "quoteCount": 0,
+          "templateCount": 0,
+          "serviceCount": 0
+        }
+      },
+      {
+        "id": "72ad3698-f972-414b-b4d7-565cdbf46c4a",
+        "name": "Filter Coffee (Live)",
+        "isActive": true,
+        "categoryId": "4b8555e2-5f95-4182-8979-072adb8d013f",
+        "categoryName": "Hot Beverages",
+        "unit": "cup",
+        "description": "Freshly brewed aromatic South Indian filter kaapi served frothy and hot.",
+        "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e69797f69f26.webp",
+        "aliases": [],
+        "secondaryCategories": [],
+        "refs": {
+          "menuCount": 0,
+          "quoteCount": 0,
+          "templateCount": 0,
+          "serviceCount": 0
+        }
+      },
+      {
+        "id": "969429ad-a46b-4c38-9530-89101abe2498",
+        "name": "Live Noodles Counter",
+        "isActive": true,
+        "categoryId": "05702947-a7cf-49c9-af90-9b3748bcc1e7",
+        "categoryName": "Chaat & Live Counters",
+        "unit": "plate",
+        "description": null,
+        "imageUrl": null,
+        "aliases": [],
+        "secondaryCategories": [],
+        "refs": {
+          "menuCount": 0,
+          "quoteCount": 0,
+          "templateCount": 0,
+          "serviceCount": 0
+        }
+      },
+      {
+        "id": "d73923e3-dc1a-4406-a2f3-2dd1ef1e6045",
+        "name": "Live Pasta Counter",
+        "isActive": true,
+        "categoryId": "05702947-a7cf-49c9-af90-9b3748bcc1e7",
+        "categoryName": "Chaat & Live Counters",
+        "unit": "plate",
+        "description": null,
+        "imageUrl": null,
+        "aliases": [],
+        "secondaryCategories": [],
+        "refs": {
+          "menuCount": 0,
+          "quoteCount": 0,
+          "templateCount": 0,
+          "serviceCount": 0
+        }
+      },
+      {
+        "id": "ff32cbe7-77fc-47cb-8bd7-b6e86cd96bf3",
+        "name": "Milk Tea",
+        "isActive": true,
+        "categoryId": "d33d8797-6025-49e3-8c80-39783ee923c7",
+        "categoryName": "Tea & Coffee",
+        "unit": "cup",
+        "description": null,
+        "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e68f19e75b26.webp",
+        "aliases": [],
+        "secondaryCategories": [],
+        "refs": {
+          "menuCount": 0,
+          "quoteCount": 0,
+          "templateCount": 0,
+          "serviceCount": 0
+        }
+      },
+      {
+        "id": "3fe4a4b0-3ca5-4051-a58e-e30305d5e39f",
+        "name": "Puttu (Live)",
+        "isActive": true,
+        "categoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+        "categoryName": "Special Thattukada",
+        "unit": "plate",
+        "description": null,
+        "imageUrl": "https://cdn.eypas.com/uploads/400x400_6614bf9de5f1e26.webp",
+        "aliases": [],
+        "secondaryCategories": [],
+        "refs": {
+          "menuCount": 0,
+          "quoteCount": 0,
+          "templateCount": 0,
+          "serviceCount": 0
+        }
+      },
+      {
+        "id": "7e38db47-4c86-41a1-8917-94bea803473d",
+        "name": "Tea (Live)",
+        "isActive": true,
+        "categoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+        "categoryName": "Special Thattukada",
+        "unit": "plate",
+        "description": null,
+        "imageUrl": "https://cdn.eypas.com/uploads/400x400_6614c2ee6235926.webp",
+        "aliases": [],
+        "secondaryCategories": [],
+        "refs": {
+          "menuCount": 0,
+          "quoteCount": 0,
+          "templateCount": 0,
+          "serviceCount": 0
+        }
+      }
+    ],
+    "chaatAndLiveCountersActiveItems": [
+      {
+        "id": "ec870438-baf3-4d13-b1dd-eeba61e12b87",
+        "name": "Beeda / Paan Counter",
+        "unit": "piece",
+        "description": null,
+        "imageUrl": null
+      },
+      {
+        "id": "969429ad-a46b-4c38-9530-89101abe2498",
+        "name": "Live Noodles Counter",
+        "unit": "plate",
+        "description": null,
+        "imageUrl": null
+      },
+      {
+        "id": "d73923e3-dc1a-4406-a2f3-2dd1ef1e6045",
+        "name": "Live Pasta Counter",
+        "unit": "plate",
+        "description": null,
+        "imageUrl": null
+      }
+    ],
+    "teaAndCoffeeActiveItems": [
+      {
+        "id": "0a76354d-6def-47fa-8b58-cd9fc56cab12",
+        "name": "Coffee",
+        "unit": "cup"
+      },
+      {
+        "id": "ac6b748b-e782-4fbb-8d97-0f45312faef0",
+        "name": "Masala Tea",
+        "unit": "cup"
+      },
+      {
+        "id": "ff32cbe7-77fc-47cb-8bd7-b6e86cd96bf3",
+        "name": "Milk Tea",
+        "unit": "cup"
+      },
+      {
+        "id": "a5e445b2-3ca5-40b6-af04-58e939315862",
+        "name": "Nescafe",
+        "unit": "cup"
+      },
+      {
+        "id": "e6e26d95-3794-4c59-a067-a2a7ee8440cc",
+        "name": "Sulaimani",
+        "unit": "glass"
+      }
+    ],
+    "southIndianBreakfastActiveCount": 17,
+    "specialThattukadaActiveItems": [
+      {
+        "id": "3a4db434-5b7f-4fba-885c-30c12a6b7b46",
+        "name": "Chakka Puzhukku",
+        "unit": "plate"
+      },
+      {
+        "id": "a4cec2af-8390-4020-886e-ee6c5c95c62a",
+        "name": "Fish Curry",
+        "unit": "plate"
+      },
+      {
+        "id": "6ad7c753-a0a9-4148-bd4e-bba7c5988149",
+        "name": "Kanji & Payar",
+        "unit": "plate"
+      },
+      {
+        "id": "8abc8789-44eb-4fbb-bff9-fd3b0d6b97ab",
+        "name": "Kappa",
+        "unit": "plate"
+      },
+      {
+        "id": "84b43413-4469-40a4-9efb-b923f2fe10e6",
+        "name": "Kappa Mulaku Chutney",
+        "unit": "plate"
+      },
+      {
+        "id": "cb2248bf-b6f0-41c5-9ce4-21c4e7734cad",
+        "name": "Paal Kappa",
+        "unit": "plate"
+      },
+      {
+        "id": "7a330a1b-70bb-4531-8e2b-bad424f99901",
+        "name": "Parippu Vada",
+        "unit": "piece"
+      },
+      {
+        "id": "b1b33801-ac9c-4c6b-84fc-2efd148a56ce",
+        "name": "Pazhamporiyum Beefum",
+        "unit": "plate"
+      },
+      {
+        "id": "241c8e37-5227-4751-b014-0a8a2a6ce03d",
+        "name": "Pidi & Kozhi Curry",
+        "unit": "plate"
+      },
+      {
+        "id": "66577584-69d6-4b0a-a3d2-6c3d0f98b685",
+        "name": "Puttu & Kadala",
+        "unit": "plate"
+      },
+      {
+        "id": "3fe4a4b0-3ca5-4051-a58e-e30305d5e39f",
+        "name": "Puttu (Live)",
+        "unit": "plate"
+      },
+      {
+        "id": "7328df82-f58d-403b-bf24-3a92248146b6",
+        "name": "Puttum Kadalayum",
+        "unit": "plate"
+      },
+      {
+        "id": "e1073852-5138-41e8-9506-3e9cef7fe492",
+        "name": "Sambar",
+        "unit": "plate"
+      },
+      {
+        "id": "7e38db47-4c86-41a1-8917-94bea803473d",
+        "name": "Tea (Live)",
+        "unit": "plate"
+      }
+    ],
+    "heldDuplicateGroupsVerifiedActiveIntact": [
+      {
+        "id": "0e04ba3b-3f41-40f0-8d43-af5970e146a4",
+        "name": "Parippu Vada",
+        "isActive": true,
+        "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef"
+      },
+      {
+        "id": "127921a2-cdfc-4d43-af93-39c82c5b2af5",
+        "name": "Kappa Mulaku Chutney",
+        "isActive": true,
+        "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef"
+      },
+      {
+        "id": "2782731f-186a-4f67-9a17-4e22a2bbd5c1",
+        "name": "Beef Khorma",
+        "isActive": true,
+        "categoryId": "d4441ed1-5ce9-4ec7-8723-a887b38acc4d"
+      },
+      {
+        "id": "59e793b2-9d09-4f0d-9d6c-44a1f8c2ee99",
+        "name": "Parippu Vada",
+        "isActive": true,
+        "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b"
+      },
+      {
+        "id": "7a330a1b-70bb-4531-8e2b-bad424f99901",
+        "name": "Parippu Vada",
+        "isActive": true,
+        "categoryId": "91505fd1-8692-49da-9609-22ea775b589f"
+      },
+      {
+        "id": "84b43413-4469-40a4-9efb-b923f2fe10e6",
+        "name": "Kappa Mulaku Chutney",
+        "isActive": true,
+        "categoryId": "91505fd1-8692-49da-9609-22ea775b589f"
+      },
+      {
+        "id": "850b3e94-0ef1-496e-85f1-7d570cd52535",
+        "name": "Sambar",
+        "isActive": true,
+        "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef"
+      },
+      {
+        "id": "a4cec2af-8390-4020-886e-ee6c5c95c62a",
+        "name": "Fish Curry",
+        "isActive": true,
+        "categoryId": "91505fd1-8692-49da-9609-22ea775b589f"
+      },
+      {
+        "id": "e1073852-5138-41e8-9506-3e9cef7fe492",
+        "name": "Sambar",
+        "isActive": true,
+        "categoryId": "91505fd1-8692-49da-9609-22ea775b589f"
+      },
+      {
+        "id": "e5bda959-05ba-4ebe-be96-549fb9a1ef24",
+        "name": "Fish Curry",
+        "isActive": true,
+        "categoryId": "123ca218-c8b3-451b-93df-a50f449224f9"
+      },
+      {
+        "id": "fccb138f-9f43-41a5-a51e-f0e29a2661c4",
+        "name": "Beef Khorma",
+        "isActive": true,
+        "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b"
+      }
+    ],
+    "chocolateFountainVerifiedActiveIntact": {
+      "id": "11663f46-26b2-48d7-b6fe-a1401bde82e7",
+      "isActive": true
+    }
+  },
+  "customerWorkflowHardGateEvidence": {
+    "verdict": "BLOCKED_FOR_ALL_3_LIVE_COUNTERS",
+    "rootCauses": [
+      "Chaat & Live Counters (05702947-a7cf-49c9-af90-9b3748bcc1e7) currently has only 3 active Food items: Beeda / Paan Counter, Live Noodles Counter, and Live Pasta Counter. Retiring all 3 leaves 0 active items, causing CategoriesService.findPublicTree() to prune and hide Chaat & Live Counters completely.",
+      "All /event-services endpoints in apps/api/src/modules/items/event-services.controller.ts are guarded by @UseGuards(JwtAuthGuard, RolesGuard) with no public portal route.",
+      "Customer portal (apps/web/src/pages/customer/portal.tsx and GET /portal/catalog) loads selectable offerings strictly from CategoriesService.findPublicTree() and requires selectedItems.length > 0 from that tree.",
+      "Active-item M4-F01 validation in QuotationsService.createPublicRequest() rejects inactive retired Food itemIds with BadRequestException."
+    ],
+    "beforeConversionLiveTrace": {
+      "publicCatalogCategoryVisible": true,
+      "discoverableEntries": [
+        {
+          "categoryPath": "Food > GENERAL > Chaat & Live Counters",
+          "itemId": "d73923e3-dc1a-4406-a2f3-2dd1ef1e6045",
+          "name": "Live Pasta Counter"
+        },
+        {
+          "categoryPath": "Food > GENERAL > Chaat & Live Counters",
+          "itemId": "969429ad-a46b-4c38-9530-89101abe2498",
+          "name": "Live Noodles Counter"
+        },
+        {
+          "categoryPath": "Food > GENERAL > Chaat & Live Counters",
+          "itemId": "ec870438-baf3-4d13-b1dd-eeba61e12b87",
+          "name": "Beeda / Paan Counter"
+        }
+      ],
+      "requestPayloadItems": [
+        {
+          "itemId": "ec870438-baf3-4d13-b1dd-eeba61e12b87",
+          "name": "Beeda / Paan Counter"
+        },
+        {
+          "itemId": "969429ad-a46b-4c38-9530-89101abe2498",
+          "name": "Live Noodles Counter"
+        },
+        {
+          "itemId": "d73923e3-dc1a-4406-a2f3-2dd1ef1e6045",
+          "name": "Live Pasta Counter"
+        }
+      ],
+      "persistedRequestQuotationId": "286ad813-42ea-4466-abfc-9fc2e75db451",
+      "staffVisibleItems": [
+        {
+          "itemId": "ec870438-baf3-4d13-b1dd-eeba61e12b87",
+          "name": "Beeda / Paan Counter"
+        },
+        {
+          "itemId": "969429ad-a46b-4c38-9530-89101abe2498",
+          "name": "Live Noodles Counter"
+        },
+        {
+          "itemId": "d73923e3-dc1a-4406-a2f3-2dd1ef1e6045",
+          "name": "Live Pasta Counter"
+        }
+      ]
+    },
+    "afterConversionProjectedSimulation": {
+      "remainingActiveItems": 0,
+      "categoryPresentInPublicTree": false,
+      "publicItemsUnderChaat": 0,
+      "retiredFoodPlaceholdersPreserved": [
+        {
+          "id": "ec870438-baf3-4d13-b1dd-eeba61e12b87",
+          "name": "Beeda / Paan Counter",
+          "isActive": false,
+          "categoryId": "05702947-a7cf-49c9-af90-9b3748bcc1e7"
+        },
+        {
+          "id": "969429ad-a46b-4c38-9530-89101abe2498",
+          "name": "Live Noodles Counter",
+          "isActive": false,
+          "categoryId": "05702947-a7cf-49c9-af90-9b3748bcc1e7"
+        },
+        {
+          "id": "d73923e3-dc1a-4406-a2f3-2dd1ef1e6045",
+          "name": "Live Pasta Counter",
+          "isActive": false,
+          "categoryId": "05702947-a7cf-49c9-af90-9b3748bcc1e7"
+        }
+      ]
+    },
+    "afterConversionInactiveRequestGuard": {
+      "rejectedWithBadRequest": true,
+      "message": "Inactive or retired catalog items cannot be selected on a quotation or request."
+    }
+  },
+  "separateReadyScopeAssessment": {
+    "appliedCount": 3,
+    "idempotentRerunAlreadyAppliedCount": 3,
+    "projectedCounts": {
+      "totalCategories": 75,
+      "totalItems": 660,
+      "activeFood": 602,
+      "activeGeneral": 543,
+      "activeSadya": 59,
+      "inactiveFood": 25,
+      "activeNonFood": 33,
+      "inactiveNonFood": 0,
+      "itemAliases": 22,
+      "itemCategoryVisibility": 15,
+      "eventServiceCatalogItems": 0
+    },
+    "updatedCustomerPortalAppearances": {
+      "72ad3698-f972-414b-b4d7-565cdbf46c4a": [
+        {
+          "name": "Filter Coffee",
+          "categoryId": "d33d8797-6025-49e3-8c80-39783ee923c7",
+          "categoryPath": "Food > GENERAL > Tea & Coffee",
+          "aliases": [
+            {
+              "alias": "Filter Coffee (Live)",
+              "normalizedAlias": "filter coffee live"
+            }
+          ]
+        }
+      ],
+      "3fe4a4b0-3ca5-4051-a58e-e30305d5e39f": [
+        {
+          "name": "Puttu",
+          "categoryId": "ec312959-129b-4a3d-a448-bd2cd4c59ac5",
+          "categoryPath": "Food > GENERAL > South Indian Breakfast",
+          "aliases": [
+            {
+              "alias": "Puttu (Live)",
+              "normalizedAlias": "puttu live"
+            }
+          ]
+        },
+        {
+          "name": "Puttu",
+          "categoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+          "categoryPath": "Food > GENERAL > Special Thattukada",
+          "aliases": [
+            {
+              "alias": "Puttu (Live)",
+              "normalizedAlias": "puttu live"
+            }
+          ]
+        }
+      ],
+      "7e38db47-4c86-41a1-8917-94bea803473d": [
+        {
+          "name": "Tea",
+          "categoryId": "d33d8797-6025-49e3-8c80-39783ee923c7",
+          "categoryPath": "Food > GENERAL > Tea & Coffee",
+          "aliases": [
+            {
+              "alias": "Tea (Live)",
+              "normalizedAlias": "tea live"
+            }
+          ]
+        },
+        {
+          "name": "Tea",
+          "categoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+          "categoryPath": "Food > GENERAL > Special Thattukada",
+          "aliases": [
+            {
+              "alias": "Tea (Live)",
+              "normalizedAlias": "tea live"
+            }
+          ]
+        }
+      ]
+    },
+    "aliasSearchVerification": {
+      "filterCoffeeLiveQueryHits": [
+        {
+          "id": "72ad3698-f972-414b-b4d7-565cdbf46c4a",
+          "name": "Filter Coffee"
+        }
+      ],
+      "puttuLiveQueryHits": [
+        {
+          "id": "3fe4a4b0-3ca5-4051-a58e-e30305d5e39f",
+          "name": "Puttu"
+        }
+      ],
+      "teaLiveQueryHits": [
+        {
+          "id": "7e38db47-4c86-41a1-8917-94bea803473d",
+          "name": "Tea"
+        }
+      ]
+    },
+    "customerRequestStaffTrace": {
+      "persistedRequestId": "15659b96-3373-45ef-9ee4-af5eed3f7049",
+      "staffVisibleItems": [
+        {
+          "itemId": "72ad3698-f972-414b-b4d7-565cdbf46c4a",
+          "name": "Filter Coffee"
+        },
+        {
+          "itemId": "3fe4a4b0-3ca5-4051-a58e-e30305d5e39f",
+          "name": "Puttu"
+        },
+        {
+          "itemId": "7e38db47-4c86-41a1-8917-94bea803473d",
+          "name": "Tea"
+        }
+      ]
+    },
+    "rolledBackCleanly": true
+  },
+  "full6DecisionProjectedSimulation": {
+    "appliedCount": 6,
+    "idempotentRerunAlreadyAppliedCount": 6,
+    "projectedCounts": {
+      "totalCategories": 75,
+      "totalItems": 660,
+      "activeFood": 599,
+      "activeGeneral": 540,
+      "activeSadya": 59,
+      "inactiveFood": 28,
+      "activeNonFood": 33,
+      "inactiveNonFood": 0,
+      "itemAliases": 22,
+      "itemCategoryVisibility": 15,
+      "eventServiceCatalogItems": 3
+    },
+    "chaatAndLiveCountersPostConversion": {
+      "remainingActiveItems": 0,
+      "categoryPresentInPublicTree": false,
+      "publicItemsUnderChaat": 0,
+      "retiredFoodPlaceholdersPreserved": [
+        {
+          "id": "ec870438-baf3-4d13-b1dd-eeba61e12b87",
+          "name": "Beeda / Paan Counter",
+          "isActive": false,
+          "categoryId": "05702947-a7cf-49c9-af90-9b3748bcc1e7"
+        },
+        {
+          "id": "969429ad-a46b-4c38-9530-89101abe2498",
+          "name": "Live Noodles Counter",
+          "isActive": false,
+          "categoryId": "05702947-a7cf-49c9-af90-9b3748bcc1e7"
+        },
+        {
+          "id": "d73923e3-dc1a-4406-a2f3-2dd1ef1e6045",
+          "name": "Live Pasta Counter",
+          "isActive": false,
+          "categoryId": "05702947-a7cf-49c9-af90-9b3748bcc1e7"
+        }
+      ]
+    },
+    "createdEventServiceCatalogItems": [
+      {
+        "id": "9eab6acb-9cf1-4bec-8401-1dafc8b0f09d",
+        "code": "LIVE_COUNTER_BEEDA_PAAN_COUNTER",
+        "name": "Beeda / Paan Counter",
+        "category": "LIVE_FOOD_COUNTER",
+        "serviceKind": "LIVE_COUNTER",
+        "defaultUnit": "counter",
+        "counterType": "Beeda / Paan Live Counter",
+        "linkedFoodItemIds": [],
+        "hasPricingFieldsInModel": [],
+        "visibleInAdminCatalogCount": 1
+      },
+      {
+        "id": "bdf38d09-55b8-40e2-b5a4-db2146b63b7b",
+        "code": "LIVE_COUNTER_LIVE_NOODLES_COUNTER",
+        "name": "Live Noodles Counter",
+        "category": "LIVE_FOOD_COUNTER",
+        "serviceKind": "LIVE_COUNTER",
+        "defaultUnit": "counter",
+        "counterType": "Live Noodles Counter",
+        "linkedFoodItemIds": [],
+        "hasPricingFieldsInModel": [],
+        "visibleInAdminCatalogCount": 1
+      },
+      {
+        "id": "cfbc3645-daad-4b9c-a8cb-06414a498cb7",
+        "code": "LIVE_COUNTER_LIVE_PASTA_COUNTER",
+        "name": "Live Pasta Counter",
+        "category": "LIVE_FOOD_COUNTER",
+        "serviceKind": "LIVE_COUNTER",
+        "defaultUnit": "counter",
+        "counterType": "Live Pasta Counter",
+        "linkedFoodItemIds": [],
+        "hasPricingFieldsInModel": [],
+        "visibleInAdminCatalogCount": 1
+      }
+    ],
+    "inactiveFoodIdCustomerRequestRejected": {
+      "rejectedWithBadRequest": true,
+      "message": "Inactive or retired catalog items cannot be selected on a quotation or request."
+    },
+    "rolledBackCleanly": true
+  },
+  "databaseAndArtifactPreservation": {
+    "preDryRunBaseline": {
+      "capturedAt": "2026-12-29T07:48:10.634Z",
+      "counts": {
+        "User": 3,
+        "Category": 75,
+        "Item": 660,
+        "ItemAlias": 19,
+        "Menu": 1,
+        "MenuItem": 4,
+        "Quotation": 4,
+        "QuotationItem": 14,
+        "QuotationSection": 0,
+        "AgreementRevision": 0,
+        "Setting": 2,
+        "EventQuotationTemplate": 0,
+        "ReferenceImageAsset": 0,
+        "ItemCategoryVisibility": 13,
+        "EventServiceCatalogItem": 0
+      },
+      "fingerprints": {
+        "User": "1ec55f3b3a33c08e3fb508ff5e260795a21532f6d84999538bf4fe1e48921ac0",
+        "Category": "5be967342f3f3d3529098d398d960d16230d766a6216acec719cb48ea60750e0",
+        "Item": "ae84a10080bf1551d2128c61900b92df056d78e87a02875087dfa4c2c48efb62",
+        "ItemAlias": "69e4378ea3cdd1e938ebe55b8602ed27261e7cca9f69d8db9fb7c3bf688b4ce6",
+        "Menu": "1f1e381168bf84685abb1c5f4b822caf842b6e1506abe79cadbf68701a798fcf",
+        "MenuItem": "06bdf6a0a3dc10173e0a73e04688afcd83681c8398889091b597fa4756a17e1f",
+        "Quotation": "c064efe7de4646e192f899df3abb3121c19809509efab702b8eaff66034f380c",
+        "QuotationItem": "c31d4922e6356dd8ebe3cd98e83d5c3fa502775ad6f08fb94ece3694cbd48cf0",
+        "QuotationSection": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "AgreementRevision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "Setting": "e9e79d31e2c16cc1f1e346873966becd7ab5232bcb8d49dbdf337e671c5314e9",
+        "EventQuotationTemplate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "ReferenceImageAsset": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "ItemCategoryVisibility": "6acaca9a444d5a74837fb0a833273fe8b8f38e34912390a7eaeada5163cd6b04",
+        "EventServiceCatalogItem": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "migrationCount": 13,
+      "migrations": [
+        "20260508151411_initial_db_setup",
+        "20260509103000_customer_portal_otp_and_request_queue",
+        "20260509144443_agreement_workflow",
+        "20260520183222_add_event_media",
+        "20261208000000_remove_catalog_base_price",
+        "20261208010000_quotation_pricing_groups",
+        "20261210000000_add_group_pricing_mode",
+        "20261211000000_commercial_integrity",
+        "20261212000000_item_aliases",
+        "20261214000000_quotation_presentation_foundation",
+        "20261215000000_quotation_service_details",
+        "20261226000000_milestone3_reference_images_and_templates",
+        "20261226010000_milestone4_catalog_and_services"
+      ],
+      "original152Count": 152,
+      "original152Hash": "0504f19dd1d0a513af7ca9bcfa69143051349e92bf8d7656dbfa9aded7947bd7",
+      "broaderArtifactFileCount": 796,
+      "orphanedPrivateRefImageFiles": 0
+    },
+    "postDryRunBaseline": {
+      "capturedAt": "2026-12-29T07:48:12.051Z",
+      "counts": {
+        "User": 3,
+        "Category": 75,
+        "Item": 660,
+        "ItemAlias": 19,
+        "Menu": 1,
+        "MenuItem": 4,
+        "Quotation": 4,
+        "QuotationItem": 14,
+        "QuotationSection": 0,
+        "AgreementRevision": 0,
+        "Setting": 2,
+        "EventQuotationTemplate": 0,
+        "ReferenceImageAsset": 0,
+        "ItemCategoryVisibility": 13,
+        "EventServiceCatalogItem": 0
+      },
+      "fingerprints": {
+        "User": "1ec55f3b3a33c08e3fb508ff5e260795a21532f6d84999538bf4fe1e48921ac0",
+        "Category": "5be967342f3f3d3529098d398d960d16230d766a6216acec719cb48ea60750e0",
+        "Item": "ae84a10080bf1551d2128c61900b92df056d78e87a02875087dfa4c2c48efb62",
+        "ItemAlias": "69e4378ea3cdd1e938ebe55b8602ed27261e7cca9f69d8db9fb7c3bf688b4ce6",
+        "Menu": "1f1e381168bf84685abb1c5f4b822caf842b6e1506abe79cadbf68701a798fcf",
+        "MenuItem": "06bdf6a0a3dc10173e0a73e04688afcd83681c8398889091b597fa4756a17e1f",
+        "Quotation": "c064efe7de4646e192f899df3abb3121c19809509efab702b8eaff66034f380c",
+        "QuotationItem": "c31d4922e6356dd8ebe3cd98e83d5c3fa502775ad6f08fb94ece3694cbd48cf0",
+        "QuotationSection": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "AgreementRevision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "Setting": "e9e79d31e2c16cc1f1e346873966becd7ab5232bcb8d49dbdf337e671c5314e9",
+        "EventQuotationTemplate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "ReferenceImageAsset": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "ItemCategoryVisibility": "6acaca9a444d5a74837fb0a833273fe8b8f38e34912390a7eaeada5163cd6b04",
+        "EventServiceCatalogItem": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "migrationCount": 13,
+      "migrations": [
+        "20260508151411_initial_db_setup",
+        "20260509103000_customer_portal_otp_and_request_queue",
+        "20260509144443_agreement_workflow",
+        "20260520183222_add_event_media",
+        "20261208000000_remove_catalog_base_price",
+        "20261208010000_quotation_pricing_groups",
+        "20261210000000_add_group_pricing_mode",
+        "20261211000000_commercial_integrity",
+        "20261212000000_item_aliases",
+        "20261214000000_quotation_presentation_foundation",
+        "20261215000000_quotation_service_details",
+        "20261226000000_milestone3_reference_images_and_templates",
+        "20261226010000_milestone4_catalog_and_services"
+      ],
+      "original152Count": 152,
+      "original152Hash": "0504f19dd1d0a513af7ca9bcfa69143051349e92bf8d7656dbfa9aded7947bd7",
+      "broaderArtifactFileCount": 796,
+      "orphanedPrivateRefImageFiles": 0
+    },
+    "all15TableCountsAndFingerprintsByteIdentical": true,
+    "original152ArtifactHashMatched": true,
+    "migrationCount": 13,
+    "orphanedPrivateRefImageFiles": 0
+  }
+}

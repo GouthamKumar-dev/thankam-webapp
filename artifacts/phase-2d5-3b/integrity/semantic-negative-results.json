@@ -1,0 +1,132 @@
+{
+  "totalScenarios": 21,
+  "allRejectedWithValidResignedSha256": true,
+  "scenarios": [
+    {
+      "scenario": "unsupported_entry_kind",
+      "recalculatedValidSha256": "334ce5069134ae48bcf65289882cb62eb8417a093c2aa3f5640063771a4ada76",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "unsupported_commercial_row_kind",
+      "recalculatedValidSha256": "f80922db876e340c512bb88b194f82b14101872693cf63f34e57f39d43dee5a6",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "unsupported_package_pricing_mode",
+      "recalculatedValidSha256": "b5760d7b5f84c135fb4ea3c6b0944c520ccf3a4474de958fa8ac20b8c41a2080",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "duplicate_entry_id",
+      "recalculatedValidSha256": "e55841a26736eb74b62367a7bb02ff23347652aafc79460eb7f41f9847b9b158",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "duplicate_package_id",
+      "recalculatedValidSha256": "cac9b8645960eabeae5f6abc6b62fca408b83f4a1893c7218c66edf902d4dc9a",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "duplicate_commercial_row_id",
+      "recalculatedValidSha256": "80b80cd637416e4604b91e85b5ef78848163b97744817faba74597db582457b7",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "invalid_package_ref",
+      "recalculatedValidSha256": "c173290880bbada29b11612f79e6058943e476f9bc874d522525875a3791d3a7",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "orphan_included_dish",
+      "recalculatedValidSha256": "c9a9743da406bbd37e63367d1d22b5ac1a0d547a319277e283be5c64a64ee957",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "duplicate_package_charge",
+      "recalculatedValidSha256": "598b5e72c9d0fa10a4ad9dcb50fa240a8be11d6c89e59ae87ac3acfcf7313b13",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "package_to_row_mismatch",
+      "recalculatedValidSha256": "1214ed6dca0da1b9f9a8b1c2c4cbcb32986a81d5f0f1b397f3a6865ea4c7dbc7",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "package_qty_rate_amount_inconsistency",
+      "recalculatedValidSha256": "772d3412ca8dc7577a06ab04b9657cd849c272d71a638eec813a08aff2639342",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "invalid_section_id_on_pkg",
+      "recalculatedValidSha256": "e7eabbefa907c610c422bbf78d213e03b64d24516fb63b67c7c1ce9f66c6bb1c",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "inconsistent_summary_total",
+      "recalculatedValidSha256": "4e97d65c9e3381623ab89b21917d7234c028ef7cc79bd133caf627f33a1ceb52",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "missing_commercial_version",
+      "recalculatedValidSha256": "cee5f14479ddd9b6d78fda7c63d0f31773cd44ed61408804e27ce9abfce1cb2e",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "mismatched_saved_quotation_terms",
+      "recalculatedValidSha256": "cf8c0f1b3a110940000b930add30618ff6bd7892dd03ba14e1480f48f8bd6163",
+      "expectedCode": "INVALID_APPLICABLE_TERMS",
+      "actualCode": "INVALID_APPLICABLE_TERMS"
+    },
+    {
+      "scenario": "duplicate_package_presentation_occurrence",
+      "recalculatedValidSha256": "22152f76f0a614836ffb8d49991765fe8cfa4e44827522bf2a882aa9a58a98a8",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "package_entry_line_id_mismatch",
+      "recalculatedValidSha256": "56b029a7a0b3613116eb1d6bd10fc1b78f5ca687f17ec50357980cdc93845eb8",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "package_entry_name_mismatch",
+      "recalculatedValidSha256": "4e627d0d4383a9ef2eae1f47e7405e1b8ceefeb5c15a39c3e48ee4c2fb1dfc84",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "package_entry_section_mismatch",
+      "recalculatedValidSha256": "58785ba0ce4462c3ee39c0c1bbcf4093a028beca867242afab3e0e887f34de20",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "package_entry_duplicated_service_details",
+      "recalculatedValidSha256": "6959e2a01dca0fcb94b674002bb3837069c70b4bed758bfa4eb3f342f0425053",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    },
+    {
+      "scenario": "negative_taxable_clamped_to_zero",
+      "recalculatedValidSha256": "f3883c4929b050293e8a9196df376b43a7be03fd1af783feb250c6566fcc7b29",
+      "expectedCode": "INVALID_PRESENTATION",
+      "actualCode": "INVALID_PRESENTATION"
+    }
+  ]
+}

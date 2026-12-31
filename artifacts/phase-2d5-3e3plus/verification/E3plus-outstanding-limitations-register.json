@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-12-19T13:12:05.410Z",
+  "limitations": [
+    "E.4 candidate issuance runtime integration & E2-OBS-08 candidate incomplete-inventory guard deferred",
+    "Agreement initiation, acceptance, rejection, and accepted deletion locking deferred to E.4",
+    "manuallySendQuotationEmail() customerEmail mutation & PDF attachment hardening deferred to E.4",
+    "Customer portal structured presentation & V2 issuance gate QUOTATION_PRESENTATION_FOUNDATION remains default-off",
+    "Original Fixture B/C full service-scope recovery and V2 8 MiB payload capacity considerations retained",
+    "PDF semantic verification font/coordinate coupling, metadata-region handling, custom PDF parser scope, and HTML structural verification limitations retained",
+    "Historical V1 HTML escaping and legacy payment wording limitations retained without rewriting historical artifacts",
+    "Obsolete Item.basePrice maintenance scripts intentionally left untouched",
+    "Admin HTTP integration tests use a test JWT verification shim while exercising real RolesGuard + Reflector (@Roles(Role.ADMIN)) and real CustomerPortalAuthGuard"
+  ]
+}

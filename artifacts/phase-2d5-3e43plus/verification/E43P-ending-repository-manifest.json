@@ -1,0 +1,4778 @@
+{
+  "capturedAt": "2026-12-22T12:57:45.631Z",
+  "repositoryRoot": "E:\\Thankam-Events\\thankam_events",
+  "branch": "main",
+  "commit": "b63c87017d40070e66e0070278cc9729cec6ef62",
+  "fileCount": 680,
+  "categoryCounts": {
+    "ROOT_OR_CONFIG": 106,
+    "DOCUMENTATION_REPORT": 114,
+    "PRISMA_SCHEMA_MIGRATION_OR_SEED": 16,
+    "TEST_FILE": 37,
+    "API_SCRIPT": 25,
+    "APP_SOURCE": 230,
+    "ACCEPTED_CD_ARTIFACT": 152
+  },
+  "files": [
+    {
+      "path": ".claude/settings.local.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 2760,
+      "sha256": "516ba64594b726b70810e30292e7dec85918ba4004acb88f4258ef62269c02a4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": ".gitignore",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 132,
+      "sha256": "83e7ed45f90893215501aef900fd9bc49c71624e11b0521364ebb789eba301ca",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/assets/document-fonts/noto-sans/FONT-ASSET-MANIFEST.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 978,
+      "sha256": "fab4a7287c7262be663bab18708f7f4147cae218e820c8068b5b986b4a152aac",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/assets/document-fonts/noto-sans/NotoSans-Bold.ttf",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 432376,
+      "sha256": "87cb2d84472a7d66da659ee47b6cdb9552326e8c128245231f191b6ac72529d9",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/assets/document-fonts/noto-sans/NotoSans-Medium.ttf",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 431176,
+      "sha256": "220e74546aee1b9a17cd50025dd917a064d0224e653f562287446c2328e4160b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/assets/document-fonts/noto-sans/NotoSans-Regular.ttf",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 431364,
+      "sha256": "f3961a9cde016d41a4879aecda1474d3a36d6bf54fa0e4643de029cc2248b0e8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/assets/document-fonts/noto-sans/NotoSans-SemiBold.ttf",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 431500,
+      "sha256": "a7af8d4a11e8e49fea9a19786a6469210b512cd4061413e8036bdd2425722795",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/assets/document-fonts/noto-sans/OFL.txt",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 4396,
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/nest-cli.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 119,
+      "sha256": "240f9be8dea3c557c11b55965aac990087d989fb59e58fc0f111d1f38d9d8e93",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/package.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 2390,
+      "sha256": "ffd369839f481f4860f3f68bb451ded85e857129c526da9bc3f354ebc2d6a34b",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/approved-naming.ts",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 1735,
+      "sha256": "4a44d408b3779bc98386722e113943bc8ad06d842c986dfc1adec4ebf942b08f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/prisma/approved-seed.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 2302,
+      "sha256": "cd96f29d1c5f4d5b036bf48d5301771429bc7ab747746e8bf1629d9aa7039a7f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/prisma/approved-seed.ts",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 1584,
+      "sha256": "219b7c7c96768ba886002570a80a78bc093177961e28cb6983094e34075f9a14",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260508151411_initial_db_setup/migration.sql",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 9468,
+      "sha256": "fef816e557099d95b76bd67bd7968c75cd4df0e62cc809aeab95fac5bd1fa576",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260509103000_customer_portal_otp_and_request_queue/migration.sql",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 1123,
+      "sha256": "94b145ecb205341fcbda6205b6ad29d9f65dda004ea4aed1e5c7a1c043667df7",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260509144443_agreement_workflow/migration.sql",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 378,
+      "sha256": "04dc0fd40cc64ea4a573415a0d41c0b624ceaa431014f3cd2d0fa1e5b32b8a55",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260520183222_add_event_media/migration.sql",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 1281,
+      "sha256": "dd036ade5fd131592af99def3001aa8eddef6859dd58d221e0951f5b5848f6fa",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261208000000_remove_catalog_base_price/migration.sql",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 44,
+      "sha256": "3b7d06d7db381f651baa58056778407e6ec869cf0283d435d8d8827b0937a868",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261208010000_quotation_pricing_groups/migration.sql",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 121,
+      "sha256": "856da692938f8cfd84dc19ec68f002f0b44eb9f76a9ad51ebd340fce0074a60e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261210000000_add_group_pricing_mode/migration.sql",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 64,
+      "sha256": "9ef2b1cc87a87c3c1be5638f8cf6977be35fce341421a96d30692ca440830325",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261211000000_commercial_integrity/migration.sql",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 959,
+      "sha256": "f9943b1a2e38ee2d1fd6be9627572c66653a053539f53a09bf728758022bd4bd",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261212000000_item_aliases/migration.sql",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 555,
+      "sha256": "0ed07d7c18fa9f01b1e837aa18f00ecc76c5c9e266e05a630cfbc0b3f9b1b236",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261214000000_quotation_presentation_foundation/migration.sql",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 2094,
+      "sha256": "a93e127b9d557fbb5bae1e842cd91999cf5cdea5ff3fb3d3effad2eaa694f6cf",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261215000000_quotation_service_details/migration.sql",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 453,
+      "sha256": "d6272b9d5e12cce90aa9faef4173449c1377e1b9a401aa1e4ff61a46a8c5afc4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/migration_lock.toml",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 128,
+      "sha256": "99836963713b4f5b269ad49af0ed3d7b0b2e336115c2f92dc9ac683d139d0900",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/schema.prisma",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 10703,
+      "sha256": "4c7b7e2363749a65e8288efde54f1df69d1a28a7eef8fc992b585da14a44ca0c",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/seed.ts",
+      "category": "PRISMA_SCHEMA_MIGRATION_OR_SEED",
+      "bytes": 104700,
+      "sha256": "d802b69193be4355956a74742836f4c39cad15745e8321d3cb89ab3b797654f9",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/approved-naming-reconcile.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 3985,
+      "sha256": "ca80ebbcb2be2fc93e2c85b19683250e33c33277ab4167dd3cffd88b46851db2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/approved-naming-reconcile.ts",
+      "category": "API_SCRIPT",
+      "bytes": 18086,
+      "sha256": "4bab2f3e47dc5df8838ae3068d940b2894708592c0b2a84ef2c136cc1f14bc2d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/approved-naming-rollback.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 1893,
+      "sha256": "26d69c7c863a05dd0536f671b596b0c41b32f9c68eb166e308c3db34713e1d18",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/approved-naming-rollback.ts",
+      "category": "API_SCRIPT",
+      "bytes": 1684,
+      "sha256": "4178576cd4415a16f1a8bda946b84c698c35ba297f0ca9927e6642ea559f0b72",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/approved-naming-transaction.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 1574,
+      "sha256": "2922abd4b3db565b0c2bdf29b4e7ee5284aa4dca6efaf9a029690b6c5f54cbb4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/approved-naming-verify.ts",
+      "category": "API_SCRIPT",
+      "bytes": 4408,
+      "sha256": "82df002accba4b60b4269d264eda67a653cf568c21c66bf9494cbb4ec76f4d86",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/check-alt-references.ts",
+      "category": "API_SCRIPT",
+      "bytes": 718,
+      "sha256": "ce51e84a92b3f3ae59a1e03987e36e334b079b1fa56112f7c1325fe740700bc6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/check-public-tree.ts",
+      "category": "API_SCRIPT",
+      "bytes": 938,
+      "sha256": "bca666cb96abad996eab38bd73b15ab8a7a60ddbd92880ba56540ecc73761a1f",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/check-sadya-items.ts",
+      "category": "API_SCRIPT",
+      "bytes": 671,
+      "sha256": "9b236e6de0da8600de834f3c0a9fbd6438943e88fdbef1a29be16438ef6c4cf0",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/check-user-items.ts",
+      "category": "API_SCRIPT",
+      "bytes": 1810,
+      "sha256": "9ba953388175bc4de3afcdd6a9aa0366f9b33cc837ef7c5f0302b5de79a39554",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/cleanup-duplicates.ts",
+      "category": "API_SCRIPT",
+      "bytes": 4597,
+      "sha256": "b3180529279bff88f0defa866da6f4620307afd4ffa3128054fb37b036a60a8d",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/enrich-sadya-items.ts",
+      "category": "API_SCRIPT",
+      "bytes": 6612,
+      "sha256": "fe6ff6d186271908d6957bca75f18669ec69cfa0e79a40a5c906cf89232546c4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/fix-units.ts",
+      "category": "API_SCRIPT",
+      "bytes": 8126,
+      "sha256": "a2bc9b2b6005b75140902dfff10d11039033f55ad2a6ab0b750b061046c60eaa",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/inspect-catalog.ts",
+      "category": "API_SCRIPT",
+      "bytes": 507,
+      "sha256": "77589c796dccce3850f402ce0b05801f4c05675329cb50cf620701b63c85b206",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/inspect-sadya-detailed.ts",
+      "category": "API_SCRIPT",
+      "bytes": 589,
+      "sha256": "3ff8c83d1c735eda84609c99a35ee4bea7d01826e7d9ec7c11e4b65058ae5766",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/normalize-sadya-common-names.ts",
+      "category": "API_SCRIPT",
+      "bytes": 4222,
+      "sha256": "eb86c79be07487a69141ff9b691a6973c4dc40e38b1905e381d9433f32baba7a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/phase-2d2-inventory.ts",
+      "category": "API_SCRIPT",
+      "bytes": 1863,
+      "sha256": "dc10c38f7f8e19281052e4a062dd4bb6df0bc83ea8118fbf245b0d41fdf0c1a5",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/phase-2d3-frontend-contract.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 11588,
+      "sha256": "3afd8ed75516200acda7ff87939a39d4fc64fcb911c9d7ade3f086eb5ccbc38a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/phase-3a-catalog.cjs",
+      "category": "API_SCRIPT",
+      "bytes": 19656,
+      "sha256": "63f51904c482f411592264cb69cb14c9a1f0ed43e7e20c84a7a2c1bd32c04642",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/phase-3b1-naming.py",
+      "category": "API_SCRIPT",
+      "bytes": 10590,
+      "sha256": "654f1149ebc0d16f3d32c72ece13233b39d87e4069b1e2bfbfdb01e01ba03a2c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/phase-3b1-naming.test.py",
+      "category": "TEST_FILE",
+      "bytes": 3953,
+      "sha256": "68379219a284d7699ca26619e9af76280cf0186096312179e1ac1397d82bb863",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/render-issued-samples.ts",
+      "category": "API_SCRIPT",
+      "bytes": 3827,
+      "sha256": "2402226fe023d32b0b9626e0ef5e5c8e2fd5f0d13cdc201211be5da5d9fc16a4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/render-quotation-samples.ts",
+      "category": "API_SCRIPT",
+      "bytes": 1742,
+      "sha256": "6b9d79291cf7e246450955b15b58c797447454b4356770025f9ce5b0e611564b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/render-structured-agreement-pdf-samples.ts",
+      "category": "API_SCRIPT",
+      "bytes": 13088,
+      "sha256": "393a00bed642c06a716d618c714061f214de8501da46b02482d671238b13198c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/render-structured-agreement-samples.ts",
+      "category": "API_SCRIPT",
+      "bytes": 30667,
+      "sha256": "d78d64516cc4bf4e84488df205439ec3c5ea7f8612968c4e8093ab8ee394d103",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/render-structured-samples.ts",
+      "category": "API_SCRIPT",
+      "bytes": 39805,
+      "sha256": "7258e1582c085c44d73bba86ebb4fe87f2f42c5648ce15f899cc06d39f0d9c86",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/seed-category-missing-items.ts",
+      "category": "API_SCRIPT",
+      "bytes": 30777,
+      "sha256": "95021d5f8ee1971b2838ec0c01d86024245f2d856c694a34b283bcf4981d76a0",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/seed-missing-items.ts",
+      "category": "API_SCRIPT",
+      "bytes": 9549,
+      "sha256": "27cdb3e4b968b86820aa527272f3d5e740be64e08100cf12672ab2dc885642a7",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/seed-sadya-thodukari.ts",
+      "category": "API_SCRIPT",
+      "bytes": 1933,
+      "sha256": "bd9dcc32d81d71f10f6a9056111a98ef3250c9c62e831c79ceeece0e070615a6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/test-search-api.ts",
+      "category": "API_SCRIPT",
+      "bytes": 875,
+      "sha256": "2140fbddd4b65f88c2cbb955b85cbca9b20158f0c9483bc1b2f218747a6626c1",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/app.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 271,
+      "sha256": "b3d18e95150c7fe5c2fa35323bc4982d3735e0ed9063a1446c96aa6c1afcd2ee",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/app.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1541,
+      "sha256": "c5162f9db67930d2a7c5e592489b76ec0c6585740a0636da5d956b54d82e8d36",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/app.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 166,
+      "sha256": "a51d67df40867443dce47f28209c2203f6558b66d377a225c15346eb79466c54",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/decorators/current-user.decorator.ts",
+      "category": "APP_SOURCE",
+      "bytes": 327,
+      "sha256": "084b3c2bffef6b9801d4011b4a95bbade817116cdcfa9cc68b9666bb9a66f907",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/decorators/roles.decorator.ts",
+      "category": "APP_SOURCE",
+      "bytes": 195,
+      "sha256": "552dbaea4564bbb2251cad189ce8b3736a87917e6c695e161fdf3e07d269443e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/dto/pagination-query.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 318,
+      "sha256": "43127b83bc809ebfe46de1e81b132ca59adea00363d91ce3c492ba0246b7ebdc",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/dto/pagination.util.ts",
+      "category": "APP_SOURCE",
+      "bytes": 117,
+      "sha256": "c18940c7abd425d9e29c5fdd928f8c4be5fdf4819a81c08497aed6093e73edb8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "category": "APP_SOURCE",
+      "bytes": 161,
+      "sha256": "410a1523e0e3ba48b82ae63e9745c5012153fdc08595fbee9ead39af11f0bd42",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/guards/jwt-refresh.guard.ts",
+      "category": "APP_SOURCE",
+      "bytes": 172,
+      "sha256": "12112ef650a84c29fd72619be35de84300b1c0bf55b5f781a4d551812726366c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/guards/roles.guard.ts",
+      "category": "APP_SOURCE",
+      "bytes": 955,
+      "sha256": "86c27cc3369bb9170a605155bc3d002b4f27101e00707b4432f58dcf34545c17",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/prisma/prisma.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 211,
+      "sha256": "3636b6cb8cfd73899c1ad3d3291fd66100a081fea2d73789118e39f80005b6db",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/prisma/prisma.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 665,
+      "sha256": "b20e9ce4ba87a1ada3ceac1c86d379c7c4fbf96507f30180ee809776e2cc93b5",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/types/jwt-user.type.ts",
+      "category": "APP_SOURCE",
+      "bytes": 130,
+      "sha256": "127e34b19734b834bfcc5e3a17938e6fd7f23e237422161bbde5bb88e2780e30",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/utils/upload-path.util.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2523,
+      "sha256": "f8a727141d5ac37a680c96420170375147feec7769c43982a79aa1f724f6cab5",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2316,
+      "sha256": "0754e660085b414ce2558ab81e247575ec1e8340f45ab0d071332884a3033335",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/auth.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 3033,
+      "sha256": "9af359b5a0b3ebb8e32c685fe53f9ad24f2b9d238d510725fc6b316724ac00e8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/auth.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 738,
+      "sha256": "e7265cf9108c06b32a71ca0d7eb69657feb50343a16c2e7c3638ab80731e515c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/auth.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 13670,
+      "sha256": "c115872ffab7c5ce573bcdcd51c49985ad222161507cc5b10d9b059f365c71a6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/dto/change-password.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 192,
+      "sha256": "2f36a0f2ef9c9933620fae05e51a9e84f586c2216e53d4327e5d8bf25a0eaabc",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/dto/forgot-password.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 111,
+      "sha256": "87219c358e39a549606fb59e596f160e25fa2a8dfb2cba22e0f866291491794b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/dto/login.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 175,
+      "sha256": "0326b24ff50f3fa00b64fa2daf644fd757097e459577f9ca06212206021223cf",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/dto/refresh-token.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 174,
+      "sha256": "57da508a6434802039edd1c91fea1e1b33ea9b9887c0cdcc55e8d880b10cdf32",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/dto/reset-password.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 178,
+      "sha256": "a715ed78005dd7c48de74682fdd4de76bf90ec087cf145f1850fbf9d7c761a71",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/dto/update-profile.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 236,
+      "sha256": "eec4c248f55c3ba118b93b961a319ed96743d4a6aa4c65737abb86413636505d",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/strategies/jwt-refresh.strategy.ts",
+      "category": "APP_SOURCE",
+      "bytes": 878,
+      "sha256": "27f8a4bef25aab7ac129c94984284367a7ea3dfe2eb6c84f1377212435b39269",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/strategies/jwt.strategy.ts",
+      "category": "APP_SOURCE",
+      "bytes": 649,
+      "sha256": "2aa91df969af93705be395847b338173aebd9097eff4829a584f3fb37e7a3b85",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/categories/categories.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1293,
+      "sha256": "fc5d2a3597f7c3ad519daa36790e4ac36cd29dd540de784f09db5abb73c5969f",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/categories/categories.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 316,
+      "sha256": "89a27dc1f7200b37f60b102070294ed63871930a6124855f1c904777e1e2b14e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/categories/categories.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 5524,
+      "sha256": "711ed6f533a64a781892319b6da37d9492190087f1da2b9ca727faac9e6d2dba",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/categories/dto/create-category.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 289,
+      "sha256": "c87318ac6e3d782689a1f62788c37e0a97097f2362a6a8b089019a84791d76f2",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/categories/dto/update-category.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 247,
+      "sha256": "1194b27f4d19b189643ca89e65c9c003a22e58927c04cb0a8d33457b56f47870",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/dashboard/dashboard.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 594,
+      "sha256": "3af3524c83f67a0652a1ae4eae8f35e493e4fc777ee184ed33460e6be88c7986",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/dashboard/dashboard.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 277,
+      "sha256": "ac420f3be138ba05f52a8cd6b2d0a256028d7b3898198bb7528411382e65ad63",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/dashboard/dashboard.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 4406,
+      "sha256": "f4423a518211101d07235c81a5e30667b2d31ae00903101de76ed362d48439db",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/gallery/dto/create-gallery.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 566,
+      "sha256": "4a3b59aac5afe8853aeb9f7aafc9362b9833c7d17f6dc7d65a4dcd4c09012748",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/gallery/dto/reorder-gallery.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 157,
+      "sha256": "1909a8d02a1efafc77637bbcf50060966a885484175b51c10f1126acd1f0b47a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/gallery/dto/update-gallery.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 385,
+      "sha256": "7ba4e9d50079a2222f3f08ce4a59e5286f1dcb0c3cf9d2839dbfb05d455cb325",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/gallery/gallery.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1725,
+      "sha256": "cfb3dffb1a564bbfaaa9cbba7f6c62702c28da4eed84736b842c1d211e1e376c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/gallery/gallery.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 292,
+      "sha256": "c5eb92b90551f017437fdf87992e6087202fb641c72104092702cc5af5b7c690",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/gallery/gallery.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2854,
+      "sha256": "afef4e5e6ea096aa6bbcdf795c8016d0c4ff8c48d91963fe44fdd08c468aa4e2",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/dto/create-item.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 325,
+      "sha256": "a3e9c69bb6ed66bea9786fd0910337eb2de85e32903cd3347f8e0c20214fb13c",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/dto/item-alias.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 136,
+      "sha256": "84612d7e4ddd1a852cc1eb08d9b55e372caf873a426780410b1c19a2880c5b99",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/dto/item-query.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 393,
+      "sha256": "e9d1c293856ebdc70f636225c3f5ccc9118b16c34fb3a2f3b0ca0cd975efc2e6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/dto/update-item.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 363,
+      "sha256": "235b41ef145e2a7084205dfce93174d85e993e360641cd805c5c4ee830e66487",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/item-alias-http.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 1792,
+      "sha256": "2611173abb58a51874a02c22534de80a133452f17a7fb62eeb6036507195428e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/item-aliases.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 9295,
+      "sha256": "ca4c8802bc40d0e9399cbc5351f7323ff59f9debfff3b4d7731184490877e941",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/item-name-normalization.ts",
+      "category": "APP_SOURCE",
+      "bytes": 257,
+      "sha256": "4a4d4a20f45f2c4a635d0589336926896a76f2f11f9635cf4bd4398d2b1a1831",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/items.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1827,
+      "sha256": "b4fa88b40b38f3359b56b9afeef0a2c28e43ebe710b5cd64c0f92eaffaf7aae0",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/items.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 276,
+      "sha256": "c651883cc34621a17fde3ef00c2d1a565814655e83435dd5a7d7882140b1dd28",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/items.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 7823,
+      "sha256": "712eb71dbaee32342adcea52b6ca856dbe3f68c408353e2f4ab28027d9c5889f",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/menus/dto/create-menu.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 346,
+      "sha256": "ef410f1b680d5e69ac1d2372f770e546416810d6aa8e315f31b01dd780d0e167",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/menus/dto/update-menu.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 291,
+      "sha256": "a0a6f6b53e729ccf6ce8059ee8c8fa00f22811368ae9b243a42bca98e92bcc1b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/menus/menus.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1347,
+      "sha256": "55820dd73159a8d36b841fb79f18519ef22c5d59811a72bcb3b0e7b0f496077a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/menus/menus.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 276,
+      "sha256": "62c8711bd969786ac690636886fd6823db0af7eddb8338ff443d24ff14d524c1",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/menus/menus.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 3088,
+      "sha256": "e46bda9b6febd24ee0e44f91f8c2608edf4411be1f1ac16d72c446b8343b8a05",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/notifications/email.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 6126,
+      "sha256": "ced1f191a82747f2a6b28ebade09bd5885439d590a13fa4fd95f65a67ec38fea",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/notifications/msg91.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 11685,
+      "sha256": "478077aaf24e64c2ded2b98806f7e4ac8fa09a98f599dd92b2b19b1f9e71b1d4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/notifications/notifications.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 307,
+      "sha256": "71cd40aa5a3c59494e2990745082e2b9e2409564c48eabd62f6d4fe3ef46f4d6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-html-semantic-verification.ts",
+      "category": "APP_SOURCE",
+      "bytes": 49159,
+      "sha256": "4b8321a75d651b54b6d38846b6e3d41ac93d268480d1c38c4258032dc898f3b4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-pdf-image-and-parser.ts",
+      "category": "APP_SOURCE",
+      "bytes": 31936,
+      "sha256": "955cb41655ab21092f2de604690585c4b5df3669f99e8cd5eca0482008d7dc27",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-pdf-semantic-verification.ts",
+      "category": "APP_SOURCE",
+      "bytes": 59435,
+      "sha256": "5b4fdaf9a55669e580d2fe59e00d545871715ed9370e64ed2b3e504c699beea7",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-protected-initiation.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 153664,
+      "sha256": "11a929b67ba6b316fe6b56c794d6464ad03e85c5d65c9387bba40d840b4cb661",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-protected-initiation.ts",
+      "category": "APP_SOURCE",
+      "bytes": 45812,
+      "sha256": "631d21a10e04af872137f3a44ceef4194cd3f14262a12bd34bc5107d44203661",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 85666,
+      "sha256": "d4538dd1d32bfa65cf8c32990bcb2b23a004eaa2b0144f81c14bc02a792621aa",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.ts",
+      "category": "APP_SOURCE",
+      "bytes": 44400,
+      "sha256": "75b042dcc16407ccdc6fd53c8989412de31c5f9b87544eb7acbe26d17575b85b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-retrieval.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 81718,
+      "sha256": "4ac03d5595e2095680bf6443d6dd3ad520dace3bb4a40dfa5d0be3722e2e1027",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-retrieval.ts",
+      "category": "APP_SOURCE",
+      "bytes": 35691,
+      "sha256": "59a459e810e7846aa7484725e2f962149bd014b8805c0a55ada6e0a0b5be990f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+      "category": "APP_SOURCE",
+      "bytes": 8606,
+      "sha256": "06b8880fddedbba9118baaf8c026a7562f083a1103504883c686ccb6489a7045",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-reader.ts",
+      "category": "APP_SOURCE",
+      "bytes": 6417,
+      "sha256": "57551fbcadec7b47900077c96d464ed241e9b6e745609107866a814eae2d722c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-v2.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 46344,
+      "sha256": "fe677c16cc0c061c971e2198903d0f270391e6e98bb3cbc8804b92b0fb1aaddb",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-v2.ts",
+      "category": "APP_SOURCE",
+      "bytes": 50107,
+      "sha256": "f23e1987dbb002e17ff9565669aac83cbd4ff713b733d79730be23ddabaddcaa",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot.ts",
+      "category": "APP_SOURCE",
+      "bytes": 525,
+      "sha256": "ef29c97fc202b172d4f30bef323a71cda33510653036e459d95c0ea3234c3ac6",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-html-renderer.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 34398,
+      "sha256": "69732ee264f3efea97d5ff5333206823d0158926336d386d3151d6d0c07af93e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-html-renderer.ts",
+      "category": "APP_SOURCE",
+      "bytes": 28578,
+      "sha256": "a758a331ee504d58e41817832efa782905fdd615e0ce13a5d8095231573caf8d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-pdf-renderer.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 64619,
+      "sha256": "bab463b8c9bc2ea4e9a295a0bd4bf6ce29dee2419b5bb2a98e2e9adc8e142c90",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-pdf-renderer.ts",
+      "category": "APP_SOURCE",
+      "bytes": 41387,
+      "sha256": "e0d395311504a927a98bb1897619e095183830cf2b92d7318844d370ff01bebd",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/customer-projection.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2300,
+      "sha256": "ab52cd2c41df2ebef4aca121da93f104dd981d7e59ca55f00784dfa14174cefc",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/decorators/current-customer-phone.decorator.ts",
+      "category": "APP_SOURCE",
+      "bytes": 335,
+      "sha256": "4a12751ff960a8cb43f3f96b176a15faa3340a0b42706dcb49fc227015c47982",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/create-quotation.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2746,
+      "sha256": "2fb82d3bca07e2b0c923787333295729f5915dc5f64576b1c9c6b9ab7805277e",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/customer-request-query.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 481,
+      "sha256": "a0a4e7a2f56cbbd8ec0734e08b6ceebafd5ce75a76cf09da20666ff1f580af90",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/initiate-agreement.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 202,
+      "sha256": "af65c587db6aa38074f0e175877301d4a98dd36a5d89623b8e62f6f0ea50ae51",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/reject-agreement.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 196,
+      "sha256": "703db1abcfa250a3632f361bec30932ee3735e3cfd95ba37d05868a73607666f",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/request-customer-otp.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 258,
+      "sha256": "aacb3eb40203677d74f28d1273fa07a91fb20810164d985a913cf236f1ee7616",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/respond-agreement.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 147,
+      "sha256": "78794056505b20d5ad01fb62a2c3cbc6aee33cf9a82e86d6f0439a5cd5e46905",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/respond-portal-quotation.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 336,
+      "sha256": "7c556cdc8b9a5332068e0e82f348825635c86bd777d68564185c78253a7db841",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/update-customer-request-status.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 301,
+      "sha256": "efb891a42a2aa919863c03bcd3b2b2dd9725ce94cb3d38439db6b3e057ac25e3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/update-quotation.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 314,
+      "sha256": "f4adfc051109e91a6d344cf9b45e7c66725ea6fbb8bb96ab51c192717804038e",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/verify-customer-otp.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 419,
+      "sha256": "322d8634f3931e82eae893a281c0137c0a0847ffa9a28ee91dfa6a4b47bf4392",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/guards/customer-portal-auth.guard.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1627,
+      "sha256": "65b15e862df6a361a642ac16704f0a384345e7f62b5c16baed1ad3b7b9d40e64",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-builder-update.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 712,
+      "sha256": "40cc32406d0d178f64dff64b0910e9326163ff78a0edb76834abe6f3867b9878",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-commercial-renderer.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2097,
+      "sha256": "4fbbfb327678a5b30ed7f336e30a88142806355b4711dfbd05bfbef99a503f6b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-concurrency.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 11788,
+      "sha256": "fc07ba2101b4b5ed5393e55eb3f44a1fb7cd1f644512aea4899ec4d46107ab37",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-customer-presentation.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 30671,
+      "sha256": "d0102213e440f173ddb1109fb1f45d2f69890dbce13c9a6340797cf775a3c206",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-customer-presentation.ts",
+      "category": "APP_SOURCE",
+      "bytes": 9464,
+      "sha256": "2c86356279a869637e243947b360e2907e2ffd24e552ca2006100b4aeb8c7583",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-document-tokens.ts",
+      "category": "APP_SOURCE",
+      "bytes": 10968,
+      "sha256": "c97cacd627e82a8bdfc57fd9c506a10b4a085476c37dba0c9e81966caf7538da",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-http.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 4391,
+      "sha256": "8696ac6b86a5411d163dccda5e68a2ec874761de4ac2cc80c9c93a2a7e27f8ac",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-integrity.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 6823,
+      "sha256": "ada0e6c4c93694c8c8c7523d4b124f8d55ca2357e2ec433c668c12135bd44535",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-lifecycle.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 7627,
+      "sha256": "12be27d0842a58b6d4315bdf264c9b6a06986e3de102b34aadc90b61701ab41d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-pdf-layout.ts",
+      "category": "APP_SOURCE",
+      "bytes": 21687,
+      "sha256": "0e7b5dc484450b08677244979eeef2712289ddd38b4206eca2fb84a58b3cc68b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-pdf.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 48503,
+      "sha256": "3cc4892bb12b09108e45f5c36861798e8757a30bea550569d11430096fd28a3f",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-persistence.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 5897,
+      "sha256": "e241af3864441b7d3e40e59d0dc7eac0e01139c8777a14654ae1a779a2c7f109",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-presentation-controller.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 1669,
+      "sha256": "5e329037acaa06d8594db768291c4b427568c2d24bf4ef255b03bee0533e4bc6",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-presentation.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2893,
+      "sha256": "e82c9913d6913b77976f23b71eb378d17917ab20bf5a8d62c4f9f9c50d7838e7",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-pricing.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 5685,
+      "sha256": "e8020e5a7025212327c6aeb8aba340fec7d4940881250da9727515d211efc779",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-pricing.ts",
+      "category": "APP_SOURCE",
+      "bytes": 5432,
+      "sha256": "c2f878b120b267bf5cdbe7d835f94af976355522fd18fded79aa7db6d345c434",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-renderer.fixture.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2339,
+      "sha256": "dc5695f0b6b99b5473bd3724a9082d16e4feb2c50257a0c478ab4baa7213f930",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-renderer.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 5886,
+      "sha256": "77c86d5f00023d202ab93719989f3cf3f446b3a6b85000ee324225e42173ab84",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-sections.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 3748,
+      "sha256": "30322d22a8e878783e3099c34c9b2e1e94c3572ea02be144dfd1e3afb9157c9d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-sections.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2558,
+      "sha256": "3e90516fc78a3230fb6dff7bc48882bde1bb51fcb2db55ec8283c8b813afddad",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-semantic-parity.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 21939,
+      "sha256": "f0f0aedf489f4fdaf920ee7d09891571376594ba34469b7c007cab07328c99aa",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-semantic-parity.ts",
+      "category": "APP_SOURCE",
+      "bytes": 45192,
+      "sha256": "21c473a5aa3a7939be3e64530b3d22cf5f32fe35f171db83c3ee7a03119cf943",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-state.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 5943,
+      "sha256": "f1dadf1d87baa22415391f33f5937da44238f4afb1781f8e4a2d831700f7fadf",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-html-renderer.ts",
+      "category": "APP_SOURCE",
+      "bytes": 23764,
+      "sha256": "99c9d3638231ffb08afb7c574336a907db9ef3d86a7ca5b2b775a5d0a8f3ef33",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-http.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 6446,
+      "sha256": "cd91b4ec5dd5f9b0b1a89a822404d86f9f770320a45bc23459d83f6c50ede31b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-pdf-renderer.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 20481,
+      "sha256": "1c32b06afacbfd5f672bfa282de6eb22b8d0dbf01a7ad9aaa3c98a3cfad115c5",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-pdf-renderer.ts",
+      "category": "APP_SOURCE",
+      "bytes": 38079,
+      "sha256": "5241bdc235a7818df0af359a389157a8c4b90c1fa9b19ab8e2729d6b9d7f7f1e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-persistence.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 20219,
+      "sha256": "1f916e4048133b5ab9c9f59a112e46b0fb9550c13a9148e363ee330044c3c9f5",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-renderer.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 24637,
+      "sha256": "0fb040d80d920d35ff7e06cb73b2bc121c0b5c7e7a5dac101061d4cf3d3f680c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations-public.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 6049,
+      "sha256": "a1d8f52ceb62352f502fa8a1b06cc582b85373e2597ec2da49db129859946bc2",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations-workflow.gateway.ts",
+      "category": "APP_SOURCE",
+      "bytes": 9899,
+      "sha256": "7bd130d8f53fded6cddbd77e4d2b423127c648b3448e7a3fc6967c6780cbcafb",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 6099,
+      "sha256": "b960311581d25f5b5169706f4ae9eaa1de47fc76325e54b33b278d8254d05e3f",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 993,
+      "sha256": "03e61d8c4be1569b4cd885dbe3c9979d75027846dd44aa5281989646db25106a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 107230,
+      "sha256": "20ac77464ee6adefeaaeac8f359c37aaacd0358e223a87e98ec54707fad82857",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/service-details-persistence.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 19079,
+      "sha256": "d4c231fab8687f6319d88369a1ea15fa5af3d64460a1ee630ee407a34eed22de",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/service-details.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 2830,
+      "sha256": "304b7d561df6378e85ddfc58e04cfcd054a1845f5f6274dbe298a5862a259c0d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/service-details.ts",
+      "category": "APP_SOURCE",
+      "bytes": 3063,
+      "sha256": "69837d35884cc84e58a009f1b170ee1c15cf8eb7b211e1d4d88ca381804a926b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/structured-quotation.ts",
+      "category": "APP_SOURCE",
+      "bytes": 12581,
+      "sha256": "447c304c0f4e18651aa7c6c96f62e4ec0bcd61c9eeef5a4a0cb6e23bf033c3cf",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/settings/dto/upsert-setting.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 262,
+      "sha256": "1c4e49b8bd800c1ea78e30533f6231a8e06489fe99c80eb4f36f2e5e3dee574c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/settings/settings.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1171,
+      "sha256": "86b24c6948ebe4da43e8836e4b9011f5828e74756be3e37c543dab0678de9549",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/settings/settings.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 410,
+      "sha256": "3173b8df0ea2df19892fc738bb5cd591a62035a7572767b483d7f00e9f9d2e2c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/settings/settings.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 3079,
+      "sha256": "cab870e9b0ea12115471ed620b13a25096f5a74f5cfda1ffeedc6cc62945222f",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/upload/upload.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2550,
+      "sha256": "add682d69178b6cb357d183e02577852f1ede2fd23d36ee4c837fdd77d7972ea",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/upload/upload.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1944,
+      "sha256": "20ed6b8b8ce970b8df9c99ba74f73488d914c9ad89a8c4747ef019e61be92aed",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/upload/upload.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2823,
+      "sha256": "9c13b27aaff40a694abf95b8931b2fc1e566ff77f974a70682c7432c4fa1f785",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/users/dto/create-user.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 475,
+      "sha256": "6abce6f90b40fe01adda1079ee9af34920580dc86b136e0fc704e4c8306fa3dd",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/users/dto/reset-user-password.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 149,
+      "sha256": "ab52f0f80ba7311090c4e498f39eb31a09369cb4a0792352503955bdd039452b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/users/dto/update-user.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 461,
+      "sha256": "798d01bec2a5794f1a91aa37ba7379763e12c964355bb3dc9a788b8fd0b881de",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/users/users.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1631,
+      "sha256": "f394f8ace8f9f77bb0fc92f5d6d17c6d2b287facc04a7982b6bddbe47a7519cb",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/users/users.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 276,
+      "sha256": "09b147c939d77e70956fe1cb9988522a5a6eef090a1c8295399d419611e11c59",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/users/users.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 8276,
+      "sha256": "eebc645bb0360cf38e77ee5545e1a5cb4645ef7bb50317e6f4ee136aa3513226",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/website-review/dto/create-website-review.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 588,
+      "sha256": "5afe79080739c4ca3c4bd079e8e469e61e0e878041740a36728ff39c6bcf6cc9",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/website-review/dto/reorder-website-review.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 163,
+      "sha256": "0ac8da2f248de040dd02ae45b614bbecea3ca110690dda6fe188b4f62354d56b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/website-review/dto/update-website-review.dto.ts",
+      "category": "APP_SOURCE",
+      "bytes": 207,
+      "sha256": "ac6c46d8ac913d0c2654f61f3768c43cd06ddb769582c577ec8a75dd71756dc5",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/website-review/website-review.controller.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1421,
+      "sha256": "911f01895b257370ea6c649c3429542750c5abae2241badd72e031483f652e59",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/website-review/website-review.module.ts",
+      "category": "APP_SOURCE",
+      "bytes": 342,
+      "sha256": "68751783f75a0e0d7ce9269fb1343731d7e7f9ba8b8756f0138a7caa71171800",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/website-review/website-review.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2589,
+      "sha256": "cb4d2c3bc6ac04bbe4036e879fd562f2406ab445ea8bf2e5ac0f79d3da73cbc3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/tsconfig.build.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 196,
+      "sha256": "2bfa02fcb481d1e95182def1bb054853c8a8de908177b3baf97b0c476408108c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/tsconfig.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 386,
+      "sha256": "ddef438ea387b7ebc9d36d144c593b488255a936a61bef90e4426f026b7a86cd",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1779547917732-656358063.png",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1288565,
+      "sha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1779547938392-731351778.png",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1288565,
+      "sha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1779895206325-161558244.mp4",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 4288230,
+      "sha256": "c7114497f872f63e4ff6f82634d365105aca56088e05f48630ddb6836a49c355",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1779895250885-156377737.jpeg",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 858898,
+      "sha256": "5f6db556c0b0cdc8e2b5b7d41041f95eb2480601fbe752cec94bd8c49c704b4d",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1779897209835-147398356.jpeg",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 858898,
+      "sha256": "5f6db556c0b0cdc8e2b5b7d41041f95eb2480601fbe752cec94bd8c49c704b4d",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1779897209874-192472951.mp4",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 29610544,
+      "sha256": "7ca1be34814c7727b064338ef067e91a709e94395077b1dd85a83780e7ab122a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1779897210464-882568235.png",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 286611,
+      "sha256": "b73a0dd5d2ff859f2a4471b5d347ed02335fa72bec2c2a7ccabe4d04a533cf05",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1779897210468-757960209.mp4",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 4288230,
+      "sha256": "c7114497f872f63e4ff6f82634d365105aca56088e05f48630ddb6836a49c355",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1779897210495-270383764.jpeg",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 254271,
+      "sha256": "bbe79185ddb61bbbfc5b4b8b0bef8d307c37130b8187a24e311f8a2e8b1960f9",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1779897210500-614011657.png",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 3015,
+      "sha256": "722c65a0bf59139c54cd3b61cfdd6499aae60b5010ff01262ec241813aa1fa8e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1794060106176-721421037.jpg",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 4474290,
+      "sha256": "9bf78bcaff2919b1fde0ecd951845768be1d9196809bcd0797e60ec132fe8662",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1794236806085-591749219.png",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 8100577,
+      "sha256": "3b115ff1199031babc561e17f98b70094e0b4f2a7d6a369108ab8cf4a06ba49e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/uploads/1794411723839-294323886.mp4",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 9892321,
+      "sha256": "20f813fd1960359568c7b7c50cbae8536843bed1311f612029d27a80f8462484",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/approved-naming-search.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 835,
+      "sha256": "16621cb02721c3d04d30099e84752f3c52bc45fd395f28e085c53d3b85e03c8c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/index.html",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 2081,
+      "sha256": "19961eb3c1dfce589c6522ae0fc452f6b728f1e682379cc3e797206705625758",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/package.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1431,
+      "sha256": "bb48653f81dd7af0421e4d7268da94364061f7b621445228d00e0afbc9521889",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/postcss.config.js",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 209,
+      "sha256": "59ee8f3665a73d34d2f519eaf142385f6bef9de4aa487945fed322b8a804c059",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/assets/img/apple-touch-icon.png",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 24530,
+      "sha256": "67e1dc3d495b1c04f6e8669de187132e8b6c38587cab083341c61e77ccff239d",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/assets/img/event-birthday.jpg",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 149722,
+      "sha256": "aa4f932968c268d797f0ac1ccdd4548f0d46530ab4e9029b9bd97550c3303689",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/assets/img/event-custom.jpg",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1398170,
+      "sha256": "ed0ce78b18e3f069db744f0d7c92698c066d41b9f2ed8851aaaf6bedbd2bfa8b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/assets/img/event-funeral.jpeg",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 230065,
+      "sha256": "9e09165af70bd1ae3ef0c6371afc1f1c96894a8cf598002bb4cab56a7aa65992",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/assets/img/event-marriage.jpg",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1648305,
+      "sha256": "4b1a9036226c56d33a761cb866b781c7892f646a1fadced904ba6d7aabfdb50f",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/assets/img/favicon.png",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1811,
+      "sha256": "3cdb5694dc9659c9dc5ae03a3e7d023c5da5083e4798b3b4c021c36e31d8b504",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/assets/img/kerala-sadhya.jpg",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 2744538,
+      "sha256": "2171a731b5c44d917fd06f7df130e92c4b64f45bdb9f3e7f372890f5fa5e01d3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/assets/img/malabar-biriyani.jpg",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 875052,
+      "sha256": "3bece83253cc2d85672265d3cf52753a3e096303d576548361b83cbd8566c4d6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/assets/img/Thankam_hero.png",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 2122934,
+      "sha256": "81145f929e4e6849487b6f73216da8e58592ef6c516f92c827db38eee8a5c094",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/assets/img/Thankam_Logo.png",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1288565,
+      "sha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/audio/admin-notification.mp3",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 65201,
+      "sha256": "4445ce06cc3d6b2b5e41e1c01be86f97775b8856407db36bb55ab7897c79d643",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/audio/customer-notification.mp3",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 76904,
+      "sha256": "1431ec6e48e69d0be46b272cb32b81be59b831bfff9b5cd8af342a94089ff1ee",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/audio/README.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 197,
+      "sha256": "8fc9575686efb18ddf462c9db09fcd2c4f348fc8591b5a2e5e0c6f76aface832",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/public/favicon.ico",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/quotation-builder-helpers.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 1553,
+      "sha256": "34c2088e5da428b8ff7fa1ea0906bd7736f663b3844f2c8bf1ebc77c3e09097c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/app/constants.ts",
+      "category": "APP_SOURCE",
+      "bytes": 167,
+      "sha256": "bf1ad22654efc74bd85310f7c0f331cbb16303d102ec0943d19483ecb0343230",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/assets/world-map.svg",
+      "category": "APP_SOURCE",
+      "bytes": 55875,
+      "sha256": "9b5799d79fe252d9d5a3ff3223efd28dd40f9969d582b768970d2306f7d59732",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/breadcrumbs.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 929,
+      "sha256": "7b40b4ca7da24b518c4a60b73bcb2cfb0a7522583163dd898917355ec7421407",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/confirm-dialog.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 690,
+      "sha256": "27e5ed75a254c59919af1a572d63bedd5e3e695fe119ba5ae9f93bb94a0d01d8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/data-table.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 1205,
+      "sha256": "188dd0cd22179f664455080861f5ce849cbd5ba1b0bae5f6627b8b36051129f1",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/file-upload.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 1550,
+      "sha256": "bf5a8c176f31b2dec132e76bb961c329951ab50dfecdebe3de40e80ad3f1541b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/form-dialog.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 2701,
+      "sha256": "73bd66860863a11d9bd49725c47a1d64566df6b206e48545ed9f600e89930b34",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/form-field.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 367,
+      "sha256": "f50456850f0638e762dbcd8c52ab8716c20753b1c685e60eba770e5d846261b2",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/location-pin-map.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 19019,
+      "sha256": "db99599533429e2ebde19ee346deeb6263aed4114a42b577ba0367b64fa51cbc",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/modal.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 993,
+      "sha256": "1c4e6fcbc7d9e4265cbf862731da6d3c8a2feda7cfa9d3751cbcbcd337afb2c6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/search-box.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 401,
+      "sha256": "b1777d291a5efb5dff30de3c1ae57c9bd2329ce79de4e4ceea27a4392075e2dd",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/section-header.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 777,
+      "sha256": "1248bef6c447289b69fd29210f3db887380da85bea684d615eeeb0a1fb40f606",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/skeleton.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 10045,
+      "sha256": "7272e2aa1b1cdb4f7acdba163676527557894cc21b1f936f490351f13ef2f5d3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/stat-card.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 608,
+      "sha256": "e0e38f2d347402f8c2d234e3ad5c371df030833f10f442503503665395281be4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/quotations/quotation-preview-modal.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 11756,
+      "sha256": "a65bc1a99fb2c241da94d99660d43a4d7c1c74c48d8bebb355485491d6798da4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/badge.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 337,
+      "sha256": "6302efc42b8e78053fe311376fa866088764aa016d8f745a0345fe0008102cbc",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/button.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 1066,
+      "sha256": "7b2a49854a39a7b8fd285046507e85309a321c661a6502025b3c2d2e05eecb70",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/card.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 363,
+      "sha256": "b5f3c86f433589d326c21dae056d2f3a5a7264a3dd9c697024182bd643237a81",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/input.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 461,
+      "sha256": "395b7c75cb502db1c12cbae89de1b85e13c89fe11222ec8935ae48bafa19055a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/luxury-select.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 9446,
+      "sha256": "289b52f2bedb97ab0215146663f3178c7a8490839ff91de1ecdb83b1ff7cd2d4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/select-input.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 440,
+      "sha256": "a4eaf7759072593fe6113d843a6f1c16dd3f1fec10ef258ef374204b824c68bc",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/textarea.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 486,
+      "sha256": "128bdddd19a583a79c9661109e5f5fa5eaf5442fbd9a8294672a482fa016b60b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/auth/auth.selectors.ts",
+      "category": "APP_SOURCE",
+      "bytes": 164,
+      "sha256": "12ffaca3cacd59db481f20b0c1ecac751c43dbec90e00fb82bbc40cac162f4c4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/auth/auth.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1602,
+      "sha256": "c107a44783d772a238d70a2fabbd2d7d90c6e2f55a39ae6187c16b05bdddb708",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/categories/categories.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1090,
+      "sha256": "c8cca79d1d2c0629147bd5233fb6e05e39fed3cc616b0c8756c2a51244179987",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/customer-portal/customer-portal.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 6985,
+      "sha256": "6eab7f00f5c8ecf29f82ef03ae4847dbdb138852ffcfab50d7dec2573aaabe9f",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/dashboard/dashboard.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1449,
+      "sha256": "dec1e5090b57ae39aeb06f1f7e7714c9068f433e9a2139a0600c0611e0caad33",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/gallery/gallery.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1132,
+      "sha256": "bcaee89cfd63f66444389b19d6ec59608f870c355e38215faedce3b1805ee2a4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/items/items.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1703,
+      "sha256": "aa76b609e1fa4218e0327ea94a7880c8783de0382de2d5a3fa4b9ecd977ae676",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/menus/menus.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1143,
+      "sha256": "cc351fbc9b25a77598aa74a37ce850daf244d74bcad98c71ec1886577fee4e58",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/notifications/admin-notifications.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2374,
+      "sha256": "3704bfacb7d706d6dbe72e16f239194506aaf3d3fc2c89112174e057f1925bd8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/notifications/notification-sound.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1048,
+      "sha256": "1f6f9472a5a486f7ca79e752340770075ed7c21ee60338ee6a5a2f974fb1b05e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/quotations/commercial-breakdown.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 2528,
+      "sha256": "6c4e929c11e1ac39d584121ea7d92966127a52b6f9ec6ed496e971533ebfa3e2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/features/quotations/event-services.catalog.ts",
+      "category": "APP_SOURCE",
+      "bytes": 22155,
+      "sha256": "de63c7ac9506a770c9293cba7a8b7d6e6a2730f8c64aed5fad13ed726fc664b8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/quotations/presentation-compatibility.ts",
+      "category": "APP_SOURCE",
+      "bytes": 279,
+      "sha256": "eb86f0010bb9787e0bb6e30b1a0dbc152bed254e0ab7511206c88bdddf359106",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/features/quotations/quotations.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 6529,
+      "sha256": "fbd3ab2fc4e62b19fa5fc11f8090879308db3cb2b3749f8f37b738e0e1ef2eb6",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/quotations/workflow-socket.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1611,
+      "sha256": "cedf59d96a14da7bdc7c192f61debb91017ca7eb054379f34116d9177fb31ede",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/settings/settings.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 936,
+      "sha256": "3e6c88ac43e18d9397cc08ebf45f13e143b520b0dc3e70a35d003358ed4ea1fe",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/upload/upload.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2378,
+      "sha256": "6a780da1e233bed1205d317629789d25da1010f56e4a008653aa7b8c61d81387",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/users/users.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1794,
+      "sha256": "92226ff31fb1a77b3e0a7b30569b5c4350cc82ccc6371bb1efd70ab3a38839c1",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/website-review/website-review.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1328,
+      "sha256": "40b1d274e66a5cea8fab4100f1f6fcf0bf82a40ce159bf7013ce2fabd7b6648e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/hooks/store.ts",
+      "category": "APP_SOURCE",
+      "bytes": 274,
+      "sha256": "21ff14bd4533d44d01d9f2e2f28dbc83f45a6ede1483c804ad3b095df61e8889",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/hooks/use-confirm-modal.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 2179,
+      "sha256": "a51ecf2df72b73e3215cd329f7745b4af2d266420962b0d86fe63c85d17355bb",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/index.css",
+      "category": "APP_SOURCE",
+      "bytes": 1549,
+      "sha256": "7b27dd7969673a9ea0980bd46dc502b3ad12b1857c35af4117109b1bb33f897d",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/layouts/admin-workspace.css",
+      "category": "APP_SOURCE",
+      "bytes": 20606,
+      "sha256": "e6ce148d4ffe419a5c1751758bcc2334830eb4313cac96a04270e5e980d6e4f3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/layouts/dashboard-layout.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 26816,
+      "sha256": "50340945e63c61d9ab221720f41c0eebee5f56ca01d36f8633fc193da7d7e5be",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/layouts/page-shell.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 858,
+      "sha256": "fde073eff2e3893cb09e0b6b4f1e4f18845929a37b359cba82c653aa7a59b4e3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 982,
+      "sha256": "05f4cde7cc10c7ec892515e327adc69ca64a25ed8600ab3a8fb51e9e6b1ef28b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/categories.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 71670,
+      "sha256": "7d7d37ceaafdc91fbba868af2838324b764d600b04bfff597a2ac6cd1d3c3d70",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/customer-requests.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 148202,
+      "sha256": "144dd09c118b5c7f6f7d9e3d6b6e53594c16341ab2f84ee83ac5b528854a78d6",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/dashboard-events.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1092,
+      "sha256": "a14efeca8f7c92a874a955ecf313d632030399ba4661f91d357d6ae308f33770",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/dashboard-planner.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 16707,
+      "sha256": "63a1c56d390921bb2ee543f26dd3fb3ebe6e196acac21aa60d6ae1aa6b898541",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/dashboard-revenue.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 6478,
+      "sha256": "71274f9d6bb5125fd6d526be883879fd0517d41b8c3a9abf5220df6f13fb2050",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/dashboard.css",
+      "category": "APP_SOURCE",
+      "bytes": 20895,
+      "sha256": "5089d503f95d889860f95fab5222f3a0f6afbd28ea96a05399538c201d60783a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/dashboard.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 9579,
+      "sha256": "3714ba8d42391955deb3c86d3a2658556ed1fd80c89a876a1f5a29969d1229e3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/event-media.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 60764,
+      "sha256": "a64cde73e8b1c4645fed942b281d3fdff66caea9c39c7b8a0578df6643c8f45c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/gallery.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 7361,
+      "sha256": "e9b36f3ddf71722f3bc476453264d5aa92bd543f93db3be45eab44640528ea18",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/items.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 9788,
+      "sha256": "fd678eaea31a8516e47f78b89256e481e9c1d847f91fcaba1a2e38441feff9b9",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/menus.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 79202,
+      "sha256": "03ccfc0677c4faad6f4b62b933ff356b376de2f3f0028bcdef0219ecd6d130d4",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/notifications.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 22996,
+      "sha256": "31eee784429d046a3ad4d50828a0bfb7e11dc6594c0bc4ff11279a24ca29d799",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/quotation-builder-helpers.ts",
+      "category": "APP_SOURCE",
+      "bytes": 1321,
+      "sha256": "c6b08425a1ca2aa1f224ecf1f49a7a599f4d2c06fe3dca7c16ff263989e0089f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/quotation-builder.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 32545,
+      "sha256": "9c5bbe03d99eafb98038c52ea107887a567cf4cee62eeb42b1ee2fe2b91d12ba",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/quotation-catalog-picker.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 2782,
+      "sha256": "66d8f546026a06cddfa99950317f3caa6d6ae911ec29144b0eb24e95057a03bf",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/quotations.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 195483,
+      "sha256": "54637997a829b7cc99dd9e690c3c7c66d6c702eef0c6d15ed91a1b8d9ab22a66",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/service-details-editor.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 7478,
+      "sha256": "d8f68d247204b7c63aab32512b6a1132ffd79c20e1b2ae945242cdf8644e2ced",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/settings.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 78418,
+      "sha256": "13c1268c7e5251ed994c8ea76d6ffdfd54f881c353cfc2b4057921bdc89cc6f6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/structured-builder-model.ts",
+      "category": "APP_SOURCE",
+      "bytes": 10376,
+      "sha256": "39d17f49662b1f2cad6a059c3fd174af860fa0beddcf9e7729b1868c875c89b4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/structured-quotation-builder.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 30596,
+      "sha256": "6afeeca4fd6bba8e2c8af0a35e02f97a93e0fb46c33651af3e8086f6945440e3",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/users.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 56434,
+      "sha256": "f609c379e60c78d645ff3282c815294ab625800bc6b5aa514157ea4e6fa8b026",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/website-review.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 22259,
+      "sha256": "76063875bf49901f1946c889e6b8e2e75a7461e153643c51b04c44464bb99446",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/auth/forgot-password.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 1836,
+      "sha256": "7e4e1861db707295bd77a1f424f0a6e4ebb138f5ce9252770e38a936951aa29e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/auth/login.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 3565,
+      "sha256": "8da17887c3cde67c31f08165c0e786727228c901c9407848d116214bc3ceaf73",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/auth/reset-password.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 3753,
+      "sha256": "f024651acb4d9949c4b7aa51cdf0e4a4f3983157cd37664e734d72e7b46f7bc3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/auth/workspace-auth.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 1891,
+      "sha256": "43b436b33e6285f611ccedf5ab19ac60c1c68dbff24e6af4d9a23ee0301c13b4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/agreement.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 49646,
+      "sha256": "752d43b943412b9edfd58395c67fa0b39d3e6e89934c9a4ff018b0f1fafad174",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer-account.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 12856,
+      "sha256": "1019af5c5e081cbd271e464e9af6ce599ab10f6f5e904e2d6ee58abeda4ce323",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer-layout.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 6347,
+      "sha256": "f7f2a8916f059a0e5921f10c7bc00e988fed64203ec3f1c9ba2194dde7bf22ec",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer-menu.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 14805,
+      "sha256": "07cc3b687f0ecc3621c374e3d11a3927e52231d6b889a5eabbcbfce8ead2485b",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer-notifications.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 9956,
+      "sha256": "1c71ba7a4134e40358c12e0fe6c64d66c727cd16a0be5f04b9d9db542e665ce1",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer-profile.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 3723,
+      "sha256": "38e6cd4fc13eb8dd7a6a22206854396e9a2ecc71c4e259377f337bc2aefb6a87",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer-records.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 4069,
+      "sha256": "ee5d51b862936eb4763203f0fc9dada85ba27f43ebfe3d9c2b6eb6b56c3de105",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer.css",
+      "category": "APP_SOURCE",
+      "bytes": 40699,
+      "sha256": "06d1115fb3bfb38708bc4e6ef9335c2ed9f09be76f2fce38d88ab2cd78cbfe6b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/gallery.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 11639,
+      "sha256": "67bb05b70cada2eb597804698647872db675fbbfc35dc282b098826a01da8dbe",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/login.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 133,
+      "sha256": "7cd00bb5f181a5227e3d886f46456d2b6ce37eb2628748cefd66b867b1d17e17",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/portal.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 70229,
+      "sha256": "9df410338e1a01448f1a728fec5a2f09e2b3acc409328b8e6110633a2fc01551",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/track.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 48900,
+      "sha256": "112f3c0f82f881deadc1c431a82024a98c17f14c6ae3e616b891b1f2bbe0d5bd",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/not-found.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 285,
+      "sha256": "e9be791801e89e7e8a76fb38e98f96e4e2480feb6809edf6ea10ef4d539f94c4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/public/landing.css",
+      "category": "APP_SOURCE",
+      "bytes": 11870,
+      "sha256": "6af1cd43cbaa8ae0bc60143038d8794352ffee7ef1988861b52510315353f078",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/public/landing.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 8208,
+      "sha256": "73f328f1ad782485f2de1385af244d4d40a965011baad7a4654707a4889a5256",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/staff/dashboard.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 1850,
+      "sha256": "142790cf29b626fbbd58f0f9620ccc1299262a20835401b0a4579b56d31d755e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/staff/gallery.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 12947,
+      "sha256": "565f65736e1fc49869899ce197f1964c1bcd0da207cb5eb9e03aae6e24ba5bcb",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/unauthorized.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 204,
+      "sha256": "26a58c58ac1a18e9129185fe223390c571a7ba34289e3fbac17a8cf65877e562",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/routes/protected-route.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 832,
+      "sha256": "3499a3503eea5b644460259086a2069147c947c9e86687c4fc90ae9bfd83a39f",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/routes/router.tsx",
+      "category": "APP_SOURCE",
+      "bytes": 4489,
+      "sha256": "433be8d574f7cca6c23b7e08b434ad6a4aef64693cd98f36c14dcb1be17215ff",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/services/api-client.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2175,
+      "sha256": "dcf9d114be53b7bcd17ab56325ff4758710fb4247f2eb7935bec189712de1533",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/services/msg91-otp.service.ts",
+      "category": "APP_SOURCE",
+      "bytes": 3754,
+      "sha256": "92ed27741d288138b03d450438f370c42d7d922e8adddadcd78676f855a6adaa",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/store/index.ts",
+      "category": "APP_SOURCE",
+      "bytes": 606,
+      "sha256": "1b93ee56c41d8b1c77df51e43d4f7b318d1432d0f05e0e774f1e6ad5a5f31131",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/store/slices/auth.slice.ts",
+      "category": "APP_SOURCE",
+      "bytes": 4262,
+      "sha256": "e7c8629846a102fd4d9240cf247cec8746abec13579777d73994f57b18fa3dc8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/types/api.ts",
+      "category": "APP_SOURCE",
+      "bytes": 125,
+      "sha256": "466790721d3e0d5ad8da80a3535d005ff00630c955be5a931f77ebef08691e55",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/types/auth.ts",
+      "category": "APP_SOURCE",
+      "bytes": 331,
+      "sha256": "7c4e85e622f3b4b698f7ca845c564a2f2610b3102ef149e6989e67d55a2420b9",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/agreement-pdf.ts",
+      "category": "APP_SOURCE",
+      "bytes": 35865,
+      "sha256": "3458da410f4d326f879bbd2a29d10344f83567206f5b8c389d8497aa087277f9",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/cn.ts",
+      "category": "APP_SOURCE",
+      "bytes": 170,
+      "sha256": "961326f2230809eece30d1363be66c33b4e15cc4020c4cee6b3bf789600a5edc",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/currency.ts",
+      "category": "APP_SOURCE",
+      "bytes": 708,
+      "sha256": "de1f4e6b87a1fd80bc981dbd4e0fdf7ee75b6370df0b7e49037091869e478453",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/dietary.ts",
+      "category": "APP_SOURCE",
+      "bytes": 7622,
+      "sha256": "114ea50c28545e3f4ddecb8f4995d709b0b5a11c4ddd8b37348fe503e7f8de93",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/document-pdf.ts",
+      "category": "APP_SOURCE",
+      "bytes": 4710,
+      "sha256": "caa310ffc19c47a5b497fe9a8a683e92841b8e79d02e92f2416b6baa1b0a9f21",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/item-search.ts",
+      "category": "APP_SOURCE",
+      "bytes": 256,
+      "sha256": "42b24d949f540f31ac6cd9143f06f9988b5d4ad1e7f2084eb93d148966652e12",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/media-url.ts",
+      "category": "APP_SOURCE",
+      "bytes": 367,
+      "sha256": "2f51b1153af5bfc75ed93d3911e14ae6aa4a58696f428537c6be3f69d8f8f62a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/quote-pdf.ts",
+      "category": "APP_SOURCE",
+      "bytes": 26730,
+      "sha256": "9b57b70c3d3f6ef179cd0085e10ee5a24028d2bbbce8a4d07b096118a5d325d0",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/request-status.ts",
+      "category": "APP_SOURCE",
+      "bytes": 2390,
+      "sha256": "19b9c184d2e2c5473e321f4394e3675f2b8840dea82b87be9d7e4565fff8fc31",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/validations/auth.ts",
+      "category": "APP_SOURCE",
+      "bytes": 252,
+      "sha256": "eb29fbf6ab5f5b97626fbc5ec420ad44008223bef652848f934ba6b0ecf2dcb4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/vite-env.d.ts",
+      "category": "APP_SOURCE",
+      "bytes": 39,
+      "sha256": "424faf9241dd699dda995b367ed36665732da1e6ec1f33b2fd40394488ecac92",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/structured-builder-model.test.ts",
+      "category": "TEST_FILE",
+      "bytes": 9983,
+      "sha256": "b20e62e5c06fd1628bb3b25760d0b734dc4539a0d267e2c6b8904295139a37d4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/structured-builder-test-bridge.mjs",
+      "category": "TEST_FILE",
+      "bytes": 425,
+      "sha256": "1ef80654a857644e60a4f4896b00dfbc496aabd4e612151e0d59e1766e83b849",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/tailwind.config.js",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1244,
+      "sha256": "8b67633333be6d41233ead3b9b634f7a0afc543b474fe9730709abc8a135d20a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/tsconfig.app.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 439,
+      "sha256": "a017c5983f6c9a5cbf690587ec1331bcb46ee4d458c973159d1292a3831fdd21",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 120,
+      "sha256": "fc3f1cd11cde0b935f2ed27a2f02e32673318b05d1d11fc97e27df9de50c716a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/tsconfig.node.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 340,
+      "sha256": "817d78bc4646620b544b6e3613337e36e00c58f74488fab96adabba32c2868a5",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 410,
+      "sha256": "c55120d2a81c05517423a30a20062e398ba5586ba840057f309d24cd242251ad",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "artifacts/phase-2b3/.gitignore",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 13,
+      "sha256": "f66924392832c4cb0d8e54805726275c606677bcd94d6e35df92dcb47d7237ea",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2b3/combined-quotation.html",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 2840,
+      "sha256": "cf1b457d00bda603d84d9905b363f05714ff90cc3e402eca14831fbcedb60577",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2b3/combined-quotation.pdf",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1109555,
+      "sha256": "8baea81a2427d513a9cc7178c12f92a1f0bc8d26036ff23ce2471378efed4b56",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2b3/issued-agreement.html",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 17762,
+      "sha256": "110cf90d542772079123b81408ec0ced0b107ecfefd7d583fe9e77a70e0e50a2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2b3/issued-agreement.pdf",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 6253,
+      "sha256": "707e000cb134a0797fbc4eb682be3727da99024acf8b84beb15a957d70acf81c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2b3/large-menu-agreement.pdf",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 7538,
+      "sha256": "cc5ad75d4cf7034722affe19b6f84c4deb43704c67c9c3edbd5111f95e8a56d1",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2b3/large-menu-quotation.pdf",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1110999,
+      "sha256": "3a92bf16fd07747448867c2bc95c7e911cf7a9915837b8252a418ec1af060f36",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2b3/README.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 127,
+      "sha256": "dcff52a6851c718ed44c1a71069d7ba8b9da1aba5895fbbdb7d976fa5bddefb7",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/branding-asset-inventory.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1025,
+      "sha256": "2e62b09cd9595675de414edb2187d4a4a9d64e05df1bd2036e337801807eb79a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/document-fixture-matrix.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 2473,
+      "sha256": "47e06b2f63ba9fffc1cac7c189c603b8ec234092328bb46fdbff5786e1a443ef",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/final-audit-summary.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 673,
+      "sha256": "ead7f1cc0e869edc1d1cb737b72fddae86c6b15f1567cb13da66ba9e70bb6c3c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/pagination-strategy.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 904,
+      "sha256": "eaa0c7d6b092fdfbc7ce01abd1459db28721f75f14bc1df67de51a7144329081",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/projection-readiness-matrix.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1242,
+      "sha256": "dac4ec17e31e0bea46009cf8b2da69ee6b88c8e6240be170a16116af8c16904a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/proposed-design-tokens.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 678,
+      "sha256": "7262b5ae16e2d1df83a25f1336f2ff0352119418b2e143dd45b7e740186fca0e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/renderer-architecture-comparison.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 770,
+      "sha256": "114b8d43bc512b8b4ac28cff5d08ae2cefe283626f95d4297390fbfa5591e881",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/renderer-inventory.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1930,
+      "sha256": "0cc2077ce2e28dd39d307408e24effd2cd78303b0504567efaa4e36b79f0a3d1",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/rendering-dependency-inventory.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 551,
+      "sha256": "af9d76055f10a08a33667ba1d472362be46cabcac53a9cdda3ad4361a3da906f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/sanitization.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 336,
+      "sha256": "259352ae4858e4497f27e671cb301dca9ef3c213aa81a8ab3941c227a139908f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/security-audit.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 1063,
+      "sha256": "7b0f5a0c4d6ac038976c0e6f59a0a0ca7eb141c3a3b7b72e0fda725a75126abd",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/wireframe-complete-event.html",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 6491,
+      "sha256": "283281fac253bf391a68924375ed14465711c801f0d56e7ff98f8a1f6af6722b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/wireframe-multipage-continuation.html",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 3026,
+      "sha256": "1a8e61037670e4ac07883a8b4a196b83334896475d266880c9ca3ab9c1be195f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/wireframe-multiple-packages.html",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 4075,
+      "sha256": "269aa1e8c8a9fe18e6b1b36dd9027c8c6f393914d43b4d08d99d866bb2c84ffa",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-2a/wireframe-simple-catering.html",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 4543,
+      "sha256": "beb7fb1b43835c079a0306b5866fd9e1075fbe829176e651a4dbe7a7b814400a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-commercial-stress-desktop.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 71059,
+      "sha256": "0332fa6bc0a281d49faddc1672723e965bccfa36f198fdb5afafd61912eee342",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-commercial-stress-mobile.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 48168,
+      "sha256": "142d2cc02ab0701ff69114471a6d74c81b49fefa64dcd5155ab93a36bd1fd4ae",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-commercial-stress-print.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1199323,
+      "sha256": "9b89e255fc3942f44339b14e0ba41281c7f290f8ede642f641440a38edb6ae88",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-missing-optional-fields-desktop.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 48128,
+      "sha256": "33a2d2403928834cbdb8f3b43367050690012faeaa75cb70c0dda3766299a9d5",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-missing-optional-fields-mobile.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 33050,
+      "sha256": "409f30031e96f254164113bb3d69e13e7b49f56916be306a6b80f782ea094253",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-missing-optional-fields-print.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 62021,
+      "sha256": "5e9a75aaa778400cbb574ef690cff5fcacf040cbf779abb59093b98d62881206",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-oversized-service-scope-desktop.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 77537,
+      "sha256": "6b0db8ed819d1dc0906abe9862524acaa9ba838d26b30ec5b46ca9ec2de084b2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-oversized-service-scope-mobile.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 44964,
+      "sha256": "6573063e554802a3c41a4580cecdb830015187f8103b46032e38c5d3cb45bb7d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-oversized-service-scope-print.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1266152,
+      "sha256": "b276d620470165a5980d61c5918be8134588bd0e7d1ca1117ee83ca6d5156238",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-premium-wedding-431550-desktop.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 74264,
+      "sha256": "3a2fbbe70ec420d8b588e64586e0777e1b7ba55a82c119c7706b24e3edeadda8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-premium-wedding-431550-mobile.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 49752,
+      "sha256": "d880b8856201d4be5b613366b906068b0662a6eb0d962a5dd7631eff40f540a0",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-premium-wedding-431550-print.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1308397,
+      "sha256": "654f6f69554a156ef2a972f36fb2111cb3ce649e30b6621662dab993769c5181",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-structured-56175-desktop.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 60826,
+      "sha256": "2b453c5137bc016b84954b41243127caf0dc6a70d37462c49f31a43b7bc3c35c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-structured-56175-mobile.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 46806,
+      "sha256": "59ac7aec3e327755a63c039ea225563403bdc2fdca3be10a9074e12c4a27cdb2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-structured-56175-print.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1207173,
+      "sha256": "2b106010e7ff7e47025700e73462d6a6682550a52b9682448c74929e33961bfb",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-commercial-stress.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1731467,
+      "sha256": "954239cffa4a4f1280b14e9151f836238048c64c2d33c035762c75155ddc2caf",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-complete-event-244125.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1733407,
+      "sha256": "2c6fc6765702662cdcbc6b04622a9ad976f9dbcb4fff527ffbd2094dd13440f6",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-explicit-alternative-terms.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1729764,
+      "sha256": "564d15eb8e2b7a16561954dafbda3b1f221dabbfdfa3cc25dc9a47b307527778",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-explicit-none-terms.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1729345,
+      "sha256": "b5923f0f16399ceb92df8621da93ca123df5dd43ede340787580f83356d78b71",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-large-menu-100.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1731705,
+      "sha256": "177e5421a233501557c324628c62f1babcb137dc0538e2ceac4479bdaa03c16c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-missing-optional-fields.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 10911,
+      "sha256": "9632b9ac9c62d179d7d443a6407386f555c9817a8991bb85073706e4e02db48e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-multiple-packages-61000.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1732121,
+      "sha256": "e74ec543b2813f7d38f04ff4eb9f9545c5f95af31bc0ede45168c8d8f2b393b3",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-old-kerala-thattukada.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1730514,
+      "sha256": "b139244e5bc5c0cc8754bc50fab26ce5ef76b16c2508a2d398dd64a53c6a0a5f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-oversized-service-scope.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1737849,
+      "sha256": "63ed5da81801192d93d9d5001ce1d90b2d1caa1c1bcf6f2396c327f3f5f74bfa",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-premium-wedding-431550.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1744071,
+      "sha256": "2711c7c9edd464275f55f41dc58df10ea5a4a19d8a35f4181c6a5953c80f6aa9",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-security-escaped-content.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1729922,
+      "sha256": "297e52c433606ad5b122d485b43a26d2800eb24118a62fc2d307fec7fcd4c60d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-simple-catering.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1730050,
+      "sha256": "1446ca0e8d341f5c9599a97c08dab2ff568fd5e3c78e3463a3c299df34acda68",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-stage-and-decoration.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1730362,
+      "sha256": "f049eeca13c7c1d87612f84be8fad241ffc45bc099aab86726ac7e4fc0ea86a4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-structured-56175.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1733207,
+      "sha256": "63e563cb5410644509f84dd33e882c6e9b78436c570c1e40aa41fb0154a600db",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-commercial-stress-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1723487,
+      "sha256": "29c918d0d237fffa957f3fc27d99e707adcda2bc883ad5d3849c5036ff4cd512",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-commercial-stress-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1722938,
+      "sha256": "a5463a6935694cd6fb6c15f0b0a22ae77708afabf323f97a92287be468db0d1a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-complete-event-244125-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1725440,
+      "sha256": "1a3ff0a5b2e7585e6ae5fca1cfbf8eeb8d48e69c9f3d36d58ae14a3ac8aebfa5",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-complete-event-244125-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1724771,
+      "sha256": "43199a9d902cb97fd53ed9bc191c8a56ec11200254bdb7465949475f4602c4ac",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-explicit-alternative-terms-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1720684,
+      "sha256": "cac03b8eb9d4464141fcec37fbf343ee7f6f986cceefdd9fc839add7d0ffd2ad",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-explicit-alternative-terms-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1720349,
+      "sha256": "bf0a2bb878893d63bf645ac9e8afa541e32660a48e84d37aa0086a3ef62f4d75",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-explicit-none-terms-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1720581,
+      "sha256": "0f90fb674b5a49c9d1da9392f9c3080ddb6b715b6780142d8a22f1dec35c0734",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-explicit-none-terms-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1720246,
+      "sha256": "533e6c940e57f68806ab57c95a32f92f5f8b97f5928d275a43e2fa08b148fa19",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-large-menu-100-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1743838,
+      "sha256": "0ef721929c70955446f3035893d58a2fb4f3b587da08df542be5f46c3236acef",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-large-menu-100-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1741853,
+      "sha256": "2e24f4f34a9fcd9f82efe05085b29ebe66a7a47a99a5c54dfcc2a66d9acae0aa",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-missing-optional-fields-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 2273,
+      "sha256": "fc1b5234d32900a488649dd42d070bcf773671670c7137154df9213182ff699e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-missing-optional-fields-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1938,
+      "sha256": "064c41585869e3213818ea89b4669bd8ee5f13f4b93e7d12f96e7eab6e1b11e3",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-multiple-packages-61000-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1725161,
+      "sha256": "360f8f02e97947e3b5d330d723d77a758135b3f955f624ceb33a8cb0d9b1e4f8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-multiple-packages-61000-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1724462,
+      "sha256": "fe795d79723031cb17280398fc67f01ea4412d305f05ebc7cf9ff34a0be66757",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-old-kerala-thattukada-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1723028,
+      "sha256": "767b88a20c1b1b041ef5ec1dd72b24d0aa37fb2d818f3ec1284bf34d9c941f98",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-old-kerala-thattukada-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1722515,
+      "sha256": "e3aff11c4e1d8e0ade4562fdb1627d8ac151415139e434076f40e9655559ceb9",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-oversized-service-scope-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1739530,
+      "sha256": "72fc4e522af913bfcd49d4ca86d740219f7ded736c9159cd87e36f04c5586e65",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-oversized-service-scope-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1738047,
+      "sha256": "e207ecdf0de77564e0aeac2bcf47e3c6997464b9606d899fdaebd576cbda4086",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-premium-wedding-431550-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1745229,
+      "sha256": "61b479ae8559cd283e473837b0fbc2306f192547f097d900b65d5acfa2bae867",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-premium-wedding-431550-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1743378,
+      "sha256": "667abe737dc78bc14877f61ace1863439b43e719ab622aeb3f65110b88518fe8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-security-escaped-content-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1720856,
+      "sha256": "d745448f43f135cb2fb48d10ba57093169e96c2eaa0976dc0a9ebee0df8e8b12",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-security-escaped-content-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1720503,
+      "sha256": "554d4e1cc85a044e9321f85f098bf857d37a05ca3a15fbfd89d35b2ab0a984f4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-simple-catering-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1722352,
+      "sha256": "3765aed849f3491f4f87f09d95cc736c4c9974e2ce032ef648633e627df33c17",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-simple-catering-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1721887,
+      "sha256": "6b8805a90fe603dda58dea3ccc5888eb1608c7985c48b858dd861aa7eb3cf93b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-stage-and-decoration-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1721500,
+      "sha256": "9a121c798579f867f5c2656783de3c09e2921f6e9f778b10b118b203a1fbf1e4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-stage-and-decoration-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1721097,
+      "sha256": "64f179845eff1081d889904b2c3efa888d8a6a3b9efae12a9ea3584981e97f95",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-structured-56175-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1726769,
+      "sha256": "6ee484b03fab559db65e9cf7b5533c9d440bd0ce88758e57b1897fc204e606d4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-structured-56175-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1725994,
+      "sha256": "6272900f9ff5be71fdd3f4fefdf47aa495371238f876ecb3927a82972f5fc77f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/agreement-html-corrective-negative-tests.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 11398,
+      "sha256": "fb1b70cb01064310df7fc666a34b063fe85d0982346b041a4a95aa62750aec28",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/agreement-html-negative-tests.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 13399,
+      "sha256": "0758d1e867b37d5b2516aaa2db75a6f4bf5e1f97750565d140c09e9ff5689640",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/agreement-html-samples-verification.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 147098,
+      "sha256": "1ddf306a84fa0d274389f30a8aa051c059638d6e4cfecbdccc769bee59da8689",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/browser-qa-results.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1114,
+      "sha256": "93f53512e847e1e3313aa031cb4d59dfd2efdfa5fc84db6c4621127e51c65af7",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/compiled-smoke-test.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 345,
+      "sha256": "fa9bac119515fb980d7763b0691ef54cfb77d0b5c122fa51ffb734d4057727ff",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/database-preservation-verification.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 2547,
+      "sha256": "a99de5710685d6ffbca93ba3ddbfec31064fb4054a28f319651b16fc2e1e6be8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/ending-inventory.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1151,
+      "sha256": "4818dfa81493026f2ab11139d34d4ce4044711c6af51f425479c6d0acf20d11a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/starting-inventory.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1151,
+      "sha256": "4818dfa81493026f2ab11139d34d4ce4044711c6af51f425479c6d0acf20d11a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-commercial-stress.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1128866,
+      "sha256": "62b2aa219c2089e841867d3191fa8de8438f863f5575b5682378cdb996c38b63",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-complete-event-244125.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1131594,
+      "sha256": "e2ec08a027b8b0cfa7eae8c69f11d09b9c0f66892b7b02530f4169ff4554d98a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-explicit-alternative-terms.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1124585,
+      "sha256": "1a658bc03120794c317447532a7776679e486174f80792789791f163d019b1fc",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-explicit-none-terms.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1124266,
+      "sha256": "0d8aec2e3a31820237cc98f11b72ee264f9ef0038669acadacf11f5ad8f65f15",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-large-menu-100.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1128356,
+      "sha256": "97f5ff54a431ba4dd786fcfa77457e78d68be7e00f5cdb0d6470340a114623b5",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-missing-optional-fields.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 19022,
+      "sha256": "6f8512191d079a4b4461fef222a0914c6a237e46eddbe6a40c3eea85cf5dbdbb",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-multiple-packages-61000.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1128365,
+      "sha256": "bfeb25433a177fd142cd76f1bb91e82db5875e8ad0be8164c6300f95a76c7299",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-old-kerala-thattukada.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1128038,
+      "sha256": "5f1c36030039df222f3eb92db9277670765ba9f1ecd56f11b43e299052c1fc9f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-oversized-service-scope.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1133700,
+      "sha256": "e728352bb7dee9835ca7f4921572d30f24d57a0bff8ad183c52c730825f35fb2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-premium-wedding-431550.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1140467,
+      "sha256": "fa3abeee1e43d693fcb2a852d49456b80b6fa97a513d731cd3e139233c2b26c6",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-security-escaped-content.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1125727,
+      "sha256": "072eaa33c293274373555b4b10577f8cd2175558894fbfc229a7a4d613b77bee",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-simple-catering.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1125881,
+      "sha256": "c1f9e8959dda9b3697bab7c8c71435be02570c0fd2da4d2cdb18aecb5513ac38",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-stage-and-decoration.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1127303,
+      "sha256": "39a35db5bd94160cf8e008f36adf686c3caaadfaf593d6ac7c18205de4c83127",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-structured-56175.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1129206,
+      "sha256": "099aecae69ea854e53f940ba243e2d855d7b91cf941740b8e2833099b60ad724",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/stress-pdf/agreement-multipage-stress-envelope.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1734398,
+      "sha256": "e8387095f2d5a662b0a7fea2e937140ce95321c161ddaece27066d0abb9a9877",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/stress-pdf/agreement-multipage-stress-presentation.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1733977,
+      "sha256": "a77ac4f638e7330e4af60da73ce373494ffe80b22a921c18c727114e8e103da9",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/stress-pdf/agreement-multipage-stress.html",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1739743,
+      "sha256": "04b2e4793d9154b75d630c29d4c8c1f5bc00be3d66f81d4520e1c21629f93b6b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/stress-pdf/agreement-multipage-stress.pdf",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1133329,
+      "sha256": "ea3430c3c5fee8c42410cd6d6136e582fba521904374a9b2e6e77f4092f9f4f3",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/agreement-pdf-corrective-negative-tests.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 20563,
+      "sha256": "5103aa174f974ecd9df0a4345facc96f1d599a7142e30c3d40d3942f2b725316",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/agreement-pdf-negative-tests.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 25483,
+      "sha256": "61576d471d859fbd2504a1e01531302b905c40d7f62018a0ed0151219994e107",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/agreement-pdf-samples-verification.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 324320,
+      "sha256": "846bf77378fed55eebc8843a2976cdc1d5e491ad72a52dcca17062793f6b6dbb",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/compiled-smoke-test.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 448,
+      "sha256": "cca929361de866eaf0a9298cc6ea6771bde9b01213df5ba36b277abf75d03230",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/database-preservation-verification.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 2547,
+      "sha256": "a99de5710685d6ffbca93ba3ddbfec31064fb4054a28f319651b16fc2e1e6be8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/ending-inventory.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1151,
+      "sha256": "4818dfa81493026f2ab11139d34d4ce4044711c6af51f425479c6d0acf20d11a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/independent-pdf-parser-check.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 2862,
+      "sha256": "889f29ed3050b0c1ca09414c555f63699555642fa4257f2a066cfd7938a7aa2b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/starting-inventory.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 1151,
+      "sha256": "4818dfa81493026f2ab11139d34d4ce4044711c6af51f425479c6d0acf20d11a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/visual-qa-results.json",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 3433,
+      "sha256": "3d4bcc292c1f0f3e97fd341ae2a8a03641b27840014cd26ba67db0cccfcde45f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-commercial-stress-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 125131,
+      "sha256": "5420972c23f29c4af4197217d7c6559aab179c4879551a270d1ebac4d977c4b6",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-complete-event-244125-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 160865,
+      "sha256": "144f9f65012459d05de060af074159ffb8a57dc25ae5a5cb4d8f71ae23e7f17a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-explicit-alternative-terms-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 75040,
+      "sha256": "91efe49668b6117c1599e6b98e84dc290b933853a3ae5d395549bfb20bc6f87b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-explicit-none-terms-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 65221,
+      "sha256": "0b8385a28858e927b0d969947486e2c3ee4bc5f6b6024cb7dda12a0e214ccfc0",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-large-menu-100-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 179408,
+      "sha256": "8f7ce3f9701fa2b4fdb760d8cdc2fc55352aa0a1fbedb2d16c6048b6216c8716",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-missing-optional-fields-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 53848,
+      "sha256": "6fd1d1cfbaff98c204b629224e3bfdc6fa4fb7bdaf909eb556838c9a35267931",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-multipage-stress-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 519663,
+      "sha256": "9cd03ab33d99be09a3490e69f387b13e36e5dd7b3a83243678af784c2f0086c2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-multiple-packages-61000-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 120998,
+      "sha256": "32376dc926b687090733eddbb5cd984005c44654a5392f3e17e9b6e2a4ce48bb",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-old-kerala-thattukada-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 103594,
+      "sha256": "59afac9fe76177e61649bcad00f9668ace6c5a108aba0636da8cef3030a9057f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-oversized-service-scope-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 253644,
+      "sha256": "181ac531bb7f4619ad336db0f71b060b8ab20d78271dfc53d661c1cc4b5cad81",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-premium-wedding-431550-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 400658,
+      "sha256": "b6b26f1e54b33acfce3425456d766a3b930db0f7ecc2ba906825041c62e6a86d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-security-escaped-content-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 75836,
+      "sha256": "b2bd61badd8fccef1e2c709a1791cf8fc511c9f914d4f17a9556dfcdb7e3a3fe",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-simple-catering-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 82931,
+      "sha256": "1fdad4ac22581973bb1cde3ccc203e2aa70cf06f80c5c93e9ec6320ecd5fe8b3",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-stage-and-decoration-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 91716,
+      "sha256": "f78d32faa1b590806729a9855e544c919fa2710ff581dd84084d77967e1f940f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-structured-56175-sheet.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 132118,
+      "sha256": "258b68a17154504883b89323f81d5a6793a4099bbf6c2f171f8d36bf50410737",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-commercial-stress-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 160003,
+      "sha256": "bfe3add363e098a0523e1faba11cca992286265b241468f7b078422455d83c48",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-commercial-stress-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 55435,
+      "sha256": "fd02417dc36047ce169ccceeaddc957c164434ee62343e5312a9107ee21aefee",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-complete-event-244125-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 132966,
+      "sha256": "32d809d2a863ce6c202f9a44a0d971233b1ee8d4fe5c06b848e22a30c366ff85",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-complete-event-244125-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 112407,
+      "sha256": "3729eb3779decb30bd2faf03b7bca2326bb1fe23263506fc5aa32fbc0a5b1809",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-complete-event-244125-p3.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 46086,
+      "sha256": "099fd0784063de7ab72531bbcd0ce89409b4e6b318a054f74281ea2b25f1fab0",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-explicit-alternative-terms-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 133512,
+      "sha256": "a6e14bef60c22b5f68b3af9093144fd148ab900a411817aab384c30fb880a386",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-explicit-none-terms-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 117746,
+      "sha256": "a79c7b3eb68ee553dce6889a22a5c0cceb12c220f4fb2b711e42d18f73225af4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-large-menu-100-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 141009,
+      "sha256": "3aa09ab39cc288db9e4706defa3b9a04a685a8427fa3c19d29ede5f7ee89c0a4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-large-menu-100-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 95369,
+      "sha256": "de2dab905ee25ae1a9fa3577d65c696002b9b742b1368ec99edfa90ee5d78ee0",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-large-menu-100-p3.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 48446,
+      "sha256": "4235671e65e91a55d75175e09a5c37d2504f89aa794575bbce65daf90f5be4f9",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-missing-optional-fields-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 86443,
+      "sha256": "df3a3ccb719d7133a894668156f3314050cb8a96f3c1aa385e77369faf96c6e7",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-multipage-stress-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 201155,
+      "sha256": "a276baf94361040fbf6bfa919b0f6bd910bd3034c9cacc20ce9ff3161e6db743",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-multipage-stress-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 219223,
+      "sha256": "6245ab0da0ad9bc861c3198a0bcaa1d115c700ca143e6c3dd2e3eddfe9854a52",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-multipage-stress-p3.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 125992,
+      "sha256": "99aee4c244835174db21d304cc4f3ef83af3832688bbb3f69f40311c90a8541c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-multipage-stress-p4.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 310438,
+      "sha256": "85cc41b60720350d4d38431b0a9f03f3bd7efd11e583175befd49374ba22e858",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-multiple-packages-61000-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 131711,
+      "sha256": "7e9b5d011b0d6125bc81c427cf737d2c929f35d2aa1f40409ef2793399d7f192",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-multiple-packages-61000-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 82717,
+      "sha256": "44b2d73b717861a581531a5cee9a4ade203b5e28c8e50dbeeffc3e0d33e99744",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-old-kerala-thattukada-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 139216,
+      "sha256": "0c99c7391b37fdb3b234254bd9fb5c2e57b89fdb3b2c25c4cdda4f75a0302ea4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-old-kerala-thattukada-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 45220,
+      "sha256": "074b98b6e01a50730b9f78838f903a4cc368d28adb1fc17597e1b62b21616f48",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-oversized-service-scope-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 166044,
+      "sha256": "2b95bfa164df3ffc27e2ec82b56a2807f2b4eeaa667905edb03fb29841c75e37",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-oversized-service-scope-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 83608,
+      "sha256": "429424cf9ce67f7dad1a6a63a7f8d152ae01b7c4c6f98de9cd1dc1372fe20d47",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-oversized-service-scope-p3.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 87308,
+      "sha256": "7445ace309b8f12c48a4a3b5fce5222c36253aa834dda7e47d336520507d792f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-oversized-service-scope-p4.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 87796,
+      "sha256": "c6d5e122e63bc8125c9a91879b7225e5a2214fa5ee94e62c7112dba9e47786c5",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-oversized-service-scope-p5.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 84270,
+      "sha256": "d77718c45f6eb95218285f8db96414036fa12b1b6aea47fbc28caa2345932fd5",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-premium-wedding-431550-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 152559,
+      "sha256": "7db5abf456e9c57eb8957bd6c8d315059efae90dff23deb7d9dd4235af3497c8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-premium-wedding-431550-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 169819,
+      "sha256": "d0afffce2aebbd7e9e803c5305ee9e6ec50b2966dd7273f1098af17499c75648",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-premium-wedding-431550-p3.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 116532,
+      "sha256": "c470955acd39e9fc1a7fa318c888b39d8811cdc3c0fe94c1fd55e25cb0e3815b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-premium-wedding-431550-p4.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 106143,
+      "sha256": "108245a5aa02c75d9fe8be341cd10638fbcea7ad8f5030870f41901885fdbdd3",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-premium-wedding-431550-p5.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 121988,
+      "sha256": "360884baccacdbfa7a7d4706a9e1c8389eb0189db0e50ea02c6b77cec9ee619c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-premium-wedding-431550-p6.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 52527,
+      "sha256": "1a618b62587588ed5397cf0d6885bee31d0646b63a9d2d30c965f72fb0ae16cf",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-security-escaped-content-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 134009,
+      "sha256": "9f7fc753f81a2f564813d0d6c163cbafbcbe8db8ba25fb794784e2dfa96bc98c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-simple-catering-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 144646,
+      "sha256": "2a6bfd7c0a4969a05c3c2f28d6d72a0e5cbc541a1830eccffd0403da87f29ed7",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-stage-and-decoration-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 123002,
+      "sha256": "be2f891583547f3bed46dff4723c584d22eaa563dc95cba04c6563b9e4a5c62c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-stage-and-decoration-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 47054,
+      "sha256": "27b34bb6644cafce5a5a6ce6b14ac36d38bd5a19d5ec32835dcdc75d5d6cbf60",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-structured-56175-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 125313,
+      "sha256": "fbe7375a5410678f35fb305aa03c45b0a751589c90cd892117f020c3b7c49964",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-structured-56175-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 105003,
+      "sha256": "fd9c64f28ba582c3b186a5fec5f711773659f98bd2c9721969a0322466435ad6",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-commercial-stress-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 55435,
+      "sha256": "fd02417dc36047ce169ccceeaddc957c164434ee62343e5312a9107ee21aefee",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-complete-event-244125-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 112407,
+      "sha256": "3729eb3779decb30bd2faf03b7bca2326bb1fe23263506fc5aa32fbc0a5b1809",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-complete-event-244125-p3.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 46086,
+      "sha256": "099fd0784063de7ab72531bbcd0ce89409b4e6b318a054f74281ea2b25f1fab0",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-missing-optional-fields-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 86443,
+      "sha256": "df3a3ccb719d7133a894668156f3314050cb8a96f3c1aa385e77369faf96c6e7",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-multipage-stress-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 219223,
+      "sha256": "6245ab0da0ad9bc861c3198a0bcaa1d115c700ca143e6c3dd2e3eddfe9854a52",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-oversized-service-scope-p2.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 83608,
+      "sha256": "429424cf9ce67f7dad1a6a63a7f8d152ae01b7c4c6f98de9cd1dc1372fe20d47",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-premium-wedding-431550-p1.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 152559,
+      "sha256": "7db5abf456e9c57eb8957bd6c8d315059efae90dff23deb7d9dd4235af3497c8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-premium-wedding-431550-p5.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 121988,
+      "sha256": "360884baccacdbfa7a7d4706a9e1c8389eb0189db0e50ea02c6b77cec9ee619c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-premium-wedding-431550-p6.png",
+      "category": "ACCEPTED_CD_ARTIFACT",
+      "bytes": 52527,
+      "sha256": "1a618b62587588ed5397cf0d6885bee31d0646b63a9d2d30c965f72fb0ae16cf",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/.gitignore",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 20,
+      "sha256": "ced98893f406c2e6973bec5bc75d4c5648362a80f1d77b9047adbbcd39b9b9d1",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/business-review-required.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 124384,
+      "sha256": "6d40d37721a2f93746dac41ea1a8cafe706d3a26621ea7ea5431371ef07b442b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/category-tree-flat.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 5308,
+      "sha256": "e3a641551ebc51a0f7e207799ea656c6f8af22e7eac9e4ef8c6589c0bbb0df61",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/cross-category-visibility.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 13976,
+      "sha256": "4972610754a43b6d0ed4365dd0fbcd8ffa50e0856c36924d88f84d78eb26ab77",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/food-analysis-summary.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 609,
+      "sha256": "8a4a754b52e26c023fa81af7e73a1ab6b2cffad538a1c3b281616df8a3747ec4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/food-catalog-current.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 178797,
+      "sha256": "ff16001baedb196967c6da2fb2eb7db5b37d0d8fc525e4364c0f8e5c22ea7a97",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/food-catalog-current.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 435123,
+      "sha256": "89087f1bec12034987f0e2e00ed785b8be15ff95144cd6eedcf85e2878fec423",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/food-catalog-proposed-mapping.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 134459,
+      "sha256": "a3cea08ddbf91e10b10588c3344971791bd9aaa8823e8944e2d1a13edf7cb1a2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/food-catalog-seed.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 181810,
+      "sha256": "eec13a08a4ef60a9b72246e6fc790e204fd2665e9ea11745941e563b00eb013a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/food-category-tree.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 16652,
+      "sha256": "d0a444a3e5fce30c566a415c7c0665aae6d1b74bb8d0af15ebaceb27894baccc",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/food-duplicate-candidates.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 18539,
+      "sha256": "55d9caeb63566e681bdc4627b2c6682e3bdd3b31a67c69760b900cf86c817c60",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/general-inventory.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 160653,
+      "sha256": "385a48c99df69e696a08ba1c1bc249d6f98acb1c29be8f49635dee9a0edcf62f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/live-counter-candidates.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 12698,
+      "sha256": "cd77ae05439696b24533f13b6ada1c5028e557174b919581d6dda9b1c8549f36",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/proposed-classification.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 134459,
+      "sha256": "a3cea08ddbf91e10b10588c3344971791bd9aaa8823e8944e2d1a13edf7cb1a2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/proposed-live-counters.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 663,
+      "sha256": "9f0594533af6e6ad5218acfb59b868a9ca013e8ec893acc5431d76b214b71ef2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/proposed-new-dishes.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 2443,
+      "sha256": "0d4836909a39b3b3b31de0334d518f1f790cc5a152d26bec07e2dcc810975609",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/reference-analysis.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 69239,
+      "sha256": "3823243b519ad1641d56f887eadf2a177fca09f325f2b6d23176e708582fa31b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/sadya-inventory.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 18460,
+      "sha256": "e317b9e58895ec1360ef29c04c9954d973fe796ed47ee97522a0a97643b2828d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/seed-database-comparison.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 81461,
+      "sha256": "f495d7a48ad08d8453ac5867ba1e20f611931647d20dcc9e693af37bb532f578",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/seed-inventory.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 88728,
+      "sha256": "e40638224a9b370c319659ddc0d4e95ec651b086f4bfa20ca0f9ab8eceb69b75",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3a/summary.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 601,
+      "sha256": "87c435759413e995ba3103dd65488250137562cfbfde35888f20eec315dff5e2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b1/.gitignore",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 13,
+      "sha256": "16b9522d994228b24725f1baf69d3669b06e1486baafd506a4aa170a3a8c9e1b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b1/food-naming-review.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 10688,
+      "sha256": "359f864490cd496e70de12526984871a4198f6ed1f5f5a3fb8ba1b9941b9f748",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/.gitignore",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 13,
+      "sha256": "cfafc8c43081f8e44745863a1d59f67253c15d244dd5f21678ed1b89ed61249c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/approved-naming-manifest.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 3819,
+      "sha256": "e1b57a2bc7a4288080ea54439419ab5592c705de7f67d8daa312d9c1a30695b4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/approved-naming-manifest.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 6693,
+      "sha256": "462c8f527e0a35ed657865cfb13380168e5f8c64bcf257fb0bf643f0307d2788",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/deferred-naming-proposals.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 7558,
+      "sha256": "99cc16bc4c6740b94bced990bd4b8bd29a24609322371aa4202a855dbb9971b4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/inventory-verification.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 10650,
+      "sha256": "4a02a2285aa122368ab16e5c0f458700e25187898943cba4a60c97891fb34eaf",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/naming-dry-run-initial.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1577,
+      "sha256": "98e3dac9cb18af665675c104066f5ce62f5664207459f8f2422f993ac8f03097",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/naming-dry-run-initial.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 3566,
+      "sha256": "efc18041a53dd0241639d4601025baf893ccdf7ae0aa9585a482e68476be81b8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/naming-dry-run-report.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1695,
+      "sha256": "9f56d7eecf8d9dc04d9af692a31ce28994b708132e8afefcf3970298cd8ab974",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/naming-dry-run-report.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 3684,
+      "sha256": "087e0e19cae0d024031045f36cc57cc5a9eed6f4b31016f210372e0dff30b87e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/naming-reconciliation-result.csv",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 3161,
+      "sha256": "aabf89f2438fc6ae9809f1f72d747f849ad424bb64b444a88b4c14120a6654f3",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/naming-reconciliation-result.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 6707,
+      "sha256": "9879a45174f634fa913f25efcc024432235e84e395089ea68c34418787e9a93d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/naming-rollback-manifest.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 6878,
+      "sha256": "0408944bee4f1dfe6fb92770389b1641ac43eaab95153815d3e7848519a8af3f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/pre-operation-baseline.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 4809,
+      "sha256": "cf7f31022012a311883d89c4e9a65d1b6771cfe29eb331f4a048cff3ce101bb2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "artifacts/phase-3b2/search-fixtures.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 2597,
+      "sha256": "43f5ebc77440ceca8408fab3519c19c6483f7d52896ef17d60503eb13720caf8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "docker-compose.yml",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 362,
+      "sha256": "53cca559146a261a6451254074913c991c15866ca97f03a2cbdbdfb248eaf948",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4108,
+      "sha256": "d8dc2c0046b82b5976e8b1f72eb22a715c1de3caf3651230e4d9196e2e57ab78",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "E1-AGREEMENT-STORAGE-AND-SNAPSHOT-AUDIT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3721,
+      "sha256": "803aa3bc0a4bb6f1d13970574b30e38d27a3fdd454869b729f03dd965a773c93",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E1-ARTIFACT-INTEGRITY-AND-RETRIEVAL-AUDIT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3575,
+      "sha256": "e7df64545a838bd35daeb6dd87808c5c87e6c752d6f17e14625933588338deb8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E1-CONCURRENCY-AND-AUTHORIZATION-AUDIT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2525,
+      "sha256": "6763056e6bc2ee8654bb1444382540ffc4fe3dac448a648be757fff04effc904",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E1-E2-TO-E5-IMPLEMENTATION-ROADMAP.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3487,
+      "sha256": "0452bc5cc8b5a182380433c1c011308f191d705c303356d3106abad51d0b409c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E1-HISTORICAL-COMPATIBILITY-MATRIX.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2727,
+      "sha256": "829682950819d1c4f5d6394ed0e0011ac4ea325e94c00a9904da462b4e36c26b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E1-INITIATION-ACCEPTANCE-AND-LIFECYCLE-AUDIT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3957,
+      "sha256": "532355c87a8e3f9c9317f6fed0c46f3888da9091a0861f1e60a4578fc5b83139",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E1-READ-ONLY-PRESERVATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2787,
+      "sha256": "327549e92616b2b2c80ecd4e286416a0737acecbd9d6d7611b9be3660d493165",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E1-TEST-COVERAGE-AND-REGRESSION-PLAN.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2351,
+      "sha256": "4bf35d304782dadf75a2e2fc8b3eda22f71dd5904191733a7a5aaa777245ac50",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E2-LIFECYCLE-CLASSIFICATION-AND-REVISION-IDENTITY.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2882,
+      "sha256": "53f548da2147b98206edc7b56c9389bdfa2de071423c9cb63ca5ce7595fdc276",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E2-OPERATION-SPECIFIC-POLICY-AND-FAILURE-CODES.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2568,
+      "sha256": "e5b48e7cdcbea7e1bed4ace79a1f8bab98119e52028a528bfb1b23a4162c8689",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E2-OUTSTANDING-LIMITATIONS-AND-INTEGRATION-HANDOVER.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2143,
+      "sha256": "3e3bf8930023ca984456b4ddcb57e3d4d18ebc95bc57908f5060e8135893884b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E2-REGRESSION-AND-PERFORMANCE-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2861,
+      "sha256": "c9a6782693e8f2940c023d3d7c66b059e29997191ed08b7d83323daf91f33486",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E2-RUNTIME-ISOLATION-AND-PRESERVATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2655,
+      "sha256": "6afb740cd5f70ed30bbe2b7a717d01f70daeed4b8597b67d10327bd3bb951961",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E2-SNAPSHOT-AND-ARTIFACT-INTEGRITY-CONTRACT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2640,
+      "sha256": "10082659f0da0ebac3d0d56cf2281b84185339c87f28b923f5294e9bf188b2ea",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E2-SOURCE-RECONCILIATION-AND-CONTRACT-DESIGN.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 6220,
+      "sha256": "0e9454631c5a3204415515624991dbce8887aa169caa1e9be909418139db8dda",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "E2-TEST-AND-NEGATIVE-SENSITIVITY-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2069,
+      "sha256": "3050d6efb78a86e479636d4f48190dce6c11478808e1d6d7fd4c814f5a3d325e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "hostinger-recovery-codes.txt",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 116,
+      "sha256": "602b8c3dc2f7fa2cff71b30b93777392936edb04ba4390c670534e78b5a208d9",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "id_deploy",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 444,
+      "sha256": "e25a662e3859a0af77c17a133cece3c7247fd6d90b936d20f59f7b17918edc2f",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "id_deploy.pub",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 88,
+      "sha256": "ef56b0c8924c08d3644e0021659d54f61eb94f1c3878119129ac33ed82796c95",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "LICENSE",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 1083,
+      "sha256": "ee85338cbfbfd56ffeb3bbbf129d75aec0eb20a8894e5f2afa4b646ee582e9a9",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "package-lock.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 430531,
+      "sha256": "24e06fc2ae9453da2a83ddee3526870adf84aaeb45883b0757acbd46bc75d28d",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "package.json",
+      "category": "ROOT_OR_CONFIG",
+      "bytes": 430,
+      "sha256": "363d18e1b68d0fb03d6f3f48e8babd6e59998e36cd2b7d6c4a02fd32e7e7f3f9",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "PHASE-2B1-RENDERER-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 9715,
+      "sha256": "7e7381f530a3ba2d1ed99fb939c02b7f78589cc8d5c314b9402ce406bcb27398",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2B2-COMMERCIAL-INTEGRITY-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 13114,
+      "sha256": "23c2a5dc7a4ac258cd92d8e2180c23cf1430b2754f5d0ed4c7e39a147d1fc02a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2B3-LIFECYCLE-INTEGRATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 15885,
+      "sha256": "8467e3f79e0db11cad10b0aad0c3ecb5d5f1a6d27ddc9244009a0d0222f92e48",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2C-QUOTATION-BUILDER-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 10071,
+      "sha256": "b11d625b7b939b78c7a40b7a90f48ed5efb5569e41ad333f20c2ba7ef3675777",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D1-IMPLEMENTATION-ROADMAP.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 7952,
+      "sha256": "eb6da5dc282e05d3db765c91613b9c8d75bc5612b9b9757504d5a94538a651ce",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D1-PROPOSED-DATA-MODEL.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 9623,
+      "sha256": "9cab3d2c120d750679cc8606fcb563e93db73781f0a0c4b12f2936db04041290",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D1-QUOTATION-ARCHITECTURE-AUDIT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 13774,
+      "sha256": "9f649c7d8e21dfacb4ec913fbe7a1c3dc08175ee57f5c905f80b7caaa6cd2a1f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D2-API-CONTRACT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 5278,
+      "sha256": "f6d107343e231a3c252a6aa7b7c049843c7efb0432d7d51cc7ccb0052df9b72d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D2-PRESENTATION-FOUNDATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 7359,
+      "sha256": "7ee3c619bd86f19653b99af4a91cba8fd2db780d20ee549164ddf089838bf8da",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D2-TEST-MATRIX.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3052,
+      "sha256": "25e8263270b915bb75bcb4bbd4247a0b0565339df853cee2d2998a715ef27a6a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D3-CUSTOM-QUOTATION-BUILDER-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3217,
+      "sha256": "43f71ec8438020756a5b910e0ff66530f0df200230f8e4895cf5abb173df399f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D3-FRONTEND-INTEGRATION-CONTRACT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2180,
+      "sha256": "baecef88264a7fc43dba857063a4e4ef3943fa8d595b0c564152c58e76a294c3",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D3-TEST-MATRIX.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 1970,
+      "sha256": "07b82232207d132b74178acfb6b66092ad4fed780da1807e29109878f735d95b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D4-DATA-MODEL-AND-API-CONTRACT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2536,
+      "sha256": "c07ec8f1c66561375608cce7566e3efa68be203f3844adabf6d846b16224466d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D4-SERVICE-SPECIFICATIONS-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4417,
+      "sha256": "6e13efc02df70ff479451be56d8b31294c86829407fd19c41b2ca02e9479f281",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D4-TEST-MATRIX.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2427,
+      "sha256": "7f67c4510e8cc185ec5835a7a13ba0eefbef8c441f2538089b5933a6db32ac74",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-1-CUSTOMER-PRESENTATION-PROJECTION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4557,
+      "sha256": "096b0edc2a7ec9043a716043072778f46d02bd23748782ccfdf898d9167b151f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-1-PROJECTION-CONTRACT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4177,
+      "sha256": "0b7f81d8814a7f6d495876a04323073667ff1018da6b1086501c1cc8b4308eb9",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-1-RENDERER-CONSUMER-MAPPING.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 24098,
+      "sha256": "5da8612a3ecec5d1370f6767cce10e4e4ca611cc86eabda724653d96f3a1ee7b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-1-TEST-MATRIX.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3912,
+      "sha256": "826ce5ee62a5fb39825659c0feea552a7bd8632f459078e04809593225e13e0a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2A-DOCUMENT-DESIGN-SPECIFICATION.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 7976,
+      "sha256": "37d8fb9077e75033c1025c9b5675fc318940ea782c946d1bdf9bd4ec0fcf41c2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2A-IMPLEMENTATION-AND-TEST-PLAN.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3876,
+      "sha256": "4884a5d90f9955d587054a1a0e30c1feaf63b980248f7ae5414718835fdadd12",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2A-PROJECTION-RENDERER-CONTRACT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 5690,
+      "sha256": "77d1301176b8f2e14b97cdeeadff74d0a3cbeb6f2083a76029e1f876f9633caa",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2A-RENDERER-ARCHITECTURE-AUDIT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 10221,
+      "sha256": "8e3efff191c5e1e0b15107bc2cc17d072ddc167cca4f9d7d34557821f25736fd",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2B-CORRECTIVE-REVIEW-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3915,
+      "sha256": "1382edc412e64002355ea9b6610636512e9f84c5d09180f5331083aa6d57fd5d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2B-HTML-RENDERER-CONTRACT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2595,
+      "sha256": "4f16b3b777a3f53eaa2dcab693376ffaf5bcba231693dab9290589e6e1356f39",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2B-HTML-RENDERER-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4637,
+      "sha256": "843ee60f173e158b99580edb891ac277a593ded96c95559c631202689f1d496f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2B-TEST-MATRIX.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3217,
+      "sha256": "2a3573cf16a4f169afa4bcabc0c74ef17161fa29354e4bea91c090a4c370df97",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2C-PAGINATION-SPECIFICATION.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 1897,
+      "sha256": "1e70bcec8144b53741b8b891399b104d06caa6eda2a3f012ae6e54e3c6254543",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2C-PDF-RENDERER-CONTRACT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 1608,
+      "sha256": "1bfc086271a68483c7ddf73af035fcce93f0edbf488b59aa93f659b39c3474cf",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2C-PDF-RENDERER-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3196,
+      "sha256": "a8b9c70a40c4eedbe3d63e82f771942b7fecf5cd3d181c08c1d88caba03957a4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2C-TEST-MATRIX.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2109,
+      "sha256": "ce383fdc9b1513a75f606a8695ac7c7d12720853463041a8b97a9537e09895cb",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2D-CORRECTIVE-REVIEW-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 6713,
+      "sha256": "527125ec43ab75f2dbbc0be234b1901d62e20a1a28fad8f8550f9811a870213c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2D-FINAL-ACCEPTANCE-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 1734,
+      "sha256": "d05a14be147536b064a6c517041f664eba0373daa77e2710ac6de3a6009adc24",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2D-FINAL-EVIDENCE-INTEGRITY-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4615,
+      "sha256": "f496067d4e718770fa687201a3fe1f394aa6dcf2152516c35ea262108e374d6a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2D-PAGINATION-CORRECTIONS.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2769,
+      "sha256": "16646b3ffe50875b799f7545db5b3bdf99bbd0aae45effd0f4344b3867a37c8e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2D-RENDERER-STABILIZATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2262,
+      "sha256": "74cf1194d89fab8dd02cac016afd89042d898e90ca24487cbe021f7e5d2ec0d8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2D-SEMANTIC-PARITY-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2760,
+      "sha256": "04300918c6b3ca00b30169410ae3202f88eea2c9f968a702a085bb99d4fb6ac9",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-2D-TEST-MATRIX.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 1047,
+      "sha256": "62abeacc48d033498d7d83d70b6a0e633aa2fb5adf672766571d1d3752a2604a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3A-AGREEMENT-ARCHITECTURE-AUDIT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 5342,
+      "sha256": "bbd2ef9d8e5c2d2e37846568b83cb30ad35ad2ef53cac2f1aff0e5ea6c397c81",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3A-ARCHITECTURE-DECISION-REGISTER.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3902,
+      "sha256": "dd58af2001800a21cb3f1c45f38c72d8c0fd905ddfc8913c193bef24bc9ee604",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3A-COMMERCIAL-INTEGRITY-AND-SECURITY-AUDIT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3212,
+      "sha256": "4b930a6fa79a946bc3c26dd325178e218fc99206b4f430c9dd77396f3ae7bcbd",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3A-IMPLEMENTATION-AND-TEST-ROADMAP.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2551,
+      "sha256": "7cbf20bc5d6f1c860dc8724e09d79ca6c5dd614cfb813acceefa15fcaa4e62c3",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3A-RENDERER-REUSE-AND-DOCUMENT-SPECIFICATION.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2277,
+      "sha256": "6e1249564913e47c6de36b440677f9b463a16e48907d343c6292337531a0e115",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3A-SNAPSHOT-AND-REVISION-AUDIT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2665,
+      "sha256": "e85f3cfb6bf77f2d245a02e3a54242e7378d2fcda6e7afddb2675305bc5b6543",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3B-CANONICALIZATION-AND-INTEGRITY-SPECIFICATION.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 1410,
+      "sha256": "a77878e82b39754a3652e535df446f03b01483d4893fe75e41ed8862f551ecef",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3B-CORRECTIVE-IMPLEMENTATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3249,
+      "sha256": "003aef2a4faa335b56d49c4ae7670d060af0376bc86e9b435f949f3752185c56",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3B-FINAL-CLOSURE-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3721,
+      "sha256": "cb366cd1a4c2b8bda95c72fe13b7d0b30751535f933a76585f50d545afda482d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3B-FINAL-VERIFICATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 784,
+      "sha256": "0d34c8092dbc450a327cf7b61b04aa0e14f4f01ec0f1a5ebf94ffb7099b97c49",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3B-SNAPSHOT-AND-PRESENTATION-CONTRACT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 1834,
+      "sha256": "bde9e72a8dc8eef3729eff9f5fdaf865b980b32443e3fdb2dd6e39d2d25c3974",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3B-SNAPSHOT-IMPLEMENTATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 1944,
+      "sha256": "004f89eb33e708b5d623cccf1976e6ac06b09a367f33099a7c5073ee9bafc794",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3B-TEST-MATRIX.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 1491,
+      "sha256": "e9bad8aa7bed1e478ce14c29a884c3b64aa88f40ccec1083996b752cdc6287c7",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3C-AGREEMENT-HTML-RENDERER-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3967,
+      "sha256": "8a925b672d91faa573ba079f5e3dc16b7490f662ce1fa8be124c966345e876e0",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3C-CORRECTIVE-VERIFICATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 9236,
+      "sha256": "8a0889f72de2e6555a0ca4ecbaa86ae49a3d5fb20e60aa48101952182c606826",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3C-FINAL-VERIFICATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4512,
+      "sha256": "16780c8f46ecc180b31c99ca049a8f46a85766ae6c13c6f0bedf4e2a8d3607aa",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3C-HTML-CONTRACT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4545,
+      "sha256": "f5e98d40d0bc3d3adfea2fef025ecf830ce0fb6ce3ce1a66b2c0f42448366382",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3C-TEST-MATRIX.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3729,
+      "sha256": "369b1788eb5ef03091421bb5aea27c45ed2d88987d704a0c8ecb2a1bd5f36061",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3D-CORRECTIVE-VERIFICATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 12025,
+      "sha256": "cd12586b5612a7b1740097ca3333576a77e76f8b4ce897df25f4c5f07ddff396",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3D-FINAL-VERIFICATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4888,
+      "sha256": "1e985f4cf91d0bccb365b56e9f79cdfc74ee7746a37c98daf84dac4bd3f31e58",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3D-PAGINATION-AND-CONTINUATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3043,
+      "sha256": "8e8348e58680e38d76c60877032db8643078c03f43cf0dc7683714345a646ee0",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3D-PDF-ARCHITECTURE-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4334,
+      "sha256": "23e465779e675297fb518f39e11cdb15c845c43a866e9e00f562b3b678265462",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3D-PROFESSIONAL-PDF-DESIGN-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3321,
+      "sha256": "41452daa5a8a9324711039adcee3aadf68e1c819335fd970b2ad2adf1e1fdb0f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3D-SEMANTIC-PARITY-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2847,
+      "sha256": "403d73bcd97461b219f3271a2bcfc109a17b1e280d4ad3ae0a8678ae4fab4518",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E1-HISTORICAL-AGREEMENT-LIFECYCLE-AUDIT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 11043,
+      "sha256": "022cc2f37128aa67eb3758f7ac2a313246dbceb719316492a58efe7ef5cfbc23",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E2-CORRECTIVE-INTEGRITY-VERIFICATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 9094,
+      "sha256": "09bb14a1aef646a2f5e2bfc1163bc87c5c516dde260bad88eec503eb537bbb56",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E2-STORED-SNAPSHOT-AND-ARTIFACT-INTEGRITY-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 6202,
+      "sha256": "7fdd2d2d45081f5ade5673d3c6cd6198f09fd565b16a49190f21b2c072a01671",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E3-CORRECTIVE-RETRIEVAL-VERIFICATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 16897,
+      "sha256": "f2eca5a8c0bf6bb86c2edd577481ab8a9981ce72fdf409bd157b29c9b2f797fb",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E3-FINAL-EVIDENCE-RECONCILIATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 5988,
+      "sha256": "fb78db80ff5fd4457e5a41aacda0022fd0b9f011d51143f366ff0a97d9a3754b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E3-HISTORICAL-AGREEMENT-RETRIEVAL-VERIFICATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 7869,
+      "sha256": "31cc9ece277a9e9ad4ef96257cef3b32f36957d4ee60c4c76d399279cc45af1e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E3-PRESERVATION-AND-TEST-SUMMARY.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2756,
+      "sha256": "110244d462535cdd19b47b6f9ece0ad721d76698971a615ebd40f958aaadde85",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E3-RECONCILIATION-AND-E4-HANDOVER.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2534,
+      "sha256": "0722eb8c8b6e09f119cb7f0091897cc78b48aff326415899d50277e0b54717ee",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E3-RUNTIME-CONSUMER-AND-AUTHORIZATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3434,
+      "sha256": "baefeeb9f98e67546d5d0a2de82ac8fc7c3037e9884022df427703e5adabeaf8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E41-CONCURRENCY-AND-INTEGRITY-RISK-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3304,
+      "sha256": "17e5070d9959515836cd7212e0767066c258781b90c0b2b077d51118d7f6d49e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E41-IMPLEMENTATION-ROADMAP-AND-HANDOVER.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4357,
+      "sha256": "bd052dc391b39c78c12f1f1c6362c89b19dbfb5bd684e30eaec414283423085b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E41-LIFECYCLE-CONTRACT-AND-STATE-MODEL.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4219,
+      "sha256": "dfe21330535baea7ef885625400d2727c6ea5eecdabc864d27ea789c9b532a2a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E41-LIFECYCLE-MUTATION-AUDIT-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 15363,
+      "sha256": "ccd7079d933d132269e645b2238b8f8bea5fcaff59c55695223e680dbaeeb4af",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E42-CANDIDATE-ISSUANCE-INTEGRITY-FOUNDATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 7800,
+      "sha256": "8b2c98c609a18950c323f886fc427f67218d30d96f3a166cd7a53d73389baa90",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E42-E43-PROTECTED-INITIATION-HANDOVER.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3350,
+      "sha256": "aabf598e5e1ccd6de3e87f092c17c7337dc0351aef5cd66aa4c47977ec02ade8",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E43-E44-ACCEPTANCE-REJECTION-HANDOVER.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3319,
+      "sha256": "ab31935f04b22ac7ed6a9e2ebacff7532d82d75c5e9ccca754ffc5d780f77239",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E43-PROTECTED-AGREEMENT-INITIATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 9867,
+      "sha256": "64c893be09daf28154d1a59c2e49174cf5a4237b2d9a08f22c7cbe76b03d5a5d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E43-PROTECTED-INITIATION-TRANSACTION-ARCHITECTURE.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 4936,
+      "sha256": "2bfaac7b91e7abea5204fae69266d19b875c0a368c373de7c6401f981d057182",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E43P-E44-ACCEPTANCE-REJECTION-HANDOVER.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 2872,
+      "sha256": "fd4e81b204cfe1cc5a61efedcd9d1dde561c7ed74f8cb4f0558279bae47a4e64",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E43P-PROTECTED-INITIATION-CORRECTIVE-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 5632,
+      "sha256": "1f26c545dcca107e949d2fde76d84194c465b8f63231a4a604bb48d083c044ea",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-3E43P-VERIFIED-PERSISTENCE-AND-TRANSACTION-ARCHITECTURE.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 3470,
+      "sha256": "6e14f351e654af52c3d4da0e0f545245fee2366f30936b6d9cabd3d2d1ec44cf",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-2D5-LEGACY-HTML-SECURITY-FOLLOWUP.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 1656,
+      "sha256": "3479e8e4ab3ab35e59aaea4825bffefc94336e61bf251776fa252e9cb0f7edcd",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-3A-FOOD-CATALOG-ANALYSIS-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 15636,
+      "sha256": "f5f211f9a92929e7fb6b7352a1a7ce4ed49be4206bd6824da7bc33ea54b74561",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-3B1-NAMING-AND-ALIASES-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 13244,
+      "sha256": "31b927fc4ab64119d901112a8ff8fb31eb82492d6cf62e179bd4a9034546022b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "PHASE-3B2-APPROVED-NAMING-RECONCILIATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 12687,
+      "sha256": "c8c09ad78d74288aa6592902b3ef1bf93e83ba1396ab351a8a45adbd7bc2fe73",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "README.md",
+      "category": "DOCUMENTATION_REPORT",
+      "bytes": 1489,
+      "sha256": "e43ffbcbdee01abb449e64a072d5b6fdc401f61c8651a72cd06e59787f7f128d",
+      "gitStatus": "CLEAN_TRACKED"
+    }
+  ]
+}

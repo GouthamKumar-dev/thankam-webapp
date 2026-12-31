@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-24T08:13:56.193Z",
+  "diffs": [
+    {
+      "file": "apps/api/src/modules/quotations/dto/respond-agreement.dto.ts",
+      "beforeSha256": "78794056505b20d5ad01fb62a2c3cbc6aee33cf9a82e86d6f0439a5cd5e46905",
+      "afterSha256": "b2d568b477c4187cb20ac48b4d80c0f617359f7f7f0a42f7e81d0f1d5bb6439a",
+      "diffFile": "E44-respond-agreement.dto.ts.diff.patch"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/dto/reject-agreement.dto.ts",
+      "beforeSha256": "703db1abcfa250a3632f361bec30932ee3735e3cfd95ba37d05868a73607666f",
+      "afterSha256": "5a4f6f6d52181052535ed44289a9d32f649ba388e4a4ec45266098ed05eaf7bb",
+      "diffFile": "E44-reject-agreement.dto.ts.diff.patch"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/agreement-revision-retrieval.ts",
+      "beforeSha256": "59a459e810e7846aa7484725e2f962149bd014b8805c0a55ada6e0a0b5be990f",
+      "afterSha256": "2b27a08e59cca9eac33d20bff76e6715f8c18abfbc1f6d9dcb13a5929721bd87",
+      "diffFile": "E44-agreement-revision-retrieval.ts.diff.patch"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotations-public.controller.ts",
+      "beforeSha256": "a1d8f52ceb62352f502fa8a1b06cc582b85373e2597ec2da49db129859946bc2",
+      "afterSha256": "3c2c41f3d2f5b002391dd9ca00a10be543d93d9bd0f3e6d5cccdb0eb5c90f70b",
+      "diffFile": "E44-quotations-public.controller.ts.diff.patch"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotations.service.ts",
+      "beforeSha256": "20ac77464ee6adefeaaeac8f359c37aaacd0358e223a87e98ec54707fad82857",
+      "afterSha256": "f20d0b99789bdf5fcd2125c76bfe27385c30b58bb0619acd952e431a9a488a09",
+      "diffFile": "E44-quotations.service.ts.diff.patch"
+    },
+    {
+      "file": "apps/web/src/features/customer-portal/customer-portal.service.ts",
+      "beforeSha256": "6eab7f00f5c8ecf29f82ef03ae4847dbdb138852ffcfab50d7dec2573aaabe9f",
+      "afterSha256": "0661779363acd0ec03e323a0d40ca996e8d2a42e3e37380c5e56b75de330b191",
+      "diffFile": "E44-customer-portal.service.ts.diff.patch"
+    },
+    {
+      "file": "apps/web/src/pages/customer/agreement.tsx",
+      "beforeSha256": "752d43b943412b9edfd58395c67fa0b39d3e6e89934c9a4ff018b0f1fafad174",
+      "afterSha256": "fbedbf5d7784cdbc5463778cf553ecddab9882f021dc2a8375557252398cbfd6",
+      "diffFile": "E44-agreement.tsx.diff.patch"
+    }
+  ]
+}

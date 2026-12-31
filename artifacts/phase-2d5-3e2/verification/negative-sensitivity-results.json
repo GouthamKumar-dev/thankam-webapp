@@ -1,0 +1,111 @@
+{
+  "totalScenarios": 8,
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "NEG-01_html_1char_tamper",
+      "operation": "RETRIEVE_HTML",
+      "originalHash": "2c6fc6765702662cdcbc6b04622a9ad976f9dbcb4fff527ffbd2094dd13440f6",
+      "mutatedHash": "b66da54957bea55c430440d28b1a5a7b112aa13545caead07b66df362adb5bbc",
+      "expectedFailureCode": "AGREEMENT_HTML_CHECKSUM_MISMATCH",
+      "actualFailureCodes": [
+        "AGREEMENT_HTML_CHECKSUM_MISMATCH"
+      ],
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "passed": true
+    },
+    {
+      "scenarioId": "NEG-02_pdf_1byte_tamper",
+      "operation": "RETRIEVE_PDF",
+      "originalHash": "e2ec08a027b8b0cfa7eae8c69f11d09b9c0f66892b7b02530f4169ff4554d98a",
+      "mutatedHash": "95422609c90b62a53acc8b9d5871ba00d85a373c361536d174e62f34f190fbfb",
+      "expectedFailureCode": "AGREEMENT_PDF_CHECKSUM_MISMATCH",
+      "actualFailureCodes": [
+        "AGREEMENT_PDF_CHECKSUM_MISMATCH"
+      ],
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "passed": true
+    },
+    {
+      "scenarioId": "NEG-03_v2_payload_tamper_stale_hash",
+      "operation": "ACCEPT_AGREEMENT",
+      "originalHash": "9d6d4c72b936bba457d337b735355abd98e3100cef4c7e737a9dea9d07d38f11",
+      "mutatedHash": "0334749402697a76c231e6bbb67706c5eeaa742d31629250a594b36a101db37d",
+      "expectedFailureCode": "AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH",
+      "actualFailureCodes": [
+        "AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH"
+      ],
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "passed": true
+    },
+    {
+      "scenarioId": "NEG-04_v2_semantic_tamper_recomputed_hash",
+      "operation": "ACCEPT_AGREEMENT",
+      "originalHash": "9d6d4c72b936bba457d337b735355abd98e3100cef4c7e737a9dea9d07d38f11",
+      "mutatedHash": "ca8d3c6f0a0cfc128a57b9b963038948ea1bb18ebea0f7f3fd7d59a2740aa2f1",
+      "expectedFailureCode": "AGREEMENT_SNAPSHOT_INVALID",
+      "actualFailureCodes": [
+        "AGREEMENT_SNAPSHOT_INVALID"
+      ],
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "passed": true
+    },
+    {
+      "scenarioId": "NEG-05_trusted_context_mismatch",
+      "operation": "RETRIEVE_PDF",
+      "originalHash": "9d6d4c72b936bba457d337b735355abd98e3100cef4c7e737a9dea9d07d38f11",
+      "mutatedHash": "9d6d4c72b936bba457d337b735355abd98e3100cef4c7e737a9dea9d07d38f11",
+      "expectedFailureCode": "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH",
+      "actualFailureCodes": [
+        "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+      ],
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "passed": true
+    },
+    {
+      "scenarioId": "NEG-06_accepted_id_replaced",
+      "operation": "RETRIEVE_HTML",
+      "originalHash": null,
+      "mutatedHash": null,
+      "expectedFailureCode": "AGREEMENT_STATE_INCONSISTENT",
+      "actualFailureCodes": [
+        "AGREEMENT_STATE_INCONSISTENT",
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT"
+      ],
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "passed": true
+    },
+    {
+      "scenarioId": "NEG-07_missing_html_checksum",
+      "operation": "ACCEPT_AGREEMENT",
+      "originalHash": "2c6fc6765702662cdcbc6b04622a9ad976f9dbcb4fff527ffbd2094dd13440f6",
+      "mutatedHash": null,
+      "expectedFailureCode": "AGREEMENT_HTML_CHECKSUM_MISSING",
+      "actualFailureCodes": [
+        "AGREEMENT_HTML_CHECKSUM_MISSING"
+      ],
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "passed": true
+    },
+    {
+      "scenarioId": "NEG-08_missing_pdf_for_rejection",
+      "operation": "REJECT_AGREEMENT",
+      "originalHash": "e2ec08a027b8b0cfa7eae8c69f11d09b9c0f66892b7b02530f4169ff4554d98a",
+      "mutatedHash": null,
+      "expectedFailureCode": "AGREEMENT_PDF_MISSING",
+      "actualFailureCodes": [
+        "AGREEMENT_PDF_MISSING"
+      ],
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "passed": true
+    }
+  ]
+}

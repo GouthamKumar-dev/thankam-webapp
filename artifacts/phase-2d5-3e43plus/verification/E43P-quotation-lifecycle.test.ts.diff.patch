@@ -1,0 +1,24 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotation-lifecycle.test.e43pbase.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotation-lifecycle.test.ts"
+index 6c4a957..61c4a90 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotation-lifecycle.test.e43pbase.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotation-lifecycle.test.ts"
+@@ -20,7 +20,8 @@ test('combined quotation through saved draft, issue, response, agreement and dup
+     await assert.rejects(db.$transaction(async tx => {
+       const admin = await tx.user.findFirstOrThrow({ where: { role: Role.ADMIN }, select: { id: true } });
+       const service: any = Object.create(QuotationsService.prototype);
+-      service.prisma = tx; service.pdfService = new QuotationPdfService();
++      service.prisma = new Proxy(tx as any, { get(target, key) { return key === '$transaction' ? async (fn: any) => fn(tx) : target[key]; } });
++      service.pdfService = new QuotationPdfService();
+       service.getCompanyBranding = async () => sampleCompany;
+       service.notifyCustomerByEmail = async () => undefined;
+       service.workflowGateway = new Proxy({}, { get: () => () => undefined });
+@@ -70,7 +71,8 @@ test('customer request conversion preserves catalog and custom dishes and contac
+       const category = await tx.category.create({ data: { name: `CONVERSION-${Date.now()}` } });
+       const dish = await tx.item.create({ data: { name: 'Test requested dish', categoryId: category.id } });
+       const service: any = Object.create(QuotationsService.prototype);
+-      service.prisma = tx; service.pdfService = new QuotationPdfService(); service.getCompanyBranding = async () => sampleCompany;
++      service.prisma = new Proxy(tx as any, { get(target, key) { return key === '$transaction' ? async (fn: any) => fn(tx) : target[key]; } });
++      service.pdfService = new QuotationPdfService(); service.getCompanyBranding = async () => sampleCompany;
+       service.notifyCustomerByEmail = async () => undefined;
+       service.workflowGateway = new Proxy({}, { get: () => () => undefined });
+       service.generateQuotationNumber = async () => `CONVERSION-${Date.now()}`;

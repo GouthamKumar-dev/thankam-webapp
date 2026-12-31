@@ -1,0 +1,151 @@
+{
+  "executedAt": "2026-12-29T14:30:52.654Z",
+  "scenarios": [
+    {
+      "scenarioId": "RESP-INT-01",
+      "expectedStatus": 500,
+      "actualStatus": 500,
+      "actualCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-02",
+      "expectedStatus": 500,
+      "actualStatus": 500,
+      "actualCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-03",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "actualCode": null,
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-04",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "actualCode": null,
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-05",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "actualCode": null,
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-06",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "AGREEMENT_REVISION_MISSING",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-06B",
+      "expectedStatus": 500,
+      "actualStatus": 500,
+      "actualCode": "AGREEMENT_INFRASTRUCTURE_ERROR",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-07",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "AGREEMENT_STATE_INCONSISTENT",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-08",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "actualCode": null,
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-09A",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "AGREEMENT_HTML_CHECKSUM_MISMATCH",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-09R",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "AGREEMENT_HTML_CHECKSUM_MISMATCH",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-10A",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "AGREEMENT_PDF_CHECKSUM_MISMATCH",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-10R",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "AGREEMENT_PDF_CHECKSUM_MISMATCH",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-11",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-12",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-13",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "AGREEMENT_REVISION_MISSING",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-14",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "AGREEMENT_PDF_EMPTY",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-15A",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-15B",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-16",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "scenarioId": "RESP-INT-17",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "actualCode": "STALE_AGREEMENT",
+      "passed": true
+    }
+  ]
+}

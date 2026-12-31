@@ -1,0 +1,18 @@
+{
+  "checkpoint": "E.4.3+",
+  "reconciledAt": "2026-12-22T12:57:44.910Z",
+  "previousE43Baseline": {
+    "activeTestFiles": 28,
+    "totalTests": 113
+  },
+  "newTestBlocksAddedInE43Plus": [
+    "E43+ Stage A: single authoritative candidate representation & BIND-01..BIND-20 payload binding",
+    "E43+ Stage B: production transaction capability (TXB-01..10), override removal, and narrow P2002 error mapping (ERR-01..10)",
+    "E43+ Stage C: protected persistence failure/rollback integration (PFAIL-01..10) & post-commit gateway/email failure isolation (POST-01..14)"
+  ],
+  "actualActiveFiles": 28,
+  "actualTotalTests": 116,
+  "actualPassedTests": 116,
+  "actualFailedTests": 0,
+  "reconciledExactMatch": true
+}

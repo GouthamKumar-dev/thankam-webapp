@@ -1,0 +1,8 @@
+{
+  "executedAt": "2026-12-29T14:30:41.674Z",
+  "persistedAgreementId": "6c58f51b-6d27-4078-bc03-3c557e71d2e1",
+  "persistedPdfSha256": "09402c043f2c51951171f496a567eaa038c9dc3f3171194db7f025a5d54eee1b",
+  "dispatchedAttachmentSha256": "09402c043f2c51951171f496a567eaa038c9dc3f3171194db7f025a5d54eee1b",
+  "callerSuppliedFakePdfIgnored": true,
+  "intendedMismatchRejected": true
+}

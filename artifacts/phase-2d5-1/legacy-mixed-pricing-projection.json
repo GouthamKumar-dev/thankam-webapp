@@ -1,0 +1,260 @@
+{
+  "projectionSchemaVersion": 1,
+  "presentationMode": "LEGACY",
+  "quotation": {
+    "reference": "SAMPLE-001",
+    "status": "FINALIZED",
+    "date": "2026-01-01T00:00:00.000Z"
+  },
+  "customer": {
+    "name": "[REDACTED FICTIONAL NAME]"
+  },
+  "event": {
+    "date": "2030-01-01T00:00:00.000Z",
+    "type": "Example Event",
+    "venue": "Example Venue",
+    "guestCount": 100
+  },
+  "sections": [],
+  "unsectionedEntries": [
+    {
+      "id": "row-0",
+      "name": "Lime Juice",
+      "kind": "ITEM",
+      "packageId": null,
+      "serviceDetails": null
+    },
+    {
+      "id": "row-1",
+      "name": "Traditional Sadya",
+      "kind": "PACKAGE",
+      "packageId": "sadya",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-2",
+      "name": "Matta Rice",
+      "kind": "INCLUDED_DISH",
+      "packageId": "sadya",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-3",
+      "name": "Sambar",
+      "kind": "INCLUDED_DISH",
+      "packageId": "sadya",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-4",
+      "name": "Avial",
+      "kind": "INCLUDED_DISH",
+      "packageId": "sadya",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-5",
+      "name": "Thoran",
+      "kind": "INCLUDED_DISH",
+      "packageId": "sadya",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-6",
+      "name": "Payasam",
+      "kind": "INCLUDED_DISH",
+      "packageId": "sadya",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-7",
+      "name": "Live Appam Counter",
+      "kind": "SERVICE",
+      "packageId": null,
+      "serviceDetails": null
+    },
+    {
+      "id": "row-8",
+      "name": "Evening Snacks",
+      "kind": "PACKAGE",
+      "packageId": "snacks",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-9",
+      "name": "Pazhampori",
+      "kind": "INCLUDED_DISH",
+      "packageId": "snacks",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-10",
+      "name": "Chicken Cutlet",
+      "kind": "INCLUDED_DISH",
+      "packageId": "snacks",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-11",
+      "name": "Tea",
+      "kind": "INCLUDED_DISH",
+      "packageId": "snacks",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-12",
+      "name": "Additional Dinner",
+      "kind": "PACKAGE",
+      "packageId": "dinner",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-13",
+      "name": "Chicken Biriyani",
+      "kind": "INCLUDED_DISH",
+      "packageId": "dinner",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-14",
+      "name": "Salad",
+      "kind": "INCLUDED_DISH",
+      "packageId": "dinner",
+      "serviceDetails": null
+    },
+    {
+      "id": "row-15",
+      "name": "Pickle",
+      "kind": "INCLUDED_DISH",
+      "packageId": "dinner",
+      "serviceDetails": null
+    }
+  ],
+  "commercialPackages": [
+    {
+      "id": "sadya",
+      "lineId": "row-1",
+      "name": "Traditional Sadya",
+      "displayReference": "Package A",
+      "pricingMode": "PER_PERSON",
+      "quantity": "100",
+      "unit": "person",
+      "rate": "300",
+      "amount": "30000",
+      "includedEntryIds": [
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5",
+        "row-6"
+      ],
+      "sectionId": null,
+      "serviceDetails": null
+    },
+    {
+      "id": "snacks",
+      "lineId": "row-8",
+      "name": "Evening Snacks",
+      "displayReference": "Package B",
+      "pricingMode": "FIXED",
+      "quantity": "1",
+      "unit": "group",
+      "rate": "10000",
+      "amount": "10000",
+      "includedEntryIds": [
+        "row-9",
+        "row-10",
+        "row-11"
+      ],
+      "sectionId": null,
+      "serviceDetails": null
+    },
+    {
+      "id": "dinner",
+      "lineId": "row-12",
+      "name": "Additional Dinner",
+      "displayReference": "Package C",
+      "pricingMode": "PER_PERSON",
+      "quantity": "50",
+      "unit": "person",
+      "rate": "200",
+      "amount": "10000",
+      "includedEntryIds": [
+        "row-13",
+        "row-14",
+        "row-15"
+      ],
+      "sectionId": null,
+      "serviceDetails": null
+    }
+  ],
+  "commercialSummary": {
+    "rows": [
+      {
+        "id": "row-0",
+        "name": "Lime Juice",
+        "kind": "ITEM",
+        "packageId": null,
+        "quantity": "100",
+        "unit": "glass",
+        "rate": "40",
+        "amount": "4000"
+      },
+      {
+        "id": "row-1",
+        "name": "Traditional Sadya",
+        "kind": "GROUP",
+        "packageId": "sadya",
+        "quantity": "100",
+        "unit": "person",
+        "rate": "300",
+        "amount": "30000"
+      },
+      {
+        "id": "row-7",
+        "name": "Live Appam Counter",
+        "kind": "SERVICE",
+        "packageId": null,
+        "quantity": "1",
+        "unit": "service",
+        "rate": "2000",
+        "amount": "2000"
+      },
+      {
+        "id": "row-8",
+        "name": "Evening Snacks",
+        "kind": "GROUP",
+        "packageId": "snacks",
+        "quantity": "1",
+        "unit": "group",
+        "rate": "10000",
+        "amount": "10000"
+      },
+      {
+        "id": "row-12",
+        "name": "Additional Dinner",
+        "kind": "GROUP",
+        "packageId": "dinner",
+        "quantity": "50",
+        "unit": "person",
+        "rate": "200",
+        "amount": "10000"
+      }
+    ],
+    "subtotal": "56000",
+    "discount": "1000",
+    "extraCharges": "500",
+    "taxable": "55500.00",
+    "gstPercent": "5",
+    "gst": "2775",
+    "total": "58275"
+  },
+  "terms": {
+    "notes": "",
+    "terms": ""
+  },
+  "review": {
+    "commercialVersion": null,
+    "reviewVersion": null
+  }
+}

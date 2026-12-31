@@ -17,14 +17,17 @@ export class CategoriesService {
     if (dto.parentId) {
       const parent = await this.prisma.category.findUnique({
         where: { id: dto.parentId },
-        include: { items: { select: { id: true } } },
+        include: {
+          items: { select: { id: true } },
+          secondaryItems: { select: { id: true } },
+        },
       });
 
       if (!parent) {
         throw new NotFoundException('Parent category not found');
       }
 
-      if (parent.items.length > 0) {
+      if (parent.items.length > 0 || parent.secondaryItems.length > 0) {
         throw new BadRequestException(
           'Cannot add subcategory. Parent category already contains items.',
         );
@@ -41,10 +44,33 @@ export class CategoriesService {
     });
   }
 
-  async findTree() {
+  async findTree(includeInactive = false) {
     const categories = await this.prisma.category.findMany({
       include: {
-        items: true,
+        items: {
+          ...(includeInactive ? {} : { where: { isActive: true } }),
+          include: {
+            aliases: { select: { alias: true, normalizedAlias: true } },
+            secondaryCategories: {
+              include: { category: { select: { id: true, name: true } } },
+            },
+          },
+        },
+        secondaryItems: {
+          ...(includeInactive ? {} : { where: { item: { isActive: true } } }),
+          include: {
+            item: {
+              include: {
+                category: { select: { id: true, name: true } },
+                aliases: { select: { alias: true, normalizedAlias: true } },
+                secondaryCategories: {
+                  include: { category: { select: { id: true, name: true } } },
+                },
+              },
+            },
+          },
+          orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+        },
       },
       orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
     });
@@ -60,10 +86,36 @@ export class CategoriesService {
 
     const build = (parentId: string | null): any[] => {
       const nodes = byParent.get(parentId) ?? [];
-      return nodes.map((node) => ({
-        ...node,
-        children: build(node.id),
-      }));
+      return nodes.map((node) => {
+        const mergedItems: any[] = [];
+        const seen = new Set<string>();
+        for (const it of node.items ?? []) {
+          if (!includeInactive && it.isActive === false) continue;
+          seen.add(it.id);
+          mergedItems.push({
+            ...it,
+            primaryCategoryId: it.categoryId,
+            isSecondaryVisibility: false,
+          });
+        }
+        for (const link of node.secondaryItems ?? []) {
+          if (link.item && (includeInactive || link.item.isActive !== false) && !seen.has(link.item.id)) {
+            seen.add(link.item.id);
+            mergedItems.push({
+              ...link.item,
+              primaryCategoryId: link.item.categoryId,
+              primaryCategoryName: link.item.category?.name ?? '',
+              isSecondaryVisibility: true,
+            });
+          }
+        }
+        const { secondaryItems: _sec, ...rest } = node as any;
+        return {
+          ...rest,
+          items: mergedItems,
+          children: build(node.id),
+        };
+      });
     };
 
     return build(null);
@@ -85,11 +137,43 @@ export class CategoriesService {
       include: {
         items: {
           where: { isActive: true },
+          include: {
+            aliases: { select: { alias: true, normalizedAlias: true } },
+            secondaryCategories: {
+              include: { category: { select: { id: true, name: true } } },
+            },
+          },
           orderBy: [{ createdAt: 'asc' }],
+        },
+        secondaryItems: {
+          where: { item: { isActive: true } },
+          include: {
+            item: {
+              include: {
+                category: { select: { id: true, name: true } },
+                aliases: { select: { alias: true, normalizedAlias: true } },
+                secondaryCategories: {
+                  include: { category: { select: { id: true, name: true } } },
+                },
+              },
+            },
+          },
+          orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
         },
       },
       orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
     });
+
+    const catById = new Map(categories.map((c) => [c.id, c]));
+    const isUnderFoodRoot = (catId: string): boolean => {
+      let cur = catById.get(catId);
+      while (cur) {
+        if (cur.name === 'Food') return true;
+        if (EXCLUDED_NON_FOOD_CATEGORIES.includes(cur.name)) return false;
+        cur = cur.parentId ? catById.get(cur.parentId) : undefined;
+      }
+      return false;
+    };
 
     const byParent = new Map<string | null, typeof categories>();
     for (const category of categories) {
@@ -105,10 +189,42 @@ export class CategoriesService {
       const nodes = byParent.get(parentId) ?? [];
       return nodes
         .filter((node) => !EXCLUDED_NON_FOOD_CATEGORIES.includes(node.name))
-        .map((node) => ({
-          ...node,
-          children: build(node.id),
-        }));
+        .map((node) => {
+          const mergedItems: any[] = [];
+          const seen = new Set<string>();
+          for (const it of node.items ?? []) {
+            seen.add(it.id);
+            mergedItems.push({
+              ...it,
+              primaryCategoryId: it.categoryId,
+              isSecondaryVisibility: false,
+            });
+          }
+          for (const link of node.secondaryItems ?? []) {
+            if (
+              link.item &&
+              link.item.isActive &&
+              isUnderFoodRoot(link.item.categoryId) &&
+              !seen.has(link.item.id)
+            ) {
+              seen.add(link.item.id);
+              mergedItems.push({
+                ...link.item,
+                primaryCategoryId: link.item.categoryId,
+                primaryCategoryName: link.item.category?.name ?? '',
+                isSecondaryVisibility: true,
+              });
+            }
+          }
+          const children = build(node.id);
+          const { secondaryItems: _sec, ...rest } = node as any;
+          return {
+            ...rest,
+            items: mergedItems,
+            children,
+          };
+        })
+        .filter((node) => node.items.length > 0 || node.children.length > 0);
     };
 
     return build(null);
@@ -168,6 +284,7 @@ export class CategoriesService {
       include: {
         children: { select: { id: true } },
         items: { select: { id: true } },
+        secondaryItems: { select: { id: true } },
       },
     });
 
@@ -175,9 +292,9 @@ export class CategoriesService {
       throw new NotFoundException('Category not found');
     }
 
-    if (category.children.length > 0 || category.items.length > 0) {
+    if (category.children.length > 0 || category.items.length > 0 || category.secondaryItems.length > 0) {
       throw new BadRequestException(
-        'Cannot delete category with subcategories or items',
+        'Cannot delete category with subcategories, items, or secondary-visible items',
       );
     }
 

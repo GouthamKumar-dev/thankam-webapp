@@ -1,0 +1,11 @@
+{
+  "executedAt": "2026-12-19T12:34:46.381Z",
+  "runner": "node -r ts-node/register --test --test-concurrency=1",
+  "totalFiles": 26,
+  "totalTests": 103,
+  "passed": 103,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "durationMs": 262881.1949
+}

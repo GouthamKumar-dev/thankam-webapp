@@ -1,0 +1,255 @@
+{
+  "totalCases": 23,
+  "allPassed": true,
+  "cases": [
+    {
+      "caseId": "01_genuine_never_issued_draft",
+      "expected": "GENUINE_DRAFT_PREVIEW",
+      "actual": "GENUINE_DRAFT_PREVIEW",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": true,
+      "failureCodes": [],
+      "passed": true
+    },
+    {
+      "caseId": "02_not_initiated_with_revisions",
+      "expected": "INCONSISTENT_AGREEMENT_STATE",
+      "actual": "INCONSISTENT_AGREEMENT_STATE",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "03_not_initiated_with_active_id",
+      "expected": "INCONSISTENT_AGREEMENT_STATE",
+      "actual": "INCONSISTENT_AGREEMENT_STATE",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "04_not_initiated_with_accepted_id",
+      "expected": "INCONSISTENT_AGREEMENT_STATE",
+      "actual": "INCONSISTENT_AGREEMENT_STATE",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "05_not_initiated_with_acceptance_evidence",
+      "expected": "INCONSISTENT_AGREEMENT_STATE",
+      "actual": "INCONSISTENT_AGREEMENT_STATE",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "06_not_initiated_with_rejection_reason",
+      "expected": "INCONSISTENT_AGREEMENT_STATE",
+      "actual": "INCONSISTENT_AGREEMENT_STATE",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "07_ordinary_draft_default_fields",
+      "expected": "GENUINE_DRAFT_PREVIEW",
+      "actual": "GENUINE_DRAFT_PREVIEW",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": true,
+      "failureCodes": [],
+      "passed": true
+    },
+    {
+      "caseId": "08_draft_unavailable_inventory",
+      "expected": "INCONSISTENT_AGREEMENT_STATE",
+      "actual": "INCONSISTENT_AGREEMENT_STATE",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "09_contradictory_revision_inventory",
+      "expected": "INCONSISTENT_AGREEMENT_STATE",
+      "actual": "INCONSISTENT_AGREEMENT_STATE",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "10_initiated_valid_active_revision",
+      "expected": "ISSUED_REVISION_PRESENT",
+      "actual": "ISSUED_REVISION_PRESENT",
+      "selectedRevisionId": "rev-1",
+      "draftPreviewEligible": false,
+      "failureCodes": [],
+      "passed": true
+    },
+    {
+      "caseId": "11_initiated_missing_active_id",
+      "expected": "MISSING_HISTORICAL_ORIGINAL",
+      "actual": "MISSING_HISTORICAL_ORIGINAL",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_HISTORICAL_ORIGINAL_MISSING",
+        "AGREEMENT_REVISION_MISSING"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "12_initiated_missing_revision_row",
+      "expected": "MISSING_HISTORICAL_ORIGINAL",
+      "actual": "MISSING_HISTORICAL_ORIGINAL",
+      "selectedRevisionId": "rev-1",
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_HISTORICAL_ORIGINAL_MISSING",
+        "AGREEMENT_REVISION_MISSING"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "13_rejected_preserved_revision",
+      "expected": "ISSUED_REVISION_PRESENT",
+      "actual": "ISSUED_REVISION_PRESENT",
+      "selectedRevisionId": "rev-1",
+      "draftPreviewEligible": false,
+      "failureCodes": [],
+      "passed": true
+    },
+    {
+      "caseId": "14_rejected_missing_historical_original",
+      "expected": "MISSING_HISTORICAL_ORIGINAL",
+      "actual": "MISSING_HISTORICAL_ORIGINAL",
+      "selectedRevisionId": "rev-1",
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_HISTORICAL_ORIGINAL_MISSING",
+        "AGREEMENT_REVISION_MISSING"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "15_accepted_consistent",
+      "expected": "ISSUED_REVISION_PRESENT",
+      "actual": "ISSUED_REVISION_PRESENT",
+      "selectedRevisionId": "rev-1",
+      "draftPreviewEligible": false,
+      "failureCodes": [],
+      "passed": true
+    },
+    {
+      "caseId": "16_accepted_contradictory_active_accepted",
+      "expected": "INCONSISTENT_AGREEMENT_STATE",
+      "actual": "INCONSISTENT_AGREEMENT_STATE",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_STATE_INCONSISTENT",
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "17_accepted_missing_accepted_id",
+      "expected": "MISSING_HISTORICAL_ORIGINAL",
+      "actual": "MISSING_HISTORICAL_ORIGINAL",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_HISTORICAL_ORIGINAL_MISSING",
+        "AGREEMENT_REVISION_MISSING"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "18_accepted_missing_revision_row",
+      "expected": "MISSING_HISTORICAL_ORIGINAL",
+      "actual": "MISSING_HISTORICAL_ORIGINAL",
+      "selectedRevisionId": "rev-1",
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_HISTORICAL_ORIGINAL_MISSING",
+        "AGREEMENT_REVISION_MISSING"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "19_accepted_inconsistent_cv",
+      "expected": "INCONSISTENT_AGREEMENT_STATE",
+      "actual": "INCONSISTENT_AGREEMENT_STATE",
+      "selectedRevisionId": "rev-1",
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "20_accepted_incomplete_evidence",
+      "expected": "INCONSISTENT_AGREEMENT_STATE",
+      "actual": "INCONSISTENT_AGREEMENT_STATE",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT",
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "21_unsupported_status",
+      "expected": "INCONSISTENT_AGREEMENT_STATE",
+      "actual": "INCONSISTENT_AGREEMENT_STATE",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "22_not_initiated_with_agreementUpdatedAt_only",
+      "expected": "INCONSISTENT_AGREEMENT_STATE",
+      "actual": "INCONSISTENT_AGREEMENT_STATE",
+      "selectedRevisionId": null,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_STATE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "23_superseded_revisions_with_active_rev2",
+      "expected": "ISSUED_REVISION_PRESENT",
+      "actual": "ISSUED_REVISION_PRESENT",
+      "selectedRevisionId": "rev-2",
+      "draftPreviewEligible": false,
+      "failureCodes": [],
+      "passed": true
+    }
+  ]
+}

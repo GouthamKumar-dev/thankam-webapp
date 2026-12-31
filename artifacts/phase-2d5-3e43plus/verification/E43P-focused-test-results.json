@@ -1,0 +1,125 @@
+{
+  "checkpoint": "E.4.3+",
+  "executedAt": "2026-12-22T12:57:44.891Z",
+  "workingDirectory": "E:\\Thankam-Events\\thankam_events\\apps\\api",
+  "command": "node -r ts-node/register --test --test-concurrency=1 src/modules/quotations/agreement-protected-initiation.test.ts src/modules/quotations/agreement-revision-integrity.test.ts src/modules/quotations/agreement-revision-retrieval.test.ts src/modules/quotations/quotation-concurrency.test.ts",
+  "exitCode": 0,
+  "tests": 22,
+  "pass": 22,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "durationMs": 53569.5803,
+  "testsList": [
+    {
+      "name": "Stage B: authoritative capture, complete inventory establishment, and candidate verification enforce strict boundaries",
+      "status": "PASS",
+      "durationMs": 307.9819
+    },
+    {
+      "name": "Stage B rollback-only PostgreSQL capture on fictional quotation leaves zero residual rows",
+      "status": "PASS",
+      "durationMs": 200.7595
+    },
+    {
+      "name": "Stage C: transactional persistence revalidates state, enforces predicates, rejects stale TX-01..TX-16, and rolls back atomically",
+      "status": "PASS",
+      "durationMs": 482.7778
+    },
+    {
+      "name": "Stage E: initiation eligibility matrix (INIT-01..INIT-14) and candidate integrity matrix (INT-01..INT-18)",
+      "status": "PASS",
+      "durationMs": 409.94
+    },
+    {
+      "name": "Stage E: post-commit notification binding and failure isolation (NOTIFY-01..NOTIFY-09)",
+      "status": "PASS",
+      "durationMs": 543.9747
+    },
+    {
+      "name": "Stage E: real 2-connection PostgreSQL concurrency (RACE-E43-01..05) and strict verified fixture cleanup",
+      "status": "PASS",
+      "durationMs": 693.1595
+    },
+    {
+      "name": "Stage E: NestJS HTTP initiation contract, ValidationPipe forbidNonWhitelisted, auth, and frontend source contract",
+      "status": "PASS",
+      "durationMs": 409.2134
+    },
+    {
+      "name": "E43+ Stage A: single authoritative candidate representation & BIND-01..BIND-20 payload binding",
+      "status": "PASS",
+      "durationMs": 453.434
+    },
+    {
+      "name": "E43+ Stage B: production transaction capability (TXB-01..10), override removal, and narrow P2002 error mapping (ERR-01..10)",
+      "status": "PASS",
+      "durationMs": 240.9564
+    },
+    {
+      "name": "E43+ Stage C: protected persistence failure/rollback integration (PFAIL-01..10) & post-commit gateway/email failure isolation (POST-01..14)",
+      "status": "PASS",
+      "durationMs": 643.8072
+    },
+    {
+      "name": "E.2B lifecycle classification covers all 23 deterministic draft, issued, missing, and inconsistent scenarios",
+      "status": "PASS",
+      "durationMs": 2.4533
+    },
+    {
+      "name": "E.2B revision identity & V1/V2 snapshot verification enforce strict binding and accurate unavailable semantics",
+      "status": "PASS",
+      "durationMs": 404.1771
+    },
+    {
+      "name": "E.2C HTML and PDF artifact checks enforce exact UTF-8 and Uint8Array slice byte hashes without mutation",
+      "status": "PASS",
+      "durationMs": 4.5385
+    },
+    {
+      "name": "E.2D systematic operation policy matrix, 8 controlled fixtures, negative sensitivity, and immutability",
+      "status": "PASS",
+      "durationMs": 21918.3948
+    },
+    {
+      "name": "E2-REV-01 to E2-REV-03 candidate issuance validation covers all 26 required candidate and lifecycle scenarios",
+      "status": "PASS",
+      "durationMs": 828.9572
+    },
+    {
+      "name": "E2-REV-04 accepted-evidence consistency covers all 12 scenarios preserving PDF/HTML operation independence",
+      "status": "PASS",
+      "durationMs": 235.4154
+    },
+    {
+      "name": "E2-REV-05 deep-frozen operation policy cannot be mutated and lower-level helpers reject unknown operations",
+      "status": "PASS",
+      "durationMs": 89.3649
+    },
+    {
+      "name": "E4.2 pure candidate inventory completeness (E2-OBS-08), boundary cases (CAND-01..22), and noncandidate preservation",
+      "status": "PASS",
+      "durationMs": 1469.3925
+    },
+    {
+      "name": "E.3+ unit: typed authoritative query builder, consistent read, E2-OBS-09 inventory consistency, and filename sanitization",
+      "status": "PASS",
+      "durationMs": 4.1526
+    },
+    {
+      "name": "E.3+ PostgreSQL rollback + real Nest HTTP integration: REV-01..REV-05 complete verification matrix",
+      "status": "PASS",
+      "durationMs": 3217.2566
+    },
+    {
+      "name": "E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownership boundary (REV-06)",
+      "status": "PASS",
+      "durationMs": 1116.3793
+    },
+    {
+      "name": "independent PostgreSQL connections resolve competing quotation and agreement responses",
+      "status": "PASS",
+      "durationMs": 856.9087
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "findings": [
+    {
+      "id": "E2-REV-01",
+      "title": "Candidate issuance lifecycle validation",
+      "status": "RESOLVED",
+      "sourceRef": "agreement-revision-integrity.ts:563-577",
+      "testRef": "agreement-revision-integrity.test.ts:719-807"
+    },
+    {
+      "id": "E2-REV-02",
+      "title": "Independent trusted candidate context",
+      "status": "RESOLVED",
+      "sourceRef": "agreement-revision-integrity.ts:579-628",
+      "testRef": "agreement-revision-integrity.test.ts:764-807"
+    },
+    {
+      "id": "E2-REV-03",
+      "title": "Candidate result semantics (CANDIDATE_REVISION & issuedArtifactVerified=false)",
+      "status": "RESOLVED",
+      "sourceRef": "agreement-revision-integrity.ts:629-637",
+      "testRef": "agreement-revision-integrity.test.ts:792-805"
+    },
+    {
+      "id": "E2-REV-04",
+      "title": "Accepted checksum evidence consistency preserving PDF/HTML independence",
+      "status": "RESOLVED",
+      "sourceRef": "agreement-revision-integrity.ts:294,369-378",
+      "testRef": "agreement-revision-integrity.test.ts:810-852"
+    },
+    {
+      "id": "E2-REV-05",
+      "title": "Deep-frozen operation policy and direct helper unsupported-op rejection",
+      "status": "RESOLVED",
+      "sourceRef": "agreement-revision-integrity.ts:15-22,326-328",
+      "testRef": "agreement-revision-integrity.test.ts:855-899"
+    },
+    {
+      "id": "E2-REV-06",
+      "title": "Complete 300-row operation matrix evidence export",
+      "status": "RESOLVED",
+      "sourceRef": "complete-operation-integrity-matrix-results.json",
+      "testRef": "agreement-revision-integrity.test.ts:440-532"
+    }
+  ]
+}

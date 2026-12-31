@@ -1,0 +1,55 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\web.customer-portal.service.e44base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\web\\src\\features\\customer-portal\\customer-portal.service.ts"
+index 02dae58..87f231b 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\web.customer-portal.service.e44base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\web\\src\\features\\customer-portal\\customer-portal.service.ts"
+@@ -155,7 +155,12 @@ export const customerPortalService = {
+   },
+ 
+   async myAgreementHtml(accessToken: string, id: string) {
+-    const { data } = await portalApiClient.get<{ html: string; agreementId: string; presentation?: any }>(
++    const { data } = await portalApiClient.get<{
++      html: string;
++      agreementId: string;
++      commercialVersion: number;
++      presentation?: any;
++    }>(
+       `/portal/quotations/my/${id}/agreement-html`,
+       {
+         headers: { Authorization: `Bearer ${accessToken}` },
+@@ -169,10 +174,15 @@ export const customerPortalService = {
+     return data;
+   },
+ 
+-  async acceptAgreement(accessToken: string, id: string, agreementId: string) {
++  async acceptAgreement(
++    accessToken: string,
++    id: string,
++    agreementId: string,
++    commercialVersion: number,
++  ) {
+     const { data } = await portalApiClient.post(
+       `/portal/quotations/my/${id}/agreement/accept`,
+-      { agreementId },
++      { agreementId, commercialVersion },
+       {
+         headers: { Authorization: `Bearer ${accessToken}` },
+       },
+@@ -180,10 +190,16 @@ export const customerPortalService = {
+     return data;
+   },
+ 
+-  async rejectAgreement(accessToken: string, id: string, reason: string, agreementId: string) {
++  async rejectAgreement(
++    accessToken: string,
++    id: string,
++    reason: string,
++    agreementId: string,
++    commercialVersion: number,
++  ) {
+     const { data } = await portalApiClient.post(
+       `/portal/quotations/my/${id}/agreement/reject`,
+-      { reason, agreementId },
++      { reason, agreementId, commercialVersion },
+       {
+         headers: { Authorization: `Bearer ${accessToken}` },
+       },

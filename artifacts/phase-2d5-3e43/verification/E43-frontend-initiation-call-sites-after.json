@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-29T14:30:42.713Z",
+  "callSites": [
+    {
+      "file": "apps/web/src/pages/admin/customer-requests.tsx",
+      "handler": "onSendAgreement",
+      "generatesClientPdf": false,
+      "submitsPdfBase64": false,
+      "refreshesOn409Conflict": true
+    },
+    {
+      "file": "apps/web/src/pages/admin/quotation-builder.tsx",
+      "handler": "Send agreement",
+      "generatesClientPdf": false,
+      "submitsPdfBase64": false
+    }
+  ],
+  "sharedApiWrapper": {
+    "file": "apps/web/src/features/quotations/quotations.service.ts",
+    "method": "initiateAgreement(id: string)",
+    "submitsPdfBase64": false
+  }
+}

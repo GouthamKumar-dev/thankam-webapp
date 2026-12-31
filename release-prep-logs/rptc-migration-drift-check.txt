@@ -1,0 +1,23 @@
+=== PRISMA MIGRATE STATUS ===
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "thankam_events", schema "public" at "localhost:5432"
+
+14 migrations found in prisma/migrations
+
+Database schema is up to date!
+Environment variables loaded from .env
+
+=== MIGRATIONS vs localhost/thankam_events ===
+-- This is an empty migration.
+
+
+=== MIGRATIONS vs prisma/schema.prisma ===
+-- DropForeignKey
+ALTER TABLE "QuotationItem" DROP CONSTRAINT "QuotationItem_same_quotation_section_fkey";
+
+-- DropForeignKey
+ALTER TABLE "QuotationSection" DROP CONSTRAINT "QuotationSection_same_quotation_parent_fkey";
+
+-- RenameForeignKey
+ALTER TABLE "QuotationItemPrivateNote" RENAME CONSTRAINT "QuotationItemPrivateNote_item_fkey" TO "QuotationItemPrivateNote_quotationItemId_fkey";
+

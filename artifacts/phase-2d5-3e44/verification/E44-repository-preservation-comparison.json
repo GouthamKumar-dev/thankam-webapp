@@ -1,0 +1,112 @@
+{
+  "comparedAt": "2026-12-24T08:13:55.842Z",
+  "startingFileCount": 680,
+  "endingFileCount": 686,
+  "authorizedModifiedFiles": [
+    {
+      "path": "apps/api/src/modules/quotations/agreement-protected-initiation.test.ts",
+      "startSha256": "11a929b67ba6b316fe6b56c794d6464ad03e85c5d65c9387bba40d840b4cb661",
+      "endSha256": "07f1480edba0316229b4385cbaf6b10af1d9577d710dbcc960f509bf2ecd17ad"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-retrieval.ts",
+      "startSha256": "59a459e810e7846aa7484725e2f962149bd014b8805c0a55ada6e0a0b5be990f",
+      "endSha256": "2b27a08e59cca9eac33d20bff76e6715f8c18abfbc1f6d9dcb13a5929721bd87"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/reject-agreement.dto.ts",
+      "startSha256": "703db1abcfa250a3632f361bec30932ee3735e3cfd95ba37d05868a73607666f",
+      "endSha256": "5a4f6f6d52181052535ed44289a9d32f649ba388e4a4ec45266098ed05eaf7bb"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/respond-agreement.dto.ts",
+      "startSha256": "78794056505b20d5ad01fb62a2c3cbc6aee33cf9a82e86d6f0439a5cd5e46905",
+      "endSha256": "b2d568b477c4187cb20ac48b4d80c0f617359f7f7f0a42f7e81d0f1d5bb6439a"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-concurrency.test.ts",
+      "startSha256": "fc07ba2101b4b5ed5393e55eb3f44a1fb7cd1f644512aea4899ec4d46107ab37",
+      "endSha256": "47493eaefb1d7cbd5cb70a654982959d67f5b8f1cd4df52620e48944e56f4530"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-http.test.ts",
+      "startSha256": "8696ac6b86a5411d163dccda5e68a2ec874761de4ac2cc80c9c93a2a7e27f8ac",
+      "endSha256": "43f2bfea20a6cace9d05287c8da793a108292b672db6856d04eae30c497a63c8"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-integrity.test.ts",
+      "startSha256": "ada0e6c4c93694c8c8c7523d4b124f8d55ca2357e2ec433c668c12135bd44535",
+      "endSha256": "9815433c8298159e282761dc3aecbf3b02051ba6ae9882823a83c75d282a2532"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-lifecycle.test.ts",
+      "startSha256": "12be27d0842a58b6d4315bdf264c9b6a06986e3de102b34aadc90b61701ab41d",
+      "endSha256": "d7d2f5844016ac9522824d9245957bef4fbee688cda89e383db10528a92d3d3b"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-state.test.ts",
+      "startSha256": "f1dadf1d87baa22415391f33f5937da44238f4afb1781f8e4a2d831700f7fadf",
+      "endSha256": "ac706a7d74e4864677d0063936e422e31c812562dc6c4025afc1a7e73ea6254b"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-persistence.test.ts",
+      "startSha256": "1f916e4048133b5ab9c9f59a112e46b0fb9550c13a9148e363ee330044c3c9f5",
+      "endSha256": "ae7d30ba0e88fd1b4fc36c77fb67d46550a2b6c3d8b456b6ecfd020e056c7c8d"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations-public.controller.ts",
+      "startSha256": "a1d8f52ceb62352f502fa8a1b06cc582b85373e2597ec2da49db129859946bc2",
+      "endSha256": "3c2c41f3d2f5b002391dd9ca00a10be543d93d9bd0f3e6d5cccdb0eb5c90f70b"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.service.ts",
+      "startSha256": "20ac77464ee6adefeaaeac8f359c37aaacd0358e223a87e98ec54707fad82857",
+      "endSha256": "f20d0b99789bdf5fcd2125c76bfe27385c30b58bb0619acd952e431a9a488a09"
+    },
+    {
+      "path": "apps/web/src/features/customer-portal/customer-portal.service.ts",
+      "startSha256": "6eab7f00f5c8ecf29f82ef03ae4847dbdb138852ffcfab50d7dec2573aaabe9f",
+      "endSha256": "0661779363acd0ec03e323a0d40ca996e8d2a42e3e37380c5e56b75de330b191"
+    },
+    {
+      "path": "apps/web/src/pages/customer/agreement.tsx",
+      "startSha256": "752d43b943412b9edfd58395c67fa0b39d3e6e89934c9a4ff018b0f1fafad174",
+      "endSha256": "fbedbf5d7784cdbc5463778cf553ecddab9882f021dc2a8375557252398cbfd6"
+    }
+  ],
+  "authorizedAddedFiles": [
+    {
+      "path": "apps/api/src/modules/quotations/agreement-protected-response.test.ts",
+      "sha256": "4628a4fdb4c69101219038080a56704e44d154eb8ea26627c9e3c977e14a3c32",
+      "bytes": 53557
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-protected-response.ts",
+      "sha256": "ad7deb0306774620720511c8423acd3101f4c034af6828521d4d708e4150ad8b",
+      "bytes": 22880
+    },
+    {
+      "path": "apps/web/src/features/customer-portal/agreement-response-state.ts",
+      "sha256": "c8023dac7b541a7f8eefaca8608d4298bd74fb8e2cb02e6d55f3e96e2c2afc26",
+      "bytes": 3220
+    },
+    {
+      "path": "PHASE-2D5-3E44-E45-ACCEPTED-AGREEMENT-PROTECTION-HANDOVER.md",
+      "sha256": "047021685048905bbd137e19617028ef5ae87a1ef93ad39fe33cc9170443d126",
+      "bytes": 1837
+    },
+    {
+      "path": "PHASE-2D5-3E44-PROTECTED-AGREEMENT-ACCEPTANCE-REJECTION-REPORT.md",
+      "sha256": "6abe5c5da3c97fde9744bd6200d0b4ed7492836ef0cbd4d725ec947fa593e218",
+      "bytes": 5043
+    },
+    {
+      "path": "PHASE-2D5-3E44-PROTECTED-RESPONSE-TRANSACTION-AND-INTEGRITY-ARCHITECTURE.md",
+      "sha256": "7a479e7ff2ba7e5acfe855db8ff6f376799db72657b2469cca3bed4dc406cee2",
+      "bytes": 2829
+    }
+  ],
+  "unexpectedChangeCount": 0,
+  "unexpectedChanges": [],
+  "allUnrelatedSourceUnchanged": true
+}

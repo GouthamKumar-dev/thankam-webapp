@@ -1,0 +1,11 @@
+{
+  "location": "apps/api/src/modules/quotations/agreement-revision-integrity.ts:575-660",
+  "validateInventoryLocation": "apps/api/src/modules/quotations/agreement-revision-integrity.ts:204-226",
+  "e2Obs08ConfirmedDefect": true,
+  "defectDetail": "validateInventory checks `(inv.isComplete && inv.revisions.length !== inv.totalRevisions)`, and the candidate branch checks `inv.revisions.length !== inv.totalRevisions` without requiring `inv.isComplete === true`. An explicitly incomplete inventory with `isComplete: false` and matching count passes candidate verification.",
+  "requiredE42Fixes": [
+    "Require `inv.isComplete === true` explicitly in candidate issuance verification (and/or reject `isComplete !== true` with AGREEMENT_REVISION_INVENTORY_UNAVAILABLE).",
+    "Add pure unit tests proving `isComplete: false` with equal count fails closed.",
+    "Retain strict distinction between `candidateArtifactVerified` and `issuedArtifactVerified`."
+  ]
+}

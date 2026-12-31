@@ -1,0 +1,123 @@
+{
+  "countsBySeverity": {
+    "CRITICAL": 0,
+    "HIGH": 8,
+    "MEDIUM": 4,
+    "LOW": 1,
+    "INFORMATIONAL": 1
+  },
+  "findings": [
+    {
+      "id": "E1-ARTIFACT-001",
+      "severity": "HIGH",
+      "classification": "CONFIRMED_MISSING_PROTECTION",
+      "title": "verifyHtmlArtifactIntegrity & verifyPdfArtifactIntegrity never called in production paths",
+      "evidence": "agreement-snapshot-integrity.ts:167-201",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "id": "E1-RETRIEVAL-001",
+      "severity": "HIGH",
+      "classification": "CONFIRMED_MISSING_PROTECTION",
+      "title": "Admin & customer agreement HTML/PDF endpoints serve bytes without verifying checksums or snapshots",
+      "evidence": "quotations.service.ts:654-669,1822-1837,2280-2311",
+      "checkpoint": "E.2/E.3"
+    },
+    {
+      "id": "E1-RETRIEVAL-002",
+      "severity": "HIGH",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Admin retrieval falls back to live regeneration whenever activeAgreementId is null",
+      "evidence": "quotations.service.ts:656-668,2282-2290",
+      "checkpoint": "E.3"
+    },
+    {
+      "id": "E1-SNAPSHOT-001",
+      "severity": "HIGH",
+      "classification": "CONFIRMED_MISSING_PROTECTION",
+      "title": "readAgreementSnapshot and V2 verification are disconnected from quotations.service.ts",
+      "evidence": "quotations.service.ts:36; agreement-snapshot-reader.ts:150-165",
+      "checkpoint": "E.2/E.3/E.4"
+    },
+    {
+      "id": "E1-ACCEPTANCE-001",
+      "severity": "HIGH",
+      "classification": "CONFIRMED_MISSING_PROTECTION",
+      "title": "acceptMyPortalAgreement copies htmlSha256 without verifying HTML, PDF, or snapshot integrity inside transaction",
+      "evidence": "quotations.service.ts:1845-1895",
+      "checkpoint": "E.4"
+    },
+    {
+      "id": "E1-INITIATION-001",
+      "severity": "HIGH",
+      "classification": "POTENTIAL_RISK",
+      "title": "initiateAgreement conditional update omits agreementStatus/activeAgreementId/commercialVersion/reviewVersion predicates",
+      "evidence": "quotations.service.ts:1285-1340",
+      "checkpoint": "E.4"
+    },
+    {
+      "id": "E1-NOTIFICATION-001",
+      "severity": "HIGH",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Notification emails attach unverified PDFs and manuallySendQuotationEmail(overrideEmail) can mutate customerEmail when ACCEPTED",
+      "evidence": "quotations.service.ts:2357,2419-2430,2628-2656",
+      "checkpoint": "E.3/E.4"
+    },
+    {
+      "id": "E1-FRONTEND-001",
+      "severity": "HIGH",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Admin quotations.tsx regenerates agreements client-side; customer agreement.tsx omits commercialVersion & PDF revision binding",
+      "evidence": "admin/quotations.tsx:1045-1125; customer/agreement.tsx:244,402,420,456",
+      "checkpoint": "Phase 2D.5.4"
+    },
+    {
+      "id": "E1-RETRIEVAL-003",
+      "severity": "MEDIUM",
+      "classification": "CONFIRMED_MISSING_PROTECTION",
+      "title": "Accepted agreement retrieval queries activeAgreementId instead of explicitly binding acceptedAgreementId",
+      "evidence": "quotations.service.ts:657,1833,2283,2301",
+      "checkpoint": "E.3"
+    },
+    {
+      "id": "E1-STORAGE-001",
+      "severity": "MEDIUM",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Quotation.remove() soft-deletes ACCEPTED quotations unconditionally; DB lacks FK on active/acceptedAgreementId & immutability trigger",
+      "evidence": "quotations.service.ts:1951-1963; schema.prisma:181-182,221-233",
+      "checkpoint": "E.4 / separate DDL approval"
+    },
+    {
+      "id": "E1-CONCURRENCY-001",
+      "severity": "MEDIUM",
+      "classification": "POTENTIAL_RISK",
+      "title": "Non-transactional revision read before conditional quotation.update creates TOCTOU risk for future integrity enforcement",
+      "evidence": "quotations.service.ts:1849-1875,1905-1931",
+      "checkpoint": "E.4"
+    },
+    {
+      "id": "E1-AUTHORIZATION-001",
+      "severity": "MEDIUM",
+      "classification": "POTENTIAL_RISK",
+      "title": "Admin GET agreement-html & agreement-pdf endpoints have no @Roles(Role.ADMIN), allowing STAFF access",
+      "evidence": "quotations.controller.ts:127,143",
+      "checkpoint": "Decision before E.3"
+    },
+    {
+      "id": "E1-REJECTION-001",
+      "severity": "LOW",
+      "classification": "CONFIRMED_MISSING_PROTECTION",
+      "title": "rejectMyPortalAgreement executes without interactive transaction, integrity verification, or email notification",
+      "evidence": "quotations.service.ts:1897-1949",
+      "checkpoint": "E.4"
+    },
+    {
+      "id": "E1-ACCEPTANCE-002",
+      "severity": "INFORMATIONAL",
+      "classification": "EXISTING_APPROVED_LIMITATION",
+      "title": "acceptedDocumentSha256 stores htmlSha256; portal routes live at /portal/quotations/my/...",
+      "evidence": "quotations.service.ts:1872; quotations-public.controller.ts:15",
+      "checkpoint": "Preserved"
+    }
+  ]
+}

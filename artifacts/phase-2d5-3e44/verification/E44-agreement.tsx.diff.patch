@@ -1,0 +1,218 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\web.agreement.e44base.tsx" "b/E:\\Thankam-Events\\thankam_events\\apps\\web\\src\\pages\\customer\\agreement.tsx"
+index 28c03ce..7cb7c22 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\web.agreement.e44base.tsx"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\web\\src\\pages\\customer\\agreement.tsx"
+@@ -22,6 +22,14 @@ import { customerWorkflowEvents, useCustomerAccount } from './customer-account';
+ import { CustomerEventFacts, CustomerRecordPicker, CustomerRecordProgress, CustomerRecordStatus, formatCustomerEventDate, type RecordTone } from './customer-records';
+ import { toast } from 'sonner';
+ import { Textarea } from '@/components/ui/textarea';
++import {
++  buildAgreementAcceptSubmission,
++  buildAgreementRejectSubmission,
++  createViewedAgreementSnapshot,
++  handleAgreementResponseConflict,
++  isCurrentSelectionResponse,
++  type ViewedAgreementSnapshot,
++} from '@/features/customer-portal/agreement-response-state';
+ import { customerPortalService } from '@/features/customer-portal/customer-portal.service';
+ import { formatInr } from '@/utils/currency';
+ import { CardListSkeleton } from '@/components/common/skeleton';
+@@ -211,9 +219,12 @@ export function CustomerAgreementPage() {
+   /* Viewer */
+   const [viewOpen, setViewOpen] = useState(false);
+   const [viewHtml, setViewHtml] = useState('');
+-  const [reviewedAgreement, setReviewedAgreement] = useState<{ quotationId: string; agreementId: string } | null>(null);
++  const [reviewedAgreement, setReviewedAgreement] = useState<ViewedAgreementSnapshot | null>(null);
+   const [viewLoading, setViewLoading] = useState(false);
+   const iframeRef = useRef<HTMLIFrameElement>(null);
++  const selectSeqRef = useRef(0);
++  const viewSeqRef = useRef(0);
++  const activeQuotationIdRef = useRef<string | null>(null);
+ 
+   /* Correction */
+   const [corrOpen, setCorrOpen] = useState(false);
+@@ -231,6 +242,19 @@ export function CustomerAgreementPage() {
+ 
+   /* Select quotation */
+   const onSelect = async (id: string, list?: Quotation[]) => {
++    const seq = ++selectSeqRef.current;
++    const switchedQuotation = activeQuotationIdRef.current !== id;
++    activeQuotationIdRef.current = id;
++    if (switchedQuotation) {
++      viewSeqRef.current += 1;
++      setReviewedAgreement(null);
++      setViewOpen(false);
++      setViewHtml('');
++      setAcptOpen(false);
++      setCorrOpen(false);
++      setIssuedPresentation(null);
++      setSelectedDetail(null);
++    }
+     const pool = list && list.length > 0 ? list : rows;
+     const q = pool.find((r) => r.id === id) ?? null;
+     if (q) {
+@@ -239,14 +263,43 @@ export function CustomerAgreementPage() {
+     if (!token || !id) return;
+     try {
+       const detail = await customerPortalService.myQuotationById(token, id);
++      if (!isCurrentSelectionResponse(seq, selectSeqRef.current, id, activeQuotationIdRef.current)) {
++        return;
++      }
+       setSelectedDetail(detail);
+       setSelected((prev) => ({ ...(prev ?? {}), ...detail }));
+       if (detail.agreementStatus && detail.agreementStatus !== 'NOT_INITIATED') {
+         const issued = await customerPortalService.myAgreementHtml(token, id);
+-        if (issued.presentation) setIssuedPresentation({ quotationId: id, presentation: issued.presentation });
++        if (!isCurrentSelectionResponse(seq, selectSeqRef.current, id, activeQuotationIdRef.current)) {
++          return;
++        }
++        const snapshot = createViewedAgreementSnapshot(id, issued);
++        if (snapshot?.presentation) {
++          setIssuedPresentation({ quotationId: id, presentation: snapshot.presentation });
++        } else if (issued.presentation) {
++          setIssuedPresentation({ quotationId: id, presentation: issued.presentation });
++        } else {
++          setIssuedPresentation(null);
++        }
++        setReviewedAgreement((prev) => {
++          if (!snapshot) return prev?.quotationId === id ? prev : null;
++          if (
++            prev &&
++            prev.quotationId === id &&
++            prev.agreementId === snapshot.agreementId &&
++            prev.commercialVersion === snapshot.commercialVersion
++          ) {
++            return snapshot;
++          }
++          return prev?.quotationId === id ? null : null;
++        });
++      } else {
++        setIssuedPresentation(null);
+       }
+     } catch (err) {
+-      console.error('Failed to load quotation detail', err);
++      if (isCurrentSelectionResponse(seq, selectSeqRef.current, id, activeQuotationIdRef.current)) {
++        console.error('Failed to load quotation detail', err);
++      }
+     }
+   };
+ 
+@@ -394,15 +447,29 @@ export function CustomerAgreementPage() {
+   /* View (inline preview) */
+   const onView = async () => {
+     if (!token || !selected?.id) return;
++    const targetId = selected.id;
+     if (parseStep(selected.agreementStatus) === 'not_initiated') {
+       toast.info('Agreement will be available once admin initiates it.');
+       return;
+     }
++    const seq = ++viewSeqRef.current;
+     try {
+       setViewLoading(true);
+-      const issued = await customerPortalService.myAgreementHtml(token, selected.id);
+-      setReviewedAgreement({ quotationId: selected.id, agreementId: issued.agreementId });
+-      setViewHtml(issued.html);
++      const issued = await customerPortalService.myAgreementHtml(token, targetId);
++      if (!isCurrentSelectionResponse(seq, viewSeqRef.current, targetId, activeQuotationIdRef.current)) {
++        return;
++      }
++      const snapshot = createViewedAgreementSnapshot(targetId, issued);
++      if (!snapshot) {
++        setReviewedAgreement(null);
++        toast.error('Agreement identity is incomplete. Please refresh and try again.');
++        return;
++      }
++      setReviewedAgreement(snapshot);
++      if (snapshot.presentation) {
++        setIssuedPresentation({ quotationId: targetId, presentation: snapshot.presentation });
++      }
++      setViewHtml(snapshot.html);
+       setViewOpen(true);
+     } catch (e: any) {
+       toast.error(e?.response?.data?.message ?? 'Failed to open agreement');
+@@ -414,16 +481,33 @@ export function CustomerAgreementPage() {
+   /* Accept agreement */
+   const onAccept = async () => {
+     if (!token || !selected?.id) return;
+-    if (!reviewedAgreement || reviewedAgreement.quotationId !== selected.id) { toast.error('Please open and review the agreement before responding.'); return; }
++    const submission = buildAgreementAcceptSubmission(selected.id, reviewedAgreement);
++    if (!submission) {
++      toast.error('Please open and review the latest agreement before responding.');
++      return;
++    }
+     try {
+       setAcptLoading(true);
+-      await customerPortalService.acceptAgreement(token, selected.id, reviewedAgreement.agreementId);
++      await customerPortalService.acceptAgreement(
++        token,
++        submission.quotationId,
++        submission.agreementId,
++        submission.commercialVersion,
++      );
+       toast.success('Agreement successfully accepted and recorded!');
+       setAcptOpen(false);
+-      await load();
+-      await onSelect(selected.id);
++      await load(submission.quotationId);
++      await onSelect(submission.quotationId);
+     } catch (e: any) {
+-      if (e?.response?.status === 409) { setReviewedAgreement(null); setAcptOpen(false); toast.error('This agreement has changed. Please review the latest agreement before responding.'); await load(); return; }
++      const conflict = handleAgreementResponseConflict(reviewedAgreement, e?.response?.status);
++      if (conflict.isConflict) {
++        setReviewedAgreement(conflict.clearedReviewed);
++        setAcptOpen(false);
++        setViewOpen(false);
++        toast.error('This agreement has changed. Please review the latest agreement before responding.');
++        await load(submission.quotationId);
++        return;
++      }
+       toast.error(e?.response?.data?.message ?? 'Failed to accept agreement');
+     } finally {
+       setAcptLoading(false);
+@@ -433,21 +517,39 @@ export function CustomerAgreementPage() {
+   /* Request correction */
+   const onCorrect = async () => {
+     if (!token || !selected?.id) return;
+-    if (!reviewedAgreement || reviewedAgreement.quotationId !== selected.id) { toast.error('Please open and review the agreement before responding.'); return; }
+-    if (!corrReason.trim()) {
+-      toast.error('Please describe what needs correction');
++    if (!reviewedAgreement || reviewedAgreement.quotationId !== selected.id) {
++      toast.error('Please open and review the latest agreement before responding.');
++      return;
++    }
++    const submission = buildAgreementRejectSubmission(selected.id, reviewedAgreement, corrReason);
++    if (!submission) {
++      toast.error('Please describe what needs correction (at least 3 characters).');
+       return;
+     }
+     try {
+       setCorrLoading(true);
+-      await customerPortalService.rejectAgreement(token, selected.id, corrReason.trim(), reviewedAgreement.agreementId);
++      await customerPortalService.rejectAgreement(
++        token,
++        submission.quotationId,
++        submission.reason,
++        submission.agreementId,
++        submission.commercialVersion,
++      );
+       toast.success('Correction request submitted to admin');
+       setCorrOpen(false);
+       setCorrReason('');
+-      await load();
+-      await onSelect(selected.id);
++      await load(submission.quotationId);
++      await onSelect(submission.quotationId);
+     } catch (e: any) {
+-      if (e?.response?.status === 409) { setReviewedAgreement(null); setCorrOpen(false); toast.error('This agreement has changed. Please review the latest agreement before responding.'); await load(); return; }
++      const conflict = handleAgreementResponseConflict(reviewedAgreement, e?.response?.status);
++      if (conflict.isConflict) {
++        setReviewedAgreement(conflict.clearedReviewed);
++        setCorrOpen(false);
++        setViewOpen(false);
++        toast.error('This agreement has changed. Please review the latest agreement before responding.');
++        await load(submission.quotationId);
++        return;
++      }
+       toast.error(e?.response?.data?.message ?? 'Failed to submit correction request');
+     } finally {
+       setCorrLoading(false);

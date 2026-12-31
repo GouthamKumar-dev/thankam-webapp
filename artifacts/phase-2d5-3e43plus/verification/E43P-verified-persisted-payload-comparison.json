@@ -1,0 +1,15 @@
+{
+  "checkpoint": "E.4.3+",
+  "verifiedAt": "2026-12-29T14:30:42.744Z",
+  "verifiedCandidateUuid": "dd5f70fe-28ec-4fb1-acb2-b9d46a636fd9",
+  "persistedRevisionUuid": "dd5f70fe-28ec-4fb1-acb2-b9d46a636fd9",
+  "verifiedHtmlSha256": "52bc61e8b7b9779e70ce9075175c95806b5f0594e0b684b38b425181e93adad2",
+  "recalculatedPersistedHtmlSha256": "52bc61e8b7b9779e70ce9075175c95806b5f0594e0b684b38b425181e93adad2",
+  "verifiedPdfSha256": "2b25571db8d93855c61aa4261fc96b1fd2dc2b644504be53942f63e1ab0b402c",
+  "recalculatedPersistedPdfSha256": "2b25571db8d93855c61aa4261fc96b1fd2dc2b644504be53942f63e1ab0b402c",
+  "verifiedSnapshotSha256_evidenceOnlyNotStoredV1": "a495c993d1e2f12a68662c2b65ca133ee20eb1321bc0c8e14b41bd638547ac86",
+  "persistedSnapshotSha256_evidenceOnlyNotStoredV1": "a495c993d1e2f12a68662c2b65ca133ee20eb1321bc0c8e14b41bd638547ac86",
+  "commercialVersion": 3,
+  "issuedAtIso": "2026-12-29T14:30:42.733Z",
+  "exactMatch": true
+}

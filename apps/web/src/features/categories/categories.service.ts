@@ -1,4 +1,4 @@
-﻿import { apiClient } from '@/services/api-client';
+import { apiClient } from '@/services/api-client';
 
 export type CategoryNode = {
   id: string;
@@ -12,8 +12,13 @@ export type CategoryNode = {
     name: string;
     description?: string;
     unit?: string;
-    basePrice?: string;
     imageUrl?: string;
+    isActive?: boolean;
+    isSecondaryVisibility?: boolean;
+    primaryCategoryId?: string;
+    primaryCategoryName?: string;
+    aliases?: Array<{ alias: string; normalizedAlias: string }>;
+    secondaryCategories?: Array<{ category: { id: string; name: string } }>;
   }>;
 };
 

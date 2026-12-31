@@ -1,0 +1,39 @@
+{
+  "checkpoint": "E.4.4",
+  "recordedAt": "2026-12-24T08:13:55.090Z",
+  "checks": [
+    {
+      "target": "apps/api",
+      "exitCode": 0,
+      "command": "npx tsc -p tsconfig.build.json --noEmit",
+      "cwd": "E:\\Thankam-Events\\thankam_events\\apps\\api",
+      "durationMs": 4091,
+      "passed": true
+    },
+    {
+      "target": "apps/api",
+      "exitCode": 0,
+      "command": "npm run build",
+      "cwd": "E:\\Thankam-Events\\thankam_events\\apps\\api",
+      "durationMs": 23763,
+      "passed": true
+    },
+    {
+      "target": "apps/web",
+      "exitCode": 0,
+      "command": "npx tsc -p tsconfig.app.json --noEmit",
+      "cwd": "E:\\Thankam-Events\\thankam_events\\apps\\web",
+      "durationMs": 15115,
+      "passed": true
+    },
+    {
+      "target": "apps/web",
+      "exitCode": 0,
+      "command": "npm run build",
+      "cwd": "E:\\Thankam-Events\\thankam_events\\apps\\web",
+      "durationMs": 36601,
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}

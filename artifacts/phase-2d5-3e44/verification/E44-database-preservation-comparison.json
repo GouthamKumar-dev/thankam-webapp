@@ -1,0 +1,46 @@
+{
+  "comparedAt": "2026-12-24T08:13:56.434Z",
+  "migrationsMatch": true,
+  "countsMatch": true,
+  "lifecycleDistributionMatch": true,
+  "fingerprintExactMatches": {
+    "items": true,
+    "categories": true,
+    "aliases": true,
+    "menuItems": true,
+    "quotationItems": true,
+    "quotations": true,
+    "agreements": true,
+    "sections": true,
+    "privateNotes": true
+  },
+  "allFingerprintsExactMatch": true,
+  "startingCounts": {
+    "items": 660,
+    "categories": 50,
+    "aliases": 10,
+    "menuItems": 4,
+    "quotationItems": 14,
+    "quotations": 4,
+    "agreements": 0,
+    "acceptedQuotations": 0,
+    "activeFoodItems": 627,
+    "foodCategories": 34,
+    "sections": 0,
+    "privateNotes": 0
+  },
+  "endingCounts": {
+    "items": 660,
+    "categories": 50,
+    "aliases": 10,
+    "menuItems": 4,
+    "quotationItems": 14,
+    "quotations": 4,
+    "agreements": 0,
+    "acceptedQuotations": 0,
+    "activeFoodItems": 627,
+    "foodCategories": 34,
+    "sections": 0,
+    "privateNotes": 0
+  }
+}

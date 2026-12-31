@@ -1,0 +1,26 @@
+{
+  "reproducedAt": "2026-12-22T08:04:21.939Z",
+  "defectId": "E2-OBS-08 / E41-CANDIDATE-001",
+  "scenario": "Rejected-state candidate issuance with isComplete:false and matching supplied/declared count (1 === 1)",
+  "baselineCompleteEquivalent": {
+    "isComplete": true,
+    "classification": "ISSUED_REVISION_PRESENT",
+    "permitted": true,
+    "candidateArtifactVerified": true,
+    "issuedArtifactVerified": false,
+    "failureCodes": []
+  },
+  "preFixIncompleteResult": {
+    "isComplete": false,
+    "expectedUnderApprovedArchitecture": {
+      "eligible": false,
+      "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+    },
+    "actualClassification": "ISSUED_REVISION_PRESENT",
+    "actualPermitted": true,
+    "actualCandidateArtifactVerified": true,
+    "actualIssuedArtifactVerified": false,
+    "actualFailureCodes": [],
+    "defectConfirmed": true
+  }
+}

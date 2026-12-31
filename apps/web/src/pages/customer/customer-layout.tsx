@@ -55,7 +55,18 @@ export function CustomerHeader({ companyName, logoUrl, children, showCart, showS
     <header ref={headerRef} className="customer-header">
       <div className="customer-container customer-header-inner">
         <Link className="customer-brand" to="/" aria-label="Thankam Events website">
-          <img src={logoUrl || '/assets/img/Thankam_Logo.png'} alt="" width="42" height="42" />
+          <img
+            src={logoUrl || '/assets/img/Thankam_Logo.png'}
+            alt=""
+            width="42"
+            height="42"
+            onError={(event) => {
+              const image = event.currentTarget;
+              if (image.getAttribute('src') !== '/assets/img/Thankam_Logo.png') {
+                image.src = '/assets/img/Thankam_Logo.png';
+              }
+            }}
+          />
           <span>
             <strong>{companyName || 'Thankam Events'}</strong>
             <small>Customer portal</small>

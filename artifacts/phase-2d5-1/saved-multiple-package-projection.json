@@ -1,0 +1,242 @@
+{
+  "projectionSchemaVersion": 1,
+  "presentationMode": "STRUCTURED",
+  "quotation": {
+    "reference": "PHASE2D51-1798554833488",
+    "status": "DRAFT",
+    "date": "2026-12-29T14:33:53.493Z"
+  },
+  "customer": {
+    "name": "[REDACTED FICTIONAL NAME]"
+  },
+  "event": {
+    "date": "2030-01-01T00:00:00.000Z",
+    "type": "Test",
+    "venue": "Test",
+    "guestCount": 100
+  },
+  "sections": [
+    {
+      "id": "6b92000b-cc3f-4624-9923-5423418b073b",
+      "title": "Food",
+      "description": null,
+      "sortOrder": 0,
+      "entries": [
+        {
+          "id": "1c632335-7961-4eda-a613-6e68d093a98b",
+          "name": "Breakfast Package",
+          "kind": "PACKAGE",
+          "packageId": "one",
+          "serviceDetails": null
+        }
+      ],
+      "children": [
+        {
+          "id": "f23e89fb-2def-40ad-86fd-269d48615dba",
+          "title": "Live counter",
+          "description": null,
+          "sortOrder": 1,
+          "entries": [
+            {
+              "id": "449bb835-b99a-4b74-a340-499708df9f49",
+              "name": "Appam",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "278c5f19-bbd1-4788-bdec-9d21b1aaac4d",
+              "name": "Appam",
+              "kind": "INCLUDED_DISH",
+              "packageId": "two",
+              "serviceDetails": null
+            },
+            {
+              "id": "90cd25e4-d96e-4232-8542-dae5391875d1",
+              "name": "Fresh Juice",
+              "kind": "ITEM",
+              "packageId": null,
+              "serviceDetails": null
+            },
+            {
+              "id": "1dc560bc-9150-4f3b-a684-58d806ea29d3",
+              "name": "Free item",
+              "kind": "ITEM",
+              "packageId": null,
+              "serviceDetails": null
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "d0ca7d46-d98a-466a-bf9c-35170c3f469e",
+      "title": "Food",
+      "description": null,
+      "sortOrder": 0,
+      "entries": [
+        {
+          "id": "81dc44e6-6580-404c-a47b-e0f67a13c638",
+          "name": "Evening Package",
+          "kind": "PACKAGE",
+          "packageId": "two",
+          "serviceDetails": null
+        },
+        {
+          "id": "fcbe2603-e3e4-46a6-a0af-4d6dbd2b0877",
+          "name": "Fixed Snacks Package",
+          "kind": "PACKAGE",
+          "packageId": "three",
+          "serviceDetails": null
+        }
+      ],
+      "children": []
+    }
+  ],
+  "unsectionedEntries": [
+    {
+      "id": "cf8b5dc5-0e75-4cbd-a0e5-689a09700e80",
+      "name": "Snack",
+      "kind": "INCLUDED_DISH",
+      "packageId": "three",
+      "serviceDetails": null
+    },
+    {
+      "id": "34f8e78e-faf4-40e9-9722-6a51b0e4875c",
+      "name": "Traditional Counter Setup",
+      "kind": "SERVICE",
+      "packageId": null,
+      "serviceDetails": null
+    }
+  ],
+  "commercialPackages": [
+    {
+      "id": "one",
+      "lineId": "1c632335-7961-4eda-a613-6e68d093a98b",
+      "name": "Breakfast Package",
+      "displayReference": "Package A",
+      "pricingMode": "PER_PERSON",
+      "quantity": "100",
+      "unit": "person",
+      "rate": "250",
+      "amount": "25000",
+      "includedEntryIds": [
+        "449bb835-b99a-4b74-a340-499708df9f49"
+      ],
+      "sectionId": "6b92000b-cc3f-4624-9923-5423418b073b",
+      "serviceDetails": null
+    },
+    {
+      "id": "two",
+      "lineId": "81dc44e6-6580-404c-a47b-e0f67a13c638",
+      "name": "Evening Package",
+      "displayReference": "Package B",
+      "pricingMode": "PER_PERSON",
+      "quantity": "60",
+      "unit": "person",
+      "rate": "350",
+      "amount": "21000",
+      "includedEntryIds": [
+        "278c5f19-bbd1-4788-bdec-9d21b1aaac4d"
+      ],
+      "sectionId": "d0ca7d46-d98a-466a-bf9c-35170c3f469e",
+      "serviceDetails": null
+    },
+    {
+      "id": "three",
+      "lineId": "fcbe2603-e3e4-46a6-a0af-4d6dbd2b0877",
+      "name": "Fixed Snacks Package",
+      "displayReference": "Package C",
+      "pricingMode": "FIXED",
+      "quantity": "1",
+      "unit": "set",
+      "rate": "8000",
+      "amount": "8000",
+      "includedEntryIds": [
+        "cf8b5dc5-0e75-4cbd-a0e5-689a09700e80"
+      ],
+      "sectionId": "d0ca7d46-d98a-466a-bf9c-35170c3f469e",
+      "serviceDetails": null
+    }
+  ],
+  "commercialSummary": {
+    "rows": [
+      {
+        "id": "1c632335-7961-4eda-a613-6e68d093a98b",
+        "name": "Breakfast Package",
+        "kind": "GROUP",
+        "packageId": "one",
+        "quantity": "100",
+        "unit": "person",
+        "rate": "250",
+        "amount": "25000"
+      },
+      {
+        "id": "81dc44e6-6580-404c-a47b-e0f67a13c638",
+        "name": "Evening Package",
+        "kind": "GROUP",
+        "packageId": "two",
+        "quantity": "60",
+        "unit": "person",
+        "rate": "350",
+        "amount": "21000"
+      },
+      {
+        "id": "fcbe2603-e3e4-46a6-a0af-4d6dbd2b0877",
+        "name": "Fixed Snacks Package",
+        "kind": "GROUP",
+        "packageId": "three",
+        "quantity": "1",
+        "unit": "set",
+        "rate": "8000",
+        "amount": "8000"
+      },
+      {
+        "id": "90cd25e4-d96e-4232-8542-dae5391875d1",
+        "name": "Fresh Juice",
+        "kind": "ITEM",
+        "packageId": null,
+        "quantity": "50",
+        "unit": null,
+        "rate": "40",
+        "amount": "2000"
+      },
+      {
+        "id": "34f8e78e-faf4-40e9-9722-6a51b0e4875c",
+        "name": "Traditional Counter Setup",
+        "kind": "SERVICE",
+        "packageId": null,
+        "quantity": "1",
+        "unit": null,
+        "rate": "5000",
+        "amount": "5000"
+      },
+      {
+        "id": "1dc560bc-9150-4f3b-a684-58d806ea29d3",
+        "name": "Free item",
+        "kind": "ITEM",
+        "packageId": null,
+        "quantity": "1",
+        "unit": null,
+        "rate": "0",
+        "amount": "0"
+      }
+    ],
+    "subtotal": "61000",
+    "discount": "0",
+    "extraCharges": "0",
+    "taxable": "61000.00",
+    "gstPercent": "0",
+    "gst": "0",
+    "total": "61000"
+  },
+  "terms": {
+    "notes": null,
+    "terms": null
+  },
+  "review": {
+    "commercialVersion": 1,
+    "reviewVersion": 1
+  }
+}

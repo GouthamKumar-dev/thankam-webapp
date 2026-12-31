@@ -1,0 +1,43 @@
+{
+  "sourcePath": "apps/api/src/modules/quotations/quotations.service.ts",
+  "lineRange": "1285-1370",
+  "steps": [
+    {
+      "step": 1,
+      "action": "JWT + Role.ADMIN guard",
+      "transactional": false
+    },
+    {
+      "step": 2,
+      "action": "findOne(id) + assertDocumentCompatible + reject customPdfBase64",
+      "transactional": false
+    },
+    {
+      "step": 3,
+      "action": "Check agreementStatus in (NOT_INITIATED, REJECTED) and CONVERTED/FINALIZED",
+      "transactional": false
+    },
+    {
+      "step": 4,
+      "action": "Fetch branding + render legacy HTML/PDF + hash + V1 makeAgreementSnapshot",
+      "transactional": false
+    },
+    {
+      "step": 5,
+      "action": "quotation.update with where:{id,updatedAt,isDeleted:false} + nested agreementRevisions.create",
+      "transactional": true,
+      "missingPredicates": [
+        "commercialVersion",
+        "reviewVersion",
+        "agreementStatus",
+        "activeAgreementId",
+        "acceptedAgreementId"
+      ]
+    },
+    {
+      "step": 6,
+      "action": "WebSocket emit + async post-commit notifyCustomerByEmail",
+      "postCommit": true
+    }
+  ]
+}

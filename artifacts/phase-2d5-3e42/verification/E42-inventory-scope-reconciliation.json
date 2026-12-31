@@ -1,0 +1,17 @@
+{
+  "reconciledAt": "2026-12-22T08:12:04.252Z",
+  "e41PreExistingCount": 721,
+  "e41AuditReportsCount": 4,
+  "e42StartingCount": 725,
+  "e42EndingCount": 727,
+  "e42CategoryBreakdown": {
+    "ROOT_OR_CONFIG": 153,
+    "DOCUMENTATION_REPORT": 117,
+    "PRISMA_SCHEMA_MIGRATION_OR_SEED": 16,
+    "TEST_FILE": 36,
+    "API_SCRIPT": 25,
+    "APP_SOURCE": 228,
+    "ACCEPTED_CD_ARTIFACT": 152
+  },
+  "note": "E.4.2 starting inventory (725 files) equals E.4.1 ending inventory (721 pre-existing + 4 E.4.1 reports); generated phase verification folders (phase-2d5-1..3e42) are excluded from the repository hash manifest and tracked separately."
+}

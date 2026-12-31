@@ -1,0 +1,25 @@
+{
+  "auditedAt": "2026-12-24T07:59:08.302Z",
+  "quotationAcceptanceFields": [
+    "acceptedAgreementId",
+    "acceptedCommercialVersion",
+    "acceptedByPhone",
+    "acceptedDocumentSha256",
+    "agreementAcceptedAt",
+    "agreementRejectReason",
+    "agreementUpdatedAt",
+    "agreementStatus"
+  ],
+  "agreementRevisionColumns": [
+    "id",
+    "quotationId",
+    "commercialVersion",
+    "snapshot",
+    "html",
+    "htmlSha256",
+    "pdf",
+    "pdfSha256",
+    "issuedAt"
+  ],
+  "revisionImmutabilityRule": "Customer acceptance/rejection records evidence only on Quotation and never mutates AgreementRevision snapshot, html, pdf, hashes, or issuedAt."
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline';" />
+<title>Quotation Q-2030-SAMPLE-MINIMAL</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 42pt 36pt 52pt 36pt;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20pt;
+  background: #E2E8F0;
+  color: #1E293B;
+  font-family: "Noto Sans", "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 10pt;
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.document-sheet {
+  width: 100%;
+  max-width: 210mm;
+  margin: 0 auto;
+  background: #FFFFFF;
+  padding: 42pt 36pt 52pt 36pt;
+  box-shadow: 0 4pt 16pt rgba(15, 27, 60, 0.1);
+}
+.sample-notice {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1pt solid #F59E0B;
+  font-size: 9pt;
+  font-weight: 700;
+  text-align: center;
+  padding: 5pt 8pt;
+  margin-bottom: 12pt;
+  letter-spacing: 0.4pt;
+}
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16pt;
+  border-bottom: 2pt solid #0F1B3C;
+  padding-bottom: 12pt;
+  margin-bottom: 14pt;
+}
+.brand-block { display: flex; align-items: flex-start; gap: 10pt; min-width: 0; flex: 1; }
+.brand-logo { max-height: 44pt; width: auto; object-fit: contain; flex-shrink: 0; }
+.brand-text { min-width: 0; }
+.company-name { margin: 0; font-size: 14pt; font-weight: 700; color: #0F1B3C; overflow-wrap: anywhere; }
+.company-tagline { margin: 2pt 0 0; font-size: 9pt; color: #B8860B; font-weight: 600; }
+.company-meta { margin: 4pt 0 0; font-size: 9pt; color: #64748B; overflow-wrap: anywhere; }
+.doc-title-block { text-align: right; flex-shrink: 0; }
+.doc-title { margin: 0; font-size: 20pt; font-weight: 700; color: #0F1B3C; letter-spacing: 1pt; }
+.doc-ref { margin: 4pt 0 0; font-size: 10pt; font-weight: 700; color: #B8860B; }
+.doc-date { margin: 2pt 0 0; font-size: 9pt; color: #64748B; }
+.event-card {
+  background: #FBFBF9;
+  border: 1pt solid #E2DDD5;
+  border-left: 3pt solid #B8860B;
+  padding: 10pt 12pt;
+  margin-bottom: 16pt;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6pt 18pt;
+  break-inside: avoid;
+}
+.meta-item { min-width: 0; font-size: 10pt; overflow-wrap: anywhere; }
+.meta-label { font-size: 9pt; color: #64748B; font-weight: 600; display: block; }
+.meta-value { color: #1E293B; font-weight: 600; }
+.presentation-section { margin-bottom: 14pt; }
+.root-heading {
+  margin: 14pt 0 6pt;
+  padding-bottom: 4pt;
+  border-bottom: 1.25pt solid #B8860B;
+  font-size: 13pt;
+  font-weight: 700;
+  color: #0F1B3C;
+  text-transform: uppercase;
+  letter-spacing: 0.4pt;
+  break-after: avoid;
+}
+.child-heading {
+  margin: 10pt 0 5pt;
+  font-size: 11pt;
+  font-weight: 700;
+  color: #0F1B3C;
+  break-after: avoid;
+}
+.section-desc, .service-desc, .plain-text {
+  margin: 3pt 0 8pt;
+  font-size: 10pt;
+  color: #1E293B;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.section-desc { color: #64748B; }
+.dish-grid {
+  margin: 4pt 0 10pt;
+  padding-left: 16pt;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3pt 20pt;
+}
+.dish-grid li { font-size: 10pt; overflow-wrap: anywhere; break-inside: avoid; }
+.entry-block { margin: 8pt 0 10pt; }
+.entry-title { font-size: 11pt; font-weight: 700; color: #0F1B3C; break-after: avoid; overflow-wrap: anywhere; }
+.pkg-badge {
+  display: inline-block;
+  border: 1pt solid #0F1B3C;
+  color: #0F1B3C;
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 0.5pt 4pt;
+  border-radius: 2pt;
+  vertical-align: middle;
+}
+.mode-tag { font-size: 9pt; font-weight: 600; color: #64748B; }
+.service-details { margin-top: 5pt; padding-left: 8pt; border-left: 1.5pt solid #E2DDD5; }
+.scope-block { margin: 6pt 0 8pt; }
+.scope-label { font-size: 9pt; font-weight: 700; color: #0F1B3C; text-transform: uppercase; letter-spacing: 0.3pt; margin-bottom: 3pt; break-after: avoid; }
+.table-scroll { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 6pt; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td {
+  border-bottom: 0.75pt solid #E2DDD5;
+  padding: 5pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.scope-table th { background: #FBFBF9; color: #0F1B3C; font-size: 9pt; font-weight: 700; border-top: 0.75pt solid #E2DDD5; }
+.scope-table td { font-size: 9.5pt; }
+.spec-label { width: 34%; font-weight: 600; color: #1E293B; background: #FBFBF9; }
+.inc-exc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12pt; margin: 6pt 0; }
+.inc-exc-single { margin: 6pt 0; }
+.bullet-list { margin: 3pt 0 6pt; padding-left: 15pt; font-size: 10pt; }
+.bullet-list li { margin-bottom: 2pt; overflow-wrap: anywhere; }
+.customer-note-callout {
+  background: #FBFBF9;
+  border: 0.75pt solid #E2DDD5;
+  padding: 6pt 8pt;
+  margin: 6pt 0;
+  break-inside: avoid;
+}
+.package-legend {
+  background: #FBFBF9;
+  border: 0.75pt solid #E2DDD5;
+  padding: 8pt 10pt;
+  margin: 10pt 0 14pt;
+  break-inside: avoid;
+}
+.legend-list { margin: 4pt 0 0; padding-left: 14pt; font-size: 9pt; }
+.legend-list li { margin-bottom: 2pt; }
+.commercial-table th { background: #0F1B3C; color: #FFFFFF; font-size: 9pt; font-weight: 700; }
+.commercial-table td { font-size: 9.5pt; }
+.num { text-align: right; white-space: nowrap; }
+.amount-cell { font-weight: 600; }
+.totals-box {
+  width: 240pt;
+  max-width: 100%;
+  margin-left: auto;
+  margin-top: 10pt;
+  break-inside: avoid;
+}
+.total-row { display: flex; justify-content: space-between; gap: 12pt; padding: 3pt 0; font-size: 10pt; border-bottom: 0.5pt solid #E2DDD5; }
+.grand-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12pt;
+  margin-top: 6pt;
+  padding: 8pt 10pt;
+  background: #0F1B3C;
+  color: #FFFFFF;
+  border-left: 4pt solid #B8860B;
+  font-weight: 700;
+}
+.grand-total-label { font-size: 10pt; letter-spacing: 0.3pt; }
+.grand-total-value { font-size: 16pt; color: #F3CA52; white-space: nowrap; }
+.terms-section { margin-top: 16pt; }
+.terms-box { background: #FBFBF9; border: 0.75pt solid #E2DDD5; padding: 8pt 10pt; margin-bottom: 8pt; }
+.doc-footer {
+  margin-top: 20pt;
+  padding-top: 8pt;
+  border-top: 0.75pt solid #CBD5E1;
+  font-size: 8pt;
+  color: #64748B;
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  flex-wrap: wrap;
+}
+@media screen and (max-width: 600px) {
+  body { padding: 8pt; }
+  .document-sheet { padding: 14pt; }
+  .doc-header { flex-direction: column; }
+  .doc-title-block { text-align: left; }
+  .event-card, .dish-grid, .inc-exc-grid { grid-template-columns: 1fr; }
+  .totals-box { width: 100%; }
+}
+@media print {
+  body { background: #FFFFFF; padding: 0; }
+  .document-sheet { max-width: none; padding: 0; box-shadow: none; }
+  .table-scroll { overflow: visible; }
+}
+</style>
+</head>
+<body>
+<main class="document-sheet">
+  <div class="sample-notice">FICTIONAL REVIEW SAMPLE — NOT ISSUED</div>
+  <header class="doc-header">
+    <div class="brand-block">
+      
+      <div class="brand-text">
+        <h1 class="company-name">Thankam Events</h1>
+        
+        
+      </div>
+    </div>
+    <div class="doc-title-block">
+      <h2 class="doc-title">QUOTATION</h2>
+      <p class="doc-ref">Q-2030-SAMPLE-MINIMAL</p>
+      
+    </div>
+  </header>
+  <section class="event-card" aria-label="Customer and event details"><div class="meta-item"><span class="meta-label">Prepared For</span><span class="meta-value">Fictional Minimal Client</span></div><div class="meta-item"><span class="meta-label">Event</span><span class="meta-value">Private Gathering</span></div><div class="meta-item"><span class="meta-label">Event Date</span><span class="meta-value">01 Aug 2030</span></div><div class="meta-item"><span class="meta-label">Guests</span><span class="meta-value">0</span></div></section>
+  
+  <section class="presentation-section"><div class="entry-block entry-service"><div class="entry-title">Basic Setup</div></div></section>
+  
+  
+  <section class="presentation-section" aria-label="Commercial summary"><h2 class="root-heading">Commercial Summary</h2><div class="table-scroll"><table class="commercial-table"><thead><tr><th>Particulars</th><th class="num">Quantity</th><th>Unit</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody><tr><td>Basic Setup</td><td class="num">1</td><td></td><td class="num">₹5,000.00</td><td class="num amount-cell">₹5,000.00</td></tr></tbody></table></div><div class="totals-box"><div class="total-row"><span>Subtotal</span><span>₹5,000.00</span></div><div class="grand-total-row"><span class="grand-total-label">GRAND TOTAL</span><span class="grand-total-value">₹5,000.00</span></div></div></section>
+  
+  <footer class="doc-footer">
+    <span>Thankam Events</span>
+    <span>Ref: Q-2030-SAMPLE-MINIMAL</span>
+  </footer>
+</main>
+</body>
+</html>

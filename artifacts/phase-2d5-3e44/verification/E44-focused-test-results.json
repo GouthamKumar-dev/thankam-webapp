@@ -1,0 +1,115 @@
+{
+  "checkpoint": "E.4.4",
+  "executedAt": "2026-12-24T08:13:54.994Z",
+  "workingDirectory": "E:\\Thankam-Events\\thankam_events\\apps\\api",
+  "command": "node -r ts-node/register --test --test-concurrency=1 src/modules/quotations/agreement-protected-response.test.ts src/modules/quotations/quotation-http.test.ts src/modules/quotations/quotation-state.test.ts src/modules/quotations/quotation-concurrency.test.ts src/modules/quotations/quotation-integrity.test.ts src/modules/quotations/quotation-lifecycle.test.ts src/modules/quotations/agreement-revision-retrieval.test.ts",
+  "exitCode": 0,
+  "tests": 20,
+  "pass": 20,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "durationMs": 46382.5726,
+  "testsList": [
+    {
+      "name": "Stage B DTO-01..18: strict HTTP UUID & positive int commercialVersion + portal html version exposure",
+      "status": "PASS",
+      "durationMs": 355.6495
+    },
+    {
+      "name": "Stage B/C/D RESP-INT-01..30: ownership, fail-closed transaction, V1/V2, HTML+PDF integrity & tampering rejection",
+      "status": "PASS",
+      "durationMs": 402.5523
+    },
+    {
+      "name": "Stage C & D ACCEPT-01..24 + REJECT-01..24: rollback-only PostgreSQL protected acceptance and rejection",
+      "status": "PASS",
+      "durationMs": 784.61
+    },
+    {
+      "name": "Stage E FE-RESP-01..16 + RESP-NOTIFY-01..16: frontend response state contract & post-commit notification isolation",
+      "status": "PASS",
+      "durationMs": 235.89
+    },
+    {
+      "name": "Stage F RACE-E44-01..12 + RESP-TX-01..12: real 2-connection PostgreSQL concurrency & rollback isolation",
+      "status": "PASS",
+      "durationMs": 635.0911
+    },
+    {
+      "name": "E.3+ unit: typed authoritative query builder, consistent read, E2-OBS-09 inventory consistency, and filename sanitization",
+      "status": "PASS",
+      "durationMs": 5.5734
+    },
+    {
+      "name": "E.3+ PostgreSQL rollback + real Nest HTTP integration: REV-01..REV-05 complete verification matrix",
+      "status": "PASS",
+      "durationMs": 3146.1782
+    },
+    {
+      "name": "E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownership boundary (REV-06)",
+      "status": "PASS",
+      "durationMs": 1138.7055
+    },
+    {
+      "name": "independent PostgreSQL connections resolve competing quotation and agreement responses",
+      "status": "PASS",
+      "durationMs": 673.9668
+    },
+    {
+      "name": "portal HTTP response endpoint requires customer authentication and review identity",
+      "status": "PASS",
+      "durationMs": 374.5022
+    },
+    {
+      "name": "combined snapshot preserves section order, dishes and saved totals",
+      "status": "PASS",
+      "durationMs": 3.4799
+    },
+    {
+      "name": "rollback-only PostgreSQL: versioned response and immutable issued agreement",
+      "status": "PASS",
+      "durationMs": 383.2045
+    },
+    {
+      "name": "combined quotation through saved draft, issue, response, agreement and duplicate",
+      "status": "PASS",
+      "durationMs": 968.6487
+    },
+    {
+      "name": "customer request conversion preserves catalog and custom dishes and contact details",
+      "status": "PASS",
+      "durationMs": 198.372
+    },
+    {
+      "name": "finalized, initiated and accepted commercial updates are rejected",
+      "status": "PASS",
+      "durationMs": 1.4243
+    },
+    {
+      "name": "draft transition is blocked for initiated and accepted agreements",
+      "status": "PASS",
+      "durationMs": 0.2955
+    },
+    {
+      "name": "finalized and rejected agreements can return to draft",
+      "status": "PASS",
+      "durationMs": 0.2442
+    },
+    {
+      "name": "ambiguous group relationships remain guarded",
+      "status": "PASS",
+      "durationMs": 0.305
+    },
+    {
+      "name": "a concurrent change rejects a stale commercial update and agreement acceptance",
+      "status": "PASS",
+      "durationMs": 6.2003
+    },
+    {
+      "name": "mocked create, reload, update and duplicate preserve pricing and order without notifications",
+      "status": "PASS",
+      "durationMs": 2.6545
+    }
+  ]
+}

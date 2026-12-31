@@ -1,0 +1,9 @@
+{
+  "capturedAt": "2026-12-19T10:38:34.781Z",
+  "branch": "main",
+  "commit": "b63c87017d40070e66e0070278cc9729cec6ef62",
+  "e2Implementation": {
+    "apps/api/src/modules/quotations/agreement-revision-integrity.ts": "4456bb7ead7fe8fd27d90291b9ff44ddf0e734cab62ca3f219d3f29ca97e285b",
+    "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts": "9af548ef464bdadfcd94bd9f326e94a6cbfa38f370bc641fda1d07bda8e39f76"
+  }
+}

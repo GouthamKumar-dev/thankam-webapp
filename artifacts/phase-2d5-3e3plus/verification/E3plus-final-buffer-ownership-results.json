@@ -1,0 +1,29 @@
+{
+  "findingId": "E3-OBS-09",
+  "exactOriginalBytesReturnedBeforeMutation": {
+    "verified": true,
+    "expectedSha256": "75113858b7ce9471b6b2d4715b032dcd4ae0bca7d10b1c0623cbe65d7c27ca71",
+    "actualPreMutationSha256": "75113858b7ce9471b6b2d4715b032dcd4ae0bca7d10b1c0623cbe65d7c27ca71",
+    "verifiedPdfSha256Metadata": "75113858b7ce9471b6b2d4715b032dcd4ae0bca7d10b1c0623cbe65d7c27ca71"
+  },
+  "subsequentDatabaseRetrievalIsolation": {
+    "verified": true,
+    "rev1DbSha256AfterCallerBufferMutation": "75113858b7ce9471b6b2d4715b032dcd4ae0bca7d10b1c0623cbe65d7c27ca71",
+    "freshRev2DbSha256AfterCommit": "83c8c01be9ce36ae954478f9dfe23dcefd09a8d059c100fd02a1ec9408acea3c"
+  },
+  "deliberateCallerBufferMutationCheck": {
+    "returnedBufferType": "Mutable Node.js Buffer copy (not frozen/immutable)",
+    "mutationApplied": "readerResult.buffer[0] ^= 0xff",
+    "changedCopyOnly": true,
+    "actualPostMutationSha256": "89100a5512cc3836167ef4fdf5814a6eed3b08b5ed001144b30e2e390cd355d7"
+  },
+  "actualDeliveryBoundaryVerification": {
+    "httpBinaryEqualityVerifiedInSuite2": true,
+    "mockedEmailAttachmentEqualityVerified": true,
+    "expectedEmailRev2Sha256": "83c8c01be9ce36ae954478f9dfe23dcefd09a8d059c100fd02a1ec9408acea3c",
+    "actualDeliveredEmailSha256": "83c8c01be9ce36ae954478f9dfe23dcefd09a8d059c100fd02a1ec9408acea3c",
+    "spoofedCallerBufferIgnored": true
+  },
+  "ownershipContractNote": "cloneAndVerifyPdfOwnership() returns a freshly allocated Buffer copy verified against pdfSha256, preventing mutation of shared/source buffers and subsequent DB reads; returned Buffers remain ordinary mutable Node.js Buffers and must not be mutated before downstream response/email streaming.",
+  "passed": true
+}

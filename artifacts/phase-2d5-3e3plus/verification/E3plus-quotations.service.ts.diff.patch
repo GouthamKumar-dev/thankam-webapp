@@ -1,0 +1,98 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.service.e3plusbase.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.service.ts"
+index 2c0dad2..31786f1 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.service.e3plusbase.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.service.ts"
+@@ -662,17 +662,18 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     const retrieved = await retrieveProtectedAdminAgreementHtml(
+       this.prisma,
+       id,
+-      async () => {
+-        const quotation = await this.findOne(id);
+-        this.assertDocumentCompatible(quotation);
+-        if (quotation.status !== QuotationStatus.FINALIZED) {
++      async (capturedDraft) => {
++        this.assertDocumentCompatible(capturedDraft.quotation);
++        if (capturedDraft.quotation.status !== QuotationStatus.FINALIZED) {
+           throw new BadRequestException(
+             'Agreement can be generated only for finalized quotations',
+           );
+         }
+ 
+-        const company = await this.getCompanyBranding();
+-        return this.renderAgreementHtml(quotation, company);
++        const company = this.normalizeCompanySetting(
++          capturedDraft.companySettingValue,
++        );
++        return this.renderAgreementHtml(capturedDraft.quotation, company);
+       },
+     );
+     return { html: retrieved.html };
+@@ -1834,7 +1835,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     }
+     const retrieved = await retrieveProtectedPortalAgreementHtml(
+       this.prisma,
+-      { OR: this.buildPortalPhoneWhere(normalizedPhone) },
++      this.buildPortalPhoneWhere(normalizedPhone),
+       id,
+     );
+     return {
+@@ -2296,12 +2297,16 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+       const retrieved = await retrieveProtectedAdminAgreementPdf(
+         this.prisma,
+         id,
+-        async () => {
+-          const quotation = await this.findOne(id);
+-          this.assertDocumentCompatible(quotation);
+-          const company = await this.getCompanyBranding();
+-          const buffer = await this.pdfService.generateAgreementPdf(quotation, company);
+-          return { buffer, filename: `Agreement-${quotation.quotationNumber}.pdf` };
++        async (capturedDraft) => {
++          this.assertDocumentCompatible(capturedDraft.quotation);
++          const company = this.normalizeCompanySetting(
++            capturedDraft.companySettingValue,
++          );
++          const buffer = await this.pdfService.generateAgreementPdf(
++            capturedDraft.quotation,
++            company,
++          );
++          return { buffer, filename: `Agreement-${capturedDraft.quotation.quotationNumber}.pdf` };
+         },
+       );
+       return { buffer: retrieved.buffer, filename: retrieved.filename };
+@@ -2321,7 +2326,7 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+       }
+       const retrieved = await retrieveProtectedPortalAgreementPdf(
+         this.prisma,
+-        { OR: this.buildPortalPhoneWhere(normalizedPhone) },
++        this.buildPortalPhoneWhere(normalizedPhone),
+         id,
+       );
+       return { buffer: retrieved.buffer, filename: retrieved.filename };
+@@ -2375,12 +2380,21 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+     intendedAgreementId?: string,
+   ) {
+     try {
+-      const quotation = await this.prisma.quotation.findUnique({
+-        where: { id: quotationId },
+-        include: { items: true, menu: true },
+-      });
+-      if (!quotation) return;
+-      if (eventType !== 'AGREEMENT_INITIATED' && eventType !== 'AGREEMENT_ACCEPTED') {
++      const isAgreementEmail =
++        eventType === 'AGREEMENT_INITIATED' || eventType === 'AGREEMENT_ACCEPTED';
++      const quotation = isAgreementEmail
++        ? await this.prisma.quotation.findFirst({
++            where: { id: quotationId, isDeleted: false },
++            include: { items: true, menu: true },
++          })
++        : await this.prisma.quotation.findUnique({
++            where: { id: quotationId },
++            include: { items: true, menu: true },
++          });
++      if (!quotation) {
++        return isAgreementEmail ? { success: false, error: 'Quotation not found' } : undefined;
++      }
++      if (!isAgreementEmail) {
+         this.assertDocumentCompatible(quotation);
+       }
+ 

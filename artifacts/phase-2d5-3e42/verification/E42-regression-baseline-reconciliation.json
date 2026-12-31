@@ -1,0 +1,14 @@
+{
+  "reconciledAt": "2026-12-22T08:12:04.267Z",
+  "previousE3PlusBaseline": {
+    "activeTestFiles": 27,
+    "totalTests": 105
+  },
+  "newE42TestBlocksAdded": 1,
+  "newE42TestBlockName": "E4.2 pure candidate inventory completeness (E2-OBS-08), boundary cases (CAND-01..22), and noncandidate preservation",
+  "expectedTotalTests": 106,
+  "actualTotalTests": 106,
+  "actualPassedTests": 106,
+  "actualFailedTests": 0,
+  "reconciledExactMatch": true
+}

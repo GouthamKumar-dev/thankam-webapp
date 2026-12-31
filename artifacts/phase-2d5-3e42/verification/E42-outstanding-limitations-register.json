@@ -1,0 +1,11 @@
+{
+  "capturedAt": "2026-12-22T08:12:04.663Z",
+  "limitations": [
+    "Pure candidate verifier trusts caller-supplied isComplete:true; E.4.3 must guarantee complete authoritative DB reads under RepeatableRead/Serializable.",
+    "E4.3 initiation, E4.4 acceptance/rejection, E4.5 deletion & alternate-email protections not yet integrated.",
+    "Original Fixture B/C service-scope recovery and V2 8 MiB payload capacity considerations retained.",
+    "PDF semantic verification font/coordinate/metadata limitations and HTML structural verifier limitations retained.",
+    "Legacy agreement payment wording contradiction remains a release blocker.",
+    "Legacy quotation HTML escaping, obsolete Item.basePrice scripts, client-generated agreement UI, and authenticated browser QA limitations retained."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "allPassed": true,
+  "v1HtmlSha256": "def44239bcf5f0d1ba5190be8df87fab0c934ddd8a654d5022e9b0bcd5bede71",
+  "v1PdfSha256": "3545634f06899c137816ba2c7ce4784950ea134c4e1df4290e5297e9e857c9fb",
+  "v2HtmlSha256": "9632b9ac9c62d179d7d443a6407386f555c9817a8991bb85073706e4e02db48e",
+  "v2PdfSha256": "6f8512191d079a4b4461fef222a0914c6a237e46eddbe6a40c3eea85cf5dbdbb",
+  "byteExactAdminHtmlVerified": true,
+  "byteExactAdminPdfVerified": true,
+  "byteExactPortalHtmlVerified": true,
+  "byteExactPortalPdfVerified": true,
+  "byteExactEmailPdfVerified": true
+}

@@ -1,0 +1,1827 @@
+{
+  "capturedAt": "2026-12-19T12:20:02.037Z",
+  "branch": "main",
+  "commit": "b63c87017d40070e66e0070278cc9729cec6ef62",
+  "featureGateDefaultOff": true,
+  "fileCount": 303,
+  "files": [
+    {
+      "path": "apps/api/package.json",
+      "bytes": 2390,
+      "sha256": "ffd369839f481f4860f3f68bb451ded85e857129c526da9bc3f354ebc2d6a34b",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/approved-naming.ts",
+      "bytes": 1735,
+      "sha256": "4a44d408b3779bc98386722e113943bc8ad06d842c986dfc1adec4ebf942b08f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/prisma/approved-seed.test.ts",
+      "bytes": 2302,
+      "sha256": "cd96f29d1c5f4d5b036bf48d5301771429bc7ab747746e8bf1629d9aa7039a7f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/prisma/approved-seed.ts",
+      "bytes": 1584,
+      "sha256": "219b7c7c96768ba886002570a80a78bc093177961e28cb6983094e34075f9a14",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260508151411_initial_db_setup/migration.sql",
+      "bytes": 9468,
+      "sha256": "fef816e557099d95b76bd67bd7968c75cd4df0e62cc809aeab95fac5bd1fa576",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260509103000_customer_portal_otp_and_request_queue/migration.sql",
+      "bytes": 1123,
+      "sha256": "94b145ecb205341fcbda6205b6ad29d9f65dda004ea4aed1e5c7a1c043667df7",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260509144443_agreement_workflow/migration.sql",
+      "bytes": 378,
+      "sha256": "04dc0fd40cc64ea4a573415a0d41c0b624ceaa431014f3cd2d0fa1e5b32b8a55",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260520183222_add_event_media/migration.sql",
+      "bytes": 1281,
+      "sha256": "dd036ade5fd131592af99def3001aa8eddef6859dd58d221e0951f5b5848f6fa",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261208000000_remove_catalog_base_price/migration.sql",
+      "bytes": 44,
+      "sha256": "3b7d06d7db381f651baa58056778407e6ec869cf0283d435d8d8827b0937a868",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261208010000_quotation_pricing_groups/migration.sql",
+      "bytes": 121,
+      "sha256": "856da692938f8cfd84dc19ec68f002f0b44eb9f76a9ad51ebd340fce0074a60e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261210000000_add_group_pricing_mode/migration.sql",
+      "bytes": 64,
+      "sha256": "9ef2b1cc87a87c3c1be5638f8cf6977be35fce341421a96d30692ca440830325",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261211000000_commercial_integrity/migration.sql",
+      "bytes": 959,
+      "sha256": "f9943b1a2e38ee2d1fd6be9627572c66653a053539f53a09bf728758022bd4bd",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261212000000_item_aliases/migration.sql",
+      "bytes": 555,
+      "sha256": "0ed07d7c18fa9f01b1e837aa18f00ecc76c5c9e266e05a630cfbc0b3f9b1b236",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261214000000_quotation_presentation_foundation/migration.sql",
+      "bytes": 2094,
+      "sha256": "a93e127b9d557fbb5bae1e842cd91999cf5cdea5ff3fb3d3effad2eaa694f6cf",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261215000000_quotation_service_details/migration.sql",
+      "bytes": 453,
+      "sha256": "d6272b9d5e12cce90aa9faef4173449c1377e1b9a401aa1e4ff61a46a8c5afc4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/migrations/migration_lock.toml",
+      "bytes": 128,
+      "sha256": "99836963713b4f5b269ad49af0ed3d7b0b2e336115c2f92dc9ac683d139d0900",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/schema.prisma",
+      "bytes": 10703,
+      "sha256": "4c7b7e2363749a65e8288efde54f1df69d1a28a7eef8fc992b585da14a44ca0c",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/prisma/seed.ts",
+      "bytes": 104700,
+      "sha256": "d802b69193be4355956a74742836f4c39cad15745e8321d3cb89ab3b797654f9",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/approved-naming-reconcile.test.ts",
+      "bytes": 3985,
+      "sha256": "ca80ebbcb2be2fc93e2c85b19683250e33c33277ab4167dd3cffd88b46851db2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/approved-naming-reconcile.ts",
+      "bytes": 18086,
+      "sha256": "4bab2f3e47dc5df8838ae3068d940b2894708592c0b2a84ef2c136cc1f14bc2d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/approved-naming-rollback.test.ts",
+      "bytes": 1893,
+      "sha256": "26d69c7c863a05dd0536f671b596b0c41b32f9c68eb166e308c3db34713e1d18",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/approved-naming-rollback.ts",
+      "bytes": 1684,
+      "sha256": "4178576cd4415a16f1a8bda946b84c698c35ba297f0ca9927e6642ea559f0b72",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/approved-naming-transaction.test.ts",
+      "bytes": 1574,
+      "sha256": "2922abd4b3db565b0c2bdf29b4e7ee5284aa4dca6efaf9a029690b6c5f54cbb4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/approved-naming-verify.ts",
+      "bytes": 4408,
+      "sha256": "82df002accba4b60b4269d264eda67a653cf568c21c66bf9494cbb4ec76f4d86",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/check-alt-references.ts",
+      "bytes": 718,
+      "sha256": "ce51e84a92b3f3ae59a1e03987e36e334b079b1fa56112f7c1325fe740700bc6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/check-public-tree.ts",
+      "bytes": 938,
+      "sha256": "bca666cb96abad996eab38bd73b15ab8a7a60ddbd92880ba56540ecc73761a1f",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/check-sadya-items.ts",
+      "bytes": 671,
+      "sha256": "9b236e6de0da8600de834f3c0a9fbd6438943e88fdbef1a29be16438ef6c4cf0",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/check-user-items.ts",
+      "bytes": 1810,
+      "sha256": "9ba953388175bc4de3afcdd6a9aa0366f9b33cc837ef7c5f0302b5de79a39554",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/cleanup-duplicates.ts",
+      "bytes": 4597,
+      "sha256": "b3180529279bff88f0defa866da6f4620307afd4ffa3128054fb37b036a60a8d",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/enrich-sadya-items.ts",
+      "bytes": 6612,
+      "sha256": "fe6ff6d186271908d6957bca75f18669ec69cfa0e79a40a5c906cf89232546c4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/fix-units.ts",
+      "bytes": 8126,
+      "sha256": "a2bc9b2b6005b75140902dfff10d11039033f55ad2a6ab0b750b061046c60eaa",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/inspect-catalog.ts",
+      "bytes": 507,
+      "sha256": "77589c796dccce3850f402ce0b05801f4c05675329cb50cf620701b63c85b206",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/inspect-sadya-detailed.ts",
+      "bytes": 589,
+      "sha256": "3ff8c83d1c735eda84609c99a35ee4bea7d01826e7d9ec7c11e4b65058ae5766",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/normalize-sadya-common-names.ts",
+      "bytes": 4222,
+      "sha256": "eb86c79be07487a69141ff9b691a6973c4dc40e38b1905e381d9433f32baba7a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/phase-2d2-inventory.ts",
+      "bytes": 1863,
+      "sha256": "dc10c38f7f8e19281052e4a062dd4bb6df0bc83ea8118fbf245b0d41fdf0c1a5",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/phase-2d3-frontend-contract.test.ts",
+      "bytes": 11588,
+      "sha256": "3afd8ed75516200acda7ff87939a39d4fc64fcb911c9d7ade3f086eb5ccbc38a",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/phase-3a-catalog.cjs",
+      "bytes": 19656,
+      "sha256": "63f51904c482f411592264cb69cb14c9a1f0ed43e7e20c84a7a2c1bd32c04642",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/phase-3b1-naming.py",
+      "bytes": 10590,
+      "sha256": "654f1149ebc0d16f3d32c72ece13233b39d87e4069b1e2bfbfdb01e01ba03a2c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/phase-3b1-naming.test.py",
+      "bytes": 3953,
+      "sha256": "68379219a284d7699ca26619e9af76280cf0186096312179e1ac1397d82bb863",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/render-issued-samples.ts",
+      "bytes": 3710,
+      "sha256": "4b85f7a5eddaacafe26e103cfacb86cecc8e6cf69582ad93a8f1fa5434a8957c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/render-quotation-samples.ts",
+      "bytes": 1742,
+      "sha256": "6b9d79291cf7e246450955b15b58c797447454b4356770025f9ce5b0e611564b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/render-structured-agreement-pdf-samples.ts",
+      "bytes": 13088,
+      "sha256": "393a00bed642c06a716d618c714061f214de8501da46b02482d671238b13198c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/render-structured-agreement-samples.ts",
+      "bytes": 30667,
+      "sha256": "d78d64516cc4bf4e84488df205439ec3c5ea7f8612968c4e8093ab8ee394d103",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/render-structured-samples.ts",
+      "bytes": 39805,
+      "sha256": "7258e1582c085c44d73bba86ebb4fe87f2f42c5648ce15f899cc06d39f0d9c86",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/scripts/seed-category-missing-items.ts",
+      "bytes": 30777,
+      "sha256": "95021d5f8ee1971b2838ec0c01d86024245f2d856c694a34b283bcf4981d76a0",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/seed-missing-items.ts",
+      "bytes": 9549,
+      "sha256": "27cdb3e4b968b86820aa527272f3d5e740be64e08100cf12672ab2dc885642a7",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/seed-sadya-thodukari.ts",
+      "bytes": 1933,
+      "sha256": "bd9dcc32d81d71f10f6a9056111a98ef3250c9c62e831c79ceeece0e070615a6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/scripts/test-search-api.ts",
+      "bytes": 875,
+      "sha256": "2140fbddd4b65f88c2cbb955b85cbca9b20158f0c9483bc1b2f218747a6626c1",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/app.controller.ts",
+      "bytes": 271,
+      "sha256": "b3d18e95150c7fe5c2fa35323bc4982d3735e0ed9063a1446c96aa6c1afcd2ee",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/app.module.ts",
+      "bytes": 1541,
+      "sha256": "c5162f9db67930d2a7c5e592489b76ec0c6585740a0636da5d956b54d82e8d36",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/app.service.ts",
+      "bytes": 166,
+      "sha256": "a51d67df40867443dce47f28209c2203f6558b66d377a225c15346eb79466c54",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/decorators/current-user.decorator.ts",
+      "bytes": 327,
+      "sha256": "084b3c2bffef6b9801d4011b4a95bbade817116cdcfa9cc68b9666bb9a66f907",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/decorators/roles.decorator.ts",
+      "bytes": 195,
+      "sha256": "552dbaea4564bbb2251cad189ce8b3736a87917e6c695e161fdf3e07d269443e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/dto/pagination-query.dto.ts",
+      "bytes": 318,
+      "sha256": "43127b83bc809ebfe46de1e81b132ca59adea00363d91ce3c492ba0246b7ebdc",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/dto/pagination.util.ts",
+      "bytes": 117,
+      "sha256": "c18940c7abd425d9e29c5fdd928f8c4be5fdf4819a81c08497aed6093e73edb8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "bytes": 161,
+      "sha256": "410a1523e0e3ba48b82ae63e9745c5012153fdc08595fbee9ead39af11f0bd42",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/guards/jwt-refresh.guard.ts",
+      "bytes": 172,
+      "sha256": "12112ef650a84c29fd72619be35de84300b1c0bf55b5f781a4d551812726366c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/guards/roles.guard.ts",
+      "bytes": 955,
+      "sha256": "86c27cc3369bb9170a605155bc3d002b4f27101e00707b4432f58dcf34545c17",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/prisma/prisma.module.ts",
+      "bytes": 211,
+      "sha256": "3636b6cb8cfd73899c1ad3d3291fd66100a081fea2d73789118e39f80005b6db",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/prisma/prisma.service.ts",
+      "bytes": 665,
+      "sha256": "b20e9ce4ba87a1ada3ceac1c86d379c7c4fbf96507f30180ee809776e2cc93b5",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/types/jwt-user.type.ts",
+      "bytes": 130,
+      "sha256": "127e34b19734b834bfcc5e3a17938e6fd7f23e237422161bbde5bb88e2780e30",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/common/utils/upload-path.util.ts",
+      "bytes": 2523,
+      "sha256": "f8a727141d5ac37a680c96420170375147feec7769c43982a79aa1f724f6cab5",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "bytes": 2316,
+      "sha256": "0754e660085b414ce2558ab81e247575ec1e8340f45ab0d071332884a3033335",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/auth.controller.ts",
+      "bytes": 3033,
+      "sha256": "9af359b5a0b3ebb8e32c685fe53f9ad24f2b9d238d510725fc6b316724ac00e8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/auth.module.ts",
+      "bytes": 738,
+      "sha256": "e7265cf9108c06b32a71ca0d7eb69657feb50343a16c2e7c3638ab80731e515c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/auth.service.ts",
+      "bytes": 13670,
+      "sha256": "c115872ffab7c5ce573bcdcd51c49985ad222161507cc5b10d9b059f365c71a6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/dto/change-password.dto.ts",
+      "bytes": 192,
+      "sha256": "2f36a0f2ef9c9933620fae05e51a9e84f586c2216e53d4327e5d8bf25a0eaabc",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/dto/forgot-password.dto.ts",
+      "bytes": 111,
+      "sha256": "87219c358e39a549606fb59e596f160e25fa2a8dfb2cba22e0f866291491794b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/dto/login.dto.ts",
+      "bytes": 175,
+      "sha256": "0326b24ff50f3fa00b64fa2daf644fd757097e459577f9ca06212206021223cf",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/dto/refresh-token.dto.ts",
+      "bytes": 174,
+      "sha256": "57da508a6434802039edd1c91fea1e1b33ea9b9887c0cdcc55e8d880b10cdf32",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/dto/reset-password.dto.ts",
+      "bytes": 178,
+      "sha256": "a715ed78005dd7c48de74682fdd4de76bf90ec087cf145f1850fbf9d7c761a71",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/dto/update-profile.dto.ts",
+      "bytes": 236,
+      "sha256": "eec4c248f55c3ba118b93b961a319ed96743d4a6aa4c65737abb86413636505d",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/strategies/jwt-refresh.strategy.ts",
+      "bytes": 878,
+      "sha256": "27f8a4bef25aab7ac129c94984284367a7ea3dfe2eb6c84f1377212435b39269",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/auth/strategies/jwt.strategy.ts",
+      "bytes": 649,
+      "sha256": "2aa91df969af93705be395847b338173aebd9097eff4829a584f3fb37e7a3b85",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/categories/categories.controller.ts",
+      "bytes": 1293,
+      "sha256": "fc5d2a3597f7c3ad519daa36790e4ac36cd29dd540de784f09db5abb73c5969f",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/categories/categories.module.ts",
+      "bytes": 316,
+      "sha256": "89a27dc1f7200b37f60b102070294ed63871930a6124855f1c904777e1e2b14e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/categories/categories.service.ts",
+      "bytes": 5524,
+      "sha256": "711ed6f533a64a781892319b6da37d9492190087f1da2b9ca727faac9e6d2dba",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/categories/dto/create-category.dto.ts",
+      "bytes": 289,
+      "sha256": "c87318ac6e3d782689a1f62788c37e0a97097f2362a6a8b089019a84791d76f2",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/categories/dto/update-category.dto.ts",
+      "bytes": 247,
+      "sha256": "1194b27f4d19b189643ca89e65c9c003a22e58927c04cb0a8d33457b56f47870",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/dashboard/dashboard.controller.ts",
+      "bytes": 594,
+      "sha256": "3af3524c83f67a0652a1ae4eae8f35e493e4fc777ee184ed33460e6be88c7986",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/dashboard/dashboard.module.ts",
+      "bytes": 277,
+      "sha256": "ac420f3be138ba05f52a8cd6b2d0a256028d7b3898198bb7528411382e65ad63",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/dashboard/dashboard.service.ts",
+      "bytes": 4406,
+      "sha256": "f4423a518211101d07235c81a5e30667b2d31ae00903101de76ed362d48439db",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/gallery/dto/create-gallery.dto.ts",
+      "bytes": 566,
+      "sha256": "4a3b59aac5afe8853aeb9f7aafc9362b9833c7d17f6dc7d65a4dcd4c09012748",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/gallery/dto/reorder-gallery.dto.ts",
+      "bytes": 157,
+      "sha256": "1909a8d02a1efafc77637bbcf50060966a885484175b51c10f1126acd1f0b47a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/gallery/dto/update-gallery.dto.ts",
+      "bytes": 385,
+      "sha256": "7ba4e9d50079a2222f3f08ce4a59e5286f1dcb0c3cf9d2839dbfb05d455cb325",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/gallery/gallery.controller.ts",
+      "bytes": 1725,
+      "sha256": "cfb3dffb1a564bbfaaa9cbba7f6c62702c28da4eed84736b842c1d211e1e376c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/gallery/gallery.module.ts",
+      "bytes": 292,
+      "sha256": "c5eb92b90551f017437fdf87992e6087202fb641c72104092702cc5af5b7c690",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/gallery/gallery.service.ts",
+      "bytes": 2854,
+      "sha256": "afef4e5e6ea096aa6bbcdf795c8016d0c4ff8c48d91963fe44fdd08c468aa4e2",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/dto/create-item.dto.ts",
+      "bytes": 325,
+      "sha256": "a3e9c69bb6ed66bea9786fd0910337eb2de85e32903cd3347f8e0c20214fb13c",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/dto/item-alias.dto.ts",
+      "bytes": 136,
+      "sha256": "84612d7e4ddd1a852cc1eb08d9b55e372caf873a426780410b1c19a2880c5b99",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/dto/item-query.dto.ts",
+      "bytes": 393,
+      "sha256": "e9d1c293856ebdc70f636225c3f5ccc9118b16c34fb3a2f3b0ca0cd975efc2e6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/dto/update-item.dto.ts",
+      "bytes": 363,
+      "sha256": "235b41ef145e2a7084205dfce93174d85e993e360641cd805c5c4ee830e66487",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/item-alias-http.test.ts",
+      "bytes": 1792,
+      "sha256": "2611173abb58a51874a02c22534de80a133452f17a7fb62eeb6036507195428e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/item-aliases.test.ts",
+      "bytes": 9295,
+      "sha256": "ca4c8802bc40d0e9399cbc5351f7323ff59f9debfff3b4d7731184490877e941",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/item-name-normalization.ts",
+      "bytes": 257,
+      "sha256": "4a4d4a20f45f2c4a635d0589336926896a76f2f11f9635cf4bd4398d2b1a1831",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/items.controller.ts",
+      "bytes": 1827,
+      "sha256": "b4fa88b40b38f3359b56b9afeef0a2c28e43ebe710b5cd64c0f92eaffaf7aae0",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/items.module.ts",
+      "bytes": 276,
+      "sha256": "c651883cc34621a17fde3ef00c2d1a565814655e83435dd5a7d7882140b1dd28",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/items/items.service.ts",
+      "bytes": 7823,
+      "sha256": "712eb71dbaee32342adcea52b6ca856dbe3f68c408353e2f4ab28027d9c5889f",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/menus/dto/create-menu.dto.ts",
+      "bytes": 346,
+      "sha256": "ef410f1b680d5e69ac1d2372f770e546416810d6aa8e315f31b01dd780d0e167",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/menus/dto/update-menu.dto.ts",
+      "bytes": 291,
+      "sha256": "a0a6f6b53e729ccf6ce8059ee8c8fa00f22811368ae9b243a42bca98e92bcc1b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/menus/menus.controller.ts",
+      "bytes": 1347,
+      "sha256": "55820dd73159a8d36b841fb79f18519ef22c5d59811a72bcb3b0e7b0f496077a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/menus/menus.module.ts",
+      "bytes": 276,
+      "sha256": "62c8711bd969786ac690636886fd6823db0af7eddb8338ff443d24ff14d524c1",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/menus/menus.service.ts",
+      "bytes": 3088,
+      "sha256": "e46bda9b6febd24ee0e44f91f8c2608edf4411be1f1ac16d72c446b8343b8a05",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/notifications/email.service.ts",
+      "bytes": 6126,
+      "sha256": "ced1f191a82747f2a6b28ebade09bd5885439d590a13fa4fd95f65a67ec38fea",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/notifications/msg91.service.ts",
+      "bytes": 11685,
+      "sha256": "478077aaf24e64c2ded2b98806f7e4ac8fa09a98f599dd92b2b19b1f9e71b1d4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/notifications/notifications.module.ts",
+      "bytes": 307,
+      "sha256": "71cd40aa5a3c59494e2990745082e2b9e2409564c48eabd62f6d4fe3ef46f4d6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-html-semantic-verification.ts",
+      "bytes": 49159,
+      "sha256": "4b8321a75d651b54b6d38846b6e3d41ac93d268480d1c38c4258032dc898f3b4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-pdf-image-and-parser.ts",
+      "bytes": 31936,
+      "sha256": "955cb41655ab21092f2de604690585c4b5df3669f99e8cd5eca0482008d7dc27",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-pdf-semantic-verification.ts",
+      "bytes": 59435,
+      "sha256": "5b4fdaf9a55669e580d2fe59e00d545871715ed9370e64ed2b3e504c699beea7",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts",
+      "bytes": 70095,
+      "sha256": "9772bfdd3e7bf078aa79613915a8d194b053b274021a39d27234406782c12413",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.ts",
+      "bytes": 44351,
+      "sha256": "e2eebe3afe4d6c7002ddc9b0deb3a4a81752b71d3a8c508617a15ee00e0c9502",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+      "bytes": 8606,
+      "sha256": "06b8880fddedbba9118baaf8c026a7562f083a1103504883c686ccb6489a7045",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-reader.ts",
+      "bytes": 6417,
+      "sha256": "57551fbcadec7b47900077c96d464ed241e9b6e745609107866a814eae2d722c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-v2.test.ts",
+      "bytes": 46344,
+      "sha256": "fe677c16cc0c061c971e2198903d0f270391e6e98bb3cbc8804b92b0fb1aaddb",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-v2.ts",
+      "bytes": 50107,
+      "sha256": "f23e1987dbb002e17ff9565669aac83cbd4ff713b733d79730be23ddabaddcaa",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot.ts",
+      "bytes": 525,
+      "sha256": "ef29c97fc202b172d4f30bef323a71cda33510653036e459d95c0ea3234c3ac6",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-html-renderer.test.ts",
+      "bytes": 34398,
+      "sha256": "69732ee264f3efea97d5ff5333206823d0158926336d386d3151d6d0c07af93e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-html-renderer.ts",
+      "bytes": 28578,
+      "sha256": "a758a331ee504d58e41817832efa782905fdd615e0ce13a5d8095231573caf8d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-pdf-renderer.test.ts",
+      "bytes": 64619,
+      "sha256": "bab463b8c9bc2ea4e9a295a0bd4bf6ce29dee2419b5bb2a98e2e9adc8e142c90",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-pdf-renderer.ts",
+      "bytes": 41387,
+      "sha256": "e0d395311504a927a98bb1897619e095183830cf2b92d7318844d370ff01bebd",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/customer-projection.ts",
+      "bytes": 2300,
+      "sha256": "ab52cd2c41df2ebef4aca121da93f104dd981d7e59ca55f00784dfa14174cefc",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/decorators/current-customer-phone.decorator.ts",
+      "bytes": 335,
+      "sha256": "4a12751ff960a8cb43f3f96b176a15faa3340a0b42706dcb49fc227015c47982",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/create-quotation.dto.ts",
+      "bytes": 2746,
+      "sha256": "2fb82d3bca07e2b0c923787333295729f5915dc5f64576b1c9c6b9ab7805277e",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/customer-request-query.dto.ts",
+      "bytes": 481,
+      "sha256": "a0a4e7a2f56cbbd8ec0734e08b6ceebafd5ce75a76cf09da20666ff1f580af90",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/reject-agreement.dto.ts",
+      "bytes": 196,
+      "sha256": "703db1abcfa250a3632f361bec30932ee3735e3cfd95ba37d05868a73607666f",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/request-customer-otp.dto.ts",
+      "bytes": 258,
+      "sha256": "aacb3eb40203677d74f28d1273fa07a91fb20810164d985a913cf236f1ee7616",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/respond-agreement.dto.ts",
+      "bytes": 147,
+      "sha256": "78794056505b20d5ad01fb62a2c3cbc6aee33cf9a82e86d6f0439a5cd5e46905",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/respond-portal-quotation.dto.ts",
+      "bytes": 336,
+      "sha256": "7c556cdc8b9a5332068e0e82f348825635c86bd777d68564185c78253a7db841",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/update-customer-request-status.dto.ts",
+      "bytes": 301,
+      "sha256": "efb891a42a2aa919863c03bcd3b2b2dd9725ce94cb3d38439db6b3e057ac25e3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/update-quotation.dto.ts",
+      "bytes": 314,
+      "sha256": "f4adfc051109e91a6d344cf9b45e7c66725ea6fbb8bb96ab51c192717804038e",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/verify-customer-otp.dto.ts",
+      "bytes": 419,
+      "sha256": "322d8634f3931e82eae893a281c0137c0a0847ffa9a28ee91dfa6a4b47bf4392",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/guards/customer-portal-auth.guard.ts",
+      "bytes": 1627,
+      "sha256": "65b15e862df6a361a642ac16704f0a384345e7f62b5c16baed1ad3b7b9d40e64",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-builder-update.test.ts",
+      "bytes": 712,
+      "sha256": "40cc32406d0d178f64dff64b0910e9326163ff78a0edb76834abe6f3867b9878",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-commercial-renderer.ts",
+      "bytes": 2097,
+      "sha256": "4fbbfb327678a5b30ed7f336e30a88142806355b4711dfbd05bfbef99a503f6b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-concurrency.test.ts",
+      "bytes": 10386,
+      "sha256": "c3a39a08e487c1ebec37125717c5516eda964899b3ac126c180a38495020918c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-customer-presentation.test.ts",
+      "bytes": 30671,
+      "sha256": "d0102213e440f173ddb1109fb1f45d2f69890dbce13c9a6340797cf775a3c206",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-customer-presentation.ts",
+      "bytes": 9464,
+      "sha256": "2c86356279a869637e243947b360e2907e2ffd24e552ca2006100b4aeb8c7583",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-document-tokens.ts",
+      "bytes": 10968,
+      "sha256": "c97cacd627e82a8bdfc57fd9c506a10b4a085476c37dba0c9e81966caf7538da",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-http.test.ts",
+      "bytes": 4391,
+      "sha256": "8696ac6b86a5411d163dccda5e68a2ec874761de4ac2cc80c9c93a2a7e27f8ac",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-integrity.test.ts",
+      "bytes": 6706,
+      "sha256": "9ae1397ceda5302b8842a890045854394b5dafe9826aa5a3dfa60f67e155886f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-lifecycle.test.ts",
+      "bytes": 7381,
+      "sha256": "0b5e4a5fa2fa8005900cb5ad232d823bcb93f00e99e2da7048e52a74f20a4751",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-pdf-layout.ts",
+      "bytes": 21687,
+      "sha256": "0e7b5dc484450b08677244979eeef2712289ddd38b4206eca2fb84a58b3cc68b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-pdf.service.ts",
+      "bytes": 48503,
+      "sha256": "3cc4892bb12b09108e45f5c36861798e8757a30bea550569d11430096fd28a3f",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-persistence.test.ts",
+      "bytes": 5897,
+      "sha256": "e241af3864441b7d3e40e59d0dc7eac0e01139c8777a14654ae1a779a2c7f109",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-presentation-controller.test.ts",
+      "bytes": 1669,
+      "sha256": "5e329037acaa06d8594db768291c4b427568c2d24bf4ef255b03bee0533e4bc6",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-presentation.ts",
+      "bytes": 2893,
+      "sha256": "e82c9913d6913b77976f23b71eb378d17917ab20bf5a8d62c4f9f9c50d7838e7",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-pricing.test.ts",
+      "bytes": 5685,
+      "sha256": "e8020e5a7025212327c6aeb8aba340fec7d4940881250da9727515d211efc779",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-pricing.ts",
+      "bytes": 5432,
+      "sha256": "c2f878b120b267bf5cdbe7d835f94af976355522fd18fded79aa7db6d345c434",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-renderer.fixture.ts",
+      "bytes": 2339,
+      "sha256": "dc5695f0b6b99b5473bd3724a9082d16e4feb2c50257a0c478ab4baa7213f930",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-renderer.test.ts",
+      "bytes": 5886,
+      "sha256": "77c86d5f00023d202ab93719989f3cf3f446b3a6b85000ee324225e42173ab84",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-sections.test.ts",
+      "bytes": 3748,
+      "sha256": "30322d22a8e878783e3099c34c9b2e1e94c3572ea02be144dfd1e3afb9157c9d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-sections.ts",
+      "bytes": 2558,
+      "sha256": "3e90516fc78a3230fb6dff7bc48882bde1bb51fcb2db55ec8283c8b813afddad",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-semantic-parity.test.ts",
+      "bytes": 21939,
+      "sha256": "f0f0aedf489f4fdaf920ee7d09891571376594ba34469b7c007cab07328c99aa",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-semantic-parity.ts",
+      "bytes": 45192,
+      "sha256": "21c473a5aa3a7939be3e64530b3d22cf5f32fe35f171db83c3ee7a03119cf943",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-state.test.ts",
+      "bytes": 5943,
+      "sha256": "f1dadf1d87baa22415391f33f5937da44238f4afb1781f8e4a2d831700f7fadf",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-html-renderer.ts",
+      "bytes": 23764,
+      "sha256": "99c9d3638231ffb08afb7c574336a907db9ef3d86a7ca5b2b775a5d0a8f3ef33",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-http.test.ts",
+      "bytes": 6446,
+      "sha256": "cd91b4ec5dd5f9b0b1a89a822404d86f9f770320a45bc23459d83f6c50ede31b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-pdf-renderer.test.ts",
+      "bytes": 20481,
+      "sha256": "1c32b06afacbfd5f672bfa282de6eb22b8d0dbf01a7ad9aaa3c98a3cfad115c5",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-pdf-renderer.ts",
+      "bytes": 38079,
+      "sha256": "5241bdc235a7818df0af359a389157a8c4b90c1fa9b19ab8e2729d6b9d7f7f1e",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-persistence.test.ts",
+      "bytes": 20219,
+      "sha256": "1f916e4048133b5ab9c9f59a112e46b0fb9550c13a9148e363ee330044c3c9f5",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-renderer.test.ts",
+      "bytes": 24637,
+      "sha256": "0fb040d80d920d35ff7e06cb73b2bc121c0b5c7e7a5dac101061d4cf3d3f680c",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations-public.controller.ts",
+      "bytes": 6049,
+      "sha256": "a1d8f52ceb62352f502fa8a1b06cc582b85373e2597ec2da49db129859946bc2",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations-workflow.gateway.ts",
+      "bytes": 9899,
+      "sha256": "7bd130d8f53fded6cddbd77e4d2b423127c648b3448e7a3fc6967c6780cbcafb",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.controller.ts",
+      "bytes": 6012,
+      "sha256": "f93c1b6618e34c5c26dae17ad0ebafe5a26d7b11b084db0cc0b609aa6f189122",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.module.ts",
+      "bytes": 993,
+      "sha256": "03e61d8c4be1569b4cd885dbe3c9979d75027846dd44aa5281989646db25106a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.service.ts",
+      "bytes": 106392,
+      "sha256": "efd8992164e1efab216cdbb35113f9d3dd8326377dc1caa4c828a7343b6492c2",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/service-details-persistence.test.ts",
+      "bytes": 19079,
+      "sha256": "d4c231fab8687f6319d88369a1ea15fa5af3d64460a1ee630ee407a34eed22de",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/service-details.test.ts",
+      "bytes": 2830,
+      "sha256": "304b7d561df6378e85ddfc58e04cfcd054a1845f5f6274dbe298a5862a259c0d",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/service-details.ts",
+      "bytes": 3063,
+      "sha256": "69837d35884cc84e58a009f1b170ee1c15cf8eb7b211e1d4d88ca381804a926b",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/structured-quotation.ts",
+      "bytes": 12581,
+      "sha256": "447c304c0f4e18651aa7c6c96f62e4ec0bcd61c9eeef5a4a0cb6e23bf033c3cf",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/settings/dto/upsert-setting.dto.ts",
+      "bytes": 262,
+      "sha256": "1c4e49b8bd800c1ea78e30533f6231a8e06489fe99c80eb4f36f2e5e3dee574c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/settings/settings.controller.ts",
+      "bytes": 1171,
+      "sha256": "86b24c6948ebe4da43e8836e4b9011f5828e74756be3e37c543dab0678de9549",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/settings/settings.module.ts",
+      "bytes": 410,
+      "sha256": "3173b8df0ea2df19892fc738bb5cd591a62035a7572767b483d7f00e9f9d2e2c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/settings/settings.service.ts",
+      "bytes": 3079,
+      "sha256": "cab870e9b0ea12115471ed620b13a25096f5a74f5cfda1ffeedc6cc62945222f",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/upload/upload.controller.ts",
+      "bytes": 2550,
+      "sha256": "add682d69178b6cb357d183e02577852f1ede2fd23d36ee4c837fdd77d7972ea",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/upload/upload.module.ts",
+      "bytes": 1944,
+      "sha256": "20ed6b8b8ce970b8df9c99ba74f73488d914c9ad89a8c4747ef019e61be92aed",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/upload/upload.service.ts",
+      "bytes": 2823,
+      "sha256": "9c13b27aaff40a694abf95b8931b2fc1e566ff77f974a70682c7432c4fa1f785",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/users/dto/create-user.dto.ts",
+      "bytes": 475,
+      "sha256": "6abce6f90b40fe01adda1079ee9af34920580dc86b136e0fc704e4c8306fa3dd",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/users/dto/reset-user-password.dto.ts",
+      "bytes": 149,
+      "sha256": "ab52f0f80ba7311090c4e498f39eb31a09369cb4a0792352503955bdd039452b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/users/dto/update-user.dto.ts",
+      "bytes": 461,
+      "sha256": "798d01bec2a5794f1a91aa37ba7379763e12c964355bb3dc9a788b8fd0b881de",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/users/users.controller.ts",
+      "bytes": 1631,
+      "sha256": "f394f8ace8f9f77bb0fc92f5d6d17c6d2b287facc04a7982b6bddbe47a7519cb",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/users/users.module.ts",
+      "bytes": 276,
+      "sha256": "09b147c939d77e70956fe1cb9988522a5a6eef090a1c8295399d419611e11c59",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/users/users.service.ts",
+      "bytes": 8276,
+      "sha256": "eebc645bb0360cf38e77ee5545e1a5cb4645ef7bb50317e6f4ee136aa3513226",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/website-review/dto/create-website-review.dto.ts",
+      "bytes": 588,
+      "sha256": "5afe79080739c4ca3c4bd079e8e469e61e0e878041740a36728ff39c6bcf6cc9",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/website-review/dto/reorder-website-review.dto.ts",
+      "bytes": 163,
+      "sha256": "0ac8da2f248de040dd02ae45b614bbecea3ca110690dda6fe188b4f62354d56b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/website-review/dto/update-website-review.dto.ts",
+      "bytes": 207,
+      "sha256": "ac6c46d8ac913d0c2654f61f3768c43cd06ddb769582c577ec8a75dd71756dc5",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/website-review/website-review.controller.ts",
+      "bytes": 1421,
+      "sha256": "911f01895b257370ea6c649c3429542750c5abae2241badd72e031483f652e59",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/website-review/website-review.module.ts",
+      "bytes": 342,
+      "sha256": "68751783f75a0e0d7ce9269fb1343731d7e7f9ba8b8756f0138a7caa71171800",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/api/src/modules/website-review/website-review.service.ts",
+      "bytes": 2589,
+      "sha256": "cb4d2c3bc6ac04bbe4036e879fd562f2406ab445ea8bf2e5ac0f79d3da73cbc3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/package.json",
+      "bytes": 1431,
+      "sha256": "bb48653f81dd7af0421e4d7268da94364061f7b621445228d00e0afbc9521889",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/app/constants.ts",
+      "bytes": 167,
+      "sha256": "bf1ad22654efc74bd85310f7c0f331cbb16303d102ec0943d19483ecb0343230",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/assets/world-map.svg",
+      "bytes": 55875,
+      "sha256": "9b5799d79fe252d9d5a3ff3223efd28dd40f9969d582b768970d2306f7d59732",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/breadcrumbs.tsx",
+      "bytes": 929,
+      "sha256": "7b40b4ca7da24b518c4a60b73bcb2cfb0a7522583163dd898917355ec7421407",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/confirm-dialog.tsx",
+      "bytes": 690,
+      "sha256": "27e5ed75a254c59919af1a572d63bedd5e3e695fe119ba5ae9f93bb94a0d01d8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/data-table.tsx",
+      "bytes": 1205,
+      "sha256": "188dd0cd22179f664455080861f5ce849cbd5ba1b0bae5f6627b8b36051129f1",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/file-upload.tsx",
+      "bytes": 1550,
+      "sha256": "bf5a8c176f31b2dec132e76bb961c329951ab50dfecdebe3de40e80ad3f1541b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/form-dialog.tsx",
+      "bytes": 2701,
+      "sha256": "73bd66860863a11d9bd49725c47a1d64566df6b206e48545ed9f600e89930b34",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/form-field.tsx",
+      "bytes": 367,
+      "sha256": "f50456850f0638e762dbcd8c52ab8716c20753b1c685e60eba770e5d846261b2",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/location-pin-map.tsx",
+      "bytes": 19019,
+      "sha256": "db99599533429e2ebde19ee346deeb6263aed4114a42b577ba0367b64fa51cbc",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/modal.tsx",
+      "bytes": 993,
+      "sha256": "1c4e6fcbc7d9e4265cbf862731da6d3c8a2feda7cfa9d3751cbcbcd337afb2c6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/search-box.tsx",
+      "bytes": 401,
+      "sha256": "b1777d291a5efb5dff30de3c1ae57c9bd2329ce79de4e4ceea27a4392075e2dd",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/section-header.tsx",
+      "bytes": 777,
+      "sha256": "1248bef6c447289b69fd29210f3db887380da85bea684d615eeeb0a1fb40f606",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/skeleton.tsx",
+      "bytes": 10045,
+      "sha256": "7272e2aa1b1cdb4f7acdba163676527557894cc21b1f936f490351f13ef2f5d3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/common/stat-card.tsx",
+      "bytes": 608,
+      "sha256": "e0e38f2d347402f8c2d234e3ad5c371df030833f10f442503503665395281be4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/quotations/quotation-preview-modal.tsx",
+      "bytes": 11756,
+      "sha256": "a65bc1a99fb2c241da94d99660d43a4d7c1c74c48d8bebb355485491d6798da4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/badge.tsx",
+      "bytes": 337,
+      "sha256": "6302efc42b8e78053fe311376fa866088764aa016d8f745a0345fe0008102cbc",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/button.tsx",
+      "bytes": 1066,
+      "sha256": "7b2a49854a39a7b8fd285046507e85309a321c661a6502025b3c2d2e05eecb70",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/card.tsx",
+      "bytes": 363,
+      "sha256": "b5f3c86f433589d326c21dae056d2f3a5a7264a3dd9c697024182bd643237a81",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/input.tsx",
+      "bytes": 461,
+      "sha256": "395b7c75cb502db1c12cbae89de1b85e13c89fe11222ec8935ae48bafa19055a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/luxury-select.tsx",
+      "bytes": 9446,
+      "sha256": "289b52f2bedb97ab0215146663f3178c7a8490839ff91de1ecdb83b1ff7cd2d4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/select-input.tsx",
+      "bytes": 440,
+      "sha256": "a4eaf7759072593fe6113d843a6f1c16dd3f1fec10ef258ef374204b824c68bc",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/components/ui/textarea.tsx",
+      "bytes": 486,
+      "sha256": "128bdddd19a583a79c9661109e5f5fa5eaf5442fbd9a8294672a482fa016b60b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/auth/auth.selectors.ts",
+      "bytes": 164,
+      "sha256": "12ffaca3cacd59db481f20b0c1ecac751c43dbec90e00fb82bbc40cac162f4c4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/auth/auth.service.ts",
+      "bytes": 1602,
+      "sha256": "c107a44783d772a238d70a2fabbd2d7d90c6e2f55a39ae6187c16b05bdddb708",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/categories/categories.service.ts",
+      "bytes": 1090,
+      "sha256": "c8cca79d1d2c0629147bd5233fb6e05e39fed3cc616b0c8756c2a51244179987",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/customer-portal/customer-portal.service.ts",
+      "bytes": 6985,
+      "sha256": "6eab7f00f5c8ecf29f82ef03ae4847dbdb138852ffcfab50d7dec2573aaabe9f",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/dashboard/dashboard.service.ts",
+      "bytes": 1449,
+      "sha256": "dec1e5090b57ae39aeb06f1f7e7714c9068f433e9a2139a0600c0611e0caad33",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/gallery/gallery.service.ts",
+      "bytes": 1132,
+      "sha256": "bcaee89cfd63f66444389b19d6ec59608f870c355e38215faedce3b1805ee2a4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/items/items.service.ts",
+      "bytes": 1703,
+      "sha256": "aa76b609e1fa4218e0327ea94a7880c8783de0382de2d5a3fa4b9ecd977ae676",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/menus/menus.service.ts",
+      "bytes": 1143,
+      "sha256": "cc351fbc9b25a77598aa74a37ce850daf244d74bcad98c71ec1886577fee4e58",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/notifications/admin-notifications.ts",
+      "bytes": 2374,
+      "sha256": "3704bfacb7d706d6dbe72e16f239194506aaf3d3fc2c89112174e057f1925bd8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/notifications/notification-sound.ts",
+      "bytes": 1048,
+      "sha256": "1f6f9472a5a486f7ca79e752340770075ed7c21ee60338ee6a5a2f974fb1b05e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/quotations/commercial-breakdown.tsx",
+      "bytes": 2528,
+      "sha256": "6c4e929c11e1ac39d584121ea7d92966127a52b6f9ec6ed496e971533ebfa3e2",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/features/quotations/event-services.catalog.ts",
+      "bytes": 22155,
+      "sha256": "de63c7ac9506a770c9293cba7a8b7d6e6a2730f8c64aed5fad13ed726fc664b8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/quotations/presentation-compatibility.ts",
+      "bytes": 279,
+      "sha256": "eb86f0010bb9787e0bb6e30b1a0dbc152bed254e0ab7511206c88bdddf359106",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/features/quotations/quotations.service.ts",
+      "bytes": 6616,
+      "sha256": "5bf66e628edd55b7cd95dc74c01b3390fd0450c9d0bf43032347030ec7f09409",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/quotations/workflow-socket.ts",
+      "bytes": 1611,
+      "sha256": "cedf59d96a14da7bdc7c192f61debb91017ca7eb054379f34116d9177fb31ede",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/settings/settings.service.ts",
+      "bytes": 936,
+      "sha256": "3e6c88ac43e18d9397cc08ebf45f13e143b520b0dc3e70a35d003358ed4ea1fe",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/upload/upload.service.ts",
+      "bytes": 2378,
+      "sha256": "6a780da1e233bed1205d317629789d25da1010f56e4a008653aa7b8c61d81387",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/users/users.service.ts",
+      "bytes": 1794,
+      "sha256": "92226ff31fb1a77b3e0a7b30569b5c4350cc82ccc6371bb1efd70ab3a38839c1",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/features/website-review/website-review.service.ts",
+      "bytes": 1328,
+      "sha256": "40b1d274e66a5cea8fab4100f1f6fcf0bf82a40ce159bf7013ce2fabd7b6648e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/hooks/store.ts",
+      "bytes": 274,
+      "sha256": "21ff14bd4533d44d01d9f2e2f28dbc83f45a6ede1483c804ad3b095df61e8889",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/hooks/use-confirm-modal.tsx",
+      "bytes": 2179,
+      "sha256": "a51ecf2df72b73e3215cd329f7745b4af2d266420962b0d86fe63c85d17355bb",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/index.css",
+      "bytes": 1549,
+      "sha256": "7b27dd7969673a9ea0980bd46dc502b3ad12b1857c35af4117109b1bb33f897d",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/layouts/admin-workspace.css",
+      "bytes": 20606,
+      "sha256": "e6ce148d4ffe419a5c1751758bcc2334830eb4313cac96a04270e5e980d6e4f3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/layouts/dashboard-layout.tsx",
+      "bytes": 26816,
+      "sha256": "50340945e63c61d9ab221720f41c0eebee5f56ca01d36f8633fc193da7d7e5be",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/layouts/page-shell.tsx",
+      "bytes": 858,
+      "sha256": "fde073eff2e3893cb09e0b6b4f1e4f18845929a37b359cba82c653aa7a59b4e3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "bytes": 982,
+      "sha256": "05f4cde7cc10c7ec892515e327adc69ca64a25ed8600ab3a8fb51e9e6b1ef28b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/categories.tsx",
+      "bytes": 71670,
+      "sha256": "7d7d37ceaafdc91fbba868af2838324b764d600b04bfff597a2ac6cd1d3c3d70",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/customer-requests.tsx",
+      "bytes": 148525,
+      "sha256": "35eacadbc53b9b1ca574a1537211a5b3838de7cbbc9ae652b4f895e2364ab2b2",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/dashboard-events.ts",
+      "bytes": 1092,
+      "sha256": "a14efeca8f7c92a874a955ecf313d632030399ba4661f91d357d6ae308f33770",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/dashboard-planner.tsx",
+      "bytes": 16707,
+      "sha256": "63a1c56d390921bb2ee543f26dd3fb3ebe6e196acac21aa60d6ae1aa6b898541",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/dashboard-revenue.tsx",
+      "bytes": 6478,
+      "sha256": "71274f9d6bb5125fd6d526be883879fd0517d41b8c3a9abf5220df6f13fb2050",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/dashboard.css",
+      "bytes": 20895,
+      "sha256": "5089d503f95d889860f95fab5222f3a0f6afbd28ea96a05399538c201d60783a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/dashboard.tsx",
+      "bytes": 9579,
+      "sha256": "3714ba8d42391955deb3c86d3a2658556ed1fd80c89a876a1f5a29969d1229e3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/event-media.tsx",
+      "bytes": 60764,
+      "sha256": "a64cde73e8b1c4645fed942b281d3fdff66caea9c39c7b8a0578df6643c8f45c",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/gallery.tsx",
+      "bytes": 7361,
+      "sha256": "e9b36f3ddf71722f3bc476453264d5aa92bd543f93db3be45eab44640528ea18",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/items.tsx",
+      "bytes": 9788,
+      "sha256": "fd678eaea31a8516e47f78b89256e481e9c1d847f91fcaba1a2e38441feff9b9",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/menus.tsx",
+      "bytes": 79202,
+      "sha256": "03ccfc0677c4faad6f4b62b933ff356b376de2f3f0028bcdef0219ecd6d130d4",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/notifications.tsx",
+      "bytes": 22996,
+      "sha256": "31eee784429d046a3ad4d50828a0bfb7e11dc6594c0bc4ff11279a24ca29d799",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/quotation-builder-helpers.ts",
+      "bytes": 1321,
+      "sha256": "c6b08425a1ca2aa1f224ecf1f49a7a599f4d2c06fe3dca7c16ff263989e0089f",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/quotation-builder.tsx",
+      "bytes": 32545,
+      "sha256": "9c5bbe03d99eafb98038c52ea107887a567cf4cee62eeb42b1ee2fe2b91d12ba",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/quotation-catalog-picker.tsx",
+      "bytes": 2782,
+      "sha256": "66d8f546026a06cddfa99950317f3caa6d6ae911ec29144b0eb24e95057a03bf",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/quotations.tsx",
+      "bytes": 195483,
+      "sha256": "54637997a829b7cc99dd9e690c3c7c66d6c702eef0c6d15ed91a1b8d9ab22a66",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/service-details-editor.tsx",
+      "bytes": 7478,
+      "sha256": "d8f68d247204b7c63aab32512b6a1132ffd79c20e1b2ae945242cdf8644e2ced",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/settings.tsx",
+      "bytes": 78418,
+      "sha256": "13c1268c7e5251ed994c8ea76d6ffdfd54f881c353cfc2b4057921bdc89cc6f6",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/structured-builder-model.ts",
+      "bytes": 10376,
+      "sha256": "39d17f49662b1f2cad6a059c3fd174af860fa0beddcf9e7729b1868c875c89b4",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/structured-quotation-builder.tsx",
+      "bytes": 30596,
+      "sha256": "6afeeca4fd6bba8e2c8af0a35e02f97a93e0fb46c33651af3e8086f6945440e3",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/users.tsx",
+      "bytes": 56434,
+      "sha256": "f609c379e60c78d645ff3282c815294ab625800bc6b5aa514157ea4e6fa8b026",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/admin/website-review.tsx",
+      "bytes": 22259,
+      "sha256": "76063875bf49901f1946c889e6b8e2e75a7461e153643c51b04c44464bb99446",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/auth/forgot-password.tsx",
+      "bytes": 1836,
+      "sha256": "7e4e1861db707295bd77a1f424f0a6e4ebb138f5ce9252770e38a936951aa29e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/auth/login.tsx",
+      "bytes": 3565,
+      "sha256": "8da17887c3cde67c31f08165c0e786727228c901c9407848d116214bc3ceaf73",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/auth/reset-password.tsx",
+      "bytes": 3753,
+      "sha256": "f024651acb4d9949c4b7aa51cdf0e4a4f3983157cd37664e734d72e7b46f7bc3",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/auth/workspace-auth.tsx",
+      "bytes": 1891,
+      "sha256": "43b436b33e6285f611ccedf5ab19ac60c1c68dbff24e6af4d9a23ee0301c13b4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/agreement.tsx",
+      "bytes": 49646,
+      "sha256": "752d43b943412b9edfd58395c67fa0b39d3e6e89934c9a4ff018b0f1fafad174",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer-account.tsx",
+      "bytes": 12856,
+      "sha256": "1019af5c5e081cbd271e464e9af6ce599ab10f6f5e904e2d6ee58abeda4ce323",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer-layout.tsx",
+      "bytes": 6347,
+      "sha256": "f7f2a8916f059a0e5921f10c7bc00e988fed64203ec3f1c9ba2194dde7bf22ec",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer-menu.tsx",
+      "bytes": 14805,
+      "sha256": "07cc3b687f0ecc3621c374e3d11a3927e52231d6b889a5eabbcbfce8ead2485b",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer-notifications.tsx",
+      "bytes": 9956,
+      "sha256": "1c71ba7a4134e40358c12e0fe6c64d66c727cd16a0be5f04b9d9db542e665ce1",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer-profile.tsx",
+      "bytes": 3723,
+      "sha256": "38e6cd4fc13eb8dd7a6a22206854396e9a2ecc71c4e259377f337bc2aefb6a87",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer-records.tsx",
+      "bytes": 4069,
+      "sha256": "ee5d51b862936eb4763203f0fc9dada85ba27f43ebfe3d9c2b6eb6b56c3de105",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/customer.css",
+      "bytes": 40699,
+      "sha256": "06d1115fb3bfb38708bc4e6ef9335c2ed9f09be76f2fce38d88ab2cd78cbfe6b",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/gallery.tsx",
+      "bytes": 11639,
+      "sha256": "67bb05b70cada2eb597804698647872db675fbbfc35dc282b098826a01da8dbe",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/login.tsx",
+      "bytes": 133,
+      "sha256": "7cd00bb5f181a5227e3d886f46456d2b6ce37eb2628748cefd66b867b1d17e17",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/portal.tsx",
+      "bytes": 70229,
+      "sha256": "9df410338e1a01448f1a728fec5a2f09e2b3acc409328b8e6110633a2fc01551",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/customer/track.tsx",
+      "bytes": 48900,
+      "sha256": "112f3c0f82f881deadc1c431a82024a98c17f14c6ae3e616b891b1f2bbe0d5bd",
+      "gitStatus": "MODIFIED_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/not-found.tsx",
+      "bytes": 285,
+      "sha256": "e9be791801e89e7e8a76fb38e98f96e4e2480feb6809edf6ea10ef4d539f94c4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/public/landing.css",
+      "bytes": 11870,
+      "sha256": "6af1cd43cbaa8ae0bc60143038d8794352ffee7ef1988861b52510315353f078",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/public/landing.tsx",
+      "bytes": 8208,
+      "sha256": "73f328f1ad782485f2de1385af244d4d40a965011baad7a4654707a4889a5256",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/staff/dashboard.tsx",
+      "bytes": 1850,
+      "sha256": "142790cf29b626fbbd58f0f9620ccc1299262a20835401b0a4579b56d31d755e",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/staff/gallery.tsx",
+      "bytes": 12947,
+      "sha256": "565f65736e1fc49869899ce197f1964c1bcd0da207cb5eb9e03aae6e24ba5bcb",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/pages/unauthorized.tsx",
+      "bytes": 204,
+      "sha256": "26a58c58ac1a18e9129185fe223390c571a7ba34289e3fbac17a8cf65877e562",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/routes/protected-route.tsx",
+      "bytes": 832,
+      "sha256": "3499a3503eea5b644460259086a2069147c947c9e86687c4fc90ae9bfd83a39f",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/routes/router.tsx",
+      "bytes": 4489,
+      "sha256": "433be8d574f7cca6c23b7e08b434ad6a4aef64693cd98f36c14dcb1be17215ff",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/services/api-client.ts",
+      "bytes": 2175,
+      "sha256": "dcf9d114be53b7bcd17ab56325ff4758710fb4247f2eb7935bec189712de1533",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/services/msg91-otp.service.ts",
+      "bytes": 3754,
+      "sha256": "92ed27741d288138b03d450438f370c42d7d922e8adddadcd78676f855a6adaa",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/store/index.ts",
+      "bytes": 606,
+      "sha256": "1b93ee56c41d8b1c77df51e43d4f7b318d1432d0f05e0e774f1e6ad5a5f31131",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/store/slices/auth.slice.ts",
+      "bytes": 4262,
+      "sha256": "e7c8629846a102fd4d9240cf247cec8746abec13579777d73994f57b18fa3dc8",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/types/api.ts",
+      "bytes": 125,
+      "sha256": "466790721d3e0d5ad8da80a3535d005ff00630c955be5a931f77ebef08691e55",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/types/auth.ts",
+      "bytes": 331,
+      "sha256": "7c4e85e622f3b4b698f7ca845c564a2f2610b3102ef149e6989e67d55a2420b9",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/agreement-pdf.ts",
+      "bytes": 35865,
+      "sha256": "3458da410f4d326f879bbd2a29d10344f83567206f5b8c389d8497aa087277f9",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/cn.ts",
+      "bytes": 170,
+      "sha256": "961326f2230809eece30d1363be66c33b4e15cc4020c4cee6b3bf789600a5edc",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/currency.ts",
+      "bytes": 708,
+      "sha256": "de1f4e6b87a1fd80bc981dbd4e0fdf7ee75b6370df0b7e49037091869e478453",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/dietary.ts",
+      "bytes": 7622,
+      "sha256": "114ea50c28545e3f4ddecb8f4995d709b0b5a11c4ddd8b37348fe503e7f8de93",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/document-pdf.ts",
+      "bytes": 4710,
+      "sha256": "caa310ffc19c47a5b497fe9a8a683e92841b8e79d02e92f2416b6baa1b0a9f21",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/item-search.ts",
+      "bytes": 256,
+      "sha256": "42b24d949f540f31ac6cd9143f06f9988b5d4ad1e7f2084eb93d148966652e12",
+      "gitStatus": "UNTRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/media-url.ts",
+      "bytes": 367,
+      "sha256": "2f51b1153af5bfc75ed93d3911e14ae6aa4a58696f428537c6be3f69d8f8f62a",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/quote-pdf.ts",
+      "bytes": 26730,
+      "sha256": "9b57b70c3d3f6ef179cd0085e10ee5a24028d2bbbce8a4d07b096118a5d325d0",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/utils/request-status.ts",
+      "bytes": 2390,
+      "sha256": "19b9c184d2e2c5473e321f4394e3675f2b8840dea82b87be9d7e4565fff8fc31",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/validations/auth.ts",
+      "bytes": 252,
+      "sha256": "eb29fbf6ab5f5b97626fbc5ec420ad44008223bef652848f934ba6b0ecf2dcb4",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "apps/web/src/vite-env.d.ts",
+      "bytes": 39,
+      "sha256": "424faf9241dd699dda995b367ed36665732da1e6ec1f33b2fd40394488ecac92",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 430531,
+      "sha256": "24e06fc2ae9453da2a83ddee3526870adf84aaeb45883b0757acbd46bc75d28d",
+      "gitStatus": "CLEAN_TRACKED"
+    },
+    {
+      "path": "package.json",
+      "bytes": 430,
+      "sha256": "363d18e1b68d0fb03d6f3f48e8babd6e59998e36cd2b7d6c4a02fd32e7e7f3f9",
+      "gitStatus": "CLEAN_TRACKED"
+    }
+  ]
+}

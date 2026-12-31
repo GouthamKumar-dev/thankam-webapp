@@ -1,0 +1,19 @@
+{
+  "reproducedAt": "2026-12-22T12:39:16.540Z",
+  "findingId": "E43-FIND-01",
+  "scenario": "Prepared candidate mutated at top-level html property while candidateRevision.html remained valid",
+  "integrityEvaluatedHtml": "<html><body>VALID_VERIFIED_HTML</body></html>",
+  "prismaCreateReceivedHtml": "<html><body>SUBSTITUTED_UNVERIFIED_HTML</body></html>",
+  "persistenceSucceededDespiteDivergence": true,
+  "defectReproduced": true,
+  "observedPrismaP2002MetadataProbe": {
+    "code": "P2002",
+    "meta": {
+      "modelName": "AgreementRevision",
+      "target": [
+        "id"
+      ]
+    },
+    "clientVersion": "6.19.3"
+  }
+}

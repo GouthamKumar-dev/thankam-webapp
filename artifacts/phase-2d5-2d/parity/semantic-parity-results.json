@@ -1,0 +1,518 @@
+[
+  {
+    "sample": "quotation-simple-catering.pdf",
+    "passed": true,
+    "htmlPassed": true,
+    "pdfPassed": true,
+    "status": "VERIFIED",
+    "failures": [],
+    "htmlFailures": [],
+    "pdfFailures": [],
+    "unverifiedConditions": [],
+    "counts": {
+      "headings": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      },
+      "menuOccurrences": {
+        "expected": 11,
+        "htmlActual": 11,
+        "pdfActual": 11
+      },
+      "packageScopeOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "serviceDetailsBlocks": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "commercialRows": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "totalsRows": {
+        "expected": 4,
+        "htmlActual": 4,
+        "pdfActual": 4
+      }
+    }
+  },
+  {
+    "sample": "quotation-structured-56175.pdf",
+    "passed": true,
+    "htmlPassed": true,
+    "pdfPassed": true,
+    "status": "VERIFIED",
+    "failures": [],
+    "htmlFailures": [],
+    "pdfFailures": [],
+    "unverifiedConditions": [],
+    "counts": {
+      "headings": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      },
+      "menuOccurrences": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "packageScopeOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "serviceDetailsBlocks": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "commercialRows": {
+        "expected": 3,
+        "htmlActual": 3,
+        "pdfActual": 3
+      },
+      "totalsRows": {
+        "expected": 6,
+        "htmlActual": 6,
+        "pdfActual": 6
+      }
+    }
+  },
+  {
+    "sample": "quotation-complete-event-244125.pdf",
+    "passed": true,
+    "htmlPassed": true,
+    "pdfPassed": true,
+    "status": "VERIFIED",
+    "failures": [],
+    "htmlFailures": [],
+    "pdfFailures": [],
+    "unverifiedConditions": [],
+    "counts": {
+      "headings": {
+        "expected": 3,
+        "htmlActual": 3,
+        "pdfActual": 3
+      },
+      "menuOccurrences": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "packageScopeOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "serviceDetailsBlocks": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      },
+      "commercialRows": {
+        "expected": 6,
+        "htmlActual": 6,
+        "pdfActual": 6
+      },
+      "totalsRows": {
+        "expected": 6,
+        "htmlActual": 6,
+        "pdfActual": 6
+      }
+    }
+  },
+  {
+    "sample": "quotation-multiple-packages-61000.pdf",
+    "passed": true,
+    "htmlPassed": true,
+    "pdfPassed": true,
+    "status": "VERIFIED",
+    "failures": [],
+    "htmlFailures": [],
+    "pdfFailures": [],
+    "unverifiedConditions": [],
+    "counts": {
+      "headings": {
+        "expected": 4,
+        "htmlActual": 4,
+        "pdfActual": 4
+      },
+      "menuOccurrences": {
+        "expected": 3,
+        "htmlActual": 3,
+        "pdfActual": 3
+      },
+      "packageScopeOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "serviceDetailsBlocks": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "commercialRows": {
+        "expected": 6,
+        "htmlActual": 6,
+        "pdfActual": 6
+      },
+      "totalsRows": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      }
+    }
+  },
+  {
+    "sample": "quotation-old-kerala-thattukada.pdf",
+    "passed": true,
+    "htmlPassed": true,
+    "pdfPassed": true,
+    "status": "VERIFIED",
+    "failures": [],
+    "htmlFailures": [],
+    "pdfFailures": [],
+    "unverifiedConditions": [],
+    "counts": {
+      "headings": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "menuOccurrences": {
+        "expected": 4,
+        "htmlActual": 4,
+        "pdfActual": 4
+      },
+      "packageScopeOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "serviceDetailsBlocks": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "commercialRows": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      },
+      "totalsRows": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      }
+    }
+  },
+  {
+    "sample": "quotation-stage-only.pdf",
+    "passed": true,
+    "htmlPassed": true,
+    "pdfPassed": true,
+    "status": "VERIFIED",
+    "failures": [],
+    "htmlFailures": [],
+    "pdfFailures": [],
+    "unverifiedConditions": [],
+    "counts": {
+      "headings": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "menuOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "packageScopeOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "serviceDetailsBlocks": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "commercialRows": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "totalsRows": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      }
+    }
+  },
+  {
+    "sample": "quotation-large-content.pdf",
+    "passed": true,
+    "htmlPassed": true,
+    "pdfPassed": true,
+    "status": "VERIFIED",
+    "failures": [],
+    "htmlFailures": [],
+    "pdfFailures": [],
+    "unverifiedConditions": [],
+    "counts": {
+      "headings": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      },
+      "menuOccurrences": {
+        "expected": 100,
+        "htmlActual": 100,
+        "pdfActual": 100
+      },
+      "packageScopeOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "serviceDetailsBlocks": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "commercialRows": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      },
+      "totalsRows": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      }
+    }
+  },
+  {
+    "sample": "quotation-missing-optional-fields.pdf",
+    "passed": true,
+    "htmlPassed": true,
+    "pdfPassed": true,
+    "status": "VERIFIED",
+    "failures": [],
+    "htmlFailures": [],
+    "pdfFailures": [],
+    "unverifiedConditions": [],
+    "counts": {
+      "headings": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "menuOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "packageScopeOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "serviceDetailsBlocks": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "commercialRows": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "totalsRows": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      }
+    }
+  },
+  {
+    "sample": "quotation-security-escaped-content.pdf",
+    "passed": true,
+    "htmlPassed": true,
+    "pdfPassed": true,
+    "status": "VERIFIED",
+    "failures": [],
+    "htmlFailures": [],
+    "pdfFailures": [],
+    "unverifiedConditions": [],
+    "counts": {
+      "headings": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "menuOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "packageScopeOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "serviceDetailsBlocks": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "commercialRows": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "totalsRows": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      }
+    }
+  },
+  {
+    "sample": "quotation-premium-wedding-full-menu.pdf",
+    "passed": true,
+    "htmlPassed": true,
+    "pdfPassed": true,
+    "status": "VERIFIED",
+    "failures": [],
+    "htmlFailures": [],
+    "pdfFailures": [],
+    "unverifiedConditions": [],
+    "counts": {
+      "headings": {
+        "expected": 9,
+        "htmlActual": 9,
+        "pdfActual": 9
+      },
+      "menuOccurrences": {
+        "expected": 42,
+        "htmlActual": 42,
+        "pdfActual": 42
+      },
+      "packageScopeOccurrences": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "serviceDetailsBlocks": {
+        "expected": 6,
+        "htmlActual": 6,
+        "pdfActual": 6
+      },
+      "commercialRows": {
+        "expected": 7,
+        "htmlActual": 7,
+        "pdfActual": 7
+      },
+      "totalsRows": {
+        "expected": 6,
+        "htmlActual": 6,
+        "pdfActual": 6
+      }
+    }
+  },
+  {
+    "sample": "stress-oversized-spec-and-component.pdf",
+    "passed": true,
+    "htmlPassed": true,
+    "pdfPassed": true,
+    "status": "VERIFIED",
+    "failures": [],
+    "htmlFailures": [],
+    "pdfFailures": [],
+    "unverifiedConditions": [],
+    "counts": {
+      "headings": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "menuOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "packageScopeOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "serviceDetailsBlocks": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "commercialRows": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "totalsRows": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      }
+    }
+  },
+  {
+    "sample": "stress-multipage-commercial-table.pdf",
+    "passed": true,
+    "htmlPassed": true,
+    "pdfPassed": true,
+    "status": "VERIFIED",
+    "failures": [],
+    "htmlFailures": [],
+    "pdfFailures": [],
+    "unverifiedConditions": [],
+    "counts": {
+      "headings": {
+        "expected": 1,
+        "htmlActual": 1,
+        "pdfActual": 1
+      },
+      "menuOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "packageScopeOccurrences": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "serviceDetailsBlocks": {
+        "expected": 0,
+        "htmlActual": 0,
+        "pdfActual": 0
+      },
+      "commercialRows": {
+        "expected": 45,
+        "htmlActual": 45,
+        "pdfActual": 45
+      },
+      "totalsRows": {
+        "expected": 2,
+        "htmlActual": 2,
+        "pdfActual": 2
+      }
+    }
+  }
+]

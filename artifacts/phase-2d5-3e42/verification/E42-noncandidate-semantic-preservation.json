@@ -1,0 +1,113 @@
+{
+  "verifiedAt": "2026-12-29T14:31:20.476Z",
+  "totalChecks": 12,
+  "allPassed": true,
+  "checks": [
+    {
+      "scenarioId": "NC-01_v1_retrieve_html",
+      "operation": "RETRIEVE_HTML",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "failureCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "NC-02_v1_accepted_retrieve_pdf",
+      "operation": "RETRIEVE_PDF",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "failureCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "NC-03_v2_retrieve_html",
+      "operation": "RETRIEVE_HTML",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "failureCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "NC-04_v2_corrupt_html_allows_pdf",
+      "operation": "RETRIEVE_PDF",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "failureCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "NC-05_v2_corrupt_html_allows_email",
+      "operation": "EMAIL_PDF",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "failureCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "NC-06_v2_corrupt_html_blocks_accept",
+      "operation": "ACCEPT_AGREEMENT",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "failureCodes": [
+        "AGREEMENT_HTML_CHECKSUM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "NC-07_v2_corrupt_html_blocks_reject",
+      "operation": "REJECT_AGREEMENT",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "failureCodes": [
+        "AGREEMENT_HTML_CHECKSUM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "NC-08_v2_corrupt_pdf_allows_html",
+      "operation": "RETRIEVE_HTML",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "failureCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "NC-09_v2_corrupt_pdf_blocks_accept",
+      "operation": "ACCEPT_AGREEMENT",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "failureCodes": [
+        "AGREEMENT_PDF_CHECKSUM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "NC-10_v2_corrupt_pdf_blocks_reject",
+      "operation": "REJECT_AGREEMENT",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "failureCodes": [
+        "AGREEMENT_PDF_CHECKSUM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "NC-11_noncandidate_incomplete_inv_unchanged",
+      "operation": "RETRIEVE_HTML",
+      "expectedPermitted": true,
+      "actualPermitted": true,
+      "failureCodes": [],
+      "passed": true
+    },
+    {
+      "scenarioId": "NC-12_unknown_op_blocked",
+      "operation": "UNKNOWN_OP",
+      "expectedPermitted": false,
+      "actualPermitted": false,
+      "failureCodes": [
+        "AGREEMENT_OPERATION_UNSUPPORTED"
+      ],
+      "passed": true
+    }
+  ]
+}

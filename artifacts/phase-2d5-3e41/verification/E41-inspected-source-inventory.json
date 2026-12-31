@@ -1,0 +1,184 @@
+{
+  "auditedAt": "2026-12-19T13:36:17.704Z",
+  "totalInspectedFiles": 21,
+  "files": [
+    {
+      "path": "apps/api/src/modules/quotations/quotations.service.ts",
+      "lineRanges": [
+        "180-560",
+        "660-715",
+        "1290-1395",
+        "1680-1795",
+        "1845-2005",
+        "2105-2170",
+        "2344-2711"
+      ],
+      "role": "Primary quotation & agreement lifecycle service",
+      "sha256": "97f5264e3175e63f781255c32c59ba896e8558748ddfbdf6041c37079e3f25ef"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.controller.ts",
+      "lineRanges": [
+        "1-182"
+      ],
+      "role": "Admin quotation & agreement HTTP controller",
+      "sha256": "2a42d68048c912812722112677fd2c583703a550ddb8932a055528b69ebda74c"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations-public.controller.ts",
+      "lineRanges": [
+        "110-178"
+      ],
+      "role": "Customer portal HTTP controller",
+      "sha256": "a1d8f52ceb62352f502fa8a1b06cc582b85373e2597ec2da49db129859946bc2"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.ts",
+      "lineRanges": [
+        "105-340",
+        "575-721"
+      ],
+      "role": "E.2/E.2+ operation-specific integrity & candidate validator",
+      "sha256": "e2eebe3afe4d6c7002ddc9b0deb3a4a81752b71d3a8c508617a15ee00e0c9502"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-retrieval.ts",
+      "lineRanges": [
+        "1-1095"
+      ],
+      "role": "E.3/E.3+ protected retrieval boundary",
+      "sha256": "59a459e810e7846aa7484725e2f962149bd014b8805c0a55ada6e0a0b5be990f"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/structured-quotation.ts",
+      "lineRanges": [
+        "1-109"
+      ],
+      "role": "Atomic structured quotation writer",
+      "sha256": "447c304c0f4e18651aa7c6c96f62e4ec0bcd61c9eeef5a4a0cb6e23bf033c3cf"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/respond-agreement.dto.ts",
+      "lineRanges": [
+        "1-7"
+      ],
+      "role": "Customer acceptance DTO",
+      "sha256": "78794056505b20d5ad01fb62a2c3cbc6aee33cf9a82e86d6f0439a5cd5e46905"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/reject-agreement.dto.ts",
+      "lineRanges": [
+        "1-11"
+      ],
+      "role": "Customer rejection DTO",
+      "sha256": "703db1abcfa250a3632f361bec30932ee3735e3cfd95ba37d05868a73607666f"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/guards/customer-portal-auth.guard.ts",
+      "lineRanges": [
+        "1-59"
+      ],
+      "role": "Customer portal JWT guard",
+      "sha256": "65b15e862df6a361a642ac16704f0a384345e7f62b5c16baed1ad3b7b9d40e64"
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "lineRanges": [
+        "1-76"
+      ],
+      "role": "NestJS bootstrap & ValidationPipe(forbidNonWhitelisted:true)",
+      "sha256": "0754e660085b414ce2558ab81e247575ec1e8340f45ab0d071332884a3033335"
+    },
+    {
+      "path": "apps/api/src/modules/users/users.service.ts",
+      "lineRanges": [
+        "70-185"
+      ],
+      "role": "Customer aggregation & booking summary service",
+      "sha256": "eebc645bb0360cf38e77ee5545e1a5cb4645ef7bb50317e6f4ee136aa3513226"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260509144443_agreement_workflow/migration.sql",
+      "lineRanges": [
+        "1-8"
+      ],
+      "role": "AgreementStatus enum & quotation lifecycle DDL",
+      "sha256": "04dc0fd40cc64ea4a573415a0d41c0b624ceaa431014f3cd2d0fa1e5b32b8a55"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261211000000_commercial_integrity/migration.sql",
+      "lineRanges": [
+        "1-22"
+      ],
+      "role": "AgreementRevision table, FK ON DELETE RESTRICT, version columns",
+      "sha256": "f9943b1a2e38ee2d1fd6be9627572c66653a053539f53a09bf728758022bd4bd"
+    },
+    {
+      "path": "apps/api/prisma/schema.prisma",
+      "lineRanges": [
+        "56-135"
+      ],
+      "role": "Prisma schema definitions",
+      "sha256": "4c7b7e2363749a65e8288efde54f1df69d1a28a7eef8fc992b585da14a44ca0c"
+    },
+    {
+      "path": "apps/web/src/features/customer-portal/customer-portal.service.ts",
+      "lineRanges": [
+        "1-225"
+      ],
+      "role": "Frontend customer portal API client",
+      "sha256": "6eab7f00f5c8ecf29f82ef03ae4847dbdb138852ffcfab50d7dec2573aaabe9f"
+    },
+    {
+      "path": "apps/web/src/features/quotations/quotations.service.ts",
+      "lineRanges": [
+        "125-235"
+      ],
+      "role": "Frontend admin quotations API client",
+      "sha256": "5bf66e628edd55b7cd95dc74c01b3390fd0450c9d0bf43032347030ec7f09409"
+    },
+    {
+      "path": "apps/web/src/pages/customer/agreement.tsx",
+      "lineRanges": [
+        "1-520",
+        "900-1068"
+      ],
+      "role": "Customer portal agreement viewing & signing UI",
+      "sha256": "752d43b943412b9edfd58395c67fa0b39d3e6e89934c9a4ff018b0f1fafad174"
+    },
+    {
+      "path": "apps/web/src/pages/admin/customer-requests.tsx",
+      "lineRanges": [
+        "1185-1275",
+        "3070-3165"
+      ],
+      "role": "Admin portal-request agreement initiation UI",
+      "sha256": "35eacadbc53b9b1ca574a1537211a5b3838de7cbbc9ae652b4f895e2364ab2b2"
+    },
+    {
+      "path": "apps/web/src/pages/admin/quotations.tsx",
+      "lineRanges": [
+        "638-680",
+        "970-1060"
+      ],
+      "role": "Admin quotations delete & client agreement preview UI",
+      "sha256": "54637997a829b7cc99dd9e690c3c7c66d6c702eef0c6d15ed91a1b8d9ab22a66"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-concurrency.test.ts",
+      "lineRanges": [
+        "1-65"
+      ],
+      "role": "Existing two-connection PostgreSQL concurrency test pattern",
+      "sha256": "c3a39a08e487c1ebec37125717c5516eda964899b3ac126c180a38495020918c"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-retrieval.test.ts",
+      "lineRanges": [
+        "1390-1568"
+      ],
+      "role": "E.3+ retrieval & concurrency test suite",
+      "sha256": "4ac03d5595e2095680bf6443d6dd3ad520dace3bb4a40dfa5d0be3722e2e1027"
+    }
+  ]
+}

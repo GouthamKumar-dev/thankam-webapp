@@ -1,0 +1,45 @@
+{
+  "allPassed": true,
+  "checks": [
+    {
+      "check": "unauthenticated_401",
+      "htmlStatus": 401,
+      "pdfStatus": 401,
+      "passed": true
+    },
+    {
+      "check": "staff_forbidden_403",
+      "htmlStatus": 403,
+      "pdfStatus": 403,
+      "passed": true
+    },
+    {
+      "check": "missing_quotation_404",
+      "passed": true
+    },
+    {
+      "check": "admin_v1_accepted_exact_html_and_pdf",
+      "passed": true
+    },
+    {
+      "check": "admin_v2_initiated_exact_html_and_pdf",
+      "passed": true
+    },
+    {
+      "check": "sanitized_content_disposition_header",
+      "passed": true
+    },
+    {
+      "check": "contradictory_draft_blocked_409",
+      "passed": true
+    },
+    {
+      "check": "missing_historical_blocked_409",
+      "passed": true
+    },
+    {
+      "check": "genuine_draft_preview_200",
+      "passed": true
+    }
+  ]
+}

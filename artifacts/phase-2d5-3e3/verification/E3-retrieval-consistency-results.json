@@ -1,0 +1,5 @@
+{
+  "repeatableReadVerifiedOnClient": true,
+  "directTxPassThroughVerified": true,
+  "isolationLevel": "RepeatableRead"
+}

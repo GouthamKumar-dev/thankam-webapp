@@ -1,0 +1,97 @@
+{
+  "executedAt": "2026-12-29T14:30:41.026Z",
+  "totalScenarios": 18,
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "INT-01",
+      "description": "Complete empty inventory succeeds for genuine draft",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-02",
+      "description": "Complete non-empty inventory succeeds for rejected reissuance",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-03",
+      "description": "Explicitly incomplete inventory rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-04",
+      "description": "Failed/null inventory rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-05",
+      "description": "Count mismatch rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-06",
+      "description": "Duplicate inventory IDs rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-07",
+      "description": "Cross-quotation inventory metadata rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-08",
+      "description": "Candidate UUID collision rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-09",
+      "description": "Missing trusted candidate context rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-10",
+      "description": "Trusted candidate identity mismatch rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-11",
+      "description": "Candidate commercialVersion mismatch rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-12",
+      "description": "Candidate issuedAt mismatch rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-13",
+      "description": "Invalid snapshot rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-14",
+      "description": "Invalid HTML checksum rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-15",
+      "description": "Invalid PDF checksum rejected",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-16",
+      "description": "Post-verification PDF mutation blocked before persistence (via Stage C revalidation)",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-17",
+      "description": "Post-verification HTML/snapshot mutation blocked before persistence (via Stage C revalidation)",
+      "passed": true
+    },
+    {
+      "scenarioId": "INT-18",
+      "description": "Valid candidate sets candidateArtifactVerified=true and issuedArtifactVerified=false",
+      "passed": true
+    }
+  ]
+}

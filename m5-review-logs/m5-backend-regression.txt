@@ -1,0 +1,809 @@
+
+=== src/modules/items/catalog-milestone4.test.ts (exit=0, tests=6, pass=6, fail=0, skipped=0, 13991ms) ===
+✔ Milestone 4 Test 1: Live Catalog Baseline, Approved 3B.2 Aliases & Live Counter Record Preservation (185.6572ms)
+✔ Milestone 4 Test 2: Secondary Category Visibility Preserves Canonical Identity & Blocks Cross-Branch or Non-Leaf Misuse (316.5341ms)
+✔ Milestone 4 Test 3: Approval-Only Reconciliation Rejects Pending Items, Handles Menu Collision, Preserves Quotes/Agreements & Rolls Back Safely (825.4729ms)
+✔ Milestone 4 Test 4: Event Service Catalog Categories, Zero-Price Guard, Live Appam Counter & Asset Lock Protection (471.1901ms)
+✔ Milestone 4 Test 5: Old Kerala Style Thattukada & Live Counter Structured Quotation to V2 Agreement Preservation (3279.0465ms)
+✔ 6. M4-F01..F03: inactive/non-food selection guards, reconciliation safety & event-service image carry (796.5847ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13632.6328
+
+
+=== src/modules/items/item-alias-http.test.ts (exit=0, tests=1, pass=1, fail=0, skipped=0, 5297ms) ===
+✔ alias write endpoint enforces the real JWT and administrator role guards (321.9744ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4936.0384
+
+
+=== src/modules/items/item-aliases.test.ts (exit=0, tests=4, pass=4, fail=0, skipped=0, 4677ms) ===
+✔ normalization handles Unicode, punctuation, case and whitespace without fuzzy substitutions (1.3721ms)
+✔ late rename failure rolls back the automatically created historical alias (206.6321ms)
+✔ rollback-only: rename, aliases, search, shared aliases and saved references preserve identities (258.981ms)
+✔ rollback-only: four referenced Mandhi items retain IDs and saved-menu membership (204.1109ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4327.2068
+
+
+=== src/modules/quotations/agreement-lifecycle-milestone1.test.ts (exit=0, tests=4, pass=4, fail=0, skipped=0, 10473ms) ===
+✔ Milestone 1 Section 3A & 3B: accepted quotation deletion and lifecycle mutation guards + HTTP auth (103.4128ms)
+✔ Milestone 1 Section 4 (E44-F03 & E44-F05): sanitized response notification logs and exact snapshot isolation (33.3859ms)
+✔ Milestone 1 Section 6 Workflows A, B, C + Section 3 Alternate Email & Accepted State Protection (rollback-only PostgreSQL) (2169.3829ms)
+✔ Milestone 1 Section 5: 2-connection PostgreSQL concurrency (Acceptance vs Deletion, Acceptance vs Request-Status Update, Acceptance/Rejection vs Replacement, and Rollback) (759.2622ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10180.1199
+
+
+=== src/modules/quotations/agreement-milestone2-integration.test.ts (exit=0, tests=6, pass=6, fail=0, skipped=0, 37576ms) ===
+✔ Milestone 2 Workflow A & C: structured quotation creation, item move, private note isolation, V2 agreement, acceptance, and alternate email (6400.5088ms)
+✔ Milestone 2 Workflow B & D: V2 rejection -> revision -> reissuance, feature-gate blocking, historical coexistence, and empty-terms fail-closed (4674.9599ms)
+✔ Milestone 2 Commercial Regression Suite: all 5 approved totals (58,275; 56,175; 2,44,125; 61,000; 4,31,550) & long multipage PDF (5420.4858ms)
+✔ Milestone 2 Targeted 4A: Approved Payment Policy across Legacy V1 and Structured V2, Override, General Conditions, Fail-Closed, and Immutability (4185.8958ms)
+✔ Milestone 2 Targeted 4B: Protected Issued Agreement Email Compatibility across Feature Gates, Alternate Destinations, Corrupt Originals, and HTTP Auth (3521.9441ms)
+✔ Milestone 2 Targeted 4C: Actual Committed PostgreSQL Structured V2 Lifecycle, Independent 2-Connection Concurrency, Accepted Lock, Resend Off-Gate, and Scoped Cleanup (5515.3258ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37228.3585
+
+
+=== src/modules/quotations/agreement-milestone3.test.ts (exit=0, tests=9, pass=9, fail=0, skipped=0, 27341ms) ===
+[33m[Nest] 11736  - [39m12/29/2026, 4:39:25 PM [33m   WARN[39m [38;5;3m[UploadService] [39m[33mFail-closed: unable to verify if file is in use (any.png):[39m
+[33m[Nest] 11736  - [39m12/29/2026, 4:39:25 PM [33m   WARN[39m [38;5;3m[UploadService] [39mError: Simulated DB error
+    at Object.findMany [90m(E:\Thankam-Events\thankam_events\apps\api\[39msrc\modules\quotations\agreement-milestone3.test.ts:466:44[90m)[39m
+    at UploadService.isFileInUse [90m(E:\Thankam-Events\thankam_events\apps\api\[39msrc\modules\upload\upload.service.ts:41:29[90m)[39m
+    at TestContext.<anonymous> [90m(E:\Thankam-Events\thankam_events\apps\api\[39msrc\modules\quotations\agreement-milestone3.test.ts:471:42[90m)[39m
+[90m    at Test.runInAsyncScope (node:async_hooks:214:14)[39m
+[90m    at Test.run (node:internal/test_runner/test:1106:25)[39m
+[90m    at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)[39m
+✔ Milestone 3 Workflow C: Ambiguous Payment Deferral Rejection, Non-Percentage Custom Support, and V1/V2 Parity (2811.7472ms)
+✔ Milestone 3 Security & Workflow A: Validation, EXIF/tEXt Stripping, Private Streaming, RBAC, Locks & Fail-Closed Upload (480.0278ms)
+✔ Milestone 3 Workflow A & D: Quotation HTML/PDF Images, Agreement V2 Initiation Asset Check, and Immutable Agreement Preservation (4768.8007ms)
+✔ Milestone 3 Workflow B & D: Event Quotation Templates, Zero PII/Notes Leak, Remapped Independent Copies, Missing Item Warnings & Feature Gate (445.2788ms)
+✔ Milestone 3 Targeted M3-F01: Complete Percentage/INR/Mixed Payment Reconciliation, Rejections & Historical Preservation (2009.9563ms)
+✔ Milestone 3 Targeted M3-F02: Real Bounded JPEG Decoding Rejects Corrupt Scan Entropy While Stripping EXIF (5.55ms)
+✔ Milestone 3 Targeted M3-F03: Every Template Entrypoint Fails Closed When QUOTATION_PRESENTATION_FOUNDATION Is Disabled (2.5379ms)
+✔ Milestone 3 Targeted M3-F04: Deferred Physical Cleanup Across Rollback, Commit, Shared Refs, Concurrent Reuse & FS Failure (999.5843ms)
+✔ Milestone 3 Targeted M3-F05: Mandatory Asset Retention Fails Closed on Missing Delegate, Write Mismatch, Corrupt Asset & Deduplicates Repeated Assets (7585.5055ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27055.6228
+
+
+=== src/modules/quotations/agreement-protected-initiation.test.ts (exit=0, tests=10, pass=10, fail=0, skipped=0, 12795ms) ===
+✔ Stage B: authoritative capture, complete inventory establishment, and candidate verification enforce strict boundaries (253.1495ms)
+✔ Stage B rollback-only PostgreSQL capture on fictional quotation leaves zero residual rows (219.5426ms)
+✔ Stage C: transactional persistence revalidates state, enforces predicates, rejects stale TX-01..TX-16, and rolls back atomically (505.4595ms)
+✔ Stage E: initiation eligibility matrix (INIT-01..INIT-14) and candidate integrity matrix (INT-01..INT-18) (503.438ms)
+✔ Stage E: post-commit notification binding and failure isolation (NOTIFY-01..NOTIFY-09) (663.7421ms)
+✔ Stage E: real 2-connection PostgreSQL concurrency (RACE-E43-01..05) and strict verified fixture cleanup (960.2341ms)
+✔ Stage E: NestJS HTTP initiation contract, ValidationPipe forbidNonWhitelisted, auth, and frontend source contract (140.8435ms)
+✔ E43+ Stage A: single authoritative candidate representation & BIND-01..BIND-20 payload binding (450.0223ms)
+✔ E43+ Stage B: production transaction capability (TXB-01..10), override removal, and narrow P2002 error mapping (ERR-01..10) (284.9251ms)
+✔ E43+ Stage C: protected persistence failure/rollback integration (PFAIL-01..10) & post-commit gateway/email failure isolation (POST-01..14) (700.0123ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12463.1011
+
+
+=== src/modules/quotations/agreement-protected-response.test.ts (exit=0, tests=5, pass=5, fail=0, skipped=0, 10657ms) ===
+✔ Stage B DTO-01..18: strict HTTP UUID & positive int commercialVersion + portal html version exposure (432.9718ms)
+✔ Stage B/C/D RESP-INT-01..30: ownership, fail-closed transaction, V1/V2, HTML+PDF integrity & tampering rejection (531.4194ms)
+✔ Stage C & D ACCEPT-01..24 + REJECT-01..24: rollback-only PostgreSQL protected acceptance and rejection (853.4664ms)
+✔ Stage E FE-RESP-01..16 + RESP-NOTIFY-01..16: frontend response state contract & post-commit notification isolation (352.9356ms)
+✔ Stage F RACE-E44-01..12 + RESP-TX-01..12: real 2-connection PostgreSQL concurrency & rollback isolation (669.6152ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10259.1058
+
+
+=== src/modules/quotations/agreement-revision-integrity.test.ts (exit=0, tests=8, pass=8, fail=0, skipped=0, 30182ms) ===
+✔ E.2B lifecycle classification covers all 23 deterministic draft, issued, missing, and inconsistent scenarios (3.2115ms)
+✔ E.2B revision identity & V1/V2 snapshot verification enforce strict binding and accurate unavailable semantics (454.4371ms)
+✔ E.2C HTML and PDF artifact checks enforce exact UTF-8 and Uint8Array slice byte hashes without mutation (4.7295ms)
+✔ E.2D systematic operation policy matrix, 8 controlled fixtures, negative sensitivity, and immutability (22876.8888ms)
+✔ E2-REV-01 to E2-REV-03 candidate issuance validation covers all 26 required candidate and lifecycle scenarios (860.3426ms)
+✔ E2-REV-04 accepted-evidence consistency covers all 12 scenarios preserving PDF/HTML operation independence (208.4127ms)
+✔ E2-REV-05 deep-frozen operation policy cannot be mutated and lower-level helpers reject unknown operations (86.5576ms)
+✔ E4.2 pure candidate inventory completeness (E2-OBS-08), boundary cases (CAND-01..22), and noncandidate preservation (1615.3489ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29889.4719
+
+
+=== src/modules/quotations/agreement-revision-retrieval.test.ts (exit=0, tests=3, pass=3, fail=0, skipped=0, 12142ms) ===
+✔ E.3+ unit: typed authoritative query builder, consistent read, E2-OBS-09 inventory consistency, and filename sanitization (2.1732ms)
+✔ E.3+ PostgreSQL rollback + real Nest HTTP integration: REV-01..REV-05 complete verification matrix (2643.6687ms)
+✔ E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownership boundary (REV-06) (1474.4347ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11823.3611
+
+
+=== src/modules/quotations/agreement-snapshot-v2.test.ts (exit=0, tests=5, pass=5, fail=0, skipped=0, 6890ms) ===
+✔ B-06 & B-05: preserves exact commercial projections for Fixtures A-E and exports complete verifiable envelopes (786.7095ms)
+✔ B-01: revision-context verification status distinguishes NOT_CHECKED, PARTIALLY_VERIFIED, VERIFIED, and UNAVAILABLE_HISTORICAL (500.6357ms)
+✔ B-02 & B-03: semantic negative tests with recalculated valid SHA-256 and applicable terms consistency (948.2385ms)
+✔ B-04 & B-07: unsafe-input canonicalization hardening and exact stored-payload tamper checks (326.8722ms)
+✔ rollback-only PostgreSQL: AgreementSnapshotV2 survives JSONB key reordering and verifies against revision context (408.5973ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6485.2601
+
+
+=== src/modules/quotations/agreement-structured-html-renderer.test.ts (exit=0, tests=4, pass=4, fail=0, skipped=0, 8514ms) ===
+✔ renders AgreementPresentationV1 deterministically with AGREEMENT title, UTC timestamp, escaping, and zero remote/private leaks (344.8701ms)
+✔ isolated HTML negative sensitivity: rejects all 38 controlled HTML mutations with intended failure reasons (2000.5356ms)
+✔ C-01 & C-04 positive: EXPLICIT_APPROVED_TERMS with payment wording, EXPLICIT_NONE, and zero component quantity verify cleanly (452.6274ms)
+✔ C-01 to C-06 corrective negative sensitivity: rejects all 32 targeted semantic, ownership, branding, terms, structure, and security mutations (1550.4379ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8239.0764
+
+
+=== src/modules/quotations/agreement-structured-pdf-renderer.test.ts (exit=0, tests=5, pass=5, fail=0, skipped=0, 105747ms) ===
+✔ PDF input boundary, immutability, determinism, corrupt logo rejection, and unsupported glyph rejection (2991.4128ms)
+✔ PDF positive edge cases: repeated headings/dishes, dish==inclusion, zero qty, missing logo, zero guests, approved payment terms, EXPLICIT_NONE (419.2734ms)
+✔ PDF-only negative sensitivity: rejects 46 controlled PDF-only mutations with intended failure reasons (61025.2355ms)
+✔ D-07 & D-06 positive: authorized payment wording across terms, customer notes, service desc/notes & multi-paragraph terms (1265.196ms)
+✔ D-01 to D-07 corrective PDF-only negative sensitivity: rejects 34 targeted image, ownership, description, content, page-num, and terms mutations (35332.991ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105420.942
+
+
+=== src/modules/quotations/quotation-builder-update.test.ts (exit=0, tests=1, pass=1, fail=0, skipped=0, 6769ms) ===
+✔ builder update forwards reviewed timestamp separately from commercial fields (2.1808ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6472.8573
+
+
+=== src/modules/quotations/quotation-concurrency.test.ts (exit=0, tests=1, pass=1, fail=0, skipped=0, 6897ms) ===
+✔ independent PostgreSQL connections resolve competing quotation and agreement responses (683.5643ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6623.3829
+
+
+=== src/modules/quotations/quotation-customer-presentation.test.ts (exit=0, tests=14, pass=14, fail=0, skipped=0, 7266ms) ===
+✔ structured projection preserves package membership, ordering and exactly-once charges (7.4932ms)
+✔ projection rejects invalid structured versions, links and totals (3.2852ms)
+✔ legacy mixed pricing fixture projects the existing ₹58,275 total (1.3733ms)
+✔ service scope is allowlisted, legacy is retained and private fields are excluded (1.1721ms)
+✔ package scope appears once and fractional independent items remain separately charged (0.7738ms)
+✔ large valid scope preserves 100 menu occurrences, detailed scope and saved names independently of catalog metadata (4.7739ms)
+✔ three-package ₹61,000 quotation persists, reloads and projects in a rollback-only transaction (248.1864ms)
+✔ structured edge cases: description-only headings, child-only roots, malformed inputs and immutability (3.5134ms)
+✔ package representation contract: shared heading, spanning headings, identical names and exactly-once summary (2.8772ms)
+✔ legacy compatibility preserves untyped, mixed, fixed, missing-metadata and irregular historical shapes (2.3509ms)
+✔ detailed service scope preserved on GROUP, ITEM and SERVICE without affecting totals and without truncation (0.9789ms)
+✔ private-information allowlists strip unexpected fields at quotation, section, line and package levels and reject nested unknown keys (3.3033ms)
+✔ PostgreSQL-backed catalog independence: mutating saved item name, description, category, alias and active status does not change projection (228.1074ms)
+✔ deterministic ordering ties, frontend orderedReview parity and performance benchmark (37.3367ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6911.4137
+
+
+=== src/modules/quotations/quotation-http.test.ts (exit=0, tests=1, pass=1, fail=0, skipped=0, 7226ms) ===
+✔ portal HTTP response endpoint requires customer authentication and review identity (370.6085ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6855.5586
+
+
+=== src/modules/quotations/quotation-integrity.test.ts (exit=0, tests=2, pass=2, fail=0, skipped=0, 6699ms) ===
+✔ combined snapshot preserves section order, dishes and saved totals (3.8254ms)
+✔ rollback-only PostgreSQL: versioned response and immutable issued agreement (604.8096ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6394.0071
+
+
+=== src/modules/quotations/quotation-lifecycle.test.ts (exit=0, tests=2, pass=2, fail=0, skipped=0, 7038ms) ===
+✔ combined quotation through saved draft, issue, response, agreement and duplicate (910.4699ms)
+✔ customer request conversion preserves catalog and custom dishes and contact details (243.9445ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6695.8508
+
+
+=== src/modules/quotations/quotation-persistence.test.ts (exit=0, tests=1, pass=1, fail=0, skipped=0, 6922ms) ===
+CAPTURED_SANITIZED_PRESENTATION={"sections":[{"id":"c811b5fe-b5f5-4ef0-80e2-99efc7164779","name":"Lime Juice","basis":"ITEM","order":0,"itemId":null,"description":null,"quantity":"100","unit":"glass","guestCount":null,"rate":"40","fixedAmount":null,"amount":"4000","includedDishes":[]},{"id":"sadya","name":"Traditional Sadya","basis":"PER_PERSON","order":1,"itemId":null,"description":null,"quantity":"100","unit":"person","guestCount":"100","rate":"300","fixedAmount":null,"amount":"30000","includedDishes":[{"id":"79ae38cc-cf28-4d4e-aed1-00684009ff9a","itemId":null,"name":"Matta Rice","order":2},{"id":"f26023fd-41c7-4848-a79d-3899fb2e0262","itemId":null,"name":"Sambar","order":3},{"id":"323a25b8-af65-4100-85c0-e3e6239de26a","itemId":null,"name":"Avial","order":4},{"id":"a8533b66-e6ca-46cb-b0d6-a2c230cce6ef","itemId":null,"name":"Thoran","order":5},{"id":"d6e69a3a-9c61-4d6a-9be0-ccb2004acc96","itemId":null,"name":"Payasam","order":6}]},{"id":"2cf365d7-49f2-4e78-8092-6e34208bdc9b","name":"Live Appam Counter","basis":"SERVICE","order":7,"itemId":null,"description":null,"quantity":"1","unit":"service","guestCount":null,"rate":"2000","fixedAmount":null,"amount":"2000","includedDishes":[]},{"id":"snacks","name":"Evening Snacks","basis":"FIXED","order":8,"itemId":null,"description":null,"quantity":"1","unit":"group","guestCount":null,"rate":null,"fixedAmount":"10000","amount":"10000","includedDishes":[{"id":"854b5a52-4ccb-4260-ba52-ddf194966968","itemId":null,"name":"Pazhampori","order":9},{"id":"a4b80085-7a4c-4bcf-8dad-3d0fe7753f47","itemId":null,"name":"Chicken Cutlet","order":10},{"id":"d157c475-4a8d-46bb-85a4-422a4714d595","itemId":null,"name":"Tea","order":11}]},{"id":"dinner","name":"Additional Dinner","basis":"PER_PERSON","order":12,"itemId":null,"description":null,"quantity":"50","unit":"person","guestCount":"50","rate":"200","fixedAmount":null,"amount":"10000","includedDishes":[{"id":"3439a949-6a67-4ccd-9205-4d74ac66c13a","itemId":null,"name":"Chicken Biriyani","order":13},{"id":"89d9acc4-ab19-490c-9296-7e26c97e2f1b","itemId":null,"name":"Salad","order":14},{"id":"fb69c0f3-2c5d-4a29-94d9-835d01ce7f03","itemId":null,"name":"Pickle","order":15}]}],"subtotal":"56000","discount":"1000","extraCharges":"500","taxable":"55500.00","gstPercent":"5","gst":"2775","total":"58275"}
+✔ transactional create, update and duplicate preserve mixed pricing and section order (384.7392ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6618.7373
+
+
+=== src/modules/quotations/quotation-presentation-controller.test.ts (exit=0, tests=1, pass=1, fail=0, skipped=0, 6896ms) ===
+✔ admin and customer detail responses include the same ordered server presentation (2.9401ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6546.5383
+
+
+=== src/modules/quotations/quotation-pricing.test.ts (exit=0, tests=7, pass=7, fail=0, skipped=0, 3132ms) ===
+✔ per-person, fixed, individual and multiple groups (3.1673ms)
+✔ combined pricing, adjustments and GST (0.4746ms)
+✔ line amounts round half-up before summing (0.6014ms)
+✔ legacy and mixed lines remain present and legacy group defaults to per-person (0.466ms)
+✔ rejects invalid group structure and pricing (1.6431ms)
+✔ presentation preserves order, fixed basis, children and legacy lines (1.5126ms)
+✔ ambiguous and orphaned included dishes remain visible for review (0.3655ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2827.0328
+
+
+=== src/modules/quotations/quotation-renderer.test.ts (exit=0, tests=7, pass=7, fail=0, skipped=0, 21043ms) ===
+✔ actual combined HTML and PDF renderers preserve saved order, dishes and totals (1474.8559ms)
+✔ actual renderers retain individual kinds and complimentary rows (5700.219ms)
+✔ large groups produce multi-page PDF with first and last dishes (1550.629ms)
+✔ mixed typed and untyped rows and multiple fixed groups remain visible (2603.2525ms)
+✔ untyped historical lines remain visible in actual renderers (1838.4557ms)
+✔ Milestone 2 6B: legacy printable quotation HTML escapes all user fields and rejects unsafe URL schemes (2.4192ms)
+✔ Milestone 2 6A: payment wording across legacy and company terms has no contradicting hardcoded 50%/50% vs advancePaid=0 (1573.9255ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20712.9105
+
+
+=== src/modules/quotations/quotation-sections.test.ts (exit=0, tests=4, pass=4, fail=0, skipped=0, 4221ms) ===
+✔ allows roots, children, empty headings, duplicate titles and unsectioned items (1.9555ms)
+✔ rejects blank names, invalid order, duplicates, missing parents, cycles and third level (0.5643ms)
+✔ rejects unknown section, repeated line ID and invalid presentation order (0.2269ms)
+✔ presentation placement is independent of the ₹56,175 mixed pricing fixture (2.2024ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3855.4452
+
+
+=== src/modules/quotations/quotation-semantic-parity.test.ts (exit=0, tests=2, pass=2, fail=0, skipped=0, 28652ms) ===
+✔ three-way cell/row/block semantic parity holds for complete-event, multi-package with repeated dishes, and large 100-dish quotation with frozen inputs (4428.8041ms)
+✔ negative sensitivity: isolated HTML-only and PDF-only anomalies are rejected with intended failure reasons (17177.3205ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28276.9749
+
+
+=== src/modules/quotations/quotation-state.test.ts (exit=0, tests=6, pass=6, fail=0, skipped=0, 10993ms) ===
+✔ finalized, initiated and accepted commercial updates are rejected (3.7543ms)
+✔ draft transition is blocked for initiated and accepted agreements (0.7583ms)
+✔ finalized and rejected agreements can return to draft (0.7046ms)
+✔ ambiguous group relationships remain guarded (0.6716ms)
+✔ a concurrent change rejects a stale commercial update and agreement acceptance (8.1015ms)
+✔ mocked create, reload, update and duplicate preserve pricing and order without notifications (3.7578ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10686.998
+
+
+=== src/modules/quotations/quotation-structured-http.test.ts (exit=0, tests=3, pass=3, fail=0, skipped=0, 12403ms) ===
+✔ structured update route requires JWT and administrator role, and accepts versioned payload (183.4027ms)
+✔ capability is administrator-only and follows the default-off server gate (34.7103ms)
+✔ private service notes are returned to administrators but not staff through the guarded detail endpoint (24.8955ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12053.1977
+
+
+=== src/modules/quotations/quotation-structured-pdf-renderer.test.ts (exit=0, tests=6, pass=6, fail=0, skipped=0, 15403ms) ===
+✔ font resolution fails cleanly on missing directory and succeeds on bundled Noto Sans (7.3628ms)
+✔ structured PDF renderer validates boundary, rejects legacy/invalid logos, unsupported glyphs, and handles missing logo fallback (372.6263ms)
+✔ renders ₹56,175, ₹2,44,125, and ₹61,000 fixtures with native rupee, exact charges, and private-note exclusion (4451.3479ms)
+✔ multipage oversized text, oversized table rows, repeated headers, page numbering, and determinism (2216.4096ms)
+✔ grapheme-safe fragmentation, long continuation headers/footers, and 16pt grand total (908.5696ms)
+✔ missing optional fields omit null/undefined/NaN/Invalid Date and preserve numeric zero guestCount (192.4268ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14902.0981
+
+
+=== src/modules/quotations/quotation-structured-persistence.test.ts (exit=0, tests=4, pass=4, fail=0, skipped=0, 13625ms) ===
+✔ structured event quotation persists, moves, versions and duplicates atomically (rollback-only) (2450.2395ms)
+✔ real failed transaction leaves no partial quotation or sections (161.1244ms)
+✔ independent database connections reject competing structured edits (458.6493ms)
+✔ concurrent price, section deletion and item moves reject stale competing writes (422.7993ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13345.0925
+
+
+=== src/modules/quotations/quotation-structured-renderer.test.ts (exit=0, tests=9, pass=9, fail=0, skipped=0, 7088ms) ===
+✔ formatInrString enforces 2-decimal precision, Indian grouping, and rejects >2 fractional digits or malformed inputs (2.902ms)
+✔ formatDocumentDate validates real calendar dates, leap years, and rejects impossible dates or malformed suffixes (0.6291ms)
+✔ logo asset boundary restricts path traversal, rejects MIME/signature mismatches, truncated payloads, and oversized URIs (104.031ms)
+✔ validation boundary rejects legacy mode, unsupported versions, and unknown entry kinds (2.2666ms)
+✔ Fixture A (₹58,275) remains on legacy compatibility path and is rejected by structured renderer (7.8264ms)
+✔ Fixture B (₹56,175), Fixture C (₹244,125), and Fixture D (₹61,000) render accurate scope, packages and commercial totals (145.8729ms)
+✔ ordering, repeated dishes, and exactly-once package scope (root, child, unsectioned, and missing-entry fallback) (84.5347ms)
+✔ security: escapes HTML/XSS payloads across all fields, excludes private markers, and produces deterministic output (65.2627ms)
+✔ large content (100 dishes, 50 specs, 50 components) and missing optional fields render cleanly without truncation (41.3242ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6711.6955
+
+
+=== src/modules/quotations/service-details-persistence.test.ts (exit=0, tests=3, pass=3, fail=0, skipped=0, 12254ms) ===
+✔ complete event scope, private-only updates and duplication preserve ₹244,125 (PostgreSQL rollback) (658.8117ms)
+✔ late catalog failure rolls back service details and private notes (191.4958ms)
+✔ independent connections reject concurrent service-scope and pricing edits (381.1249ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11950.6468
+
+
+=== src/modules/quotations/service-details.test.ts (exit=0, tests=3, pass=3, fail=0, skipped=0, 4346ms) ===
+✔ service details validate and normalize ordered scope without changing decimal quantities (1.8022ms)
+✔ service details reject unknown keys, malformed quantities, scripts, excess sizes and invalid versions (0.9333ms)
+✔ customer and agreement projections exclude private markers at all nested levels (1.5846ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4015.8438
+
+
+SUMMARY:
+{
+  "executedAt": "2026-12-29T11:15:57.758Z",
+  "fileCount": 32,
+  "failedFiles": 0,
+  "totalTests": 147,
+  "totalPass": 147,
+  "totalFail": 0,
+  "totalSkipped": 0,
+  "perFile": [
+    {
+      "file": "src/modules/items/catalog-milestone4.test.ts",
+      "exitCode": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 13991
+    },
+    {
+      "file": "src/modules/items/item-alias-http.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 5297
+    },
+    {
+      "file": "src/modules/items/item-aliases.test.ts",
+      "exitCode": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 4677
+    },
+    {
+      "file": "src/modules/quotations/agreement-lifecycle-milestone1.test.ts",
+      "exitCode": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 10473
+    },
+    {
+      "file": "src/modules/quotations/agreement-milestone2-integration.test.ts",
+      "exitCode": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 37576
+    },
+    {
+      "file": "src/modules/quotations/agreement-milestone3.test.ts",
+      "exitCode": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 27341
+    },
+    {
+      "file": "src/modules/quotations/agreement-protected-initiation.test.ts",
+      "exitCode": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 12795
+    },
+    {
+      "file": "src/modules/quotations/agreement-protected-response.test.ts",
+      "exitCode": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 10657
+    },
+    {
+      "file": "src/modules/quotations/agreement-revision-integrity.test.ts",
+      "exitCode": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 30182
+    },
+    {
+      "file": "src/modules/quotations/agreement-revision-retrieval.test.ts",
+      "exitCode": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 12142
+    },
+    {
+      "file": "src/modules/quotations/agreement-snapshot-v2.test.ts",
+      "exitCode": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 6890
+    },
+    {
+      "file": "src/modules/quotations/agreement-structured-html-renderer.test.ts",
+      "exitCode": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 8514
+    },
+    {
+      "file": "src/modules/quotations/agreement-structured-pdf-renderer.test.ts",
+      "exitCode": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 105747
+    },
+    {
+      "file": "src/modules/quotations/quotation-builder-update.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 6769
+    },
+    {
+      "file": "src/modules/quotations/quotation-concurrency.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 6897
+    },
+    {
+      "file": "src/modules/quotations/quotation-customer-presentation.test.ts",
+      "exitCode": 0,
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 7266
+    },
+    {
+      "file": "src/modules/quotations/quotation-http.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 7226
+    },
+    {
+      "file": "src/modules/quotations/quotation-integrity.test.ts",
+      "exitCode": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 6699
+    },
+    {
+      "file": "src/modules/quotations/quotation-lifecycle.test.ts",
+      "exitCode": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 7038
+    },
+    {
+      "file": "src/modules/quotations/quotation-persistence.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 6922
+    },
+    {
+      "file": "src/modules/quotations/quotation-presentation-controller.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 6896
+    },
+    {
+      "file": "src/modules/quotations/quotation-pricing.test.ts",
+      "exitCode": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 3132
+    },
+    {
+      "file": "src/modules/quotations/quotation-renderer.test.ts",
+      "exitCode": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 21043
+    },
+    {
+      "file": "src/modules/quotations/quotation-sections.test.ts",
+      "exitCode": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 4221
+    },
+    {
+      "file": "src/modules/quotations/quotation-semantic-parity.test.ts",
+      "exitCode": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 28652
+    },
+    {
+      "file": "src/modules/quotations/quotation-state.test.ts",
+      "exitCode": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 10993
+    },
+    {
+      "file": "src/modules/quotations/quotation-structured-http.test.ts",
+      "exitCode": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 12403
+    },
+    {
+      "file": "src/modules/quotations/quotation-structured-pdf-renderer.test.ts",
+      "exitCode": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 15403
+    },
+    {
+      "file": "src/modules/quotations/quotation-structured-persistence.test.ts",
+      "exitCode": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 13625
+    },
+    {
+      "file": "src/modules/quotations/quotation-structured-renderer.test.ts",
+      "exitCode": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 7088
+    },
+    {
+      "file": "src/modules/quotations/service-details-persistence.test.ts",
+      "exitCode": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 12254
+    },
+    {
+      "file": "src/modules/quotations/service-details.test.ts",
+      "exitCode": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 4346
+    }
+  ]
+}

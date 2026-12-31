@@ -1,0 +1,64 @@
+{
+  "auditedAt": "2026-12-24T07:59:08.299Z",
+  "frontend": {
+    "page": "apps/web/src/pages/customer/agreement.tsx",
+    "service": "apps/web/src/features/customer-portal/customer-portal.service.ts",
+    "flows": [
+      {
+        "action": "LOAD_AGREEMENT_HTML",
+        "uiHandler": "onView() / onSelect()",
+        "clientCall": "customerPortalService.myAgreementHtml(token, id)",
+        "route": "GET /api/portal/quotations/my/:id/agreement-html"
+      },
+      {
+        "action": "ACCEPT_AGREEMENT",
+        "uiHandler": "onAccept()",
+        "clientCall": "customerPortalService.acceptAgreement(token, id, reviewedAgreement.agreementId)",
+        "route": "POST /api/portal/quotations/my/:id/agreement/accept"
+      },
+      {
+        "action": "REJECT_AGREEMENT",
+        "uiHandler": "onCorrect()",
+        "clientCall": "customerPortalService.rejectAgreement(token, id, corrReason.trim(), reviewedAgreement.agreementId)",
+        "route": "POST /api/portal/quotations/my/:id/agreement/reject"
+      }
+    ]
+  },
+  "backend": {
+    "controller": "apps/api/src/modules/quotations/quotations-public.controller.ts",
+    "routes": [
+      {
+        "method": "GET",
+        "path": "portal/quotations/my/:id/agreement-html",
+        "handler": "myQuotationAgreementHtml",
+        "calls": "quotationsService.getMyPortalAgreementHtml -> retrieveProtectedPortalAgreementHtml"
+      },
+      {
+        "method": "POST",
+        "path": "portal/quotations/my/:id/agreement/accept",
+        "dto": "RespondAgreementDto",
+        "handler": "acceptMyQuotationAgreement",
+        "calls": "quotationsService.acceptMyPortalAgreement(phone, id, dto.agreementId)"
+      },
+      {
+        "method": "POST",
+        "path": "portal/quotations/my/:id/agreement/reject",
+        "dto": "RejectAgreementDto",
+        "handler": "rejectMyQuotationAgreement",
+        "calls": "quotationsService.rejectMyPortalAgreement(phone, id, dto.reason, dto.agreementId)"
+      }
+    ],
+    "notifications": [
+      {
+        "trigger": "acceptMyPortalAgreement",
+        "gateway": "workflowGateway.emitAgreementFeedback(status=ACCEPTED)",
+        "email": "notifyCustomerByEmail(updated.id, 'AGREEMENT_ACCEPTED', undefined, undefined, agreementId) -> retrieveProtectedAgreementEmailPdf (EMAIL_PDF)"
+      },
+      {
+        "trigger": "rejectMyPortalAgreement",
+        "gateway": "workflowGateway.emitAgreementFeedback(status=REJECTED, reason)",
+        "email": "NONE (customer rejection does not invoke notifyCustomerByEmail)"
+      }
+    ]
+  }
+}

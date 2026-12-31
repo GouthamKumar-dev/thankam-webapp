@@ -1,0 +1,1770 @@
+{
+  "executedAt": "2026-12-29T06:49:53.635Z",
+  "targetDatabase": "localhost/thankam_events",
+  "sourceApprovedManifestSha256": "6f57fde6ca5fa586e694d8e2ae79a143382aff68e33b9fa19cd691c3626c4c36",
+  "executedManifestSha256": "875c2e8528c68fa5450b3a64a5018deab1c5152db230678a688aa3a7c76d6b91",
+  "entriesHashIdenticalToApproved": true,
+  "backupFilePath": "C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\step2_pre_exec_backup.json",
+  "inTransactionDryRunGate": {
+    "validatedTotal": 48,
+    "readyCount": 47,
+    "alreadyAppliedCount": 1,
+    "blockedCount": 0
+  },
+  "committedExecution": {
+    "mode": "APPLY",
+    "committed": true,
+    "appliedCount": 47,
+    "alreadyAppliedCount": 1,
+    "blockedCount": 0,
+    "entries": [
+      {
+        "itemId": "2afb7976-755f-4640-acf6-63ac11ea5898",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Chicken Tikka\", category e4a1215b-3447-4e78-8f90-208b5674061d, +1 visibility).",
+        "duplicateGroup": "D001",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Chicken Tikka",
+          "categoryId": "5b7c92b0-861d-4f26-bab8-69dad5e1bf0b",
+          "categoryPath": "Food > GENERAL > Arabian Dishes",
+          "unit": "guest",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e6e29d32c626.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Chicken Tikka",
+          "categoryId": "e4a1215b-3447-4e78-8f90-208b5674061d",
+          "categoryPath": "Food > GENERAL > Arabic Grills & Shawarma",
+          "unit": "guest",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e6e29d32c626.webp",
+          "secondaryCategoryIds": [
+            "81768d6f-9462-44b1-a495-45d352b3264a"
+          ],
+          "secondaryCategoryPaths": [
+            "Food > GENERAL > Tandoor Counter"
+          ]
+        }
+      },
+      {
+        "itemId": "ecc94a4d-9b57-49f8-a6cd-7a0d13a8fa9c",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Chicken Tikka\" into canonical survivor 2afb7976-755f-4640-acf6-63ac11ea5898, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D001",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "2afb7976-755f-4640-acf6-63ac11ea5898",
+        "before": {
+          "name": "Chicken Tikka",
+          "categoryId": "81768d6f-9462-44b1-a495-45d352b3264a",
+          "categoryPath": "Food > GENERAL > Tandoor Counter",
+          "unit": "guest",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_66118e0096b4d26.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Chicken Tikka",
+          "isActive": false,
+          "mergedIntoSurvivorId": "2afb7976-755f-4640-acf6-63ac11ea5898",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "8adaa89e-3202-4dd7-8cb9-423aa71301f2",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Fish Tikka\", category e4a1215b-3447-4e78-8f90-208b5674061d, +1 visibility).",
+        "duplicateGroup": "D002",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Fish Tikka",
+          "categoryId": "5b7c92b0-861d-4f26-bab8-69dad5e1bf0b",
+          "categoryPath": "Food > GENERAL > Arabian Dishes",
+          "unit": "guest",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e6ee9cc3bc26.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Fish Tikka",
+          "categoryId": "e4a1215b-3447-4e78-8f90-208b5674061d",
+          "categoryPath": "Food > GENERAL > Arabic Grills & Shawarma",
+          "unit": "guest",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e6ee9cc3bc26.webp",
+          "secondaryCategoryIds": [
+            "81768d6f-9462-44b1-a495-45d352b3264a"
+          ],
+          "secondaryCategoryPaths": [
+            "Food > GENERAL > Tandoor Counter"
+          ]
+        }
+      },
+      {
+        "itemId": "ae10d140-b33d-40cc-a1f1-5d140b1165f1",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Fish Tikka\" into canonical survivor 8adaa89e-3202-4dd7-8cb9-423aa71301f2, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D002",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "8adaa89e-3202-4dd7-8cb9-423aa71301f2",
+        "before": {
+          "name": "Fish Tikka",
+          "categoryId": "81768d6f-9462-44b1-a495-45d352b3264a",
+          "categoryPath": "Food > GENERAL > Tandoor Counter",
+          "unit": "guest",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_66118e822a77926.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Fish Tikka",
+          "isActive": false,
+          "mergedIntoSurvivorId": "8adaa89e-3202-4dd7-8cb9-423aa71301f2",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "f2e8d16c-0f52-47ce-8a31-6c158c058d82",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Reshmi Kabab\", category e4a1215b-3447-4e78-8f90-208b5674061d, +1 visibility).",
+        "duplicateGroup": "D003",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Reshmi Kabab",
+          "categoryId": "5b7c92b0-861d-4f26-bab8-69dad5e1bf0b",
+          "categoryPath": "Food > GENERAL > Arabian Dishes",
+          "unit": "guest",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e6ec97b67926.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Reshmi Kabab",
+          "categoryId": "e4a1215b-3447-4e78-8f90-208b5674061d",
+          "categoryPath": "Food > GENERAL > Arabic Grills & Shawarma",
+          "unit": "guest",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e6ec97b67926.webp",
+          "secondaryCategoryIds": [
+            "81768d6f-9462-44b1-a495-45d352b3264a"
+          ],
+          "secondaryCategoryPaths": [
+            "Food > GENERAL > Tandoor Counter"
+          ]
+        }
+      },
+      {
+        "itemId": "b7c74f35-125d-498a-b4ba-63f968494d47",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Reshmi Kabab\" into canonical survivor f2e8d16c-0f52-47ce-8a31-6c158c058d82, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D003",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "f2e8d16c-0f52-47ce-8a31-6c158c058d82",
+        "before": {
+          "name": "Reshmi Kabab",
+          "categoryId": "81768d6f-9462-44b1-a495-45d352b3264a",
+          "categoryPath": "Food > GENERAL > Tandoor Counter",
+          "unit": "guest",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_66118e26a94cf26.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Reshmi Kabab",
+          "isActive": false,
+          "mergedIntoSurvivorId": "f2e8d16c-0f52-47ce-8a31-6c158c058d82",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "4a3c0829-fbf3-4cee-851b-739f16e51d42",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Chapati\", category 5b199f8e-1a61-4f5d-a029-2d2ddebd12c8, +1 visibility).",
+        "duplicateGroup": "D005",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Chappathi",
+          "categoryId": "a091e0f9-d314-4db5-b709-5226c5c29494",
+          "categoryPath": "Food > GENERAL > Breads",
+          "unit": "piece",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_6610ec43e83b026.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Chapati",
+          "categoryId": "5b199f8e-1a61-4f5d-a029-2d2ddebd12c8",
+          "categoryPath": "Food > GENERAL > Breads & Flatbreads",
+          "unit": "piece",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_6610ec43e83b026.webp",
+          "secondaryCategoryIds": [
+            "dc3bd47a-ad1c-47fe-ad45-48aca046f91b"
+          ],
+          "secondaryCategoryPaths": [
+            "Food > GENERAL > Evening Snacks"
+          ]
+        }
+      },
+      {
+        "itemId": "de8e2297-ac5a-421f-bcbf-99a991e2ebe2",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Chappathi\" into canonical survivor 4a3c0829-fbf3-4cee-851b-739f16e51d42, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D005",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "4a3c0829-fbf3-4cee-851b-739f16e51d42",
+        "before": {
+          "name": "Chappathi",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa076f233126.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Chappathi",
+          "isActive": false,
+          "mergedIntoSurvivorId": "4a3c0829-fbf3-4cee-851b-739f16e51d42",
+          "preservedAliasOnSurvivor": "Chappathi"
+        }
+      },
+      {
+        "itemId": "c093ca9e-c062-4891-bebd-6f88c32b9bc7",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Parotta\", category 5b199f8e-1a61-4f5d-a029-2d2ddebd12c8, +1 visibility).",
+        "duplicateGroup": "D006",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Parotta",
+          "categoryId": "a091e0f9-d314-4db5-b709-5226c5c29494",
+          "categoryPath": "Food > GENERAL > Breads",
+          "unit": "piece",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_6610e9a0af2d726.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Parotta",
+          "categoryId": "5b199f8e-1a61-4f5d-a029-2d2ddebd12c8",
+          "categoryPath": "Food > GENERAL > Breads & Flatbreads",
+          "unit": "piece",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_6610e9a0af2d726.webp",
+          "secondaryCategoryIds": [
+            "dc3bd47a-ad1c-47fe-ad45-48aca046f91b"
+          ],
+          "secondaryCategoryPaths": [
+            "Food > GENERAL > Evening Snacks"
+          ]
+        }
+      },
+      {
+        "itemId": "cf4d577e-a68a-4ea8-95fa-107b6b0fe76e",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Parotta\" into canonical survivor c093ca9e-c062-4891-bebd-6f88c32b9bc7, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D006",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "c093ca9e-c062-4891-bebd-6f88c32b9bc7",
+        "before": {
+          "name": "Parotta",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa04f33f9826.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Parotta",
+          "isActive": false,
+          "mergedIntoSurvivorId": "c093ca9e-c062-4891-bebd-6f88c32b9bc7",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "c128681f-af24-4624-9e5c-856ecb43dba8",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Muttamala\", category 6c631ae6-9319-4065-8a70-028a3b3ac7a4, +1 visibility).",
+        "duplicateGroup": "D007",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Mutta Mala",
+          "categoryId": "84f8b65c-de00-4cad-9b19-5d819d5ec020",
+          "categoryPath": "Food > GENERAL > Desserts",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": null,
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Muttamala",
+          "categoryId": "6c631ae6-9319-4065-8a70-028a3b3ac7a4",
+          "categoryPath": "Food > GENERAL > Traditional Sweets",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e594554e7026.webp",
+          "secondaryCategoryIds": [
+            "0a986cd3-2cfe-45f1-b8e0-9ff218dbb172"
+          ],
+          "secondaryCategoryPaths": [
+            "Food > GENERAL > Malabar Snacks"
+          ]
+        }
+      },
+      {
+        "itemId": "d0ade8cd-3cc6-47cb-8832-91294a644b5c",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Muttamala\" into canonical survivor c128681f-af24-4624-9e5c-856ecb43dba8, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D007",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "c128681f-af24-4624-9e5c-856ecb43dba8",
+        "before": {
+          "name": "Muttamala",
+          "categoryId": "0a986cd3-2cfe-45f1-b8e0-9ff218dbb172",
+          "categoryPath": "Food > GENERAL > Malabar Snacks",
+          "unit": "piece",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e594554e7026.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Muttamala",
+          "isActive": false,
+          "mergedIntoSurvivorId": "c128681f-af24-4624-9e5c-856ecb43dba8",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "735ffa3a-fbee-486d-8359-7c640b3c683c",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Pazhampori (Banana Fry)\", category 0a986cd3-2cfe-45f1-b8e0-9ff218dbb172, +2 visibility).",
+        "duplicateGroup": "D008",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Pazhampori",
+          "categoryId": "0a986cd3-2cfe-45f1-b8e0-9ff218dbb172",
+          "categoryPath": "Food > GENERAL > Malabar Snacks",
+          "unit": "piece",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e59b1c627226.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Pazhampori (Banana Fry)",
+          "categoryId": "0a986cd3-2cfe-45f1-b8e0-9ff218dbb172",
+          "categoryPath": "Food > GENERAL > Malabar Snacks",
+          "unit": "piece",
+          "description": "Authentic Kerala ripe plantain fritters (Ethakka Appam) fried golden in pure coconut oil.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e59b1c627226.webp",
+          "secondaryCategoryIds": [
+            "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+            "73988531-7d6b-41ad-be89-fe9276ee4228"
+          ],
+          "secondaryCategoryPaths": [
+            "Food > GENERAL > Evening Snacks",
+            "Food > GENERAL > Starters"
+          ]
+        }
+      },
+      {
+        "itemId": "d1ddc6d9-1207-4651-8463-efb2ed23592a",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Banana Fry\" into canonical survivor 735ffa3a-fbee-486d-8359-7c640b3c683c, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D008",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "735ffa3a-fbee-486d-8359-7c640b3c683c",
+        "before": {
+          "name": "Banana Fry",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa199c786026.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Banana Fry",
+          "isActive": false,
+          "mergedIntoSurvivorId": "735ffa3a-fbee-486d-8359-7c640b3c683c",
+          "preservedAliasOnSurvivor": "Banana Fry"
+        }
+      },
+      {
+        "itemId": "4951bd18-dce8-4738-a3b3-f3f4aa2b4400",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Pazham Pori\" into canonical survivor 735ffa3a-fbee-486d-8359-7c640b3c683c, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D008",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "735ffa3a-fbee-486d-8359-7c640b3c683c",
+        "before": {
+          "name": "Pazham Pori",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "piece",
+          "description": "Authentic Kerala ripe plantain fritters (Ethakka Appam) fried golden in pure coconut oil.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa199c786026.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Pazham Pori",
+          "isActive": false,
+          "mergedIntoSurvivorId": "735ffa3a-fbee-486d-8359-7c640b3c683c",
+          "preservedAliasOnSurvivor": "Pazham Pori"
+        }
+      },
+      {
+        "itemId": "19db43fa-8d30-42d1-babd-4f9925e2963c",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Banana Fry\" into canonical survivor 735ffa3a-fbee-486d-8359-7c640b3c683c, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D008",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "735ffa3a-fbee-486d-8359-7c640b3c683c",
+        "before": {
+          "name": "Banana Fry",
+          "categoryId": "73988531-7d6b-41ad-be89-fe9276ee4228",
+          "categoryPath": "Food > GENERAL > Starters",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_6610e5336717226.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Banana Fry",
+          "isActive": false,
+          "mergedIntoSurvivorId": "735ffa3a-fbee-486d-8359-7c640b3c683c",
+          "preservedAliasOnSurvivor": "Banana Fry"
+        }
+      },
+      {
+        "itemId": "fc9f81a9-85b8-4f0d-bbce-42dbcf52872e",
+        "action": "COMPOUND_UPDATE",
+        "status": "ALREADY_APPLIED",
+        "reason": "Compound update already applied cleanly.",
+        "duplicateGroup": "D009",
+        "role": "SURVIVOR_VERIFIED_NOOP",
+        "before": {
+          "name": "Kinnathappam",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa1533926226.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Kinnathappam",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa1533926226.webp",
+          "secondaryCategoryIds": [],
+          "secondaryCategoryPaths": []
+        }
+      },
+      {
+        "itemId": "97998bf5-8ec2-4f6d-8b8d-7a3006c1d4de",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Kinnathappam\" into canonical survivor fc9f81a9-85b8-4f0d-bbce-42dbcf52872e, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D009",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "fc9f81a9-85b8-4f0d-bbce-42dbcf52872e",
+        "before": {
+          "name": "Kinnathappam",
+          "categoryId": "73988531-7d6b-41ad-be89-fe9276ee4228",
+          "categoryPath": "Food > GENERAL > Starters",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_6610e5e55f3ac26.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Kinnathappam",
+          "isActive": false,
+          "mergedIntoSurvivorId": "fc9f81a9-85b8-4f0d-bbce-42dbcf52872e",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "be123302-7900-4885-8e19-7a7ec0b7cd92",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Mulaku Bajji\", category dc3bd47a-ad1c-47fe-ad45-48aca046f91b, +1 visibility).",
+        "duplicateGroup": "D010",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Mulaku Bajji",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "piece",
+          "description": "Crispy golden batter-fried long green banana chillies (Mirchi Bajji) served hot with onion coconut chutney.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa199c786026.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Mulaku Bajji",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "piece",
+          "description": "Crispy golden batter-fried long green banana chillies (Mirchi Bajji), served hot with onion-coconut chutney. Available for live preparation.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa199c786026.webp",
+          "secondaryCategoryIds": [
+            "91505fd1-8692-49da-9609-22ea775b589f"
+          ],
+          "secondaryCategoryPaths": [
+            "Food > GENERAL > Special Thattukada"
+          ]
+        }
+      },
+      {
+        "itemId": "9f2eea34-34a4-4329-aa37-bc5686f59b0b",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Mulaku Bajji\" into canonical survivor be123302-7900-4885-8e19-7a7ec0b7cd92, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D010",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "be123302-7900-4885-8e19-7a7ec0b7cd92",
+        "before": {
+          "name": "Mulaku Bajji",
+          "categoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+          "categoryPath": "Food > GENERAL > Special Thattukada",
+          "unit": "piece",
+          "description": "Hot chilli bajjis served live straight from the wok.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa199c786026.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Mulaku Bajji",
+          "isActive": false,
+          "mergedIntoSurvivorId": "be123302-7900-4885-8e19-7a7ec0b7cd92",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "a917c8ba-d7db-41dc-80b7-d348b602a852",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Samosa\", category dc3bd47a-ad1c-47fe-ad45-48aca046f91b, +0 visibility).",
+        "duplicateGroup": "D012",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Samoosa",
+          "categoryId": "73988531-7d6b-41ad-be89-fe9276ee4228",
+          "categoryPath": "Food > GENERAL > Starters",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_6610e608cff3226.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Samosa",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_6610e608cff3226.webp",
+          "secondaryCategoryIds": [],
+          "secondaryCategoryPaths": []
+        }
+      },
+      {
+        "itemId": "c4f8bc40-09c1-4691-afda-e869f907269b",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Samoosa\" into canonical survivor a917c8ba-d7db-41dc-80b7-d348b602a852, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D012",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "a917c8ba-d7db-41dc-80b7-d348b602a852",
+        "before": {
+          "name": "Samoosa",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa23be7c6e26.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Samoosa",
+          "isActive": false,
+          "mergedIntoSurvivorId": "a917c8ba-d7db-41dc-80b7-d348b602a852",
+          "preservedAliasOnSurvivor": "Samoosa"
+        }
+      },
+      {
+        "itemId": "4ac78c03-505e-4af5-b4cc-6233d5d76699",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Vazhakka Bajji\", category dc3bd47a-ad1c-47fe-ad45-48aca046f91b, +1 visibility).",
+        "duplicateGroup": "D013",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Vazhakka Bajji",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "piece",
+          "description": "Thinly sliced raw banana dipped in spiced gram flour batter and fried crisp in fresh coconut oil.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa199c786026.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Vazhakka Bajji",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "piece",
+          "description": "Thinly sliced raw banana dipped in spiced gram flour batter and fried crisp in fresh coconut oil. Available for live preparation.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa199c786026.webp",
+          "secondaryCategoryIds": [
+            "91505fd1-8692-49da-9609-22ea775b589f"
+          ],
+          "secondaryCategoryPaths": [
+            "Food > GENERAL > Special Thattukada"
+          ]
+        }
+      },
+      {
+        "itemId": "161172eb-c98f-4f98-9785-7d0ea12e5532",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Vazhakka Bajji\" into canonical survivor 4ac78c03-505e-4af5-b4cc-6233d5d76699, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D013",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "4ac78c03-505e-4af5-b4cc-6233d5d76699",
+        "before": {
+          "name": "Vazhakka Bajji",
+          "categoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+          "categoryPath": "Food > GENERAL > Special Thattukada",
+          "unit": "piece",
+          "description": "Hot raw banana bajjis fried live in fresh oil.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa199c786026.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Vazhakka Bajji",
+          "isActive": false,
+          "mergedIntoSurvivorId": "4ac78c03-505e-4af5-b4cc-6233d5d76699",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "66850876-cdb1-4e70-95fb-496a0b1ab5e6",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Vegetable Cutlet\", category dc3bd47a-ad1c-47fe-ad45-48aca046f91b, +0 visibility).",
+        "duplicateGroup": "D014",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Veg Cutlet",
+          "categoryId": "73988531-7d6b-41ad-be89-fe9276ee4228",
+          "categoryPath": "Food > GENERAL > Starters",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_66104b091db4126.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Vegetable Cutlet",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "piece",
+          "description": "Crispy breadcrumb-coated vegetable patties spiced with Malabar garam masala.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_66104b091db4126.webp",
+          "secondaryCategoryIds": [],
+          "secondaryCategoryPaths": []
+        }
+      },
+      {
+        "itemId": "c55bcf7a-2a81-4d1e-bc7f-0e44dfbaa129",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Veg Cutlet\" into canonical survivor 66850876-cdb1-4e70-95fb-496a0b1ab5e6, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D014",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "66850876-cdb1-4e70-95fb-496a0b1ab5e6",
+        "before": {
+          "name": "Veg Cutlet",
+          "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+          "categoryPath": "Food > GENERAL > Evening Snacks",
+          "unit": "piece",
+          "description": "Crispy breadcrumb-coated vegetable patties spiced with Malabar garam masala.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661fa23be7c6e26.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Veg Cutlet",
+          "isActive": false,
+          "mergedIntoSurvivorId": "66850876-cdb1-4e70-95fb-496a0b1ab5e6",
+          "preservedAliasOnSurvivor": "Veg Cutlet"
+        }
+      },
+      {
+        "itemId": "e6e26d95-3794-4c59-a067-a2a7ee8440cc",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Sulaimani\", category d33d8797-6025-49e3-8c80-39783ee923c7, +1 visibility).",
+        "duplicateGroup": "D016",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Sulaimani",
+          "categoryId": "4b8555e2-5f95-4182-8979-072adb8d013f",
+          "categoryPath": "Food > GENERAL > Hot Beverages",
+          "unit": "glass",
+          "description": "Fragrant Malabar spiced black tea brewed with fresh mint leaves, lemon juice, and crushed cardamom.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e68f19e75b26.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Sulaimani",
+          "categoryId": "d33d8797-6025-49e3-8c80-39783ee923c7",
+          "categoryPath": "Food > GENERAL > Tea & Coffee",
+          "unit": "glass",
+          "description": "Fragrant Malabar spiced black tea brewed with fresh mint leaves, lemon juice, and crushed cardamom.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e68f19e75b26.webp",
+          "secondaryCategoryIds": [
+            "91505fd1-8692-49da-9609-22ea775b589f"
+          ],
+          "secondaryCategoryPaths": [
+            "Food > GENERAL > Special Thattukada"
+          ]
+        }
+      },
+      {
+        "itemId": "384fec65-dc1b-4ec4-b28d-c5362a3db725",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Sulaimani\" into canonical survivor e6e26d95-3794-4c59-a067-a2a7ee8440cc, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D016",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "e6e26d95-3794-4c59-a067-a2a7ee8440cc",
+        "before": {
+          "name": "Sulaimani",
+          "categoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+          "categoryPath": "Food > GENERAL > Special Thattukada",
+          "unit": "glass",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e68f19e75b26.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Sulaimani",
+          "isActive": false,
+          "mergedIntoSurvivorId": "e6e26d95-3794-4c59-a067-a2a7ee8440cc",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "23631c2d-6be3-4b4a-810f-5b0a4d1877ee",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Unniyappam\", category 0a986cd3-2cfe-45f1-b8e0-9ff218dbb172, +1 visibility).",
+        "duplicateGroup": "D017",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Unniyappam",
+          "categoryId": "0a986cd3-2cfe-45f1-b8e0-9ff218dbb172",
+          "categoryPath": "Food > GENERAL > Malabar Snacks",
+          "unit": "piece",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e598de96a326.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Unniyappam",
+          "categoryId": "0a986cd3-2cfe-45f1-b8e0-9ff218dbb172",
+          "categoryPath": "Food > GENERAL > Malabar Snacks",
+          "unit": "piece",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661e598de96a326.webp",
+          "secondaryCategoryIds": [
+            "73988531-7d6b-41ad-be89-fe9276ee4228"
+          ],
+          "secondaryCategoryPaths": [
+            "Food > GENERAL > Starters"
+          ]
+        }
+      },
+      {
+        "itemId": "9dc0091f-3dbf-4d8a-881d-04f5690fa5c9",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Unniyappam\" into canonical survivor 23631c2d-6be3-4b4a-810f-5b0a4d1877ee, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D017",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "23631c2d-6be3-4b4a-810f-5b0a4d1877ee",
+        "before": {
+          "name": "Unniyappam",
+          "categoryId": "73988531-7d6b-41ad-be89-fe9276ee4228",
+          "categoryPath": "Food > GENERAL > Starters",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_6610e507ed08926.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Unniyappam",
+          "isActive": false,
+          "mergedIntoSurvivorId": "23631c2d-6be3-4b4a-810f-5b0a4d1877ee",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "37b70469-205b-4839-9e1e-b51f19a9d056",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Paneer Tikka\", category 8c3c47e5-13ba-414a-8d96-31e1b6b7d2ca, +1 visibility).",
+        "duplicateGroup": "D020",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Paneer Tikka",
+          "categoryId": "73988531-7d6b-41ad-be89-fe9276ee4228",
+          "categoryPath": "Food > GENERAL > Starters",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": null,
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Paneer Tikka",
+          "categoryId": "8c3c47e5-13ba-414a-8d96-31e1b6b7d2ca",
+          "categoryPath": "Food > GENERAL > Starters & Tandoor",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_66118e54adc6526.webp",
+          "secondaryCategoryIds": [
+            "81768d6f-9462-44b1-a495-45d352b3264a"
+          ],
+          "secondaryCategoryPaths": [
+            "Food > GENERAL > Tandoor Counter"
+          ]
+        }
+      },
+      {
+        "itemId": "a5f3e362-292a-4c03-9cd2-31e581c1960d",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Paneer Tikka\" into canonical survivor 37b70469-205b-4839-9e1e-b51f19a9d056, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D020",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "37b70469-205b-4839-9e1e-b51f19a9d056",
+        "before": {
+          "name": "Paneer Tikka",
+          "categoryId": "81768d6f-9462-44b1-a495-45d352b3264a",
+          "categoryPath": "Food > GENERAL > Tandoor Counter",
+          "unit": "guest",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_66118e54adc6526.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Paneer Tikka",
+          "isActive": false,
+          "mergedIntoSurvivorId": "37b70469-205b-4839-9e1e-b51f19a9d056",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "f401efb7-fe86-43cb-bcfb-5fb7402fe7f6",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Kichadi\", category b15ea97e-1fb8-4c90-a943-213ea767e7ef, +0 visibility).",
+        "duplicateGroup": "D021",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Kichadi",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d199279c7a26.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Kichadi",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": "Classic Kerala banquet lightly spiced curd and grated coconut relish tempered with mustard seeds and curry leaves (Cucumber / Okra / Bitter Gourd).",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d199279c7a26.webp",
+          "secondaryCategoryIds": [],
+          "secondaryCategoryPaths": []
+        }
+      },
+      {
+        "itemId": "9a8fd645-154a-4e03-97a5-aedc38e1e4b1",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Kichadi\" into canonical survivor f401efb7-fe86-43cb-bcfb-5fb7402fe7f6, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D021",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "f401efb7-fe86-43cb-bcfb-5fb7402fe7f6",
+        "before": {
+          "name": "Kichadi",
+          "categoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f",
+          "categoryPath": "Food > SADYA > SADYA",
+          "unit": "plate",
+          "description": "Classic Kerala banquet lightly spiced curd and grated coconut relish tempered with mustard seeds and curry leaves (Cucumber / Okra / Bitter Gourd).",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d199279c7a26.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Kichadi",
+          "isActive": false,
+          "mergedIntoSurvivorId": "f401efb7-fe86-43cb-bcfb-5fb7402fe7f6",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "58f8401d-6c04-4d23-8177-5fa65e6d1df4",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Kichadi (Pavakka / Bitter Gourd)\", category b15ea97e-1fb8-4c90-a943-213ea767e7ef, +0 visibility).",
+        "duplicateGroup": "D022",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Kichadi (Pavakka / Bitter Gourd)",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19bb55be226.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Kichadi (Pavakka / Bitter Gourd)",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": "Crispy fried bitter gourd slices mixed in spiced yogurt sauce.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19bb55be226.webp",
+          "secondaryCategoryIds": [],
+          "secondaryCategoryPaths": []
+        }
+      },
+      {
+        "itemId": "2d1d7f84-1f39-4212-a8c6-768b285e5e73",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Kichadi (Pavakka / Bitter Gourd)\" into canonical survivor 58f8401d-6c04-4d23-8177-5fa65e6d1df4, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D022",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "58f8401d-6c04-4d23-8177-5fa65e6d1df4",
+        "before": {
+          "name": "Kichadi (Pavakka / Bitter Gourd)",
+          "categoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f",
+          "categoryPath": "Food > SADYA > SADYA",
+          "unit": "plate",
+          "description": "Crispy fried bitter gourd slices mixed in spiced yogurt sauce.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19bb55be226.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Kichadi (Pavakka / Bitter Gourd)",
+          "isActive": false,
+          "mergedIntoSurvivorId": "58f8401d-6c04-4d23-8177-5fa65e6d1df4",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "c1183bba-370b-48e7-b29e-acf5ad9c13d0",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Madhura Pachadi\", category b15ea97e-1fb8-4c90-a943-213ea767e7ef, +0 visibility).",
+        "duplicateGroup": "D023",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Madhura Pachadi",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d1a00c940b26.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Madhura Pachadi",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": "Authentic sweet Sadhya pachadi slow-cooked with fresh ripe pineapple chunks, purple grapes, curd, and natural jaggery.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d1a00c940b26.webp",
+          "secondaryCategoryIds": [],
+          "secondaryCategoryPaths": []
+        }
+      },
+      {
+        "itemId": "8e1ab28a-60de-499e-81cb-a986d662b228",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Madhura Pachadi\" into canonical survivor c1183bba-370b-48e7-b29e-acf5ad9c13d0, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D023",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "c1183bba-370b-48e7-b29e-acf5ad9c13d0",
+        "before": {
+          "name": "Madhura Pachadi",
+          "categoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f",
+          "categoryPath": "Food > SADYA > SADYA",
+          "unit": "plate",
+          "description": "Authentic sweet Sadhya pachadi slow-cooked with fresh ripe pineapple chunks, purple grapes, curd, and natural jaggery.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d1a00c940b26.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Madhura Pachadi",
+          "isActive": false,
+          "mergedIntoSurvivorId": "c1183bba-370b-48e7-b29e-acf5ad9c13d0",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "1ee1d00f-41cb-4306-b390-db2f6fde2a6c",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Pachadi\", category b15ea97e-1fb8-4c90-a943-213ea767e7ef, +0 visibility).",
+        "duplicateGroup": "D024",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Pachadi",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19dfb37fc26.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Pachadi",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": "Traditional Kerala sweet and tangy yogurt relish prepared with mustard and coconut paste.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19dfb37fc26.webp",
+          "secondaryCategoryIds": [],
+          "secondaryCategoryPaths": []
+        }
+      },
+      {
+        "itemId": "278fe5d7-d28c-460d-b078-7b53b293c903",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Pachadi\" into canonical survivor 1ee1d00f-41cb-4306-b390-db2f6fde2a6c, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D024",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "1ee1d00f-41cb-4306-b390-db2f6fde2a6c",
+        "before": {
+          "name": "Pachadi",
+          "categoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f",
+          "categoryPath": "Food > SADYA > SADYA",
+          "unit": "plate",
+          "description": "Traditional Kerala sweet and tangy yogurt relish prepared with mustard and coconut paste.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19dfb37fc26.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Pachadi",
+          "isActive": false,
+          "mergedIntoSurvivorId": "1ee1d00f-41cb-4306-b390-db2f6fde2a6c",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "e618a9e7-2dd4-4a7d-ab29-2e3594c51697",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Beetroot Pachadi\", category b15ea97e-1fb8-4c90-a943-213ea767e7ef, +0 visibility).",
+        "duplicateGroup": "D025",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Pachadi (Beetroot)",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19dfb37fc26.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Beetroot Pachadi",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": "Vibrant pink-hued grated beetroot cooked in coconut yogurt gravy.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19dfb37fc26.webp",
+          "secondaryCategoryIds": [],
+          "secondaryCategoryPaths": []
+        }
+      },
+      {
+        "itemId": "7b33c898-1dce-4d66-952b-ebab5a110527",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Pachadi (Beetroot)\" into canonical survivor e618a9e7-2dd4-4a7d-ab29-2e3594c51697, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D025",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "e618a9e7-2dd4-4a7d-ab29-2e3594c51697",
+        "before": {
+          "name": "Pachadi (Beetroot)",
+          "categoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f",
+          "categoryPath": "Food > SADYA > SADYA",
+          "unit": "plate",
+          "description": "Vibrant pink-hued grated beetroot cooked in coconut yogurt gravy.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19dfb37fc26.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Pachadi (Beetroot)",
+          "isActive": false,
+          "mergedIntoSurvivorId": "e618a9e7-2dd4-4a7d-ab29-2e3594c51697",
+          "preservedAliasOnSurvivor": "Pachadi (Beetroot)"
+        }
+      },
+      {
+        "itemId": "ce2fa22c-4b6e-4aca-89c3-26633ce084f2",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Pineapple Pachadi\", category b15ea97e-1fb8-4c90-a943-213ea767e7ef, +0 visibility).",
+        "duplicateGroup": "D026",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Pachadi (Pineapple)",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d1a00c940b26.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Pineapple Pachadi",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": "Sweet and tangy crushed pineapple slow-cooked in mustard yogurt sauce.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d1a00c940b26.webp",
+          "secondaryCategoryIds": [],
+          "secondaryCategoryPaths": []
+        }
+      },
+      {
+        "itemId": "3f165ce1-f9a3-437a-865d-8315d149e88a",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Pachadi (Pineapple)\" into canonical survivor ce2fa22c-4b6e-4aca-89c3-26633ce084f2, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D026",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "ce2fa22c-4b6e-4aca-89c3-26633ce084f2",
+        "before": {
+          "name": "Pachadi (Pineapple)",
+          "categoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f",
+          "categoryPath": "Food > SADYA > SADYA",
+          "unit": "plate",
+          "description": "Sweet and tangy crushed pineapple slow-cooked in mustard yogurt sauce.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d1a00c940b26.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Pachadi (Pineapple)",
+          "isActive": false,
+          "mergedIntoSurvivorId": "ce2fa22c-4b6e-4aca-89c3-26633ce084f2",
+          "preservedAliasOnSurvivor": "Pachadi (Pineapple)"
+        }
+      },
+      {
+        "itemId": "300e7685-faeb-46cd-9720-3a404aae049a",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Thoran\", category b15ea97e-1fb8-4c90-a943-213ea767e7ef, +0 visibility).",
+        "duplicateGroup": "D027",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Thoran",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19681404026.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Thoran",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": "Traditional Kerala dry vegetable stir-fry with grated fresh coconut, shallots, and curry leaves (Cabbage / Beans / Raw Banana).",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19681404026.webp",
+          "secondaryCategoryIds": [],
+          "secondaryCategoryPaths": []
+        }
+      },
+      {
+        "itemId": "cfb3cf50-c800-4971-9981-435a7e60af8f",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Thoran\" into canonical survivor 300e7685-faeb-46cd-9720-3a404aae049a, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D027",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "300e7685-faeb-46cd-9720-3a404aae049a",
+        "before": {
+          "name": "Thoran",
+          "categoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f",
+          "categoryPath": "Food > SADYA > SADYA",
+          "unit": "plate",
+          "description": "Traditional Kerala dry vegetable stir-fry with grated fresh coconut, shallots, and curry leaves (Cabbage / Beans / Raw Banana).",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19681404026.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Thoran",
+          "isActive": false,
+          "mergedIntoSurvivorId": "300e7685-faeb-46cd-9720-3a404aae049a",
+          "preservedAliasOnSurvivor": null
+        }
+      },
+      {
+        "itemId": "54088242-e3d3-4386-a501-dc308c67ee68",
+        "action": "COMPOUND_UPDATE",
+        "status": "READY",
+        "reason": "Applied compound update (\"Thoran (Beans Poriyal)\", category b15ea97e-1fb8-4c90-a943-213ea767e7ef, +0 visibility).",
+        "duplicateGroup": "D028",
+        "role": "SURVIVOR_UPDATE",
+        "before": {
+          "name": "Thoran (Beans Poriyal)",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": null,
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19681404026.webp",
+          "secondaryCategoryIds": []
+        },
+        "after": {
+          "name": "Thoran (Beans Poriyal)",
+          "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+          "categoryPath": "Food > SADYA",
+          "unit": "plate",
+          "description": "Fresh French beans stir-fried with grated coconut and mustard seeds.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19681404026.webp",
+          "secondaryCategoryIds": [],
+          "secondaryCategoryPaths": []
+        }
+      },
+      {
+        "itemId": "483294b3-a212-4066-a509-a1a78ec82579",
+        "action": "RETIRE_DUPLICATE_MERGE",
+        "status": "READY",
+        "reason": "Merged duplicate \"Thoran (Beans Poriyal)\" into canonical survivor 54088242-e3d3-4386-a501-dc308c67ee68, remapped menus/templates/services, and retired duplicate row.",
+        "duplicateGroup": "D028",
+        "role": "DUPLICATE_RETIRE_MERGE",
+        "survivorItemId": "54088242-e3d3-4386-a501-dc308c67ee68",
+        "before": {
+          "name": "Thoran (Beans Poriyal)",
+          "categoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f",
+          "categoryPath": "Food > SADYA > SADYA",
+          "unit": "plate",
+          "description": "Fresh French beans stir-fried with grated coconut and mustard seeds.",
+          "imageUrl": "https://cdn.eypas.com/uploads/400x400_661d19681404026.webp",
+          "isActive": true
+        },
+        "after": {
+          "name": "Thoran (Beans Poriyal)",
+          "isActive": false,
+          "mergedIntoSurvivorId": "54088242-e3d3-4386-a501-dc308c67ee68",
+          "preservedAliasOnSurvivor": null
+        }
+      }
+    ]
+  },
+  "readOnlyIdempotentRerun": {
+    "mode": "DRY_RUN",
+    "validatedTotal": 48,
+    "readyCount": 0,
+    "alreadyAppliedCount": 48,
+    "blockedCount": 0
+  },
+  "mergeLedgerProvenance": {
+    "161172eb-c98f-4f98-9785-7d0ea12e5532": {
+      "mergedAt": "2026-12-29T06:49:51.913Z",
+      "sourceName": "Vazhakka Bajji",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "4ac78c03-505e-4af5-b4cc-6233d5d76699",
+      "sourceCategoryId": "91505fd1-8692-49da-9609-22ea775b589f"
+    },
+    "19db43fa-8d30-42d1-babd-4f9925e2963c": {
+      "mergedAt": "2026-12-29T06:49:51.828Z",
+      "sourceName": "Banana Fry",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "735ffa3a-fbee-486d-8359-7c640b3c683c",
+      "sourceCategoryId": "73988531-7d6b-41ad-be89-fe9276ee4228"
+    },
+    "278fe5d7-d28c-460d-b078-7b53b293c903": {
+      "mergedAt": "2026-12-29T06:49:52.054Z",
+      "sourceName": "Pachadi",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "1ee1d00f-41cb-4306-b390-db2f6fde2a6c",
+      "sourceCategoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f"
+    },
+    "2d1d7f84-1f39-4212-a8c6-768b285e5e73": {
+      "mergedAt": "2026-12-29T06:49:52.016Z",
+      "sourceName": "Kichadi (Pavakka / Bitter Gourd)",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "58f8401d-6c04-4d23-8177-5fa65e6d1df4",
+      "sourceCategoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f"
+    },
+    "384fec65-dc1b-4ec4-b28d-c5362a3db725": {
+      "mergedAt": "2026-12-29T06:49:51.943Z",
+      "sourceName": "Sulaimani",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "e6e26d95-3794-4c59-a067-a2a7ee8440cc",
+      "sourceCategoryId": "91505fd1-8692-49da-9609-22ea775b589f"
+    },
+    "3f165ce1-f9a3-437a-865d-8315d149e88a": {
+      "mergedAt": "2026-12-29T06:49:52.103Z",
+      "sourceName": "Pachadi (Pineapple)",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "ce2fa22c-4b6e-4aca-89c3-26633ce084f2",
+      "sourceCategoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f"
+    },
+    "483294b3-a212-4066-a509-a1a78ec82579": {
+      "mergedAt": "2026-12-29T06:49:52.144Z",
+      "sourceName": "Thoran (Beans Poriyal)",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "54088242-e3d3-4386-a501-dc308c67ee68",
+      "sourceCategoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f"
+    },
+    "4951bd18-dce8-4738-a3b3-f3f4aa2b4400": {
+      "mergedAt": "2026-12-29T06:49:51.811Z",
+      "sourceName": "Pazham Pori",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "735ffa3a-fbee-486d-8359-7c640b3c683c",
+      "sourceCategoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b"
+    },
+    "7b33c898-1dce-4d66-952b-ebab5a110527": {
+      "mergedAt": "2026-12-29T06:49:52.079Z",
+      "sourceName": "Pachadi (Beetroot)",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "e618a9e7-2dd4-4a7d-ab29-2e3594c51697",
+      "sourceCategoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f"
+    },
+    "8e1ab28a-60de-499e-81cb-a986d662b228": {
+      "mergedAt": "2026-12-29T06:49:52.033Z",
+      "sourceName": "Madhura Pachadi",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "c1183bba-370b-48e7-b29e-acf5ad9c13d0",
+      "sourceCategoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f"
+    },
+    "97998bf5-8ec2-4f6d-8b8d-7a3006c1d4de": {
+      "mergedAt": "2026-12-29T06:49:51.845Z",
+      "sourceName": "Kinnathappam",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "fc9f81a9-85b8-4f0d-bbce-42dbcf52872e",
+      "sourceCategoryId": "73988531-7d6b-41ad-be89-fe9276ee4228"
+    },
+    "9a8fd645-154a-4e03-97a5-aedc38e1e4b1": {
+      "mergedAt": "2026-12-29T06:49:51.996Z",
+      "sourceName": "Kichadi",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "f401efb7-fe86-43cb-bcfb-5fb7402fe7f6",
+      "sourceCategoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f"
+    },
+    "9dc0091f-3dbf-4d8a-881d-04f5690fa5c9": {
+      "mergedAt": "2026-12-29T06:49:51.955Z",
+      "sourceName": "Unniyappam",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "23631c2d-6be3-4b4a-810f-5b0a4d1877ee",
+      "sourceCategoryId": "73988531-7d6b-41ad-be89-fe9276ee4228"
+    },
+    "9f2eea34-34a4-4329-aa37-bc5686f59b0b": {
+      "mergedAt": "2026-12-29T06:49:51.870Z",
+      "sourceName": "Mulaku Bajji",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "be123302-7900-4885-8e19-7a7ec0b7cd92",
+      "sourceCategoryId": "91505fd1-8692-49da-9609-22ea775b589f"
+    },
+    "a5f3e362-292a-4c03-9cd2-31e581c1960d": {
+      "mergedAt": "2026-12-29T06:49:51.979Z",
+      "sourceName": "Paneer Tikka",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "37b70469-205b-4839-9e1e-b51f19a9d056",
+      "sourceCategoryId": "81768d6f-9462-44b1-a495-45d352b3264a"
+    },
+    "ae10d140-b33d-40cc-a1f1-5d140b1165f1": {
+      "mergedAt": "2026-12-29T06:49:51.705Z",
+      "sourceName": "Fish Tikka",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "8adaa89e-3202-4dd7-8cb9-423aa71301f2",
+      "sourceCategoryId": "81768d6f-9462-44b1-a495-45d352b3264a"
+    },
+    "b7c74f35-125d-498a-b4ba-63f968494d47": {
+      "mergedAt": "2026-12-29T06:49:51.726Z",
+      "sourceName": "Reshmi Kabab",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "f2e8d16c-0f52-47ce-8a31-6c158c058d82",
+      "sourceCategoryId": "81768d6f-9462-44b1-a495-45d352b3264a"
+    },
+    "c4f8bc40-09c1-4691-afda-e869f907269b": {
+      "mergedAt": "2026-12-29T06:49:51.895Z",
+      "sourceName": "Samoosa",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "a917c8ba-d7db-41dc-80b7-d348b602a852",
+      "sourceCategoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b"
+    },
+    "c55bcf7a-2a81-4d1e-bc7f-0e44dfbaa129": {
+      "mergedAt": "2026-12-29T06:49:51.930Z",
+      "sourceName": "Veg Cutlet",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "66850876-cdb1-4e70-95fb-496a0b1ab5e6",
+      "sourceCategoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b"
+    },
+    "cf4d577e-a68a-4ea8-95fa-107b6b0fe76e": {
+      "mergedAt": "2026-12-29T06:49:51.765Z",
+      "sourceName": "Parotta",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "c093ca9e-c062-4891-bebd-6f88c32b9bc7",
+      "sourceCategoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b"
+    },
+    "cfb3cf50-c800-4971-9981-435a7e60af8f": {
+      "mergedAt": "2026-12-29T06:49:52.126Z",
+      "sourceName": "Thoran",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "300e7685-faeb-46cd-9720-3a404aae049a",
+      "sourceCategoryId": "785f8008-405c-4d2b-9121-9b96494fbc2f"
+    },
+    "d0ade8cd-3cc6-47cb-8832-91294a644b5c": {
+      "mergedAt": "2026-12-29T06:49:51.778Z",
+      "sourceName": "Muttamala",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "c128681f-af24-4624-9e5c-856ecb43dba8",
+      "sourceCategoryId": "0a986cd3-2cfe-45f1-b8e0-9ff218dbb172"
+    },
+    "d1ddc6d9-1207-4651-8463-efb2ed23592a": {
+      "mergedAt": "2026-12-29T06:49:51.795Z",
+      "sourceName": "Banana Fry",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "735ffa3a-fbee-486d-8359-7c640b3c683c",
+      "sourceCategoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b"
+    },
+    "de8e2297-ac5a-421f-bcbf-99a991e2ebe2": {
+      "mergedAt": "2026-12-29T06:49:51.746Z",
+      "sourceName": "Chappathi",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "4a3c0829-fbf3-4cee-851b-739f16e51d42",
+      "sourceCategoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b"
+    },
+    "ecc94a4d-9b57-49f8-a6cd-7a0d13a8fa9c": {
+      "mergedAt": "2026-12-29T06:49:51.670Z",
+      "sourceName": "Chicken Tikka",
+      "preMergeRefs": {
+        "menuCount": 0,
+        "quoteCount": 0,
+        "serviceCount": 0,
+        "templateCount": 0
+      },
+      "survivorItemId": "2afb7976-755f-4640-acf6-63ac11ea5898",
+      "sourceCategoryId": "81768d6f-9462-44b1-a495-45d352b3264a"
+    }
+  },
+  "heldRecordsVerification": [
+    {
+      "itemId": "2782731f-186a-4f67-9a17-4e22a2bbd5c1",
+      "name": "Beef Khorma",
+      "categoryId": "d4441ed1-5ce9-4ec7-8723-a887b38acc4d",
+      "isActive": true,
+      "byteIdenticalToPreExecution": true
+    },
+    {
+      "itemId": "fccb138f-9f43-41a5-a51e-f0e29a2661c4",
+      "name": "Beef Khorma",
+      "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+      "isActive": true,
+      "byteIdenticalToPreExecution": true
+    },
+    {
+      "itemId": "0e04ba3b-3f41-40f0-8d43-af5970e146a4",
+      "name": "Parippu Vada",
+      "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+      "isActive": true,
+      "byteIdenticalToPreExecution": true
+    },
+    {
+      "itemId": "59e793b2-9d09-4f0d-9d6c-44a1f8c2ee99",
+      "name": "Parippu Vada",
+      "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+      "isActive": true,
+      "byteIdenticalToPreExecution": true
+    },
+    {
+      "itemId": "7a330a1b-70bb-4531-8e2b-bad424f99901",
+      "name": "Parippu Vada",
+      "categoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+      "isActive": true,
+      "byteIdenticalToPreExecution": true
+    },
+    {
+      "itemId": "e5bda959-05ba-4ebe-be96-549fb9a1ef24",
+      "name": "Fish Curry",
+      "categoryId": "123ca218-c8b3-451b-93df-a50f449224f9",
+      "isActive": true,
+      "byteIdenticalToPreExecution": true
+    },
+    {
+      "itemId": "a4cec2af-8390-4020-886e-ee6c5c95c62a",
+      "name": "Fish Curry",
+      "categoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+      "isActive": true,
+      "byteIdenticalToPreExecution": true
+    },
+    {
+      "itemId": "127921a2-cdfc-4d43-af93-39c82c5b2af5",
+      "name": "Kappa Mulaku Chutney",
+      "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+      "isActive": true,
+      "byteIdenticalToPreExecution": true
+    },
+    {
+      "itemId": "84b43413-4469-40a4-9efb-b923f2fe10e6",
+      "name": "Kappa Mulaku Chutney",
+      "categoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+      "isActive": true,
+      "byteIdenticalToPreExecution": true
+    },
+    {
+      "itemId": "850b3e94-0ef1-496e-85f1-7d570cd52535",
+      "name": "Sambar",
+      "categoryId": "b15ea97e-1fb8-4c90-a943-213ea767e7ef",
+      "isActive": true,
+      "byteIdenticalToPreExecution": true
+    },
+    {
+      "itemId": "e1073852-5138-41e8-9506-3e9cef7fe492",
+      "name": "Sambar",
+      "categoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+      "isActive": true,
+      "byteIdenticalToPreExecution": true
+    }
+  ],
+  "liveCatalogAndPortalVerification": {
+    "adminTreeCategories": 75,
+    "publicTreeUniqueFoodItems": 602,
+    "publicTreePlacementsWithSecondaryVisibility": 615,
+    "nestedSadyaPreservedInAdminTree": true,
+    "nestedSadyaHiddenInPublicTree": true,
+    "aliasSearchVerified": true,
+    "portalRequestRejectsRetiredAndAcceptsSurvivorRollback": true
+  },
+  "preservationCheck": {
+    "preCounts": {
+      "User": 3,
+      "Category": 75,
+      "Item": 660,
+      "ItemAlias": 10,
+      "Menu": 1,
+      "MenuItem": 4,
+      "Quotation": 4,
+      "QuotationItem": 14,
+      "QuotationSection": 0,
+      "AgreementRevision": 0,
+      "Setting": 1,
+      "EventQuotationTemplate": 0,
+      "ReferenceImageAsset": 0,
+      "ItemCategoryVisibility": 0,
+      "EventServiceCatalogItem": 0
+    },
+    "postCounts": {
+      "User": 3,
+      "Category": 75,
+      "Item": 660,
+      "ItemAlias": 19,
+      "Menu": 1,
+      "MenuItem": 4,
+      "Quotation": 4,
+      "QuotationItem": 14,
+      "QuotationSection": 0,
+      "AgreementRevision": 0,
+      "Setting": 2,
+      "EventQuotationTemplate": 0,
+      "ReferenceImageAsset": 0,
+      "ItemCategoryVisibility": 13,
+      "EventServiceCatalogItem": 0
+    },
+    "preFingerprints": {
+      "User": "1ec55f3b3a33c08e3fb508ff5e260795a21532f6d84999538bf4fe1e48921ac0",
+      "Category": "5be967342f3f3d3529098d398d960d16230d766a6216acec719cb48ea60750e0",
+      "Item": "8ddd1a07157bc79f01abb63168fb8b81b34438822260c2a2600b336121c42125",
+      "ItemAlias": "5cb610974be2abf90dadcf86abe5a8a7e039765e6b3556f8928fa23e43bd483c",
+      "Menu": "1f1e381168bf84685abb1c5f4b822caf842b6e1506abe79cadbf68701a798fcf",
+      "MenuItem": "06bdf6a0a3dc10173e0a73e04688afcd83681c8398889091b597fa4756a17e1f",
+      "Quotation": "c064efe7de4646e192f899df3abb3121c19809509efab702b8eaff66034f380c",
+      "QuotationItem": "c31d4922e6356dd8ebe3cd98e83d5c3fa502775ad6f08fb94ece3694cbd48cf0",
+      "QuotationSection": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "AgreementRevision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "Setting": "41af78ae61e241702a35a20a05bc0a6496b3b5d01ce79b09d78887393cb8ca40",
+      "EventQuotationTemplate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ReferenceImageAsset": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ItemCategoryVisibility": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "EventServiceCatalogItem": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "postFingerprints": {
+      "User": "1ec55f3b3a33c08e3fb508ff5e260795a21532f6d84999538bf4fe1e48921ac0",
+      "Category": "5be967342f3f3d3529098d398d960d16230d766a6216acec719cb48ea60750e0",
+      "Item": "ae84a10080bf1551d2128c61900b92df056d78e87a02875087dfa4c2c48efb62",
+      "ItemAlias": "69e4378ea3cdd1e938ebe55b8602ed27261e7cca9f69d8db9fb7c3bf688b4ce6",
+      "Menu": "1f1e381168bf84685abb1c5f4b822caf842b6e1506abe79cadbf68701a798fcf",
+      "MenuItem": "06bdf6a0a3dc10173e0a73e04688afcd83681c8398889091b597fa4756a17e1f",
+      "Quotation": "c064efe7de4646e192f899df3abb3121c19809509efab702b8eaff66034f380c",
+      "QuotationItem": "c31d4922e6356dd8ebe3cd98e83d5c3fa502775ad6f08fb94ece3694cbd48cf0",
+      "QuotationSection": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "AgreementRevision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "Setting": "374bc22bdda3cccfa456f281d09bfa39c3c5b720eb44316d286361c929dda75d",
+      "EventQuotationTemplate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ReferenceImageAsset": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ItemCategoryVisibility": "6acaca9a444d5a74837fb0a833273fe8b8f38e34912390a7eaeada5163cd6b04",
+      "EventServiceCatalogItem": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "allNonScopeTablesIdentical": true,
+    "migrationCountBefore": 13,
+    "migrationCountAfter": 13,
+    "original152Count": 152,
+    "original152HashBefore": "0504f19dd1d0a513af7ca9bcfa69143051349e92bf8d7656dbfa9aded7947bd7",
+    "original152HashAfter": "0504f19dd1d0a513af7ca9bcfa69143051349e92bf8d7656dbfa9aded7947bd7",
+    "original152Identical": true,
+    "broaderArtifactFileCount": 796,
+    "orphanedPrivateRefImageFilesAfter": 0
+  }
+}

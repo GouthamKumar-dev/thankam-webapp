@@ -1,0 +1,62 @@
+{
+  "comparedAt": "2026-12-22T10:00:12.137Z",
+  "startingFileCount": 671,
+  "endingFileCount": 677,
+  "authorizedModifiedFiles": [
+    {
+      "path": "apps/api/src/modules/quotations/quotations.controller.ts",
+      "startSha256": "2a42d68048c912812722112677fd2c583703a550ddb8932a055528b69ebda74c",
+      "endSha256": "b960311581d25f5b5169706f4ae9eaa1de47fc76325e54b33b278d8254d05e3f"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.service.ts",
+      "startSha256": "97f5264e3175e63f781255c32c59ba896e8558748ddfbdf6041c37079e3f25ef",
+      "endSha256": "c5c3b17a6b1062ce5c6a19bfdfd62f4e9ff56b9eed19838c1b69cfc971c85fa3"
+    },
+    {
+      "path": "apps/web/src/features/quotations/quotations.service.ts",
+      "startSha256": "5bf66e628edd55b7cd95dc74c01b3390fd0450c9d0bf43032347030ec7f09409",
+      "endSha256": "fbd3ab2fc4e62b19fa5fc11f8090879308db3cb2b3749f8f37b738e0e1ef2eb6"
+    },
+    {
+      "path": "apps/web/src/pages/admin/customer-requests.tsx",
+      "startSha256": "35eacadbc53b9b1ca574a1537211a5b3838de7cbbc9ae652b4f895e2364ab2b2",
+      "endSha256": "144dd09c118b5c7f6f7d9e3d6b6e53594c16341ab2f84ee83ac5b528854a78d6"
+    }
+  ],
+  "authorizedAddedFiles": [
+    {
+      "path": "apps/api/src/modules/quotations/agreement-protected-initiation.test.ts",
+      "sha256": "5cb18a856519a8a06b966fd4949cbbb0c86a5a824c624c5c71e52d2500f020d4",
+      "bytes": 85975
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-protected-initiation.ts",
+      "sha256": "be55aba8da5280adc107a3be50c6dace63a07d2f2bfbdcf2ac0b67a31c1b37d8",
+      "bytes": 32924
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/initiate-agreement.dto.ts",
+      "sha256": "af65c587db6aa38074f0e175877301d4a98dd36a5d89623b8e62f6f0ea50ae51",
+      "bytes": 202
+    },
+    {
+      "path": "PHASE-2D5-3E43-E44-ACCEPTANCE-REJECTION-HANDOVER.md",
+      "sha256": "ab31935f04b22ac7ed6a9e2ebacff7532d82d75c5e9ccca754ffc5d780f77239",
+      "bytes": 3319
+    },
+    {
+      "path": "PHASE-2D5-3E43-PROTECTED-AGREEMENT-INITIATION-REPORT.md",
+      "sha256": "64c893be09daf28154d1a59c2e49174cf5a4237b2d9a08f22c7cbe76b03d5a5d",
+      "bytes": 9867
+    },
+    {
+      "path": "PHASE-2D5-3E43-PROTECTED-INITIATION-TRANSACTION-ARCHITECTURE.md",
+      "sha256": "2bfaac7b91e7abea5204fae69266d19b875c0a368c373de7c6401f981d057182",
+      "bytes": 4936
+    }
+  ],
+  "unexpectedChangeCount": 0,
+  "unexpectedChanges": [],
+  "allUnrelatedSourceUnchanged": true
+}

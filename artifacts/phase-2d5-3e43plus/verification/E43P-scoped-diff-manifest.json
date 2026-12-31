@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-22T12:57:45.931Z",
+  "diffs": [
+    {
+      "file": "apps/api/src/modules/quotations/agreement-protected-initiation.ts",
+      "beforeSha256": "be55aba8da5280adc107a3be50c6dace63a07d2f2bfbdcf2ac0b67a31c1b37d8",
+      "afterSha256": "631d21a10e04af872137f3a44ceef4194cd3f14262a12bd34bc5107d44203661",
+      "diffFile": "E43P-agreement-protected-initiation.ts.diff.patch"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/agreement-protected-initiation.test.ts",
+      "beforeSha256": "5cb18a856519a8a06b966fd4949cbbb0c86a5a824c624c5c71e52d2500f020d4",
+      "afterSha256": "11a929b67ba6b316fe6b56c794d6464ad03e85c5d65c9387bba40d840b4cb661",
+      "diffFile": "E43P-agreement-protected-initiation.test.ts.diff.patch"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotations.service.ts",
+      "beforeSha256": "c5c3b17a6b1062ce5c6a19bfdfd62f4e9ff56b9eed19838c1b69cfc971c85fa3",
+      "afterSha256": "20ac77464ee6adefeaaeac8f359c37aaacd0358e223a87e98ec54707fad82857",
+      "diffFile": "E43P-quotations.service.ts.diff.patch"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-concurrency.test.ts",
+      "beforeSha256": "c3a39a08e487c1ebec37125717c5516eda964899b3ac126c180a38495020918c",
+      "afterSha256": "fc07ba2101b4b5ed5393e55eb3f44a1fb7cd1f644512aea4899ec4d46107ab37",
+      "diffFile": "E43P-quotation-concurrency.test.ts.diff.patch"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-integrity.test.ts",
+      "beforeSha256": "9ae1397ceda5302b8842a890045854394b5dafe9826aa5a3dfa60f67e155886f",
+      "afterSha256": "ada0e6c4c93694c8c8c7523d4b124f8d55ca2357e2ec433c668c12135bd44535",
+      "diffFile": "E43P-quotation-integrity.test.ts.diff.patch"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-lifecycle.test.ts",
+      "beforeSha256": "0b5e4a5fa2fa8005900cb5ad232d823bcb93f00e99e2da7048e52a74f20a4751",
+      "afterSha256": "12be27d0842a58b6d4315bdf264c9b6a06986e3de102b34aadc90b61701ab41d",
+      "diffFile": "E43P-quotation-lifecycle.test.ts.diff.patch"
+    }
+  ]
+}

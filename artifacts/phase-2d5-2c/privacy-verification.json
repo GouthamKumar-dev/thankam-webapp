@@ -1,0 +1,9 @@
+{
+  "privateMarkerExcludedFromExtractedText": true,
+  "privateMarkerExcludedFromRawPdfBytesAndMetadata": true,
+  "remoteLogoUrlRejected": true,
+  "missingFontDirRejectedSafely": true,
+  "legacyModeRejected": true,
+  "unsupportedSchemaVersionRejected": true,
+  "xssAndHtmlPayloadsTreatedAsPlainText": true
+}

@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-22T08:12:04.663Z",
+  "resolvedInE42": [
+    {
+      "id": "E2-OBS-08",
+      "status": "RESOLVED",
+      "detail": "Candidate verification enforces inv.isComplete === true && inv.revisions.length === inv.totalRevisions."
+    },
+    {
+      "id": "E41-CANDIDATE-001",
+      "status": "RESOLVED",
+      "detail": "Verified by CAND-01..CAND-22 and Section 21 pure tests."
+    }
+  ],
+  "carriedForward": [
+    "E2-OBS-09 (mutation paths deferred to E.4.3/E.4.4)",
+    "E3-OBS-09",
+    "E3-OBS-11",
+    "E41-OBS-01..07"
+  ]
+}

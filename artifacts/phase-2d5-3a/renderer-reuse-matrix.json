@@ -1,0 +1,22 @@
+{
+  "reusableWithoutModification": [
+    "DOCUMENT_COLORS",
+    "DOCUMENT_TYPOGRAPHY",
+    "A4_GEOMETRY",
+    "formatInrString",
+    "formatDocumentDate",
+    "prepareLocalLogoDataUri",
+    "assertValidLogoDataUri",
+    "PdfLayoutEngine",
+    "NotoSansFonts"
+  ],
+  "reusableWithAdaptation": [
+    "quotation-structured-html-renderer.ts",
+    "quotation-structured-pdf-renderer.ts",
+    "quotation-semantic-parity.ts"
+  ],
+  "notSuitableForReuse": [
+    "legacy renderAgreementHtml 0-advance/external-font",
+    "legacy generateAgreementPdf Helvetica/50-50-advance"
+  ]
+}

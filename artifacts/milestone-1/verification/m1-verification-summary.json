@@ -1,0 +1,148 @@
+{
+  "verifiedAt": "2026-12-24T09:40:19.659Z",
+  "databasePreservation": {
+    "target": "localhost/thankam_events",
+    "startingCounts": {
+      "items": 660,
+      "categories": 50,
+      "aliases": 10,
+      "menuItems": 4,
+      "quotationItems": 14,
+      "quotations": 4,
+      "agreements": 0,
+      "sections": 0,
+      "privateNotes": 0,
+      "appliedMigrations": 11
+    },
+    "endingCounts": {
+      "items": 660,
+      "categories": 50,
+      "aliases": 10,
+      "menuItems": 4,
+      "quotationItems": 14,
+      "quotations": 4,
+      "agreements": 0,
+      "sections": 0,
+      "privateNotes": 0,
+      "appliedMigrations": 11
+    },
+    "all9FingerprintsMatch": true,
+    "appliedMigrationsCount": 11
+  },
+  "artifactsAndMigrations": {
+    "cdArtifactsCount": 152,
+    "cdArtifactsExactMatch": true,
+    "migrationFilesCount": 12,
+    "migrationFilesExactMatch": true
+  },
+  "protectedSourcePreservation": {
+    "allUnchanged": true,
+    "files": [
+      {
+        "rel": "apps/api/src/modules/quotations/agreement-revision-integrity.ts",
+        "beforeSha256": "75b042dcc16407ccdc6fd53c8989412de31c5f9b87544eb7acbe26d17575b85b",
+        "afterSha256": "75b042dcc16407ccdc6fd53c8989412de31c5f9b87544eb7acbe26d17575b85b"
+      },
+      {
+        "rel": "apps/api/src/modules/quotations/agreement-protected-initiation.ts",
+        "beforeSha256": "631d21a10e04af872137f3a44ceef4194cd3f14262a12bd34bc5107d44203661",
+        "afterSha256": "631d21a10e04af872137f3a44ceef4194cd3f14262a12bd34bc5107d44203661"
+      },
+      {
+        "rel": "apps/api/src/modules/quotations/agreement-snapshot.ts",
+        "beforeSha256": "ef29c97fc202b172d4f30bef323a71cda33510653036e459d95c0ea3234c3ac6",
+        "afterSha256": "ef29c97fc202b172d4f30bef323a71cda33510653036e459d95c0ea3234c3ac6"
+      },
+      {
+        "rel": "apps/api/src/modules/quotations/agreement-snapshot-v2.ts",
+        "beforeSha256": "f23e1987dbb002e17ff9565669aac83cbd4ff713b733d79730be23ddabaddcaa",
+        "afterSha256": "f23e1987dbb002e17ff9565669aac83cbd4ff713b733d79730be23ddabaddcaa"
+      },
+      {
+        "rel": "apps/api/src/modules/quotations/agreement-snapshot-reader.ts",
+        "beforeSha256": "57551fbcadec7b47900077c96d464ed241e9b6e745609107866a814eae2d722c",
+        "afterSha256": "57551fbcadec7b47900077c96d464ed241e9b6e745609107866a814eae2d722c"
+      },
+      {
+        "rel": "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+        "beforeSha256": "06b8880fddedbba9118baaf8c026a7562f083a1103504883c686ccb6489a7045",
+        "afterSha256": "06b8880fddedbba9118baaf8c026a7562f083a1103504883c686ccb6489a7045"
+      },
+      {
+        "rel": "apps/api/src/modules/quotations/agreement-structured-html-renderer.ts",
+        "beforeSha256": "a758a331ee504d58e41817832efa782905fdd615e0ce13a5d8095231573caf8d",
+        "afterSha256": "a758a331ee504d58e41817832efa782905fdd615e0ce13a5d8095231573caf8d"
+      },
+      {
+        "rel": "apps/api/src/modules/quotations/agreement-structured-pdf-renderer.ts",
+        "beforeSha256": "e0d395311504a927a98bb1897619e095183830cf2b92d7318844d370ff01bebd",
+        "afterSha256": "e0d395311504a927a98bb1897619e095183830cf2b92d7318844d370ff01bebd"
+      },
+      {
+        "rel": "apps/api/src/modules/quotations/quotation-pricing.ts",
+        "beforeSha256": "c2f878b120b267bf5cdbe7d835f94af976355522fd18fded79aa7db6d345c434",
+        "afterSha256": "c2f878b120b267bf5cdbe7d835f94af976355522fd18fded79aa7db6d345c434"
+      },
+      {
+        "rel": "apps/api/src/modules/quotations/quotation-customer-presentation.ts",
+        "beforeSha256": "2c86356279a869637e243947b360e2907e2ffd24e552ca2006100b4aeb8c7583",
+        "afterSha256": "2c86356279a869637e243947b360e2907e2ffd24e552ca2006100b4aeb8c7583"
+      },
+      {
+        "rel": "apps/api/prisma/schema.prisma",
+        "beforeSha256": "4c7b7e2363749a65e8288efde54f1df69d1a28a7eef8fc992b585da14a44ca0c",
+        "afterSha256": "4c7b7e2363749a65e8288efde54f1df69d1a28a7eef8fc992b585da14a44ca0c"
+      }
+    ]
+  },
+  "operationMatrix300": {
+    "totalScenarios": 300,
+    "changedCount": 0,
+    "exactMatch": true
+  },
+  "regression": {
+    "activeTestFilesCount": 30,
+    "tests": 125,
+    "pass": 125,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "allFilesExit0": true
+  },
+  "builds": {
+    "webBuild": {
+      "exitCode": 0,
+      "command": "npm run build",
+      "durationMs": 48643
+    },
+    "webTsc": {
+      "exitCode": 0,
+      "command": "npx tsc -p tsconfig.app.json --noEmit",
+      "durationMs": 17619
+    },
+    "apiBuild": {
+      "exitCode": 0,
+      "command": "npm run build",
+      "durationMs": 8902
+    },
+    "apiTsc": {
+      "exitCode": 0,
+      "command": "npx tsc -p tsconfig.build.json --noEmit",
+      "durationMs": 6508
+    }
+  },
+  "browserQa": {
+    "totalScenarios": 8,
+    "passedScenarios": 8,
+    "screenshots": [
+      "artifacts/milestone-1/screenshots/01-desktop-review-required-toast.png",
+      "artifacts/milestone-1/screenshots/02-desktop-agreement-preview.png",
+      "artifacts/milestone-1/screenshots/03-desktop-stale-conflict-409.png",
+      "artifacts/milestone-1/screenshots/04-desktop-accepted-signed.png",
+      "artifacts/milestone-1/screenshots/05-mobile-agreement-overview.png",
+      "artifacts/milestone-1/screenshots/06-mobile-rejected-status.png",
+      "artifacts/milestone-1/screenshots/07-desktop-admin-accepted-delete-locked.png",
+      "artifacts/milestone-1/screenshots/08-desktop-admin-alternate-email.png"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-12-19T13:12:05.407Z",
+  "QUOTATION_PRESENTATION_FOUNDATION_env": null,
+  "featureGateDefaultOff": true,
+  "deferredToPhase2D53E4": [
+    "initiateAgreement concurrency predicates & V2 snapshot issuance",
+    "acceptMyPortalAgreement / rejectMyPortalAgreement transactional mutation integration",
+    "remove() accepted-quotation deletion locking",
+    "manuallySendQuotationEmail() alternate-email mutation and attachment binding",
+    "E2-OBS-08 candidate issuance incomplete-inventory non-empty check"
+  ],
+  "lifecycleMutationsModified": false
+}

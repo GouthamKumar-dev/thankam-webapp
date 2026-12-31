@@ -1,0 +1,36 @@
+{
+  "executedAt": "2026-12-29T14:30:54.355Z",
+  "scenarios": [
+    {
+      "scenarioId": "RACE-E44-01",
+      "name": "Concurrent accept vs accept",
+      "fulfilled": 1,
+      "rejected": 1,
+      "finalStatus": "ACCEPTED",
+      "passed": true
+    },
+    {
+      "scenarioId": "RACE-E44-02",
+      "name": "Concurrent accept vs reject",
+      "fulfilled": 1,
+      "rejected": 1,
+      "finalStatus": "REJECTED",
+      "passed": true
+    },
+    {
+      "scenarioId": "RACE-E44-03",
+      "name": "Concurrent reject vs reject",
+      "fulfilled": 1,
+      "rejected": 1,
+      "finalStatus": "REJECTED",
+      "passed": true
+    },
+    {
+      "scenarioId": "RACE-E44-04",
+      "name": "Concurrent AgreementRevision tampering detected by Serializable lock/integrity",
+      "errStatus": 409,
+      "finalStatus": "INITIATED",
+      "passed": true
+    }
+  ]
+}

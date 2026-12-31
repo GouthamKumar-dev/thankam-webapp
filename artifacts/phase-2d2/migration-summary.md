@@ -1,0 +1,3 @@
+# Local migration verification
+
+On the verified local database `thankam_events` at `localhost:5432`, schema `public`, `npx prisma migrate deploy` applied `20261214000000_quotation_presentation_foundation`. Prisma reported all migrations successfully applied. `npx prisma generate` succeeded and `npx prisma migrate status` reported 10 migrations and an up-to-date schema. The migration adds presentation columns, a section table, indexes and ownership/referential constraints without backfilling historical quotations. `inventory-verification.json` records unchanged pre-existing business-field fingerprints and counts.

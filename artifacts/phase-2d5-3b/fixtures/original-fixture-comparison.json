@@ -1,0 +1,37 @@
+{
+  "legacyV1Total": "58275",
+  "structuredFixtures": [
+    {
+      "fixture": "structured-v2-fixture",
+      "exactProjectionMatch": true,
+      "total": "56175",
+      "sectionsCount": 3,
+      "commercialRowsCount": 5,
+      "payloadSha256": "75768736623e24f8cc1a59f284033b2f112ec9c6cc702c0c87b462a6c0e3a558"
+    },
+    {
+      "fixture": "complete-event-v2-fixture",
+      "exactProjectionMatch": true,
+      "total": "244125",
+      "sectionsCount": 2,
+      "commercialRowsCount": 6,
+      "payloadSha256": "1d9315d728f8526fa222002cd6b3b334b8f74a7cf2572d9a9851d82ba61589d7"
+    },
+    {
+      "fixture": "multiple-package-v2-fixture",
+      "exactProjectionMatch": true,
+      "total": "61000",
+      "sectionsCount": 2,
+      "commercialRowsCount": 6,
+      "payloadSha256": "549d9f3a24426965727e9b1fe2c81b9c1b7d7fbabb2c61b89bc4d2a2cfca8fd0"
+    },
+    {
+      "fixture": "premium-wedding-v2-fixture",
+      "exactProjectionMatch": true,
+      "total": "431550",
+      "sectionsCount": 2,
+      "commercialRowsCount": 7,
+      "payloadSha256": "94e9f8fe4aeb38d8e97f727d905e386bb005f877bba5c6fadf01c26502fdd044"
+    }
+  ]
+}

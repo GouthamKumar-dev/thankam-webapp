@@ -1,0 +1,50 @@
+{
+  "stages": {
+    "E4.2_candidate_integrity": [
+      "incomplete_inventory_isComplete_false_rejected",
+      "complete_inventory_accepted",
+      "uuid_collision_rejected",
+      "context_mismatch_rejected",
+      "snapshot_tamper_rejected",
+      "html_corruption_rejected",
+      "pdf_corruption_rejected",
+      "candidateArtifactVerified_distinct_from_issuedArtifactVerified",
+      "rejected_reissuance_preserves_prior_revision"
+    ],
+    "E4.3_protected_initiation": [
+      "eligible_initiation_succeeds",
+      "stale_commercialVersion_rejected",
+      "stale_reviewVersion_rejected",
+      "changed_lifecycle_rejected",
+      "concurrent_initiation_single_winner",
+      "tx_rollback_on_revision_or_quotation_failure",
+      "notification_bound_to_committed_revision",
+      "structured_issuance_remains_disabled"
+    ],
+    "E4.4_acceptance_and_rejection": [
+      "valid_v1_v2_accept_reject",
+      "wrong_customer_404",
+      "admin_source_404",
+      "soft_deleted_404",
+      "missing_commercialVersion_400_after_migration",
+      "stale_uuid_or_cv_409",
+      "missing_corrupt_html_pdf_snapshot_blocked_on_BOTH_accept_and_reject",
+      "concurrent_accept_vs_reject_single_winner",
+      "revision_artifacts_unchanged"
+    ],
+    "E4.5_accepted_protection": [
+      "accepted_soft_delete_blocked_409",
+      "accepted_permanent_delete_blocked",
+      "accepted_commercial_and_scope_mutation_blocked",
+      "alternate_email_does_not_mutate_customerEmail",
+      "accepted_manual_email_attaches_verified_agreement_pdf",
+      "request_status_update_blocked_on_accepted",
+      "non_accepted_delete_preserved"
+    ],
+    "E4.6_concurrency_and_integration": [
+      "race01_through_race18_two_connection_tests",
+      "complete_105plus_regression_baseline",
+      "db_fingerprints_and_cleanup_verified"
+    ]
+  }
+}

@@ -1,0 +1,1180 @@
+{
+  "totalScenarios": 31,
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "CAND-01",
+      "description": "Complete empty inventory on genuine NOT_INITIATED draft",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 0,
+        "suppliedRevisionCount": 0
+      },
+      "expected": {
+        "eligible": true,
+        "requiredFailureCode": null,
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": true,
+        "lifecycleClassification": "GENUINE_DRAFT_PREVIEW",
+        "failureCodes": [],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": true,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-02",
+      "description": "Complete historical inventory on REJECTED quotation with prior revisions preserved",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": true,
+        "requiredFailureCode": null,
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": true,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": true,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-03",
+      "description": "Explicitly incomplete empty inventory (isComplete: false)",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": false,
+        "totalRevisions": 0,
+        "suppliedRevisionCount": 0
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "GENUINE_DRAFT_PREVIEW",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-04",
+      "description": "Explicitly incomplete inventory with matching positive count (E2-OBS-08)",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": false,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-05",
+      "description": "Incomplete contradictory inventory (isComplete: false and count < totalRevisions)",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": false,
+        "totalRevisions": 3,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-06",
+      "description": "Missing isComplete property (absent key)",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": false,
+        "isCompleteType": "undefined",
+        "isCompleteValueRepr": "UNDEFINED",
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-07",
+      "description": "Null isComplete property",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "object",
+        "isCompleteValueRepr": "NULL",
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-08_string_true",
+      "description": "Invalid nonboolean isComplete (string_true) fails without coercion",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "string",
+        "isCompleteValueRepr": "true",
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-08_string_false",
+      "description": "Invalid nonboolean isComplete (string_false) fails without coercion",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "string",
+        "isCompleteValueRepr": "false",
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-08_number_1",
+      "description": "Invalid nonboolean isComplete (number_1) fails without coercion",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "number",
+        "isCompleteValueRepr": 1,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-08_number_0",
+      "description": "Invalid nonboolean isComplete (number_0) fails without coercion",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "number",
+        "isCompleteValueRepr": 0,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-08_object_empty",
+      "description": "Invalid nonboolean isComplete (object_empty) fails without coercion",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "object",
+        "isCompleteValueRepr": {},
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-09",
+      "description": "isComplete: true with missing records (revisions empty while totalRevisions=2)",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 0
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_STATE_INCONSISTENT",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "INCONSISTENT_AGREEMENT_STATE",
+        "failureCodes": [
+          "AGREEMENT_STATE_INCONSISTENT"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "NOT_CHECKED",
+        "htmlStatus": "NOT_CHECKED",
+        "pdfStatus": "NOT_CHECKED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-10",
+      "description": "Duplicate inventory revision identifiers",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_STATE_INCONSISTENT",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "INCONSISTENT_AGREEMENT_STATE",
+        "failureCodes": [
+          "AGREEMENT_STATE_INCONSISTENT"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "NOT_CHECKED",
+        "htmlStatus": "NOT_CHECKED",
+        "pdfStatus": "NOT_CHECKED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-11",
+      "description": "Cross-quotation inventory entry",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_OWNERSHIP_MISMATCH",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "INCONSISTENT_AGREEMENT_STATE",
+        "failureCodes": [
+          "AGREEMENT_REVISION_OWNERSHIP_MISMATCH"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "NOT_CHECKED",
+        "htmlStatus": "NOT_CHECKED",
+        "pdfStatus": "NOT_CHECKED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-12a_active",
+      "description": "Candidate UUID collides with active rejected revision",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+          "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "SNAPSHOT_CONTEXT_MISMATCH",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-12b_superseded",
+      "description": "Candidate UUID collides with superseded historical revision",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+          "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "SNAPSHOT_CONTEXT_MISMATCH",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-13",
+      "description": "Missing trusted candidate context",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "NOT_CHECKED",
+        "htmlStatus": "NOT_CHECKED",
+        "pdfStatus": "NOT_CHECKED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-14",
+      "description": "Trusted candidate agreementId mismatch",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+          "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "SNAPSHOT_CONTEXT_MISMATCH",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-15",
+      "description": "Candidate commercialVersion mismatch",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+          "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "SNAPSHOT_CONTEXT_MISMATCH",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-16",
+      "description": "Candidate issuedAt mismatch",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+          "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "SNAPSHOT_CONTEXT_MISMATCH",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-17",
+      "description": "Tampered candidate snapshot",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "SNAPSHOT_PAYLOAD_INTEGRITY_FAILED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-18",
+      "description": "Corrupted candidate HTML",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_HTML_CHECKSUM_MISMATCH",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_HTML_CHECKSUM_MISMATCH"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "CHECKSUM_MISMATCH",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-19",
+      "description": "Corrupted candidate PDF",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_PDF_CHECKSUM_MISMATCH",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_PDF_CHECKSUM_MISMATCH"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "CHECKSUM_MISMATCH"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-20",
+      "description": "Valid candidate result never sets issuedArtifactVerified",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 0,
+        "suppliedRevisionCount": 0
+      },
+      "expected": {
+        "eligible": true,
+        "requiredFailureCode": null,
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": true,
+        "lifecycleClassification": "GENUINE_DRAFT_PREVIEW",
+        "failureCodes": [],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": true,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "V2_REVISION_BOUND_VERIFIED",
+        "htmlStatus": "VERIFIED",
+        "pdfStatus": "VERIFIED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-21",
+      "description": "Ineligible lifecycle (INITIATED) blocked for candidate issuance",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 2,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_STATE_INCONSISTENT",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "ISSUED_REVISION_PRESENT",
+        "failureCodes": [
+          "AGREEMENT_STATE_INCONSISTENT"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "NOT_CHECKED",
+        "htmlStatus": "NOT_CHECKED",
+        "pdfStatus": "NOT_CHECKED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-B01_inv_null",
+      "description": "Entire revision inventory unavailable (null)",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "unavailable": true,
+        "rawType": "NULL"
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "INCONSISTENT_AGREEMENT_STATE",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "NOT_CHECKED",
+        "htmlStatus": "NOT_CHECKED",
+        "pdfStatus": "NOT_CHECKED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-B02_neg_total",
+      "description": "Negative declared totalRevisions",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": -1,
+        "suppliedRevisionCount": 0
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "INCONSISTENT_AGREEMENT_STATE",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "NOT_CHECKED",
+        "htmlStatus": "NOT_CHECKED",
+        "pdfStatus": "NOT_CHECKED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-B03_float_total",
+      "description": "Noninteger declared totalRevisions",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 1.5,
+        "suppliedRevisionCount": 2
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "INCONSISTENT_AGREEMENT_STATE",
+        "failureCodes": [
+          "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "NOT_CHECKED",
+        "htmlStatus": "NOT_CHECKED",
+        "pdfStatus": "NOT_CHECKED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-B04_bad_entry_meta",
+      "description": "Malformed revision metadata in inventory (blank id)",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 1,
+        "suppliedRevisionCount": 1
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_STATE_INCONSISTENT",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "INCONSISTENT_AGREEMENT_STATE",
+        "failureCodes": [
+          "AGREEMENT_STATE_INCONSISTENT"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "NOT_CHECKED",
+        "htmlStatus": "NOT_CHECKED",
+        "pdfStatus": "NOT_CHECKED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "CAND-B05_complete_with_contradictory_meta",
+      "description": "Complete inventory containing wrong commercialVersion < 1 metadata",
+      "operation": "VERIFY_NEW_ISSUANCE",
+      "inventorySummary": {
+        "hasIsCompleteProp": true,
+        "isCompleteType": "boolean",
+        "isCompleteValueRepr": true,
+        "totalRevisions": 1,
+        "suppliedRevisionCount": 1
+      },
+      "expected": {
+        "eligible": false,
+        "requiredFailureCode": "AGREEMENT_STATE_INCONSISTENT",
+        "issuedArtifactVerified": false
+      },
+      "actual": {
+        "eligible": false,
+        "lifecycleClassification": "INCONSISTENT_AGREEMENT_STATE",
+        "failureCodes": [
+          "AGREEMENT_STATE_INCONSISTENT"
+        ],
+        "verificationContext": "CANDIDATE_REVISION",
+        "candidateArtifactVerified": false,
+        "issuedArtifactVerified": false,
+        "snapshotStatus": "NOT_CHECKED",
+        "htmlStatus": "NOT_CHECKED",
+        "pdfStatus": "NOT_CHECKED"
+      },
+      "assertionOutcomes": {
+        "contextMatches": true,
+        "issuedRemainsFalse": true,
+        "eligibilityMatches": true,
+        "candidateVerifiedMatches": true,
+        "failureCodeMatches": true
+      },
+      "passed": true
+    }
+  ]
+}

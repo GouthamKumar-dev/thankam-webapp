@@ -1,0 +1,20 @@
+{
+  "checkpoint": "E.4.3+",
+  "verifiedAt": "2026-12-29T14:30:42.886Z",
+  "deterministicBarrierUsed": true,
+  "allPassed": true,
+  "cases": [
+    {
+      "scenarioId": "BIND-14",
+      "originalPdfPersistedIntact": true
+    },
+    {
+      "scenarioId": "BIND-15",
+      "originalSnapshotPersistedIntact": true
+    },
+    {
+      "scenarioId": "BIND-16",
+      "originalIdentityPersistedIntact": true
+    }
+  ]
+}

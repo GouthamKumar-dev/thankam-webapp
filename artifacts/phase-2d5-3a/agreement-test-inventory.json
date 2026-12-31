@@ -1,0 +1,40 @@
+[
+  {
+    "file": "quotation-integrity.test.ts",
+    "tests": 2,
+    "covers": [
+      "combined snapshot",
+      "rollback-only versioned response & immutable issued agreement"
+    ]
+  },
+  {
+    "file": "quotation-lifecycle.test.ts",
+    "tests": 2,
+    "covers": [
+      "draft->issue->response->agreement->duplicate",
+      "customer request conversion"
+    ]
+  },
+  {
+    "file": "quotation-concurrency.test.ts",
+    "tests": 1,
+    "covers": [
+      "competing quotation and agreement responses"
+    ]
+  },
+  {
+    "file": "quotation-state.test.ts",
+    "tests": 6,
+    "covers": [
+      "finalized/initiated/accepted guards",
+      "stale commercial update & agreement acceptance"
+    ]
+  },
+  {
+    "file": "quotation-http.test.ts",
+    "tests": 1,
+    "covers": [
+      "portal HTTP response auth & review identity"
+    ]
+  }
+]

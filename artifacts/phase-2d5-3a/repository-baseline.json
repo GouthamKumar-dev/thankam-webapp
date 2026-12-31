@@ -1,0 +1,15 @@
+{
+  "branch": "main",
+  "phase": "2D.5.3A",
+  "mode": "READ_ONLY_AUDIT",
+  "priorPhaseBaseline": {
+    "testsPassed": 81,
+    "testFiles": 22,
+    "parityPairs": 12,
+    "negativeScenarios": 25,
+    "apiBuildPassed": true,
+    "webBuildPassed": true
+  },
+  "auditModifiedAppSource": false,
+  "auditCreatedMigrations": false
+}

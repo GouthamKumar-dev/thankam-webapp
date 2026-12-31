@@ -1,0 +1,19 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\respond-agreement.dto.e44base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\dto\\respond-agreement.dto.ts"
+index d4a26cd..752d0d9 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\respond-agreement.dto.e44base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\dto\\respond-agreement.dto.ts"
+@@ -1,7 +1,11 @@
+-import { IsString, MinLength } from 'class-validator';
++import { IsInt, IsUUID, Max, Min } from 'class-validator';
+ 
+ export class RespondAgreementDto {
+-  @IsString()
+-  @MinLength(1)
++  @IsUUID('all')
+   agreementId!: string;
++
++  @IsInt()
++  @Min(1)
++  @Max(2147483647)
++  commercialVersion!: number;
+ }

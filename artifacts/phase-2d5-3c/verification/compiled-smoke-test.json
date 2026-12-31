@@ -1,0 +1,9 @@
+{
+  "compiledModule": "dist/modules/quotations/agreement-structured-html-renderer.js",
+  "status": "VERIFIED",
+  "failures": [],
+  "unverified": [],
+  "payloadSha256": "80527960325643b6576ceb4b9cb50bf3f42207cc2d41ac4346043925fac794c1",
+  "htmlSha256": "8bb5459e62789026d4d2776c2530e84d19476cd84f084e4c81ac5b5de390a860",
+  "htmlBytes": 1729635
+}

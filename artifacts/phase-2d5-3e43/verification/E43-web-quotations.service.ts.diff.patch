@@ -1,0 +1,18 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\web.quotations.service.e43base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\web\\src\\features\\quotations\\quotations.service.ts"
+index 820d428..9015f26 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\web.quotations.service.e43base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\web\\src\\features\\quotations\\quotations.service.ts"
+@@ -155,11 +155,8 @@ export const quotationsService = {
+     return data;
+   },
+ 
+-  async initiateAgreement(id: string, pdfBase64?: string, pdfFilename?: string) {
+-    const { data } = await apiClient.post(`/quotations/${id}/agreement/initiate`, {
+-      pdfBase64,
+-      pdfFilename,
+-    });
++  async initiateAgreement(id: string) {
++    const { data } = await apiClient.post(`/quotations/${id}/agreement/initiate`);
+     return data;
+   },
+ 

@@ -1,0 +1,41 @@
+{
+  "auditedAt": "2026-12-24T07:59:08.303Z",
+  "findings": [
+    {
+      "id": "E41-ACCEPTANCE-001",
+      "targetStage": "E.4.4",
+      "statusAtStart": "OPEN",
+      "resolutionPlan": "Enforce RespondAgreementDto UUID + commercialVersion, expose commercialVersion in portal HTML, execute ACCEPT_AGREEMENT integrity inside Serializable transaction with complete inventory and explicit predicates."
+    },
+    {
+      "id": "E41-REJECTION-001",
+      "targetStage": "E.4.4",
+      "statusAtStart": "OPEN",
+      "resolutionPlan": "Enforce RejectAgreementDto UUID + commercialVersion, execute REJECT_AGREEMENT integrity (snapshot + HTML + PDF) inside Serializable transaction with explicit predicates."
+    },
+    {
+      "id": "E41-CONTRACT-002",
+      "targetStage": "E.4.4",
+      "statusAtStart": "OPEN",
+      "resolutionPlan": "Return commercialVersion in GET agreement-html, store atomically with agreementId/html/presentation in agreement.tsx with stale-response race protection, submit { agreementId, commercialVersion } in customer-portal.service.ts."
+    },
+    {
+      "id": "E41-DELETION-001",
+      "targetStage": "E.4.5",
+      "statusAtStart": "OUT_OF_SCOPE_E45",
+      "resolutionPlan": "Deferred to E.4.5 (remove() accepted quotation deletion block)."
+    },
+    {
+      "id": "E41-NOTIFICATION-001",
+      "targetStage": "E.4.5",
+      "statusAtStart": "OUT_OF_SCOPE_E45",
+      "resolutionPlan": "Deferred to E.4.5 (manuallySendQuotationEmail alternate-email mutation). Note: AGREEMENT_ACCEPTED email already uses EMAIL_PDF protected retrieval."
+    },
+    {
+      "id": "E41-CONCURRENCY-001",
+      "targetStage": "E.4.5 / E.4.6",
+      "statusAtStart": "OUT_OF_SCOPE_E45_E46",
+      "resolutionPlan": "Deferred to E.4.5 / E.4.6 (updateCustomerRequestStatus accepted lock & setStatus predicates)."
+    }
+  ]
+}

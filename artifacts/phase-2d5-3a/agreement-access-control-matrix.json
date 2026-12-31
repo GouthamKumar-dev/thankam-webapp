@@ -1,0 +1,5 @@
+{
+  "adminRoutes": "JwtAuthGuard + RolesGuard(ADMIN)",
+  "portalRoutes": "CustomerPortalGuard + normalized phone match (getMyPortalQuotationById)",
+  "legacyMissingRevisionBehavior": "ConflictException LEGACY_AGREEMENT on portal; admin falls back to mutable render if activeAgreementId is null"
+}

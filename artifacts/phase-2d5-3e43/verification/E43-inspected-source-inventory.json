@@ -1,0 +1,121 @@
+{
+  "capturedAt": "2026-12-22T09:41:51.747Z",
+  "fileCount": 23,
+  "files": [
+    {
+      "path": "apps/api/src/modules/quotations/quotations.service.ts",
+      "bytes": 106545,
+      "sha256": "97f5264e3175e63f781255c32c59ba896e8558748ddfbdf6041c37079e3f25ef"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.controller.ts",
+      "bytes": 6054,
+      "sha256": "2a42d68048c912812722112677fd2c583703a550ddb8932a055528b69ebda74c"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations-public.controller.ts",
+      "bytes": 6049,
+      "sha256": "a1d8f52ceb62352f502fa8a1b06cc582b85373e2597ec2da49db129859946bc2"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.ts",
+      "bytes": 44400,
+      "sha256": "75b042dcc16407ccdc6fd53c8989412de31c5f9b87544eb7acbe26d17575b85b"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts",
+      "bytes": 85666,
+      "sha256": "d4538dd1d32bfa65cf8c32990bcb2b23a004eaa2b0144f81c14bc02a792621aa"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-retrieval.ts",
+      "bytes": 35691,
+      "sha256": "59a459e810e7846aa7484725e2f962149bd014b8805c0a55ada6e0a0b5be990f"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-retrieval.test.ts",
+      "bytes": 81718,
+      "sha256": "4ac03d5595e2095680bf6443d6dd3ad520dace3bb4a40dfa5d0be3722e2e1027"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot.ts",
+      "bytes": 525,
+      "sha256": "ef29c97fc202b172d4f30bef323a71cda33510653036e459d95c0ea3234c3ac6"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-v2.ts",
+      "bytes": 50107,
+      "sha256": "f23e1987dbb002e17ff9565669aac83cbd4ff713b733d79730be23ddabaddcaa"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+      "bytes": 8606,
+      "sha256": "06b8880fddedbba9118baaf8c026a7562f083a1103504883c686ccb6489a7045"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-reader.ts",
+      "bytes": 6417,
+      "sha256": "57551fbcadec7b47900077c96d464ed241e9b6e745609107866a814eae2d722c"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-pdf.service.ts",
+      "bytes": 48503,
+      "sha256": "3cc4892bb12b09108e45f5c36861798e8757a30bea550569d11430096fd28a3f"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-concurrency.test.ts",
+      "bytes": 10386,
+      "sha256": "c3a39a08e487c1ebec37125717c5516eda964899b3ac126c180a38495020918c"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-integrity.test.ts",
+      "bytes": 6706,
+      "sha256": "9ae1397ceda5302b8842a890045854394b5dafe9826aa5a3dfa60f67e155886f"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-lifecycle.test.ts",
+      "bytes": 7381,
+      "sha256": "0b5e4a5fa2fa8005900cb5ad232d823bcb93f00e99e2da7048e52a74f20a4751"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-http.test.ts",
+      "bytes": 4391,
+      "sha256": "8696ac6b86a5411d163dccda5e68a2ec874761de4ac2cc80c9c93a2a7e27f8ac"
+    },
+    {
+      "path": "apps/api/prisma/schema.prisma",
+      "bytes": 10703,
+      "sha256": "4c7b7e2363749a65e8288efde54f1df69d1a28a7eef8fc992b585da14a44ca0c"
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "bytes": 2316,
+      "sha256": "0754e660085b414ce2558ab81e247575ec1e8340f45ab0d071332884a3033335"
+    },
+    {
+      "path": "apps/web/src/features/quotations/quotations.service.ts",
+      "bytes": 6616,
+      "sha256": "5bf66e628edd55b7cd95dc74c01b3390fd0450c9d0bf43032347030ec7f09409"
+    },
+    {
+      "path": "apps/web/src/pages/admin/customer-requests.tsx",
+      "bytes": 148525,
+      "sha256": "35eacadbc53b9b1ca574a1537211a5b3838de7cbbc9ae652b4f895e2364ab2b2"
+    },
+    {
+      "path": "apps/web/src/pages/admin/quotation-builder.tsx",
+      "bytes": 32545,
+      "sha256": "9c5bbe03d99eafb98038c52ea107887a567cf4cee62eeb42b1ee2fe2b91d12ba"
+    },
+    {
+      "path": "apps/web/src/pages/admin/quotations.tsx",
+      "bytes": 195483,
+      "sha256": "54637997a829b7cc99dd9e690c3c7c66d6c702eef0c6d15ed91a1b8d9ab22a66"
+    },
+    {
+      "path": "apps/web/src/utils/agreement-pdf.ts",
+      "bytes": 35865,
+      "sha256": "3458da410f4d326f879bbd2a29d10344f83567206f5b8c389d8497aa087277f9"
+    }
+  ]
+}

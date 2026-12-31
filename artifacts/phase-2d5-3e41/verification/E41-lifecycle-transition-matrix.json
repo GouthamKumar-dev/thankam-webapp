@@ -1,0 +1,132 @@
+{
+  "totalTransitions": 7,
+  "transitions": [
+    {
+      "id": "TR-01",
+      "name": "Admin initiate agreement (initial or re-issue after REJECTED)",
+      "fromQuotationStatus": [
+        "FINALIZED",
+        "DRAFT (if CUSTOMER_PORTAL & CONVERTED)"
+      ],
+      "fromAgreementStatus": [
+        "NOT_INITIATED",
+        "REJECTED"
+      ],
+      "toQuotationStatus": "FINALIZED",
+      "toAgreementStatus": "INITIATED",
+      "actor": "ADMIN",
+      "entrypoint": "POST /quotations/:id/agreement/initiate -> QuotationsService.initiateAgreement",
+      "currentIntegrityCheck": "NONE (uses assertDocumentCompatible + makeAgreementSnapshot V1, ignores E.2 integrity engine)",
+      "currentPredicates": "where: { id, updatedAt, isDeleted: false }",
+      "requiredE4Stage": "E4.3"
+    },
+    {
+      "id": "TR-02",
+      "name": "Customer accept agreement",
+      "fromQuotationStatus": [
+        "FINALIZED"
+      ],
+      "fromAgreementStatus": [
+        "INITIATED"
+      ],
+      "toQuotationStatus": "FINALIZED",
+      "toAgreementStatus": "ACCEPTED",
+      "actor": "CUSTOMER_PORTAL",
+      "entrypoint": "POST /portal/quotations/my/:id/agreement/accept -> QuotationsService.acceptMyPortalAgreement",
+      "currentIntegrityCheck": "PARTIAL_UNVERIFIED (reads id + htmlSha256 only; zero snapshot/HTML-hash/PDF-hash/inventory verification)",
+      "currentPredicates": "where: { id, updatedAt, activeAgreementId: agreementId, commercialVersion, status: FINALIZED, agreementStatus: INITIATED, isDeleted: false }",
+      "requiredE4Stage": "E4.4"
+    },
+    {
+      "id": "TR-03",
+      "name": "Customer reject agreement",
+      "fromQuotationStatus": [
+        "FINALIZED"
+      ],
+      "fromAgreementStatus": [
+        "INITIATED"
+      ],
+      "toQuotationStatus": "FINALIZED",
+      "toAgreementStatus": "REJECTED",
+      "actor": "CUSTOMER_PORTAL",
+      "entrypoint": "POST /portal/quotations/my/:id/agreement/reject -> QuotationsService.rejectMyPortalAgreement",
+      "currentIntegrityCheck": "NONE (selects revision.id only; violates E-BP-02)",
+      "currentPredicates": "where: { id, updatedAt, activeAgreementId: agreementId, commercialVersion, status: FINALIZED, agreementStatus: INITIATED, isDeleted: false }",
+      "requiredE4Stage": "E4.4"
+    },
+    {
+      "id": "TR-04",
+      "name": "Admin finalize quotation",
+      "fromQuotationStatus": [
+        "DRAFT",
+        "FINALIZED"
+      ],
+      "fromAgreementStatus": [
+        "NOT_INITIATED",
+        "REJECTED",
+        "INITIATED",
+        "ACCEPTED"
+      ],
+      "toQuotationStatus": "FINALIZED",
+      "toAgreementStatus": "UNCHANGED",
+      "actor": "ADMIN",
+      "entrypoint": "POST /quotations/:id/finalize -> QuotationsService.setStatus(FINALIZED)",
+      "currentIntegrityCheck": "assertDocumentCompatible(existing)",
+      "currentPredicates": "where: { id, updatedAt, isDeleted: false }",
+      "requiredE4Stage": "E4.5 (guard/no-op check if ACCEPTED)"
+    },
+    {
+      "id": "TR-05",
+      "name": "Admin return quotation to draft",
+      "fromQuotationStatus": [
+        "FINALIZED",
+        "DRAFT"
+      ],
+      "fromAgreementStatus": [
+        "NOT_INITIATED",
+        "REJECTED"
+      ],
+      "toQuotationStatus": "DRAFT",
+      "toAgreementStatus": "UNCHANGED",
+      "actor": "ADMIN",
+      "entrypoint": "POST /quotations/:id/draft -> QuotationsService.setStatus(DRAFT)",
+      "currentIntegrityCheck": "Blocks if agreementStatus in [INITIATED, ACCEPTED] prior to write; not atomic in WHERE",
+      "currentPredicates": "where: { id, updatedAt, isDeleted: false }",
+      "requiredE4Stage": "E4.5"
+    },
+    {
+      "id": "TR-06",
+      "name": "Admin soft delete quotation",
+      "fromQuotationStatus": [
+        "ANY"
+      ],
+      "fromAgreementStatus": [
+        "ANY (MISSING ACCEPTED BLOCK!)"
+      ],
+      "toQuotationStatus": "UNCHANGED (isDeleted=true)",
+      "toAgreementStatus": "UNCHANGED (HIDDEN!)",
+      "actor": "ADMIN",
+      "entrypoint": "DELETE /quotations/:id -> QuotationsService.remove",
+      "currentIntegrityCheck": "NONE (allows soft-deleting ACCEPTED quotations!)",
+      "currentPredicates": "where: { id } (does not even enforce isDeleted:false or agreementStatus != ACCEPTED)",
+      "requiredE4Stage": "E4.5 (E-BP-04)"
+    },
+    {
+      "id": "TR-07",
+      "name": "Admin manual email send with optional overrideEmail",
+      "fromQuotationStatus": [
+        "ANY"
+      ],
+      "fromAgreementStatus": [
+        "ANY (MUTATES customerEmail EVEN IF ACCEPTED!)"
+      ],
+      "toQuotationStatus": "UNCHANGED",
+      "toAgreementStatus": "UNCHANGED",
+      "actor": "ADMIN",
+      "entrypoint": "POST /quotations/:id/send-email -> QuotationsService.manuallySendQuotationEmail",
+      "currentIntegrityCheck": "Calls assertDocumentCompatible; overwrites quotation.customerEmail unconditionally and attaches customPdfBase64 or freshly generated Quotation PDF",
+      "currentPredicates": "where: { id } (not atomic; mutates customerEmail before email send)",
+      "requiredE4Stage": "E4.5 (E-BP-05)"
+    }
+  ]
+}

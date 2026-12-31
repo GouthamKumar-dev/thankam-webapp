@@ -1,0 +1,594 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\agreement-revision-retrieval.e3plusbase.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\agreement-revision-retrieval.ts"
+index a2d4c96..c0e997a 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\agreement-revision-retrieval.e3plusbase.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\agreement-revision-retrieval.ts"
+@@ -1,9 +1,11 @@
+ import {
+   BadRequestException,
+   ConflictException,
++  HttpException,
++  InternalServerErrorException,
+   NotFoundException,
+ } from '@nestjs/common';
+-import { AgreementStatus, Prisma, QuotationStatus } from '@prisma/client';
++import { AgreementStatus, Prisma, QuotationSource, QuotationStatus } from '@prisma/client';
+ import {
+   classifyAgreementLifecycle,
+   evaluateAgreementOperationIntegrity,
+@@ -13,9 +15,9 @@ import {
+   type AgreementOperationIntegrityResult,
+   type TrustedAgreementRevisionRecord,
+   type TrustedQuotationLifecycleState,
+-  type TrustedRevisionInventory,
+   type TrustedRevisionInventoryEntry,
+ } from './agreement-revision-integrity';
++import { calculatePdfSha256 } from './agreement-snapshot-integrity';
+ import { readAgreementSnapshot } from './agreement-snapshot-reader';
+ 
+ export interface AgreementConflictResponseBody {
+@@ -37,6 +39,24 @@ export class AgreementIntegrityConflictException extends ConflictException {
+   }
+ }
+ 
++export class AgreementInfrastructureErrorException extends InternalServerErrorException {
++  readonly payload: {
++    statusCode: 500;
++    code: 'AGREEMENT_INFRASTRUCTURE_ERROR';
++    message: string;
++  };
++
++  constructor() {
++    const payload = {
++      statusCode: 500 as const,
++      code: 'AGREEMENT_INFRASTRUCTURE_ERROR' as const,
++      message: 'Agreement storage is temporarily unavailable.',
++    };
++    super(payload);
++    this.payload = payload;
++  }
++}
++
+ export interface ConsistentQuotationQueryClient {
+   quotation: {
+     findFirst: (args: any) => Promise<any>;
+@@ -45,6 +65,9 @@ export interface ConsistentQuotationQueryClient {
+     findMany: (args: any) => Promise<any[]>;
+     findFirst: (args: any) => Promise<any>;
+   };
++  setting?: {
++    findUnique: (args: any) => Promise<any>;
++  };
+   $transaction?: <T>(
+     fn: (tx: any) => Promise<T>,
+     options?: {
+@@ -55,6 +78,21 @@ export interface ConsistentQuotationQueryClient {
+   ) => Promise<T>;
+ }
+ 
++export type AuthoritativeQuotationLookup =
++  | {
++      kind: 'ADMIN_BY_ID';
++      quotationId: string;
++    }
++  | {
++      kind: 'CUSTOMER_PORTAL';
++      quotationId: string;
++      phoneOr: Prisma.QuotationWhereInput[];
++    }
++  | {
++      kind: 'EMAIL_BY_ID';
++      quotationId: string;
++    };
++
+ export interface LoadedRevisionInventoryEntry extends TrustedRevisionInventoryEntry {
+   issuedAt?: Date | string | null;
+ }
+@@ -65,6 +103,11 @@ export interface InventoryConsistencyResult {
+   matchedEntry: LoadedRevisionInventoryEntry | null;
+ }
+ 
++export interface CapturedGenuineDraftInput {
++  quotation: any;
++  companySettingValue: Record<string, unknown> | null;
++}
++
+ export interface ProtectedAdminHtmlResult {
+   html: string;
+   source: 'ISSUED_REVISION' | 'GENUINE_DRAFT_PREVIEW';
+@@ -79,6 +122,7 @@ export interface ProtectedAdminPdfResult {
+   filename: string;
+   source: 'ISSUED_REVISION' | 'GENUINE_DRAFT_PREVIEW';
+   agreementId: string | null;
++  verifiedPdfSha256: string | null;
+   snapshotSchemaVersion: 1 | 2 | null;
+   snapshotIntegrityStatus: string | null;
+   verification: AgreementOperationIntegrityResult | null;
+@@ -97,6 +141,7 @@ export interface ProtectedPortalPdfResult {
+   buffer: Buffer;
+   filename: string;
+   agreementId: string;
++  verifiedPdfSha256: string;
+   snapshotSchemaVersion: 1 | 2 | null;
+   snapshotIntegrityStatus: string;
+   verification: AgreementOperationIntegrityResult;
+@@ -106,6 +151,7 @@ export interface ProtectedEmailPdfResult {
+   buffer: Buffer;
+   filename: string;
+   agreementId: string;
++  verifiedPdfSha256: string;
+   snapshotSchemaVersion: 1 | 2 | null;
+   snapshotIntegrityStatus: string;
+   verification: AgreementOperationIntegrityResult;
+@@ -196,6 +242,8 @@ const QUOTATION_LIFECYCLE_SELECT = {
+   id: true,
+   quotationNumber: true,
+   status: true,
++  source: true,
++  isDeleted: true,
+   agreementStatus: true,
+   commercialVersion: true,
+   activeAgreementId: true,
+@@ -208,6 +256,22 @@ const QUOTATION_LIFECYCLE_SELECT = {
+   agreementUpdatedAt: true,
+ } as const;
+ 
++const DRAFT_QUOTATION_INCLUDE = {
++  sections: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] },
++  items: {
++    orderBy: { sortOrder: 'asc' },
++    include: {
++      item: {
++        include: {
++          category: true,
++        },
++      },
++    },
++  },
++  menu: true,
++  createdBy: { select: { id: true, name: true, email: true } },
++} as const;
++
+ const REVISION_INVENTORY_SELECT = {
+   id: true,
+   quotationId: true,
+@@ -241,6 +305,38 @@ export function sanitizeAgreementPdfFilename(
+   return `${safePrefix}-${safeNumber}.pdf`;
+ }
+ 
++/**
++ * E3-REV-01 & E3-REV-02: Explicit typed authoritative query builder.
++ * Mandatory soft-deletion (`isDeleted: false`) and customer source filters
++ * (`source: CUSTOMER_PORTAL`) cannot be overridden by callers.
++ */
++export function buildAuthoritativeQuotationWhere(
++  lookup: AuthoritativeQuotationLookup,
++): Prisma.QuotationWhereInput {
++  if (!lookup.quotationId || typeof lookup.quotationId !== 'string' || !lookup.quotationId.trim()) {
++    throw new NotFoundException('Quotation not found');
++  }
++
++  switch (lookup.kind) {
++    case 'ADMIN_BY_ID':
++    case 'EMAIL_BY_ID':
++      return {
++        id: lookup.quotationId,
++        isDeleted: false,
++      };
++    case 'CUSTOMER_PORTAL':
++      if (!Array.isArray(lookup.phoneOr) || lookup.phoneOr.length === 0) {
++        throw new NotFoundException('Quotation not found');
++      }
++      return {
++        id: lookup.quotationId,
++        OR: lookup.phoneOr,
++        source: QuotationSource.CUSTOMER_PORTAL,
++        isDeleted: false,
++      };
++  }
++}
++
+ function normalizeIsoTimestamp(value: Date | string | null | undefined): string | null {
+   if (value === null || value === undefined) return null;
+   const parsed = value instanceof Date ? value : new Date(value);
+@@ -293,18 +389,43 @@ export function mapIntegrityFailureToHttpConflict(
+   });
+ }
+ 
++/**
++ * Translates unexpected database/connection/programming errors into a controlled
++ * HTTP 500 server error without masking HTTP exceptions (400/404/409) as conflicts
++ * and without leaking Prisma errors, SQL, connection details, or stack traces.
++ */
++function rethrowControlledInfrastructureError(err: unknown): never {
++  if (err instanceof HttpException) {
++    throw err;
++  }
++  throw new AgreementInfrastructureErrorException();
++}
++
++/**
++ * Executes authoritative retrieval within a `RepeatableRead` database snapshot
++ * when `$transaction` is supported by the client (`PrismaClient` / `PrismaService`).
++ *
++ * When invoked with an already-open `Prisma.TransactionClient` (which omits
++ * `$transaction`, such as rollback-only PostgreSQL integration tests), executes
++ * directly on that client; in that case the caller is responsible for having
++ * established an appropriate transaction isolation boundary.
++ */
+ export async function runConsistentRead<T>(
+   prisma: ConsistentQuotationQueryClient,
+   fn: (db: ConsistentQuotationQueryClient) => Promise<T>,
+ ): Promise<T> {
+-  if (typeof prisma.$transaction === 'function') {
+-    return prisma.$transaction((tx) => fn(tx), {
+-      isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead,
+-      maxWait: 5000,
+-      timeout: 10000,
+-    });
++  try {
++    if (typeof prisma.$transaction === 'function') {
++      return await prisma.$transaction((tx) => fn(tx), {
++        isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead,
++        maxWait: 5000,
++        timeout: 10000,
++      });
++    }
++    return await fn(prisma);
++  } catch (err) {
++    return rethrowControlledInfrastructureError(err);
+   }
+-  return fn(prisma);
+ }
+ 
+ /**
+@@ -420,10 +541,58 @@ function toRevisionRecord(row: any | null): TrustedAgreementRevisionRecord | nul
+   };
+ }
+ 
++function detachDraftRenderInput(
++  fullQuotation: any,
++  companySettingValue: unknown,
++): CapturedGenuineDraftInput {
++  const detachPlain = (val: unknown): any => {
++    if (val === null || val === undefined || typeof val !== 'object') return val;
++    if (val instanceof Date) return new Date(val.getTime());
++    if (Array.isArray(val)) return val.map(detachPlain);
++    // Preserve Decimal/value-object instances by keeping primitive coercion helpers while detaching plain records.
++    if (Object.getPrototypeOf(val) !== Object.prototype && typeof (val as any).toFixed === 'function') {
++      return (val as any).toString();
++    }
++    const copy: Record<string, unknown> = {};
++    for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
++      copy[k] = detachPlain(v);
++    }
++    return copy;
++  };
++
++  return {
++    quotation: detachPlain(fullQuotation),
++    companySettingValue:
++      companySettingValue && typeof companySettingValue === 'object'
++        ? (detachPlain(companySettingValue) as Record<string, unknown>)
++        : null,
++  };
++}
++
++function cloneAndVerifyPdfOwnership(revision: TrustedAgreementRevisionRecord): {
++  buffer: Buffer;
++  sha256: string;
++} {
++  const rawPdf = revision.pdf as Uint8Array;
++  const copy = Buffer.from(
++    Uint8Array.from(
++      new Uint8Array(rawPdf.buffer, rawPdf.byteOffset, rawPdf.byteLength),
++    ),
++  );
++  const digest = calculatePdfSha256(copy);
++  if (!revision.pdfSha256 || digest !== revision.pdfSha256) {
++    throw buildIntegrityConflictException({
++      operation: 'RETRIEVE_PDF',
++      classification: 'ISSUED_REVISION_PRESENT',
++      failureCodes: ['AGREEMENT_PDF_CHECKSUM_MISMATCH'],
++    });
++  }
++  return { buffer: copy, sha256: digest };
++}
++
+ async function loadConsistentQuotationAndInventory(
+   db: ConsistentQuotationQueryClient,
+-  quotationWhere: Record<string, unknown>,
+-  operation: AgreementIntegrityOperation,
++  lookup: AuthoritativeQuotationLookup,
+ ): Promise<{
+   rawQuotation: any;
+   quotation: TrustedQuotationLifecycleState;
+@@ -433,30 +602,26 @@ async function loadConsistentQuotationAndInventory(
+     isComplete: boolean;
+   };
+ }> {
++  const where = buildAuthoritativeQuotationWhere(lookup);
+   const rawQuotation = await db.quotation.findFirst({
+-    where: quotationWhere,
++    where,
+     select: QUOTATION_LIFECYCLE_SELECT,
+   });
+ 
+-  if (!rawQuotation) {
++  if (!rawQuotation || rawQuotation.isDeleted === true) {
+     throw new NotFoundException('Quotation not found');
+   }
+-
+-  let revisionRows: any[];
+-  try {
+-    revisionRows = await db.agreementRevision.findMany({
+-      where: { quotationId: rawQuotation.id },
+-      orderBy: [{ issuedAt: 'asc' }, { id: 'asc' }],
+-      select: REVISION_INVENTORY_SELECT,
+-    });
+-  } catch {
+-    throw buildIntegrityConflictException({
+-      operation,
+-      classification: 'INCONSISTENT_AGREEMENT_STATE',
+-      failureCodes: ['AGREEMENT_REVISION_INVENTORY_UNAVAILABLE'],
+-    });
++  if (lookup.kind === 'CUSTOMER_PORTAL' && rawQuotation.source !== QuotationSource.CUSTOMER_PORTAL) {
++    throw new NotFoundException('Quotation not found');
+   }
+ 
++  // E3-REV-04: Never catch and mask database/inventory query exceptions as HTTP 409 conflicts.
++  const revisionRows = await db.agreementRevision.findMany({
++    where: { quotationId: rawQuotation.id },
++    orderBy: [{ issuedAt: 'asc' }, { id: 'asc' }],
++    select: REVISION_INVENTORY_SELECT,
++  });
++
+   const inventory = {
+     totalRevisions: revisionRows.length,
+     revisions: toInventoryEntries(revisionRows),
+@@ -473,7 +638,11 @@ async function loadConsistentQuotationAndInventory(
+ async function loadVerifiedPersistedRevision(args: {
+   db: ConsistentQuotationQueryClient;
+   quotation: TrustedQuotationLifecycleState;
+-  inventory: TrustedRevisionInventory & { revisions: LoadedRevisionInventoryEntry[] };
++  inventory: {
++    totalRevisions: number;
++    revisions: LoadedRevisionInventoryEntry[];
++    isComplete: boolean;
++  };
+   operation: AgreementIntegrityOperation;
+   selectedRevisionId: string | null;
+   submittedContext?: { agreementId?: string | null; commercialVersion?: number | null };
+@@ -529,17 +698,36 @@ async function loadVerifiedPersistedRevision(args: {
+   return { revision, integrity };
+ }
+ 
++async function captureGenuineDraftWithinRead(
++  db: ConsistentQuotationQueryClient,
++  quotationId: string,
++): Promise<CapturedGenuineDraftInput> {
++  const fullQuotation = await db.quotation.findFirst({
++    where: { id: quotationId, isDeleted: false },
++    include: DRAFT_QUOTATION_INCLUDE,
++  });
++  if (!fullQuotation || fullQuotation.isDeleted === true) {
++    throw new NotFoundException('Quotation not found');
++  }
++  const settingRow = db.setting
++    ? await db.setting.findUnique({
++        where: { key: 'company' },
++        select: { value: true },
++      })
++    : null;
++  return detachDraftRenderInput(fullQuotation, settingRow?.value ?? null);
++}
++
+ export async function retrieveProtectedAdminAgreementHtml(
+   prisma: ConsistentQuotationQueryClient,
+   quotationId: string,
+-  renderGenuineDraft: () => Promise<{ html: string }>,
++  renderGenuineDraft: (captured: CapturedGenuineDraftInput) => Promise<{ html: string }>,
+ ): Promise<ProtectedAdminHtmlResult> {
+   const step = await runConsistentRead(prisma, async (db) => {
+-    const { rawQuotation, quotation, inventory } = await loadConsistentQuotationAndInventory(
+-      db,
+-      { id: quotationId },
+-      'RETRIEVE_HTML',
+-    );
++    const { quotation, inventory } = await loadConsistentQuotationAndInventory(db, {
++      kind: 'ADMIN_BY_ID',
++      quotationId,
++    });
+     const lifecycle = classifyAgreementLifecycle(quotation, inventory);
+ 
+     if (lifecycle.classification === 'GENUINE_DRAFT_PREVIEW') {
+@@ -552,10 +740,11 @@ export async function retrieveProtectedAdminAgreementHtml(
+       if (!draftCheck.eligibility.draftPreviewEligible) {
+         throw mapIntegrityFailureToHttpConflict(draftCheck);
+       }
++      // E3-REV-03: Capture genuine draft render input inside the same consistent read.
++      const capturedDraft = await captureGenuineDraftWithinRead(db, quotationId);
+       return {
+         kind: 'DRAFT' as const,
+-        status: rawQuotation.status as QuotationStatus,
+-        agreementStatus: rawQuotation.agreementStatus as AgreementStatus,
++        capturedDraft,
+       };
+     }
+ 
+@@ -594,7 +783,7 @@ export async function retrieveProtectedAdminAgreementHtml(
+     return step.result;
+   }
+ 
+-  const draft = await renderGenuineDraft();
++  const draft = await renderGenuineDraft(step.capturedDraft);
+   return {
+     html: draft.html,
+     source: 'GENUINE_DRAFT_PREVIEW',
+@@ -608,14 +797,15 @@ export async function retrieveProtectedAdminAgreementHtml(
+ export async function retrieveProtectedAdminAgreementPdf(
+   prisma: ConsistentQuotationQueryClient,
+   quotationId: string,
+-  renderGenuineDraft: () => Promise<{ buffer: Buffer; filename: string }>,
++  renderGenuineDraft: (
++    captured: CapturedGenuineDraftInput,
++  ) => Promise<{ buffer: Buffer; filename: string }>,
+ ): Promise<ProtectedAdminPdfResult> {
+   const step = await runConsistentRead(prisma, async (db) => {
+-    const { rawQuotation, quotation, inventory } = await loadConsistentQuotationAndInventory(
+-      db,
+-      { id: quotationId },
+-      'RETRIEVE_PDF',
+-    );
++    const { rawQuotation, quotation, inventory } = await loadConsistentQuotationAndInventory(db, {
++      kind: 'ADMIN_BY_ID',
++      quotationId,
++    });
+     const lifecycle = classifyAgreementLifecycle(quotation, inventory);
+ 
+     if (lifecycle.classification === 'GENUINE_DRAFT_PREVIEW') {
+@@ -628,9 +818,12 @@ export async function retrieveProtectedAdminAgreementPdf(
+       if (!draftCheck.eligibility.draftPreviewEligible) {
+         throw mapIntegrityFailureToHttpConflict(draftCheck);
+       }
++      // E3-REV-03: Capture genuine draft render input inside the same consistent read.
++      const capturedDraft = await captureGenuineDraftWithinRead(db, quotationId);
+       return {
+         kind: 'DRAFT' as const,
+         quotationNumber: rawQuotation.quotationNumber as string,
++        capturedDraft,
+       };
+     }
+ 
+@@ -652,16 +845,15 @@ export async function retrieveProtectedAdminAgreementPdf(
+       selectedRevisionId: lifecycle.selectedRevisionId,
+     });
+ 
+-    const rawPdf = revision.pdf as Uint8Array;
+-    const exactCopy = Buffer.from(rawPdf.buffer, rawPdf.byteOffset, rawPdf.byteLength);
+-
++    const ownedPdf = cloneAndVerifyPdfOwnership(revision);
+     return {
+       kind: 'ISSUED' as const,
+       result: {
+-        buffer: Buffer.from(exactCopy),
++        buffer: ownedPdf.buffer,
+         filename: sanitizeAgreementPdfFilename(rawQuotation.quotationNumber, 'Agreement'),
+         source: 'ISSUED_REVISION' as const,
+         agreementId: revision.id,
++        verifiedPdfSha256: ownedPdf.sha256,
+         snapshotSchemaVersion: integrity.snapshot.schemaVersion,
+         snapshotIntegrityStatus: integrity.snapshot.status,
+         verification: integrity,
+@@ -673,12 +865,13 @@ export async function retrieveProtectedAdminAgreementPdf(
+     return step.result;
+   }
+ 
+-  const draft = await renderGenuineDraft();
++  const draft = await renderGenuineDraft(step.capturedDraft);
+   return {
+     buffer: draft.buffer,
+     filename: sanitizeAgreementPdfFilename(step.quotationNumber, 'Agreement'),
+     source: 'GENUINE_DRAFT_PREVIEW',
+     agreementId: null,
++    verifiedPdfSha256: calculatePdfSha256(draft.buffer),
+     snapshotSchemaVersion: null,
+     snapshotIntegrityStatus: null,
+     verification: null,
+@@ -687,16 +880,16 @@ export async function retrieveProtectedAdminAgreementPdf(
+ 
+ export async function retrieveProtectedPortalAgreementHtml(
+   prisma: ConsistentQuotationQueryClient,
+-  phoneWhere: Record<string, unknown>,
++  phoneOr: Prisma.QuotationWhereInput[],
+   quotationId: string,
+ ): Promise<ProtectedPortalHtmlResult> {
+   return runConsistentRead(prisma, async (db) => {
+-    // Authorization/ownership check MUST precede any agreement integrity lookup or diagnostics.
+-    const { rawQuotation, quotation, inventory } = await loadConsistentQuotationAndInventory(
+-      db,
+-      { id: quotationId, ...phoneWhere },
+-      'RETRIEVE_HTML',
+-    );
++    // E3-REV-01 & E3-REV-02: Ownership + source:CUSTOMER_PORTAL + isDeleted:false BEFORE diagnostics.
++    const { rawQuotation, quotation, inventory } = await loadConsistentQuotationAndInventory(db, {
++      kind: 'CUSTOMER_PORTAL',
++      quotationId,
++      phoneOr,
++    });
+     const lifecycle = classifyAgreementLifecycle(quotation, inventory);
+ 
+     if (lifecycle.classification === 'INCONSISTENT_AGREEMENT_STATE') {
+@@ -770,16 +963,16 @@ export async function retrieveProtectedPortalAgreementHtml(
+ 
+ export async function retrieveProtectedPortalAgreementPdf(
+   prisma: ConsistentQuotationQueryClient,
+-  phoneWhere: Record<string, unknown>,
++  phoneOr: Prisma.QuotationWhereInput[],
+   quotationId: string,
+ ): Promise<ProtectedPortalPdfResult> {
+   return runConsistentRead(prisma, async (db) => {
+-    // Authorization/ownership check MUST precede any agreement integrity lookup or diagnostics.
+-    const { rawQuotation, quotation, inventory } = await loadConsistentQuotationAndInventory(
+-      db,
+-      { id: quotationId, ...phoneWhere },
+-      'RETRIEVE_PDF',
+-    );
++    // E3-REV-01 & E3-REV-02: Ownership + source:CUSTOMER_PORTAL + isDeleted:false BEFORE diagnostics.
++    const { rawQuotation, quotation, inventory } = await loadConsistentQuotationAndInventory(db, {
++      kind: 'CUSTOMER_PORTAL',
++      quotationId,
++      phoneOr,
++    });
+     const lifecycle = classifyAgreementLifecycle(quotation, inventory);
+ 
+     if (lifecycle.classification === 'INCONSISTENT_AGREEMENT_STATE') {
+@@ -818,13 +1011,12 @@ export async function retrieveProtectedPortalAgreementPdf(
+       selectedRevisionId: lifecycle.selectedRevisionId,
+     });
+ 
+-    const rawPdf = revision.pdf as Uint8Array;
+-    const exactCopy = Buffer.from(rawPdf.buffer, rawPdf.byteOffset, rawPdf.byteLength);
+-
++    const ownedPdf = cloneAndVerifyPdfOwnership(revision);
+     return {
+-      buffer: Buffer.from(exactCopy),
++      buffer: ownedPdf.buffer,
+       filename: sanitizeAgreementPdfFilename(rawQuotation.quotationNumber, 'Agreement'),
+       agreementId: revision.id,
++      verifiedPdfSha256: ownedPdf.sha256,
+       snapshotSchemaVersion: integrity.snapshot.schemaVersion,
+       snapshotIntegrityStatus: integrity.snapshot.status,
+       verification: integrity,
+@@ -848,11 +1040,10 @@ export async function retrieveProtectedAgreementEmailPdf(
+   }
+ 
+   return runConsistentRead(prisma, async (db) => {
+-    const { rawQuotation, quotation, inventory } = await loadConsistentQuotationAndInventory(
+-      db,
+-      { id: quotationId },
+-      'EMAIL_PDF',
+-    );
++    const { rawQuotation, quotation, inventory } = await loadConsistentQuotationAndInventory(db, {
++      kind: 'EMAIL_BY_ID',
++      quotationId,
++    });
+     const lifecycle = classifyAgreementLifecycle(quotation, inventory);
+ 
+     if (lifecycle.classification !== 'ISSUED_REVISION_PRESENT') {
+@@ -884,13 +1075,12 @@ export async function retrieveProtectedAgreementEmailPdf(
+       submittedContext: { agreementId: intendedAgreementId },
+     });
+ 
+-    const rawPdf = revision.pdf as Uint8Array;
+-    const exactCopy = Buffer.from(rawPdf.buffer, rawPdf.byteOffset, rawPdf.byteLength);
+-
++    const ownedPdf = cloneAndVerifyPdfOwnership(revision);
+     return {
+-      buffer: Buffer.from(exactCopy),
++      buffer: ownedPdf.buffer,
+       filename: sanitizeAgreementPdfFilename(rawQuotation.quotationNumber, 'Agreement'),
+       agreementId: revision.id,
++      verifiedPdfSha256: ownedPdf.sha256,
+       snapshotSchemaVersion: integrity.snapshot.schemaVersion,
+       snapshotIntegrityStatus: integrity.snapshot.status,
+       verification: integrity,

@@ -1,0 +1,244 @@
+{
+  "comparedAt": "2026-12-19T13:12:04.857Z",
+  "startingFileCount": 718,
+  "endingFileCount": 720,
+  "unexpectedChangeCount": 0,
+  "unexpectedChanges": [],
+  "expectedRegressionTestWrittenArtifactsCount": 6,
+  "expectedRegressionTestWrittenArtifacts": [
+    {
+      "path": "artifacts/phase-2d2/duplicate-quotation-verification.json",
+      "reason": "REGENERATED_BY_EXISTING_REGRESSION_TESTS",
+      "startSha256": "4f4ef15a6622efb940740657d183a597b80199faee808da05b9a2837d5f2f4a6",
+      "endSha256": "d6d0b76d7c7a1761bde664f5d3a807b5763439be89a01e20ff30273440d7d83f"
+    },
+    {
+      "path": "artifacts/phase-2d2/structured-quotation-response.json",
+      "reason": "REGENERATED_BY_EXISTING_REGRESSION_TESTS",
+      "startSha256": "40bde7d27f33cbc54a9862f4ef02eccbe26179a9407a45ee98ac09f0d8b520f6",
+      "endSha256": "d4aede68f9a8cf1eb123e159c63ce93eff8ab4e018cc8b66f05d28d140bb9e84"
+    },
+    {
+      "path": "artifacts/phase-2d3/structured-update-payload.json",
+      "reason": "REGENERATED_BY_EXISTING_REGRESSION_TESTS",
+      "startSha256": "08ed1dcaa7c1a47943a93f8c81e691e8da7fb9ca88f0c9685d4ee12b7600e015",
+      "endSha256": "7801f955c58093b3988199e18dc2239646b8b1f8372c3606cf4d58972ce9acd5"
+    },
+    {
+      "path": "artifacts/phase-2d4/service-details-duplicate-evidence.json",
+      "reason": "REGENERATED_BY_EXISTING_REGRESSION_TESTS",
+      "startSha256": "e1fbc32db993bb90ee7d1685ad37f812cdf0220c8870adc02440f524cea1468f",
+      "endSha256": "a0c0ce56c7bbf95a16a5991fa301d489788e79434f0f9d6f1b31c5fed3d69ce6"
+    },
+    {
+      "path": "artifacts/phase-2d4/service-details-reload-evidence.json",
+      "reason": "REGENERATED_BY_EXISTING_REGRESSION_TESTS",
+      "startSha256": "9b4337e3febe53996536a1301602deae7ee6d305fafbf8e350a4e0b65b65608c",
+      "endSha256": "01e1bc11704e9b763db7b2f9f85b80998f65b1271069f3e377b47bfc77f562ab"
+    },
+    {
+      "path": "artifacts/phase-2d4/service-details-update-payload.json",
+      "reason": "REGENERATED_BY_EXISTING_REGRESSION_TESTS",
+      "startSha256": "a2a2680c20214d13250a58dcc6aa621a4e5ac86d8ceca147e68df9af2f2d536f",
+      "endSha256": "efefd95ae93eea0ff64fd84286940c4230cbaa12de4f8b7e90bb45c78a8e49d8"
+    }
+  ],
+  "allProtectedFoundationsUnchanged": true,
+  "modifiedInE3PlusScope": [
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-retrieval.test.ts",
+      "startSha256": "ffda99994e382827de2c56a68a4db7555bb4be3bf43e3778d4d1bfe56eedbde2",
+      "endSha256": "45dc85fa1c0443530eaec59c6dca761f194f6861fb59af1f0f62be5d889a8cde",
+      "category": "TEST_FILE"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-retrieval.ts",
+      "startSha256": "0eb6b83b720aed33f11d9298b9e444bbeb51005be375725d13d422f05ff53269",
+      "endSha256": "59a459e810e7846aa7484725e2f962149bd014b8805c0a55ada6e0a0b5be990f",
+      "category": "APP_SOURCE"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.service.ts",
+      "startSha256": "30cf5b2739ed0b2eba8e53fd99a62b55085f8aaa454b8a0ce9f4c0e50dce034a",
+      "endSha256": "97f5264e3175e63f781255c32c59ba896e8558748ddfbdf6041c37079e3f25ef",
+      "category": "APP_SOURCE"
+    }
+  ],
+  "addedReportsInScope": [
+    {
+      "path": "PHASE-2D5-3E3-CORRECTIVE-RETRIEVAL-VERIFICATION-REPORT.md",
+      "category": "DOCUMENTATION_REPORT",
+      "sha256": "f2eca5a8c0bf6bb86c2edd577481ab8a9981ce72fdf409bd157b29c9b2f797fb",
+      "bytes": 16897
+    },
+    {
+      "path": "PHASE-2D5-3E3-RECONCILIATION-AND-E4-HANDOVER.md",
+      "category": "DOCUMENTATION_REPORT",
+      "sha256": "0722eb8c8b6e09f119cb7f0091897cc78b48aff326415899d50277e0b54717ee",
+      "bytes": 2534
+    }
+  ],
+  "preservedProtectedFileCount": 32,
+  "preservedProtectedFiles": [
+    {
+      "path": "apps/api/prisma/schema.prisma",
+      "sha256": "4c7b7e2363749a65e8288efde54f1df69d1a28a7eef8fc992b585da14a44ca0c",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts",
+      "sha256": "9772bfdd3e7bf078aa79613915a8d194b053b274021a39d27234406782c12413",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.ts",
+      "sha256": "e2eebe3afe4d6c7002ddc9b0deb3a4a81752b71d3a8c508617a15ee00e0c9502",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+      "sha256": "06b8880fddedbba9118baaf8c026a7562f083a1103504883c686ccb6489a7045",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-reader.ts",
+      "sha256": "57551fbcadec7b47900077c96d464ed241e9b6e745609107866a814eae2d722c",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-v2.test.ts",
+      "sha256": "fe677c16cc0c061c971e2198903d0f270391e6e98bb3cbc8804b92b0fb1aaddb",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-v2.ts",
+      "sha256": "f23e1987dbb002e17ff9565669aac83cbd4ff713b733d79730be23ddabaddcaa",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot.ts",
+      "sha256": "ef29c97fc202b172d4f30bef323a71cda33510653036e459d95c0ea3234c3ac6",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-html-renderer.test.ts",
+      "sha256": "69732ee264f3efea97d5ff5333206823d0158926336d386d3151d6d0c07af93e",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-html-renderer.ts",
+      "sha256": "a758a331ee504d58e41817832efa782905fdd615e0ce13a5d8095231573caf8d",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-pdf-renderer.test.ts",
+      "sha256": "bab463b8c9bc2ea4e9a295a0bd4bf6ce29dee2419b5bb2a98e2e9adc8e142c90",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-pdf-renderer.ts",
+      "sha256": "e0d395311504a927a98bb1897619e095183830cf2b92d7318844d370ff01bebd",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-html-renderer.ts",
+      "sha256": "99c9d3638231ffb08afb7c574336a907db9ef3d86a7ca5b2b775a5d0a8f3ef33",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-http.test.ts",
+      "sha256": "cd91b4ec5dd5f9b0b1a89a822404d86f9f770320a45bc23459d83f6c50ede31b",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-pdf-renderer.test.ts",
+      "sha256": "1c32b06afacbfd5f672bfa282de6eb22b8d0dbf01a7ad9aaa3c98a3cfad115c5",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-pdf-renderer.ts",
+      "sha256": "5241bdc235a7818df0af359a389157a8c4b90c1fa9b19ab8e2729d6b9d7f7f1e",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-persistence.test.ts",
+      "sha256": "1f916e4048133b5ab9c9f59a112e46b0fb9550c13a9148e363ee330044c3c9f5",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-renderer.test.ts",
+      "sha256": "0fb040d80d920d35ff7e06cb73b2bc121c0b5c7e7a5dac101061d4cf3d3f680c",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations-public.controller.ts",
+      "sha256": "a1d8f52ceb62352f502fa8a1b06cc582b85373e2597ec2da49db129859946bc2",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.controller.ts",
+      "sha256": "2a42d68048c912812722112677fd2c583703a550ddb8932a055528b69ebda74c",
+      "exactMatch": true
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/agreement-revision-integrity-matrix.json",
+      "sha256": "00c351c837505d6926762284d6f8a3a84d5e6f4160f8bdc6523446de9c317a60",
+      "exactMatch": true
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/agreement-snapshot-field-matrix.json",
+      "sha256": "73b7564fe3cbe1932916c0bca4d80c3d541fe100cb1db46dc9eb16699d5dc848",
+      "exactMatch": true
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-structured-56175-desktop.png",
+      "sha256": "2b453c5137bc016b84954b41243127caf0dc6a70d37462c49f31a43b7bc3c35c",
+      "exactMatch": true
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-structured-56175-mobile.png",
+      "sha256": "59ac7aec3e327755a63c039ea225563403bdc2fdca3be10a9074e12c4a27cdb2",
+      "exactMatch": true
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-structured-56175-print.pdf",
+      "sha256": "2b106010e7ff7e47025700e73462d6a6682550a52b9682448c74929e33961bfb",
+      "exactMatch": true
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-structured-56175.html",
+      "sha256": "63e563cb5410644509f84dd33e882c6e9b78436c570c1e40aa41fb0154a600db",
+      "exactMatch": true
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-structured-56175-envelope.json",
+      "sha256": "6ee484b03fab559db65e9cf7b5533c9d440bd0ce88758e57b1897fc204e606d4",
+      "exactMatch": true
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-structured-56175-presentation.json",
+      "sha256": "6272900f9ff5be71fdd3f4fefdf47aa495371238f876ecb3927a82972f5fc77f",
+      "exactMatch": true
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-structured-56175.pdf",
+      "sha256": "099aecae69ea854e53f940ba243e2d855d7b91cf941740b8e2833099b60ad724",
+      "exactMatch": true
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-structured-56175-sheet.png",
+      "sha256": "258b68a17154504883b89323f81d5a6793a4099bbf6c2f171f8d36bf50410737",
+      "exactMatch": true
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-structured-56175-p1.png",
+      "sha256": "fbe7375a5410678f35fb305aa03c45b0a751589c90cd892117f020c3b7c49964",
+      "exactMatch": true
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-structured-56175-p2.png",
+      "sha256": "fd9c64f28ba582c3b186a5fec5f711773659f98bd2c9721969a0322466435ad6",
+      "exactMatch": true
+    }
+  ]
+}

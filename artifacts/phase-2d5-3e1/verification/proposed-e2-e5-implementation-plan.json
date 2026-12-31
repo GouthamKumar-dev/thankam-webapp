@@ -1,0 +1,26 @@
+{
+  "stages": [
+    {
+      "stage": "E.2",
+      "scope": "Reusable agreement-revision-integrity helper combining readAgreementSnapshot + verifyHtmlArtifactIntegrity + verifyPdfArtifactIntegrity + draft/historical classification; zero schema/route/issuance changes"
+    },
+    {
+      "stage": "E.3",
+      "scope": "Wire E.2 verification into all 4 retrieval endpoints + ACCEPTED acceptedAgreementId lookup + remove historical live regeneration fallback + verify stored PDF on post-commit notification"
+    },
+    {
+      "stage": "E.4",
+      "scope": "Interactive $transaction acceptance binding (snapshot + HTML + PDF integrity + context), stricter initiateAgreement WHERE predicates, block ACCEPTED Quotation.remove() and unguarded send-email customerEmail overwrite"
+    },
+    {
+      "stage": "E.5",
+      "scope": "Rollback-only PostgreSQL regression suite across 29 lifecycle/tamper/concurrency scenarios, normal builds, DB preservation verification"
+    }
+  ],
+  "decisionsRequiredBeforeE2": [
+    "HTTP status/code mapping for stored integrity failures (e.g. 409 Conflict vs 422/500)",
+    "Whether rejectMyPortalAgreement should allow or block customer rejection when stored revision fails integrity verification",
+    "Whether GET /quotations/:id/agreement-html & /agreement-pdf should be restricted to Role.ADMIN or remain open to Role.STAFF",
+    "Confirm blocking DELETE /quotations/:id when agreementStatus === ACCEPTED"
+  ]
+}

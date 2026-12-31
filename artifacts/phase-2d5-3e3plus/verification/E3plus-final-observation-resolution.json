@@ -1,0 +1,35 @@
+{
+  "verifiedAt": "2026-12-19T13:24:09.026Z",
+  "observations": [
+    {
+      "id": "E3-OBS-08",
+      "status": "RESOLVED",
+      "detail": "Captured pre-mutation Revision 1 ID and SHA-256 before mutating readerResult.buffer[0]; derived passed from actual boolean assertion outcomes.",
+      "evidence": "E3plus-final-retrieval-concurrency-results.json"
+    },
+    {
+      "id": "E3-OBS-09",
+      "status": "RESOLVED",
+      "detail": "Distinguished verified returned copy bytes, subsequent DB isolation, deliberate caller copy mutation (explicitly noting mutable Node Buffer), and actual HTTP/email delivery checks.",
+      "evidence": "E3plus-final-buffer-ownership-results.json"
+    },
+    {
+      "id": "E3-OBS-10",
+      "status": "RESOLVED",
+      "detail": "Removed silent .catch(() => undefined) cleanup suppression; verified zero residual Quotations/QuotationItems/AgreementRevisions in PostgreSQL while always disconnecting both clients.",
+      "evidence": "E3plus-final-fixture-cleanup-results.json"
+    },
+    {
+      "id": "E3-OBS-11",
+      "status": "RETAINED_LIMITATION",
+      "detail": "Retained documented distinction between controlled concurrent draft capture verification and full Decimal/nested-relation application renderer regression coverage.",
+      "evidence": "E3plus-final-retrieval-concurrency-results.json"
+    },
+    {
+      "id": "E2-OBS-08",
+      "status": "DEFERRED_TO_E4",
+      "detail": "Candidate issuance incomplete-inventory non-empty check remains deferred until E.4.",
+      "evidence": "E3plus-lifecycle-mutation-isolation.json"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import { CustomerEmpty } from './customer-layout';
 export type CatalogItem = {
   id: string;
   name: string;
+  aliases?: Array<{ alias: string; normalizedAlias: string }>;
   unit?: string;
   imageUrl?: string;
   topCategory: string;

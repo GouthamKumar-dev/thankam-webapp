@@ -1,0 +1,67 @@
+{
+  "reconciledAt": "2026-12-22T09:41:51.777Z",
+  "frontendEntrypoints": [
+    {
+      "file": "apps/web/src/pages/admin/customer-requests.tsx",
+      "handler": "onSendAgreement",
+      "line": 1203,
+      "preE43Behavior": "Generates client pdfBase64 via generateAgreementPdfBase64() and passes to quotationsService.initiateAgreement(id, pdfBase64, filename)"
+    },
+    {
+      "file": "apps/web/src/pages/admin/quotation-builder.tsx",
+      "handler": "Send agreement button",
+      "line": 127,
+      "preE43Behavior": "Calls quotationsService.initiateAgreement(selected.id) with no PDF"
+    }
+  ],
+  "frontendApiService": {
+    "file": "apps/web/src/features/quotations/quotations.service.ts",
+    "method": "initiateAgreement",
+    "line": 158,
+    "endpoint": "POST /quotations/:id/agreement/initiate"
+  },
+  "backendController": {
+    "file": "apps/api/src/modules/quotations/quotations.controller.ts",
+    "method": "initiateAgreement",
+    "line": 155,
+    "route": "POST /quotations/:id/agreement/initiate",
+    "guards": [
+      "JwtAuthGuard",
+      "RolesGuard"
+    ],
+    "roles": [
+      "ADMIN"
+    ]
+  },
+  "backendServicePreE43": {
+    "file": "apps/api/src/modules/quotations/quotations.service.ts",
+    "method": "initiateAgreement",
+    "line": 1295,
+    "steps": [
+      "this.findOne(id)",
+      "this.assertDocumentCompatible",
+      "reject customPdfBase64",
+      "check agreementStatus & requestStatus/status",
+      "this.getCompanyBranding()",
+      "generate agreementId & issuedAt",
+      "renderAgreementHtml",
+      "generateAgreementPdf",
+      "makeAgreementSnapshot (V1)",
+      "prisma.quotation.update + nested agreementRevisions.create",
+      "workflowGateway events",
+      "void notifyCustomerByEmail(..., AGREEMENT_INITIATED, pdf, customPdfFilename, agreementId)"
+    ]
+  },
+  "plannedE43TargetArchitecture": {
+    "newHelperModule": "apps/api/src/modules/quotations/agreement-protected-initiation.ts",
+    "steps": [
+      "1. Custom PDF rejection check (fail before DB mutation)",
+      "2. Consistent RepeatableRead capture: quotation + full unpaginated revisionInventory (isComplete: true) + company setting",
+      "3. Lifecycle + business eligibility validation (E.4.2 classifyAgreementLifecycle + service rules + assertDocumentCompatible)",
+      "4. Detached render inputs -> independent agreementId & issuedAt -> server HTML/PDF generation & V1 snapshot",
+      "5. Candidate SHA-256 verification via evaluateAgreementOperationIntegrity(VERIFY_NEW_ISSUANCE)",
+      "6. Short Serializable transaction: authoritative reload + complete inventory comparison + candidate revalidation + explicit WHERE predicates + atomic AgreementRevision create & Quotation transition",
+      "7. Post-commit workflow events + post-commit notifyCustomerByEmail(id, AGREEMENT_INITIATED, undefined, undefined, persistedAgreementId)"
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\agreement-revision-retrieval.e44base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\agreement-revision-retrieval.ts"
+index c0e997a..2a6a8bd 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\agreement-revision-retrieval.e44base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\agreement-revision-retrieval.ts"
+@@ -131,6 +131,7 @@ export interface ProtectedAdminPdfResult {
+ export interface ProtectedPortalHtmlResult {
+   html: string;
+   agreementId: string;
++  commercialVersion: number;
+   presentation: unknown;
+   snapshotSchemaVersion: 1 | 2 | null;
+   snapshotIntegrityStatus: string;
+@@ -238,7 +239,7 @@ const SANITIZED_FAILURE_MESSAGES: Record<AgreementIntegrityFailureCode, string>
+     'This agreement operation is not supported for the current revision state.',
+ };
+ 
+-const QUOTATION_LIFECYCLE_SELECT = {
++export const QUOTATION_LIFECYCLE_SELECT = {
+   id: true,
+   quotationNumber: true,
+   status: true,
+@@ -272,14 +273,14 @@ const DRAFT_QUOTATION_INCLUDE = {
+   createdBy: { select: { id: true, name: true, email: true } },
+ } as const;
+ 
+-const REVISION_INVENTORY_SELECT = {
++export const REVISION_INVENTORY_SELECT = {
+   id: true,
+   quotationId: true,
+   commercialVersion: true,
+   issuedAt: true,
+ } as const;
+ 
+-const REVISION_RECORD_SELECT = {
++export const REVISION_RECORD_SELECT = {
+   id: true,
+   quotationId: true,
+   commercialVersion: true,
+@@ -394,7 +395,7 @@ export function mapIntegrityFailureToHttpConflict(
+  * HTTP 500 server error without masking HTTP exceptions (400/404/409) as conflicts
+  * and without leaking Prisma errors, SQL, connection details, or stack traces.
+  */
+-function rethrowControlledInfrastructureError(err: unknown): never {
++export function rethrowControlledInfrastructureError(err: unknown): never {
+   if (err instanceof HttpException) {
+     throw err;
+   }
+@@ -501,7 +502,7 @@ export function validateInventoryRecordConsistency(
+   };
+ }
+ 
+-function toLifecycleQuotation(row: any): TrustedQuotationLifecycleState {
++export function toLifecycleQuotation(row: any): TrustedQuotationLifecycleState {
+   return {
+     id: row.id,
+     agreementStatus: row.agreementStatus,
+@@ -517,7 +518,7 @@ function toLifecycleQuotation(row: any): TrustedQuotationLifecycleState {
+   };
+ }
+ 
+-function toInventoryEntries(rows: any[]): LoadedRevisionInventoryEntry[] {
++export function toInventoryEntries(rows: any[]): LoadedRevisionInventoryEntry[] {
+   return rows.map((row) => ({
+     id: row.id,
+     quotationId: row.quotationId,
+@@ -526,7 +527,7 @@ function toInventoryEntries(rows: any[]): LoadedRevisionInventoryEntry[] {
+   }));
+ }
+ 
+-function toRevisionRecord(row: any | null): TrustedAgreementRevisionRecord | null {
++export function toRevisionRecord(row: any | null): TrustedAgreementRevisionRecord | null {
+   if (!row) return null;
+   return {
+     id: row.id,
+@@ -953,6 +954,7 @@ export async function retrieveProtectedPortalAgreementHtml(
+     return {
+       html: revision.html as string,
+       agreementId: revision.id,
++      commercialVersion: revision.commercialVersion,
+       presentation: verifiedPresentation,
+       snapshotSchemaVersion: integrity.snapshot.schemaVersion,
+       snapshotIntegrityStatus: integrity.snapshot.status,

@@ -1,0 +1,12 @@
+{
+  "executedAt": "2026-12-22T08:12:04.267Z",
+  "command": "node -r ts-node/register --test --test-concurrency=1 <27 active files>",
+  "exitCode": 0,
+  "activeTestFilesCount": 27,
+  "tests": 106,
+  "pass": 106,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "durationMs": 288659.5253
+}

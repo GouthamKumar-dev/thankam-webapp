@@ -1,0 +1,11 @@
+{
+  "allPassed": true,
+  "initiatedBoundVerifiedBytes": true,
+  "acceptedV1HistoricalEmailVerifiedBytes": true,
+  "unverifiedCallerBufferIgnored": true,
+  "staleSupersededRevisionBlocked": true,
+  "missingIntendedRevisionIdBlocked": true,
+  "corruptedPdfBlockedEvenWithProvidedBuffer": true,
+  "corruptedHtmlPermitsEmailPdf": true,
+  "manuallySendQuotationEmailUntouchedDeferredE4": true
+}

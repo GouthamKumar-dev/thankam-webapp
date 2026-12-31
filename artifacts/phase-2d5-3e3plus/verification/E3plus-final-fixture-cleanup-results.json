@@ -1,0 +1,17 @@
+{
+  "findingId": "E3-OBS-10",
+  "cleanedQuotationIds": [
+    "27178b10-fe0c-459e-8992-250e94b6ee29",
+    "74f1885d-3ff1-4290-801b-2b5ce989e318"
+  ],
+  "cleanedRevisionIds": [
+    "583f5cec-8504-4d07-8a08-ea655bb3c301",
+    "84cf8a5b-3760-4aa7-a99b-014bf8490d5a"
+  ],
+  "remainingQuotations": 0,
+  "remainingQuotationItems": 0,
+  "remainingAgreementRevisions": 0,
+  "verifiedZeroResidualTestRows": true,
+  "cleanupError": null,
+  "passed": true
+}

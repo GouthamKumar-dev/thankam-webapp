@@ -1,0 +1,25 @@
+{
+  "capturedAt": "2026-12-19T12:34:46.383Z",
+  "limitations": [
+    {
+      "id": "LIM-E4-LIFECYCLE",
+      "description": "Agreement initiation, acceptance, rejection, and accepted-quotation deletion locking remain in pre-E.4 state until Checkpoint E.4."
+    },
+    {
+      "id": "LIM-E4-MANUAL-EMAIL",
+      "description": "manuallySendQuotationEmail() mutates customerEmail and sends QUOTATION_UPDATED; intentionally unchanged in E.3."
+    },
+    {
+      "id": "LIM-E2-OBS-08",
+      "description": "Candidate issuance incomplete-inventory non-empty check deferred to Checkpoint E.4."
+    },
+    {
+      "id": "LIM-E5-PORTAL-ACTIVATION",
+      "description": "Structured V2 live agreement issuance and customer portal structured presentation flag (QUOTATION_PRESENTATION_FOUNDATION) remain default-off."
+    },
+    {
+      "id": "LIM-LEGACY-HTML-XSS",
+      "description": "Historical V1 quotation HTML/render paths retain legacy compatibility boundaries without altering immutable historical artifacts."
+    }
+  ]
+}

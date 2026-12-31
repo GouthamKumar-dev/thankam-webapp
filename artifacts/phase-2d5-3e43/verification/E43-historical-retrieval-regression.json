@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-22T10:00:10.892Z",
+  "sourceTestFile": "apps/api/src/modules/quotations/agreement-revision-retrieval.test.ts",
+  "executedTestsCount": 3,
+  "allPassed": true,
+  "tests": [
+    {
+      "name": "E.3+ unit: typed authoritative query builder, consistent read, E2-OBS-09 inventory consistency, and filename sanitization",
+      "status": "PASS",
+      "durationMs": 2.9098
+    },
+    {
+      "name": "E.3+ PostgreSQL rollback + real Nest HTTP integration: REV-01..REV-05 complete verification matrix",
+      "status": "PASS",
+      "durationMs": 2894.9402
+    },
+    {
+      "name": "E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownership boundary (REV-06)",
+      "status": "PASS",
+      "durationMs": 1181.6537
+    }
+  ]
+}

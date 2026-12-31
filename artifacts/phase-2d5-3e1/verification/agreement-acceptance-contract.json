@@ -1,0 +1,12 @@
+{
+  "route": "POST /portal/quotations/my/:id/agreement/accept",
+  "dto": "RespondAgreementDto { agreementId }",
+  "serviceMethod": "quotations.service.ts:1845-1895",
+  "acceptedDocumentSha256Meaning": "revision.htmlSha256",
+  "missingProtections": [
+    "HTML checksum verification",
+    "PDF checksum verification",
+    "Snapshot V1/V2 verification",
+    "Interactive tx around read+verify+update"
+  ]
+}

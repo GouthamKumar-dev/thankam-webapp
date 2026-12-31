@@ -1,0 +1,24 @@
+{
+  "descriptionOnlyHeadingPreserved": true,
+  "whitespaceOnlyHeadingOmitted": true,
+  "childOnlyRootPreserved": true,
+  "emptyChildRootOmitted": true,
+  "rootDirectEntriesAndChildrenPreserved": true,
+  "inputFrozenUnmutated": true,
+  "rejectedInvalidCases": [
+    "version_0",
+    "version_-1",
+    "missing_sections",
+    "invalid_event_date",
+    "invalid_created_at",
+    "group_without_dish",
+    "dish_nonzero_qty",
+    "dish_with_service_details",
+    "fixed_group_qty_2",
+    "fixed_group_person_unit",
+    "per_person_fractional_qty",
+    "third_level_nesting",
+    "section_cycle",
+    "negative_presentation_sort_order"
+  ]
+}

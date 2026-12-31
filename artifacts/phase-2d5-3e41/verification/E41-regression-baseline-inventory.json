@@ -1,0 +1,43 @@
+{
+  "note": "Recorded from accepted E.3+ evidence without re-executing mutation-capable tests during E.4.1",
+  "fullRegressionBaseline": {
+    "executedAt": "2026-12-19T13:12:05.172Z",
+    "runner": "node -r ts-node/register --test --test-concurrency=1 <27 active files>",
+    "activeTestFiles": 27,
+    "tests": 105,
+    "pass": 105,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 327293.511
+  },
+  "finalFocusedBaseline": {
+    "executedAt": "2026-12-19T13:24:08.516Z",
+    "command": "cd apps/api; node -r ts-node/register --test src/modules/quotations/agreement-revision-retrieval.test.ts",
+    "exitCode": 0,
+    "totalTests": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 10437.1054,
+    "tests": [
+      {
+        "name": "E.3+ unit: typed authoritative query builder, consistent read, E2-OBS-09 inventory consistency, and filename sanitization",
+        "status": "PASS",
+        "durationMs": 3.659
+      },
+      {
+        "name": "E.3+ PostgreSQL rollback + real Nest HTTP integration: REV-01..REV-05 complete verification matrix",
+        "status": "PASS",
+        "durationMs": 2476.2196
+      },
+      {
+        "name": "E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownership boundary (REV-06)",
+        "status": "PASS",
+        "durationMs": 1246.1778
+      }
+    ],
+    "note": "Only test and evidence generation modified; previous reconciled 27-file / 105-test full regression baseline remains unchanged and application implementation untouched."
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "AGR-CHK-001",
+    "severity": "High",
+    "classification": "Missing verification",
+    "summary": "htmlSha256/pdfSha256 stored at issuance are not re-verified on download or acceptance; no snapshotSha256",
+    "resolveIn": "Checkpoint B/E"
+  },
+  {
+    "id": "AGR-PDF-001",
+    "severity": "High",
+    "classification": "Confirmed defect",
+    "summary": "Legacy generateAgreementPdf hardcodes 50%/50% advance schedule contradicting renderAgreementHtml (0 advance) and lacks native rupee font",
+    "resolveIn": "Checkpoint D / before 2D.5.4"
+  },
+  {
+    "id": "AGR-TXN-001",
+    "severity": "Medium",
+    "classification": "Potential architectural risk",
+    "summary": "initiateAgreement renders before DB write; adding status/agreementStatus to update where clause strengthens lock",
+    "resolveIn": "Checkpoint E"
+  },
+  {
+    "id": "AGR-INT-001",
+    "severity": "Informational",
+    "classification": "Confirmed existing protection",
+    "summary": "acceptMyPortalAgreement and rejectMyPortalAgreement bind activeAgreementId + commercialVersion + updatedAt",
+    "resolveIn": "Preserved"
+  },
+  {
+    "id": "AGR-PRV-001",
+    "severity": "Informational",
+    "classification": "Confirmed existing protection",
+    "summary": "QuotationItemPrivateNote excluded from customerQuotation and projectCustomerQuotation",
+    "resolveIn": "Preserved"
+  }
+]

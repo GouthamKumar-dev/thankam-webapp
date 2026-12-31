@@ -1,0 +1,71 @@
+{
+  "fixtureCount": 8,
+  "fixtures": [
+    {
+      "fixtureId": "E2-V1-VALID",
+      "classification": "ISSUED_REVISION_PRESENT",
+      "permitted": true,
+      "draftPreviewEligible": false,
+      "failureCodes": []
+    },
+    {
+      "fixtureId": "E2-V2-VALID",
+      "classification": "ISSUED_REVISION_PRESENT",
+      "permitted": true,
+      "draftPreviewEligible": false,
+      "failureCodes": []
+    },
+    {
+      "fixtureId": "E2-PDF-CORRUPTED",
+      "classification": "ISSUED_REVISION_PRESENT",
+      "permitted": true,
+      "draftPreviewEligible": false,
+      "failureCodes": []
+    },
+    {
+      "fixtureId": "E2-HTML-CORRUPTED",
+      "classification": "ISSUED_REVISION_PRESENT",
+      "permitted": true,
+      "draftPreviewEligible": false,
+      "failureCodes": []
+    },
+    {
+      "fixtureId": "E2-SNAPSHOT-TAMPERED",
+      "classification": "ISSUED_REVISION_PRESENT",
+      "permitted": false,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH"
+      ]
+    },
+    {
+      "fixtureId": "E2-HISTORICAL-MISSING",
+      "classification": "MISSING_HISTORICAL_ORIGINAL",
+      "permitted": false,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_HISTORICAL_ORIGINAL_MISSING",
+        "AGREEMENT_REVISION_MISSING"
+      ]
+    },
+    {
+      "fixtureId": "E2-ACCEPTED-INCONSISTENT",
+      "classification": "INCONSISTENT_AGREEMENT_STATE",
+      "permitted": false,
+      "draftPreviewEligible": false,
+      "failureCodes": [
+        "AGREEMENT_STATE_INCONSISTENT",
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT"
+      ]
+    },
+    {
+      "fixtureId": "E2-GENUINE-DRAFT",
+      "classification": "GENUINE_DRAFT_PREVIEW",
+      "permitted": false,
+      "draftPreviewEligible": true,
+      "failureCodes": [
+        "AGREEMENT_REVISION_MISSING"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-12-24T08:13:56.452Z",
+  "releaseBlockers": [
+    "Legacy agreement HTML vs PDF payment wording contradiction remains unresolved — production deployment prohibited"
+  ],
+  "retainedLimitations": [
+    "Historical recovery workflow excluded (E-BP-06)",
+    "Accepted quotation deletion & alternate email protections deferred to E.4.5",
+    "Accepted request-status and review-version mutation locking deferred to E.4.5/E.4.6",
+    "Live browser interactive QA unavailable in headless verification",
+    "Structured agreement issuance & acceptance intentionally blocked (QUOTATION_PRESENTATION_FOUNDATION default-off)",
+    "Obsolete Item.basePrice maintenance scripts outside checkpoint scope",
+    "Production deployment and activation prohibited"
+  ]
+}

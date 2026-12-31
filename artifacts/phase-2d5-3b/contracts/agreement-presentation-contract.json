@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "documentType": "AGREEMENT",
+  "fields": [
+    "identity",
+    "presentation",
+    "branding",
+    "applicableTerms"
+  ]
+}

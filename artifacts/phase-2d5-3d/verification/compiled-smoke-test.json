@@ -1,0 +1,16 @@
+{
+  "compiledModule": "dist/modules/quotations/agreement-structured-pdf-renderer.js",
+  "status": "VERIFIED",
+  "failures": [],
+  "unverified": [],
+  "logoComparison": {
+    "status": "VERIFIED",
+    "dimensionsMatch": true,
+    "rgbaPixelMatch": true,
+    "mismatchPixelCount": 0,
+    "paintedInBrandingHeader": true
+  },
+  "pageCount": 1,
+  "pdfSha256": "6bee517db7079003208a0d8f7fa65dcf15c7439ae474adc54bd6c7e79ea94fdb",
+  "pdfBytes": 1124836
+}

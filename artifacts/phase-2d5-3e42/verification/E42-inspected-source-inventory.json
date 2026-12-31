@@ -1,0 +1,30 @@
+{
+  "inspectedAt": "2026-12-22T08:12:04.253Z",
+  "files": [
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.ts",
+      "sha256": "75b042dcc16407ccdc6fd53c8989412de31c5f9b87544eb7acbe26d17575b85b",
+      "role": "Candidate completeness correction (isComplete === true)"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts",
+      "sha256": "d4538dd1d32bfa65cf8c32990bcb2b23a004eaa2b0144f81c14bc02a792621aa",
+      "role": "Pure candidate & matrix verification tests"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-retrieval.ts",
+      "sha256": "59a459e810e7846aa7484725e2f962149bd014b8805c0a55ada6e0a0b5be990f",
+      "role": "Protected E.3+ retrieval boundary (unchanged)"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.service.ts",
+      "sha256": "97f5264e3175e63f781255c32c59ba896e8558748ddfbdf6041c37079e3f25ef",
+      "role": "Runtime quotation service (unchanged)"
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.controller.ts",
+      "sha256": "2a42d68048c912812722112677fd2c583703a550ddb8932a055528b69ebda74c",
+      "role": "Admin controller (unchanged)"
+    }
+  ]
+}

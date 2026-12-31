@@ -1,0 +1,27 @@
+{
+  "executedAt": "2026-12-29T14:30:53.402Z",
+  "rolledBack": true,
+  "scenarios": [
+    {
+      "scenarioId": "ACCEPT-01",
+      "passed": true,
+      "snapshotSchemaVersion": 1
+    },
+    {
+      "scenarioId": "ACCEPT-02",
+      "passed": true
+    },
+    {
+      "scenarioId": "ACCEPT-03-STALE-REV1",
+      "passed": true
+    },
+    {
+      "scenarioId": "ACCEPT-04-AFTER-REINIT",
+      "passed": true
+    },
+    {
+      "scenarioId": "ACCEPT-05-V2-POSTGRES",
+      "passed": true
+    }
+  ]
+}

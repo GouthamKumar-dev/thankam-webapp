@@ -1,0 +1,377 @@
+{
+  "capturedAt": "2026-12-19T08:57:24.912Z",
+  "repositoryRoot": "E:\\Thankam-Events\\thankam_events",
+  "branch": "main",
+  "commit": "b63c87017d40070e66e0070278cc9729cec6ef62",
+  "trackedModifiedCount": 33,
+  "untrackedCount": 185,
+  "trackedModified": [
+    {
+      "status": " M",
+      "path": "apps/api/package.json"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/prisma/schema.prisma"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/prisma/seed.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/categories/categories.service.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/items/dto/create-item.dto.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/items/dto/update-item.dto.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/items/items.controller.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/items/items.service.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/quotations/dto/create-quotation.dto.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/quotations/dto/reject-agreement.dto.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/quotations/dto/respond-portal-quotation.dto.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/quotations/dto/update-quotation.dto.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/quotations/quotation-pdf.service.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/quotations/quotations-public.controller.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/quotations/quotations.controller.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/api/src/modules/quotations/quotations.service.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/features/categories/categories.service.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/features/customer-portal/customer-portal.service.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/features/items/items.service.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/features/menus/menus.service.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/features/quotations/quotations.service.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/pages/admin/categories.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/pages/admin/customer-requests.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/pages/admin/items.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/pages/admin/menus.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/pages/admin/quotations.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/pages/customer/agreement.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/pages/customer/customer-menu.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/pages/customer/portal.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/pages/customer/track.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/tsconfig.app.json"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/tsconfig.app.tsbuildinfo"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/vite.config.ts"
+    }
+  ],
+  "trackedHashes": {
+    "apps/api/package.json": "ffd369839f481f4860f3f68bb451ded85e857129c526da9bc3f354ebc2d6a34b",
+    "apps/api/prisma/schema.prisma": "4c7b7e2363749a65e8288efde54f1df69d1a28a7eef8fc992b585da14a44ca0c",
+    "apps/api/prisma/seed.ts": "d802b69193be4355956a74742836f4c39cad15745e8321d3cb89ab3b797654f9",
+    "apps/api/src/modules/categories/categories.service.ts": "711ed6f533a64a781892319b6da37d9492190087f1da2b9ca727faac9e6d2dba",
+    "apps/api/src/modules/items/dto/create-item.dto.ts": "a3e9c69bb6ed66bea9786fd0910337eb2de85e32903cd3347f8e0c20214fb13c",
+    "apps/api/src/modules/items/dto/update-item.dto.ts": "235b41ef145e2a7084205dfce93174d85e993e360641cd805c5c4ee830e66487",
+    "apps/api/src/modules/items/items.controller.ts": "b4fa88b40b38f3359b56b9afeef0a2c28e43ebe710b5cd64c0f92eaffaf7aae0",
+    "apps/api/src/modules/items/items.service.ts": "712eb71dbaee32342adcea52b6ca856dbe3f68c408353e2f4ab28027d9c5889f",
+    "apps/api/src/modules/quotations/dto/create-quotation.dto.ts": "2fb82d3bca07e2b0c923787333295729f5915dc5f64576b1c9c6b9ab7805277e",
+    "apps/api/src/modules/quotations/dto/reject-agreement.dto.ts": "703db1abcfa250a3632f361bec30932ee3735e3cfd95ba37d05868a73607666f",
+    "apps/api/src/modules/quotations/dto/respond-portal-quotation.dto.ts": "7c556cdc8b9a5332068e0e82f348825635c86bd777d68564185c78253a7db841",
+    "apps/api/src/modules/quotations/dto/update-quotation.dto.ts": "f4adfc051109e91a6d344cf9b45e7c66725ea6fbb8bb96ab51c192717804038e",
+    "apps/api/src/modules/quotations/quotation-pdf.service.ts": "3cc4892bb12b09108e45f5c36861798e8757a30bea550569d11430096fd28a3f",
+    "apps/api/src/modules/quotations/quotations-public.controller.ts": "a1d8f52ceb62352f502fa8a1b06cc582b85373e2597ec2da49db129859946bc2",
+    "apps/api/src/modules/quotations/quotations.controller.ts": "f93c1b6618e34c5c26dae17ad0ebafe5a26d7b11b084db0cc0b609aa6f189122",
+    "apps/api/src/modules/quotations/quotations.service.ts": "efd8992164e1efab216cdbb35113f9d3dd8326377dc1caa4c828a7343b6492c2",
+    "apps/web/src/features/categories/categories.service.ts": "c8cca79d1d2c0629147bd5233fb6e05e39fed3cc616b0c8756c2a51244179987",
+    "apps/web/src/features/customer-portal/customer-portal.service.ts": "6eab7f00f5c8ecf29f82ef03ae4847dbdb138852ffcfab50d7dec2573aaabe9f",
+    "apps/web/src/features/items/items.service.ts": "aa76b609e1fa4218e0327ea94a7880c8783de0382de2d5a3fa4b9ecd977ae676",
+    "apps/web/src/features/menus/menus.service.ts": "cc351fbc9b25a77598aa74a37ce850daf244d74bcad98c71ec1886577fee4e58",
+    "apps/web/src/features/quotations/quotations.service.ts": "5bf66e628edd55b7cd95dc74c01b3390fd0450c9d0bf43032347030ec7f09409",
+    "apps/web/src/pages/admin/categories.tsx": "7d7d37ceaafdc91fbba868af2838324b764d600b04bfff597a2ac6cd1d3c3d70",
+    "apps/web/src/pages/admin/customer-requests.tsx": "35eacadbc53b9b1ca574a1537211a5b3838de7cbbc9ae652b4f895e2364ab2b2",
+    "apps/web/src/pages/admin/items.tsx": "fd678eaea31a8516e47f78b89256e481e9c1d847f91fcaba1a2e38441feff9b9",
+    "apps/web/src/pages/admin/menus.tsx": "03ccfc0677c4faad6f4b62b933ff356b376de2f3f0028bcdef0219ecd6d130d4",
+    "apps/web/src/pages/admin/quotations.tsx": "54637997a829b7cc99dd9e690c3c7c66d6c702eef0c6d15ed91a1b8d9ab22a66",
+    "apps/web/src/pages/customer/agreement.tsx": "752d43b943412b9edfd58395c67fa0b39d3e6e89934c9a4ff018b0f1fafad174",
+    "apps/web/src/pages/customer/customer-menu.tsx": "07cc3b687f0ecc3621c374e3d11a3927e52231d6b889a5eabbcbfce8ead2485b",
+    "apps/web/src/pages/customer/portal.tsx": "9df410338e1a01448f1a728fec5a2f09e2b3acc409328b8e6110633a2fc01551",
+    "apps/web/src/pages/customer/track.tsx": "112f3c0f82f881deadc1c431a82024a98c17f14c6ae3e616b891b1f2bbe0d5bd",
+    "apps/web/tsconfig.app.json": "a017c5983f6c9a5cbf690587ec1331bcb46ee4d458c973159d1292a3831fdd21",
+    "apps/web/tsconfig.app.tsbuildinfo": "f836a0646f501b496318fd1424aa3e49098d88012c50c76a83193a8dc8174c5e",
+    "apps/web/vite.config.ts": "c55120d2a81c05517423a30a20062e398ba5586ba840057f309d24cd242251ad"
+  },
+  "untrackedPaths": [
+    "E1-AGREEMENT-STORAGE-AND-SNAPSHOT-AUDIT.md",
+    "E1-ARTIFACT-INTEGRITY-AND-RETRIEVAL-AUDIT.md",
+    "E1-CONCURRENCY-AND-AUTHORIZATION-AUDIT.md",
+    "E1-E2-TO-E5-IMPLEMENTATION-ROADMAP.md",
+    "E1-HISTORICAL-COMPATIBILITY-MATRIX.md",
+    "E1-INITIATION-ACCEPTANCE-AND-LIFECYCLE-AUDIT.md",
+    "E1-READ-ONLY-PRESERVATION-REPORT.md",
+    "E1-TEST-COVERAGE-AND-REGRESSION-PLAN.md",
+    "PHASE-2B1-RENDERER-REPORT.md",
+    "PHASE-2B2-COMMERCIAL-INTEGRITY-REPORT.md",
+    "PHASE-2B3-LIFECYCLE-INTEGRATION-REPORT.md",
+    "PHASE-2C-QUOTATION-BUILDER-REPORT.md",
+    "PHASE-2D1-IMPLEMENTATION-ROADMAP.md",
+    "PHASE-2D1-PROPOSED-DATA-MODEL.md",
+    "PHASE-2D1-QUOTATION-ARCHITECTURE-AUDIT.md",
+    "PHASE-2D2-API-CONTRACT.md",
+    "PHASE-2D2-PRESENTATION-FOUNDATION-REPORT.md",
+    "PHASE-2D2-TEST-MATRIX.md",
+    "PHASE-2D3-CUSTOM-QUOTATION-BUILDER-REPORT.md",
+    "PHASE-2D3-FRONTEND-INTEGRATION-CONTRACT.md",
+    "PHASE-2D3-TEST-MATRIX.md",
+    "PHASE-2D4-DATA-MODEL-AND-API-CONTRACT.md",
+    "PHASE-2D4-SERVICE-SPECIFICATIONS-REPORT.md",
+    "PHASE-2D4-TEST-MATRIX.md",
+    "PHASE-2D5-1-CUSTOMER-PRESENTATION-PROJECTION-REPORT.md",
+    "PHASE-2D5-1-PROJECTION-CONTRACT.md",
+    "PHASE-2D5-1-RENDERER-CONSUMER-MAPPING.md",
+    "PHASE-2D5-1-TEST-MATRIX.md",
+    "PHASE-2D5-2A-DOCUMENT-DESIGN-SPECIFICATION.md",
+    "PHASE-2D5-2A-IMPLEMENTATION-AND-TEST-PLAN.md",
+    "PHASE-2D5-2A-PROJECTION-RENDERER-CONTRACT.md",
+    "PHASE-2D5-2A-RENDERER-ARCHITECTURE-AUDIT.md",
+    "PHASE-2D5-2B-CORRECTIVE-REVIEW-REPORT.md",
+    "PHASE-2D5-2B-HTML-RENDERER-CONTRACT.md",
+    "PHASE-2D5-2B-HTML-RENDERER-REPORT.md",
+    "PHASE-2D5-2B-TEST-MATRIX.md",
+    "PHASE-2D5-2C-PAGINATION-SPECIFICATION.md",
+    "PHASE-2D5-2C-PDF-RENDERER-CONTRACT.md",
+    "PHASE-2D5-2C-PDF-RENDERER-REPORT.md",
+    "PHASE-2D5-2C-TEST-MATRIX.md",
+    "PHASE-2D5-2D-CORRECTIVE-REVIEW-REPORT.md",
+    "PHASE-2D5-2D-FINAL-ACCEPTANCE-REPORT.md",
+    "PHASE-2D5-2D-FINAL-EVIDENCE-INTEGRITY-REPORT.md",
+    "PHASE-2D5-2D-PAGINATION-CORRECTIONS.md",
+    "PHASE-2D5-2D-RENDERER-STABILIZATION-REPORT.md",
+    "PHASE-2D5-2D-SEMANTIC-PARITY-REPORT.md",
+    "PHASE-2D5-2D-TEST-MATRIX.md",
+    "PHASE-2D5-3A-AGREEMENT-ARCHITECTURE-AUDIT.md",
+    "PHASE-2D5-3A-ARCHITECTURE-DECISION-REGISTER.md",
+    "PHASE-2D5-3A-COMMERCIAL-INTEGRITY-AND-SECURITY-AUDIT.md",
+    "PHASE-2D5-3A-IMPLEMENTATION-AND-TEST-ROADMAP.md",
+    "PHASE-2D5-3A-RENDERER-REUSE-AND-DOCUMENT-SPECIFICATION.md",
+    "PHASE-2D5-3A-SNAPSHOT-AND-REVISION-AUDIT.md",
+    "PHASE-2D5-3B-CANONICALIZATION-AND-INTEGRITY-SPECIFICATION.md",
+    "PHASE-2D5-3B-CORRECTIVE-IMPLEMENTATION-REPORT.md",
+    "PHASE-2D5-3B-FINAL-CLOSURE-REPORT.md",
+    "PHASE-2D5-3B-FINAL-VERIFICATION-REPORT.md",
+    "PHASE-2D5-3B-SNAPSHOT-AND-PRESENTATION-CONTRACT.md",
+    "PHASE-2D5-3B-SNAPSHOT-IMPLEMENTATION-REPORT.md",
+    "PHASE-2D5-3B-TEST-MATRIX.md",
+    "PHASE-2D5-3C-AGREEMENT-HTML-RENDERER-REPORT.md",
+    "PHASE-2D5-3C-CORRECTIVE-VERIFICATION-REPORT.md",
+    "PHASE-2D5-3C-FINAL-VERIFICATION-REPORT.md",
+    "PHASE-2D5-3C-HTML-CONTRACT.md",
+    "PHASE-2D5-3C-TEST-MATRIX.md",
+    "PHASE-2D5-3D-CORRECTIVE-VERIFICATION-REPORT.md",
+    "PHASE-2D5-3D-FINAL-VERIFICATION-REPORT.md",
+    "PHASE-2D5-3D-PAGINATION-AND-CONTINUATION-REPORT.md",
+    "PHASE-2D5-3D-PDF-ARCHITECTURE-REPORT.md",
+    "PHASE-2D5-3D-PROFESSIONAL-PDF-DESIGN-REPORT.md",
+    "PHASE-2D5-3D-SEMANTIC-PARITY-REPORT.md",
+    "PHASE-2D5-3E1-HISTORICAL-AGREEMENT-LIFECYCLE-AUDIT.md",
+    "PHASE-2D5-LEGACY-HTML-SECURITY-FOLLOWUP.md",
+    "PHASE-3A-FOOD-CATALOG-ANALYSIS-REPORT.md",
+    "PHASE-3B1-NAMING-AND-ALIASES-REPORT.md",
+    "PHASE-3B2-APPROVED-NAMING-RECONCILIATION-REPORT.md",
+    "THANKAM-CATALOG-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D4-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-1-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-2A-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-2B-CORRECTED-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-2B-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-2C-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-2D-CORRECTED-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-2D-FINAL-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-2D-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-3A-AGREEMENT-AUDIT-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-3B-CORRECTED-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-3B-SNAPSHOT-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-3C-CORRECTED-HTML-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-3C-HTML-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-3D-CORRECTED-PDF-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-2D5-3D-PDF-REVIEW-PACKAGE.zip",
+    "THANKAM-PHASE-3A-CATALOG-REVIEW.zip",
+    "apps/api/assets/",
+    "apps/api/prisma/approved-naming.ts",
+    "apps/api/prisma/approved-seed.test.ts",
+    "apps/api/prisma/approved-seed.ts",
+    "apps/api/prisma/migrations/20261208000000_remove_catalog_base_price/",
+    "apps/api/prisma/migrations/20261208010000_quotation_pricing_groups/",
+    "apps/api/prisma/migrations/20261210000000_add_group_pricing_mode/",
+    "apps/api/prisma/migrations/20261211000000_commercial_integrity/",
+    "apps/api/prisma/migrations/20261212000000_item_aliases/",
+    "apps/api/prisma/migrations/20261214000000_quotation_presentation_foundation/",
+    "apps/api/prisma/migrations/20261215000000_quotation_service_details/",
+    "apps/api/scripts/approved-naming-reconcile.test.ts",
+    "apps/api/scripts/approved-naming-reconcile.ts",
+    "apps/api/scripts/approved-naming-rollback.test.ts",
+    "apps/api/scripts/approved-naming-rollback.ts",
+    "apps/api/scripts/approved-naming-transaction.test.ts",
+    "apps/api/scripts/approved-naming-verify.ts",
+    "apps/api/scripts/phase-2d2-inventory.ts",
+    "apps/api/scripts/phase-2d3-frontend-contract.test.ts",
+    "apps/api/scripts/phase-3a-catalog.cjs",
+    "apps/api/scripts/phase-3b1-naming.py",
+    "apps/api/scripts/phase-3b1-naming.test.py",
+    "apps/api/scripts/render-issued-samples.ts",
+    "apps/api/scripts/render-quotation-samples.ts",
+    "apps/api/scripts/render-structured-agreement-pdf-samples.ts",
+    "apps/api/scripts/render-structured-agreement-samples.ts",
+    "apps/api/scripts/render-structured-samples.ts",
+    "apps/api/src/modules/items/dto/item-alias.dto.ts",
+    "apps/api/src/modules/items/item-alias-http.test.ts",
+    "apps/api/src/modules/items/item-aliases.test.ts",
+    "apps/api/src/modules/items/item-name-normalization.ts",
+    "apps/api/src/modules/quotations/agreement-html-semantic-verification.ts",
+    "apps/api/src/modules/quotations/agreement-pdf-image-and-parser.ts",
+    "apps/api/src/modules/quotations/agreement-pdf-semantic-verification.ts",
+    "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+    "apps/api/src/modules/quotations/agreement-snapshot-reader.ts",
+    "apps/api/src/modules/quotations/agreement-snapshot-v2.test.ts",
+    "apps/api/src/modules/quotations/agreement-snapshot-v2.ts",
+    "apps/api/src/modules/quotations/agreement-snapshot.ts",
+    "apps/api/src/modules/quotations/agreement-structured-html-renderer.test.ts",
+    "apps/api/src/modules/quotations/agreement-structured-html-renderer.ts",
+    "apps/api/src/modules/quotations/agreement-structured-pdf-renderer.test.ts",
+    "apps/api/src/modules/quotations/agreement-structured-pdf-renderer.ts",
+    "apps/api/src/modules/quotations/customer-projection.ts",
+    "apps/api/src/modules/quotations/dto/respond-agreement.dto.ts",
+    "apps/api/src/modules/quotations/quotation-builder-update.test.ts",
+    "apps/api/src/modules/quotations/quotation-commercial-renderer.ts",
+    "apps/api/src/modules/quotations/quotation-concurrency.test.ts",
+    "apps/api/src/modules/quotations/quotation-customer-presentation.test.ts",
+    "apps/api/src/modules/quotations/quotation-customer-presentation.ts",
+    "apps/api/src/modules/quotations/quotation-document-tokens.ts",
+    "apps/api/src/modules/quotations/quotation-http.test.ts",
+    "apps/api/src/modules/quotations/quotation-integrity.test.ts",
+    "apps/api/src/modules/quotations/quotation-lifecycle.test.ts",
+    "apps/api/src/modules/quotations/quotation-pdf-layout.ts",
+    "apps/api/src/modules/quotations/quotation-persistence.test.ts",
+    "apps/api/src/modules/quotations/quotation-presentation-controller.test.ts",
+    "apps/api/src/modules/quotations/quotation-presentation.ts",
+    "apps/api/src/modules/quotations/quotation-pricing.test.ts",
+    "apps/api/src/modules/quotations/quotation-pricing.ts",
+    "apps/api/src/modules/quotations/quotation-renderer.fixture.ts",
+    "apps/api/src/modules/quotations/quotation-renderer.test.ts",
+    "apps/api/src/modules/quotations/quotation-sections.test.ts",
+    "apps/api/src/modules/quotations/quotation-sections.ts",
+    "apps/api/src/modules/quotations/quotation-semantic-parity.test.ts",
+    "apps/api/src/modules/quotations/quotation-semantic-parity.ts",
+    "apps/api/src/modules/quotations/quotation-state.test.ts",
+    "apps/api/src/modules/quotations/quotation-structured-html-renderer.ts",
+    "apps/api/src/modules/quotations/quotation-structured-http.test.ts",
+    "apps/api/src/modules/quotations/quotation-structured-pdf-renderer.test.ts",
+    "apps/api/src/modules/quotations/quotation-structured-pdf-renderer.ts",
+    "apps/api/src/modules/quotations/quotation-structured-persistence.test.ts",
+    "apps/api/src/modules/quotations/quotation-structured-renderer.test.ts",
+    "apps/api/src/modules/quotations/service-details-persistence.test.ts",
+    "apps/api/src/modules/quotations/service-details.test.ts",
+    "apps/api/src/modules/quotations/service-details.ts",
+    "apps/api/src/modules/quotations/structured-quotation.ts",
+    "apps/web/approved-naming-search.test.ts",
+    "apps/web/quotation-builder-helpers.test.ts",
+    "apps/web/src/features/quotations/commercial-breakdown.tsx",
+    "apps/web/src/features/quotations/presentation-compatibility.ts",
+    "apps/web/src/pages/admin/quotation-builder-helpers.ts",
+    "apps/web/src/pages/admin/quotation-builder.tsx",
+    "apps/web/src/pages/admin/quotation-catalog-picker.tsx",
+    "apps/web/src/pages/admin/service-details-editor.tsx",
+    "apps/web/src/pages/admin/structured-builder-model.ts",
+    "apps/web/src/pages/admin/structured-quotation-builder.tsx",
+    "apps/web/src/utils/item-search.ts",
+    "apps/web/structured-builder-model.test.ts",
+    "apps/web/structured-builder-test-bridge.mjs",
+    "artifacts/"
+  ],
+  "migrations": [
+    "20260508151411_initial_db_setup",
+    "20260509103000_customer_portal_otp_and_request_queue",
+    "20260509144443_agreement_workflow",
+    "20260520183222_add_event_media",
+    "20261208000000_remove_catalog_base_price",
+    "20261208010000_quotation_pricing_groups",
+    "20261210000000_add_group_pricing_mode",
+    "20261211000000_commercial_integrity",
+    "20261212000000_item_aliases",
+    "20261214000000_quotation_presentation_foundation",
+    "20261215000000_quotation_service_details"
+  ]
+}

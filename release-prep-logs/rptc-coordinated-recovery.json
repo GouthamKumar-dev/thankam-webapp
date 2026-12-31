@@ -1,0 +1,22 @@
+{
+  "executedAt": "2026-12-29T13:34:09.757Z",
+  "manualSchemaRepairUsed": false,
+  "migrationsAppliedOnCleanDb": 14,
+  "sourceDisposableDb": "thankam_events_rptc_src",
+  "restoredDisposableDb": "thankam_events_rptc_dst",
+  "backupDumpBytes": 3905016,
+  "backupDumpSha256": "fcef2962eb9f11869cfb6020398b78eb264c3d301bfd043175a147a33deb9b42",
+  "agreementId": "2102430c-4037-4574-81ea-5f1b2ede65b9",
+  "agreementSnapshotStatus": "SNAPSHOT_CHECKSUM_VERIFIED",
+  "agreementContextVerified": true,
+  "restoredHtmlSha256Matched": true,
+  "restoredPdfSha256Matched": true,
+  "restoredImageBytesMatched": true,
+  "paymentScheduleConsistentAcrossSamples": true,
+  "sampleFiles": {
+    "quotationHtmlSha256": "5057d202be9471bca5d0781324a4328f88ab68afa46d1367e412bac807650e70",
+    "quotationPdfSha256": "e405b6cebe8b7a24e8954da821ea3bd9837150008d400d99f9627ffcf05846dd",
+    "agreementHtmlSha256": "5bec89f697e1d270d3452a5861aaf0d51bdd0db2a5b708105ed3034787614bf6",
+    "agreementPdfSha256": "9d1ec65bfa90d9ffafe746c06f1f0115f1dee14269dbc1fa7c0e5509a57166fc"
+  }
+}

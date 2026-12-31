@@ -1,0 +1,73 @@
+{
+  "executedAt": "2026-12-24T09:31:49.242Z",
+  "screenshots": [
+    "artifacts/milestone-1/screenshots/01-desktop-review-required-toast.png",
+    "artifacts/milestone-1/screenshots/02-desktop-agreement-preview.png",
+    "artifacts/milestone-1/screenshots/03-desktop-stale-conflict-409.png",
+    "artifacts/milestone-1/screenshots/04-desktop-accepted-signed.png",
+    "artifacts/milestone-1/screenshots/05-mobile-agreement-overview.png",
+    "artifacts/milestone-1/screenshots/06-mobile-rejected-status.png",
+    "artifacts/milestone-1/screenshots/07-desktop-admin-accepted-delete-locked.png",
+    "artifacts/milestone-1/screenshots/08-desktop-admin-alternate-email.png"
+  ],
+  "scenarios": [
+    {
+      "id": "UI-01",
+      "name": "Desktop clear error when signing before reviewing",
+      "passed": true
+    },
+    {
+      "id": "UI-02",
+      "name": "Desktop agreement HTML loading and preview modal",
+      "passed": true
+    },
+    {
+      "id": "UI-03",
+      "name": "Desktop stale agreement 409 conflict handling without auto-retry",
+      "passed": true,
+      "post409Calls": [
+        {
+          "url": "http://127.0.0.1:4000/api/portal/quotations/my/4320dd26-2130-4a4a-95f9-8266d9e1b738/agreement/accept",
+          "status": 409,
+          "mime": "application/json"
+        }
+      ]
+    },
+    {
+      "id": "UI-04",
+      "name": "Desktop Rev 2 acceptance UI & DB persistence",
+      "passed": true
+    },
+    {
+      "id": "UI-05",
+      "name": "Desktop original agreement PDF download HTTP 200",
+      "passed": true,
+      "pdfResp": {
+        "url": "http://127.0.0.1:4000/api/portal/quotations/my/4320dd26-2130-4a4a-95f9-8266d9e1b738/agreement-pdf",
+        "status": 200,
+        "mime": "application/pdf"
+      }
+    },
+    {
+      "id": "UI-06",
+      "name": "Mobile rejection reason submission UI & DB state",
+      "passed": true
+    },
+    {
+      "id": "UI-07",
+      "name": "Desktop admin UI locks delete button on accepted quotation",
+      "passed": true,
+      "delCheck": {
+        "disabled": true,
+        "title": "Accepted agreements cannot be deleted"
+      }
+    },
+    {
+      "id": "UI-08",
+      "name": "Desktop admin alternate email delivery interface preserves stored customerEmail",
+      "passed": true,
+      "sendEmailStatus": 201,
+      "storedCustomerEmail": "primary-a@example.invalid"
+    }
+  ]
+}

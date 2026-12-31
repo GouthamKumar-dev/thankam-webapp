@@ -1,0 +1,21 @@
+{
+  "route": "POST /api/portal/quotations/my/:id/agreement/accept",
+  "guard": "CustomerPortalAuthGuard",
+  "dto": "RespondAgreementDto { agreementId: string }",
+  "omitsCommercialVersion": true,
+  "globalValidationPipeForbidsExtraFields": true,
+  "checksPerformed": [
+    "normalized phone ownership",
+    "CUSTOMER_PORTAL source",
+    "isDeleted:false",
+    "assertDocumentCompatible",
+    "agreementId === quotation.activeAgreementId",
+    "revision row exists with commercialVersion"
+  ],
+  "missingIntegrityChecks": [
+    "revision inventory completeness & active/accepted consistency",
+    "snapshot integrity & V2 context binding",
+    "HTML byte SHA-256 recomputation",
+    "PDF existence & PDF SHA-256 recomputation"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-19T13:12:05.406Z",
+  "diffs": [
+    {
+      "file": "agreement-revision-retrieval.ts",
+      "changedFromE3AcceptedBase": true,
+      "e3BaseSha256": "0eb6b83b720aed33f11d9298b9e444bbeb51005be375725d13d422f05ff53269",
+      "e3PlusCurrentSha256": "59a459e810e7846aa7484725e2f962149bd014b8805c0a55ada6e0a0b5be990f",
+      "diffFile": "E3plus-agreement-revision-retrieval.ts.diff.patch"
+    },
+    {
+      "file": "agreement-revision-retrieval.test.ts",
+      "changedFromE3AcceptedBase": true,
+      "e3BaseSha256": "ffda99994e382827de2c56a68a4db7555bb4be3bf43e3778d4d1bfe56eedbde2",
+      "e3PlusCurrentSha256": "45dc85fa1c0443530eaec59c6dca761f194f6861fb59af1f0f62be5d889a8cde",
+      "diffFile": "E3plus-agreement-revision-retrieval.test.ts.diff.patch"
+    },
+    {
+      "file": "quotations.service.ts",
+      "changedFromE3AcceptedBase": true,
+      "e3BaseSha256": "30cf5b2739ed0b2eba8e53fd99a62b55085f8aaa454b8a0ce9f4c0e50dce034a",
+      "e3PlusCurrentSha256": "97f5264e3175e63f781255c32c59ba896e8558748ddfbdf6041c37079e3f25ef",
+      "diffFile": "E3plus-quotations.service.ts.diff.patch"
+    },
+    {
+      "file": "quotations.controller.ts",
+      "changedFromE3AcceptedBase": false,
+      "e3BaseSha256": "2a42d68048c912812722112677fd2c583703a550ddb8932a055528b69ebda74c",
+      "e3PlusCurrentSha256": "2a42d68048c912812722112677fd2c583703a550ddb8932a055528b69ebda74c",
+      "diffFile": null
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "legacyUpdate": {
+    "file": "quotations.service.ts:368-382",
+    "incrementsBothVersionsOn": [
+      "customer/event fields",
+      "notes",
+      "terms",
+      "templateStyle",
+      "adjustments",
+      "items"
+    ],
+    "noOpIncrements": false
+  },
+  "structuredWrite": {
+    "file": "structured-quotation.ts:78-86",
+    "incrementsBothVersionsOn": [
+      "customer/event/terms/notes",
+      "sections",
+      "items",
+      "serviceDetails"
+    ],
+    "privateNoteOnlyIncrements": false
+  }
+}

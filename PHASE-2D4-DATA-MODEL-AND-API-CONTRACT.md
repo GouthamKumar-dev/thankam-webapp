@@ -1,0 +1,12 @@
+# Phase 2D.4 — Service details data model and API
+
+The additive local migration adds nullable `QuotationItem.serviceDetails` JSONB and a separate `QuotationItemPrivateNote` table keyed by the stable quotation-line UUID. Separating private notes keeps them out of ordinary Prisma item reads. No existing rows are backfilled. Service details are supported on `SERVICE`, `ITEM` and `GROUP` lines; included `GROUP_DISH` lines cannot carry them or private notes. Conversion to an included dish requires explicitly clearing both.
+
+The existing structured quotation create/update contract accepts two optional line fields:
+
+- `serviceDetails`: omitted preserves existing details; `null` clears them; a complete version-1 object replaces them. Arrays `specifications`, `components`, `inclusions` and `exclusions` are required and may be empty. Optional description and customer notes normalize empty/whitespace-only text to null. Each component has a required name and optional description, quantity, unit and notes.
+- `privateOperationalNotes`: omitted preserves the saved note; null or empty text clears it; text replaces it. It is stored separately and is returned only on the administrator detail response while the existing feature gate is enabled. Duplication does not copy it.
+
+The complete service object accepts only `schemaVersion`, `description`, `specifications`, `components`, `inclusions`, `exclusions` and `customerNotes`; nested objects also reject unknown keys. Maximums: 50 entries per list, 50,000 UTF-8 bytes per service object, 5,000 characters for description/customer/private notes, 200/500 for specification label/value, 200 for component name, 2,000 for component description/notes, 100 for unit and 1,000 per inclusion/exclusion. Quantities are nonnegative decimal strings with at most nine integer and three fractional digits; they are never rounded. Text containing `<`, `>`, HTTP(S) URLs or `data:image/` is rejected. Arrays retain order; UI-only keys are removed before transmission.
+
+Customer-visible scope changes increment existing commercial and review versions; a normalized no-op or private-note-only update does not. Both remain protected by `expectedUpdatedAt` and a serializable transaction. Existing finalized/issued restrictions and the default-off gate remain. Customer responses and newly generated agreement snapshots use explicit field projections; customer-visible service details are separately allowlisted. The official structured customer renderers remain deferred and issuance stays blocked.

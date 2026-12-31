@@ -1,0 +1,20 @@
+{
+  "capturedAt": "2026-12-19T13:36:17.712Z",
+  "limitations": [
+    "E2-OBS-08: Explicit candidate inventory completeness check (deferred to E.4.2)",
+    "E2-OBS-09: Authoritative inventory-vs-record consistency resolved for retrieval; extension to mutation paths deferred to E.4.3/E.4.4",
+    "E3-OBS-09: Verified PDF buffers are mutable copies (do not claim immutability)",
+    "E3-OBS-11: Controlled concurrent draft callback does not independently prove full production Decimal/nested rendering compatibility",
+    "Final E.3 evidence observations: 12 migration files (11 SQL + migration_lock.toml) reconciled; sequential evidence cleanup pattern noted; prior test counts recorded from E.3+ evidence rather than re-run in E.4.1",
+    "Original Fixture B/C full service-scope recovery",
+    "V2 aggregate 8 MiB snapshot capacity assessment",
+    "PDF semantic verification font/coordinate coupling and metadata-region blanket consumption",
+    "Terms paragraph reconstruction and custom PDF parser generated-format scope limitations",
+    "HTML structural verifier and unexpected-content verifier limitations",
+    "Historical HTML content safety & legacy quotation HTML escaping boundaries",
+    "Legacy agreement payment wording contradiction (release blocker)",
+    "Frontend client-generated agreement workflow (customer-requests.tsx / quotations.tsx)",
+    "Authenticated desktop/mobile browser QA",
+    "Obsolete Item.basePrice maintenance scripts"
+  ]
+}

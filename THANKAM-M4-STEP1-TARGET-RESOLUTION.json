@@ -1,0 +1,541 @@
+{
+  "generatedAt": "2026-12-28T11:47:49.460Z",
+  "totalDistinctTargetPaths": 28,
+  "existingTargetPaths": 3,
+  "missingTargetPathsNeedingCreate": 25,
+  "nonLeafOrConflictTargets": 0,
+  "targets": [
+    {
+      "targetPath": "Food > GENERAL > Arabic Grills & Shawarma",
+      "leafName": "Arabic Grills & Shawarma",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 21,
+      "sourceCategories": [
+        "Food > GENERAL > Arabian Dishes"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Arabic Grills & Shawarma",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Biriyani",
+      "leafName": "Biriyani",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 14,
+      "sourceCategories": [
+        "Food > GENERAL > Dum Biriyani"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Biriyani",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Breads & Flatbreads",
+      "leafName": "Breads & Flatbreads",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 19,
+      "sourceCategories": [
+        "Food > GENERAL > Arabian Dishes",
+        "Food > GENERAL > Breads"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Breads & Flatbreads",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Chaat",
+      "leafName": "Chaat",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 8,
+      "sourceCategories": [
+        "Food > GENERAL > Chaat & Live Counters"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Chaat",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Chicken Dishes",
+      "leafName": "Chicken Dishes",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 1,
+      "sourceCategories": [
+        "Food > GENERAL > Salads"
+      ],
+      "resolutionStatus": "EXISTING_LEAF",
+      "realCategoryId": "f557d479-6469-42fc-b926-0c7166b4fa17",
+      "simulatedPlaceholderId": null,
+      "existingItemCountInTarget": 37
+    },
+    {
+      "targetPath": "Food > GENERAL > Confectionery & Cookies",
+      "leafName": "Confectionery & Cookies",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 3,
+      "sourceCategories": [
+        "Food > GENERAL > Special Thattukada",
+        "Food > GENERAL > Sweets & Fruits"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Confectionery & Cookies",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Dips & Accompaniments",
+      "leafName": "Dips & Accompaniments",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 2,
+      "sourceCategories": [
+        "Food > GENERAL > Arabian Dishes"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Dips & Accompaniments",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Egg Dishes",
+      "leafName": "Egg Dishes",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 3,
+      "sourceCategories": [
+        "Food > GENERAL > Special Thattukada"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Egg Dishes",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Evening Snacks",
+      "leafName": "Evening Snacks",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 4,
+      "sourceCategories": [
+        "Food > GENERAL > Special Thattukada",
+        "Food > GENERAL > Starters"
+      ],
+      "resolutionStatus": "EXISTING_LEAF",
+      "realCategoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+      "simulatedPlaceholderId": null,
+      "existingItemCountInTarget": 17
+    },
+    {
+      "targetPath": "Food > GENERAL > Fast Food & Sides",
+      "leafName": "Fast Food & Sides",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 5,
+      "sourceCategories": [
+        "Food > GENERAL > Kids",
+        "Food > GENERAL > Starters"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Fast Food & Sides",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Fish Dishes",
+      "leafName": "Fish Dishes",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 1,
+      "sourceCategories": [
+        "Food > GENERAL > Salads"
+      ],
+      "resolutionStatus": "EXISTING_LEAF",
+      "realCategoryId": "123ca218-c8b3-451b-93df-a50f449224f9",
+      "simulatedPlaceholderId": null,
+      "existingItemCountInTarget": 23
+    },
+    {
+      "targetPath": "Food > GENERAL > Fried Rice",
+      "leafName": "Fried Rice",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 6,
+      "sourceCategories": [
+        "Food > GENERAL > Rice Varieties",
+        "Food > GENERAL > Starters"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Fried Rice",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Fruits & Fruit Preparations",
+      "leafName": "Fruits & Fruit Preparations",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 3,
+      "sourceCategories": [
+        "Food > GENERAL > Desserts",
+        "Food > GENERAL > Special Thattukada",
+        "Food > GENERAL > Sweets & Fruits"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Fruits & Fruit Preparations",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Ice Cream & Desserts",
+      "leafName": "Ice Cream & Desserts",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 15,
+      "sourceCategories": [
+        "Food > GENERAL > Desserts",
+        "Food > GENERAL > Kids"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Ice Cream & Desserts",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Juices & Drinks",
+      "leafName": "Juices & Drinks",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 35,
+      "sourceCategories": [
+        "Food > GENERAL > Special Thattukada",
+        "Food > GENERAL > Welcome Drinks"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Juices & Drinks",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Mojitos & Mocktails",
+      "leafName": "Mojitos & Mocktails",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 16,
+      "sourceCategories": [
+        "Food > GENERAL > Mocktails"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Mojitos & Mocktails",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Momos",
+      "leafName": "Momos",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 1,
+      "sourceCategories": [
+        "Food > GENERAL > Starters"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Momos",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Payasam Varieties",
+      "leafName": "Payasam Varieties",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 2,
+      "sourceCategories": [
+        "Food > GENERAL > Desserts"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Payasam Varieties",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Pickles & Chutneys",
+      "leafName": "Pickles & Chutneys",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 3,
+      "sourceCategories": [
+        "Food > GENERAL > Salads",
+        "Food > GENERAL > Special Thattukada"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Pickles & Chutneys",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Poultry & Specialty",
+      "leafName": "Poultry & Specialty",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 1,
+      "sourceCategories": [
+        "Food > GENERAL > Salads"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Poultry & Specialty",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Prawns & Seafood",
+      "leafName": "Prawns & Seafood",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 14,
+      "sourceCategories": [
+        "Food > GENERAL > Arabian Dishes",
+        "Food > GENERAL > Prawns Dishes"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Prawns & Seafood",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Shakes & Smoothies",
+      "leafName": "Shakes & Smoothies",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 7,
+      "sourceCategories": [
+        "Food > GENERAL > Welcome Drinks"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Shakes & Smoothies",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Soups",
+      "leafName": "Soups",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 14,
+      "sourceCategories": [
+        "Food > GENERAL > Soup"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Soups",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > South Indian Breakfast",
+      "leafName": "South Indian Breakfast",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 17,
+      "sourceCategories": [
+        "Food > GENERAL > Breads",
+        "Food > GENERAL > Special Thattukada"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > South Indian Breakfast",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Starters & Tandoor",
+      "leafName": "Starters & Tandoor",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 22,
+      "sourceCategories": [
+        "Food > GENERAL > Starters",
+        "Food > GENERAL > Tandoor Counter"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Starters & Tandoor",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Tea & Coffee",
+      "leafName": "Tea & Coffee",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 4,
+      "sourceCategories": [
+        "Food > GENERAL > Hot Beverages"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Tea & Coffee",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Traditional Sweets",
+      "leafName": "Traditional Sweets",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 13,
+      "sourceCategories": [
+        "Food > GENERAL > Desserts",
+        "Food > GENERAL > Sweets & Fruits"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Traditional Sweets",
+      "existingItemCountInTarget": 0
+    },
+    {
+      "targetPath": "Food > GENERAL > Vegetarian Dishes",
+      "leafName": "Vegetarian Dishes",
+      "parentPath": "Food > GENERAL",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "moveCount": 29,
+      "sourceCategories": [
+        "Food > GENERAL > Special Thattukada",
+        "Food > GENERAL > Veg Dishes"
+      ],
+      "resolutionStatus": "MISSING_NEEDS_CREATE_UNDER_EXISTING_PARENT",
+      "realCategoryId": null,
+      "simulatedPlaceholderId": "SIMULATED:Food > GENERAL > Vegetarian Dishes",
+      "existingItemCountInTarget": 0
+    }
+  ],
+  "heldExceptions12": [
+    {
+      "itemId": "92b2a62b-4c2d-405f-9051-d81a1d9785d8",
+      "currentName": "Cake & Wine",
+      "currentCategoryPath": "Food > GENERAL > Starters",
+      "originalProposedTarget": "Food > GENERAL > Starters & Tandoor"
+    },
+    {
+      "itemId": "3a4db434-5b7f-4fba-885c-30c12a6b7b46",
+      "currentName": "Chakka Puzhukku",
+      "currentCategoryPath": "Food > GENERAL > Special Thattukada",
+      "originalProposedTarget": "Food > GENERAL > South Indian Breakfast"
+    },
+    {
+      "itemId": "6ad7c753-a0a9-4148-bd4e-bba7c5988149",
+      "currentName": "Kanji & Payar",
+      "currentCategoryPath": "Food > GENERAL > Special Thattukada",
+      "originalProposedTarget": "Food > GENERAL > South Indian Breakfast"
+    },
+    {
+      "itemId": "8abc8789-44eb-4fbb-bff9-fd3b0d6b97ab",
+      "currentName": "Kappa",
+      "currentCategoryPath": "Food > GENERAL > Special Thattukada",
+      "originalProposedTarget": "Food > GENERAL > South Indian Breakfast"
+    },
+    {
+      "itemId": "cb2248bf-b6f0-41c5-9ce4-21c4e7734cad",
+      "currentName": "Paal Kappa",
+      "currentCategoryPath": "Food > GENERAL > Special Thattukada",
+      "originalProposedTarget": "Food > GENERAL > South Indian Breakfast"
+    },
+    {
+      "itemId": "b1b33801-ac9c-4c6b-84fc-2efd148a56ce",
+      "currentName": "Pazhamporiyum Beefum",
+      "currentCategoryPath": "Food > GENERAL > Special Thattukada",
+      "originalProposedTarget": "Food > GENERAL > South Indian Breakfast"
+    },
+    {
+      "itemId": "241c8e37-5227-4751-b014-0a8a2a6ce03d",
+      "currentName": "Pidi & Kozhi Curry",
+      "currentCategoryPath": "Food > GENERAL > Special Thattukada",
+      "originalProposedTarget": "Food > GENERAL > South Indian Breakfast"
+    },
+    {
+      "itemId": "66577584-69d6-4b0a-a3d2-6c3d0f98b685",
+      "currentName": "Puttu & Kadala",
+      "currentCategoryPath": "Food > GENERAL > Special Thattukada",
+      "originalProposedTarget": "Food > GENERAL > South Indian Breakfast"
+    },
+    {
+      "itemId": "7328df82-f58d-403b-bf24-3a92248146b6",
+      "currentName": "Puttum Kadalayum",
+      "currentCategoryPath": "Food > GENERAL > Special Thattukada",
+      "originalProposedTarget": "Food > GENERAL > South Indian Breakfast"
+    },
+    {
+      "itemId": "3c70eb3a-29b2-458b-9981-dfafb01b0fd1",
+      "currentName": "Boost",
+      "currentCategoryPath": "Food > GENERAL > Hot Beverages",
+      "originalProposedTarget": "Food > GENERAL > Tea & Coffee"
+    },
+    {
+      "itemId": "2d5d144a-04b6-4fa6-9d03-3fb3f44dc677",
+      "currentName": "Horlicks",
+      "currentCategoryPath": "Food > GENERAL > Hot Beverages",
+      "originalProposedTarget": "Food > GENERAL > Tea & Coffee"
+    },
+    {
+      "itemId": "11663f46-26b2-48d7-b6fe-a1401bde82e7",
+      "currentName": "Chocolate Fountain",
+      "currentCategoryPath": "Food > GENERAL > Kids",
+      "originalProposedTarget": "Review > Live Preparation Review"
+    }
+  ],
+  "revisedMoves7": [
+    {
+      "itemId": "981d08e9-58df-4463-bf52-262aef44b49c",
+      "currentName": "Crab",
+      "currentCategoryPath": "Food > GENERAL > Arabian Dishes",
+      "originalProposedTarget": "Food > GENERAL > Arabic Grills & Shawarma",
+      "revisedTarget": "Food > GENERAL > Prawns & Seafood"
+    },
+    {
+      "itemId": "f175d070-67ae-48a7-87bd-dba7dc44ebab",
+      "currentName": "Oyster",
+      "currentCategoryPath": "Food > GENERAL > Arabian Dishes",
+      "originalProposedTarget": "Food > GENERAL > Arabic Grills & Shawarma",
+      "revisedTarget": "Food > GENERAL > Prawns & Seafood"
+    },
+    {
+      "itemId": "fbc37814-c00e-49e6-b0c6-cc57f9ca8435",
+      "currentName": "Toffees",
+      "currentCategoryPath": "Food > GENERAL > Sweets & Fruits",
+      "originalProposedTarget": "Food > GENERAL > Traditional Sweets",
+      "revisedTarget": "Food > GENERAL > Confectionery & Cookies"
+    },
+    {
+      "itemId": "802b6d91-a076-42eb-acff-608da2a08a10",
+      "currentName": "Variety Cookies",
+      "currentCategoryPath": "Food > GENERAL > Sweets & Fruits",
+      "originalProposedTarget": "Food > GENERAL > Traditional Sweets",
+      "revisedTarget": "Food > GENERAL > Confectionery & Cookies"
+    },
+    {
+      "itemId": "8a00025c-379c-444d-864e-b8d10bec67ea",
+      "currentName": "Variety Toffees and Wafers",
+      "currentCategoryPath": "Food > GENERAL > Special Thattukada",
+      "originalProposedTarget": "Food > GENERAL > Traditional Sweets",
+      "revisedTarget": "Food > GENERAL > Confectionery & Cookies"
+    },
+    {
+      "itemId": "b6f1686a-60c5-480d-bcf5-06909e3719ac",
+      "currentName": "Garlic Paste (Toum)",
+      "currentCategoryPath": "Food > GENERAL > Arabian Dishes",
+      "originalProposedTarget": "Food > GENERAL > Pickles & Chutneys",
+      "revisedTarget": "Food > GENERAL > Dips & Accompaniments"
+    },
+    {
+      "itemId": "0a4740ee-80c6-483c-95f9-d72ae8bc825b",
+      "currentName": "Hummus",
+      "currentCategoryPath": "Food > GENERAL > Arabian Dishes",
+      "originalProposedTarget": "Food > GENERAL > Pickles & Chutneys",
+      "revisedTarget": "Food > GENERAL > Dips & Accompaniments"
+    }
+  ]
+}

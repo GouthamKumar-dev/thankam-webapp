@@ -1,0 +1,44 @@
+{
+  "RETRIEVE_HTML": {
+    "snapshotRequired": true,
+    "htmlRequired": true,
+    "pdfRequired": false,
+    "requiresInitiatedForMutation": false,
+    "isCandidateIssuance": false
+  },
+  "RETRIEVE_PDF": {
+    "snapshotRequired": true,
+    "htmlRequired": false,
+    "pdfRequired": true,
+    "requiresInitiatedForMutation": false,
+    "isCandidateIssuance": false
+  },
+  "EMAIL_PDF": {
+    "snapshotRequired": true,
+    "htmlRequired": false,
+    "pdfRequired": true,
+    "requiresInitiatedForMutation": false,
+    "isCandidateIssuance": false
+  },
+  "ACCEPT_AGREEMENT": {
+    "snapshotRequired": true,
+    "htmlRequired": true,
+    "pdfRequired": true,
+    "requiresInitiatedForMutation": true,
+    "isCandidateIssuance": false
+  },
+  "REJECT_AGREEMENT": {
+    "snapshotRequired": true,
+    "htmlRequired": true,
+    "pdfRequired": true,
+    "requiresInitiatedForMutation": true,
+    "isCandidateIssuance": false
+  },
+  "VERIFY_NEW_ISSUANCE": {
+    "snapshotRequired": true,
+    "htmlRequired": true,
+    "pdfRequired": true,
+    "requiresInitiatedForMutation": false,
+    "isCandidateIssuance": true
+  }
+}

@@ -1,0 +1,571 @@
+{
+  "generatedAt": "2026-12-19T13:12:05.167Z",
+  "activeTestFileCount": 27,
+  "activeTestFiles": [
+    "apps/api/scripts/phase-2d3-frontend-contract.test.ts",
+    "apps/api/src/modules/items/item-alias-http.test.ts",
+    "apps/api/src/modules/items/item-aliases.test.ts",
+    "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts",
+    "apps/api/src/modules/quotations/agreement-revision-retrieval.test.ts",
+    "apps/api/src/modules/quotations/agreement-snapshot-v2.test.ts",
+    "apps/api/src/modules/quotations/agreement-structured-html-renderer.test.ts",
+    "apps/api/src/modules/quotations/agreement-structured-pdf-renderer.test.ts",
+    "apps/api/src/modules/quotations/quotation-builder-update.test.ts",
+    "apps/api/src/modules/quotations/quotation-concurrency.test.ts",
+    "apps/api/src/modules/quotations/quotation-customer-presentation.test.ts",
+    "apps/api/src/modules/quotations/quotation-http.test.ts",
+    "apps/api/src/modules/quotations/quotation-integrity.test.ts",
+    "apps/api/src/modules/quotations/quotation-lifecycle.test.ts",
+    "apps/api/src/modules/quotations/quotation-persistence.test.ts",
+    "apps/api/src/modules/quotations/quotation-presentation-controller.test.ts",
+    "apps/api/src/modules/quotations/quotation-pricing.test.ts",
+    "apps/api/src/modules/quotations/quotation-renderer.test.ts",
+    "apps/api/src/modules/quotations/quotation-sections.test.ts",
+    "apps/api/src/modules/quotations/quotation-semantic-parity.test.ts",
+    "apps/api/src/modules/quotations/quotation-state.test.ts",
+    "apps/api/src/modules/quotations/quotation-structured-http.test.ts",
+    "apps/api/src/modules/quotations/quotation-structured-pdf-renderer.test.ts",
+    "apps/api/src/modules/quotations/quotation-structured-persistence.test.ts",
+    "apps/api/src/modules/quotations/quotation-structured-renderer.test.ts",
+    "apps/api/src/modules/quotations/service-details-persistence.test.ts",
+    "apps/api/src/modules/quotations/service-details.test.ts"
+  ],
+  "excludedObsoleteScripts": [
+    "apps/api/prisma/approved-seed.test.ts",
+    "apps/api/scripts/approved-naming-*.test.ts"
+  ],
+  "excludedFrontendStandaloneTests": [
+    "apps/web/approved-naming-search.test.ts",
+    "apps/web/quotation-builder-helpers.test.ts",
+    "apps/web/structured-builder-model.test.ts",
+    "apps/web/structured-builder-test-bridge.mjs"
+  ],
+  "executedUniqueTestCount": 105,
+  "individualTests": [
+    {
+      "name": "frontend serialization creates, reloads, moves and duplicates the ₹56,175 quotation in PostgreSQL",
+      "durationMs": 1746.8324,
+      "status": "PASS"
+    },
+    {
+      "name": "alias write endpoint enforces the real JWT and administrator role guards",
+      "durationMs": 452.602,
+      "status": "PASS"
+    },
+    {
+      "name": "normalization handles Unicode, punctuation, case and whitespace without fuzzy substitutions",
+      "durationMs": 2.0013,
+      "status": "PASS"
+    },
+    {
+      "name": "late rename failure rolls back the automatically created historical alias",
+      "durationMs": 116.2586,
+      "status": "PASS"
+    },
+    {
+      "name": "rollback-only: rename, aliases, search, shared aliases and saved references preserve identities",
+      "durationMs": 151.6653,
+      "status": "PASS"
+    },
+    {
+      "name": "rollback-only: four referenced Mandhi items retain IDs and saved-menu membership",
+      "durationMs": 108.3727,
+      "status": "PASS"
+    },
+    {
+      "name": "E.2B lifecycle classification covers all 23 deterministic draft, issued, missing, and inconsistent scenarios",
+      "durationMs": 3.2628,
+      "status": "PASS"
+    },
+    {
+      "name": "E.2B revision identity & V1/V2 snapshot verification enforce strict binding and accurate unavailable semantics",
+      "durationMs": 454.5169,
+      "status": "PASS"
+    },
+    {
+      "name": "E.2C HTML and PDF artifact checks enforce exact UTF-8 and Uint8Array slice byte hashes without mutation",
+      "durationMs": 2.991,
+      "status": "PASS"
+    },
+    {
+      "name": "E.2D systematic operation policy matrix, 8 controlled fixtures, negative sensitivity, and immutability",
+      "durationMs": 21533.7189,
+      "status": "PASS"
+    },
+    {
+      "name": "E2-REV-01 to E2-REV-03 candidate issuance validation covers all 26 required candidate and lifecycle scenarios",
+      "durationMs": 828.5372,
+      "status": "PASS"
+    },
+    {
+      "name": "E2-REV-04 accepted-evidence consistency covers all 12 scenarios preserving PDF/HTML operation independence",
+      "durationMs": 203.7069,
+      "status": "PASS"
+    },
+    {
+      "name": "E2-REV-05 deep-frozen operation policy cannot be mutated and lower-level helpers reject unknown operations",
+      "durationMs": 92.7859,
+      "status": "PASS"
+    },
+    {
+      "name": "E.3+ unit: typed authoritative query builder, consistent read, E2-OBS-09 inventory consistency, and filename sanitization",
+      "durationMs": 3.158,
+      "status": "PASS"
+    },
+    {
+      "name": "E.3+ PostgreSQL rollback + real Nest HTTP integration: REV-01..REV-05 complete verification matrix",
+      "durationMs": 5972.7571,
+      "status": "PASS"
+    },
+    {
+      "name": "E.3+ runtime RepeatableRead PostgreSQL concurrency and PDF buffer ownership boundary (REV-06)",
+      "durationMs": 1367.9097,
+      "status": "PASS"
+    },
+    {
+      "name": "B-06 & B-05: preserves exact commercial projections for Fixtures A-E and exports complete verifiable envelopes",
+      "durationMs": 742.4809,
+      "status": "PASS"
+    },
+    {
+      "name": "B-01: revision-context verification status distinguishes NOT_CHECKED, PARTIALLY_VERIFIED, VERIFIED, and UNAVAILABLE_HISTORICAL",
+      "durationMs": 459.0741,
+      "status": "PASS"
+    },
+    {
+      "name": "B-02 & B-03: semantic negative tests with recalculated valid SHA-256 and applicable terms consistency",
+      "durationMs": 1093.1846,
+      "status": "PASS"
+    },
+    {
+      "name": "B-04 & B-07: unsafe-input canonicalization hardening and exact stored-payload tamper checks",
+      "durationMs": 389.5116,
+      "status": "PASS"
+    },
+    {
+      "name": "rollback-only PostgreSQL: AgreementSnapshotV2 survives JSONB key reordering and verifies against revision context",
+      "durationMs": 604.5511,
+      "status": "PASS"
+    },
+    {
+      "name": "renders AgreementPresentationV1 deterministically with AGREEMENT title, UTC timestamp, escaping, and zero remote/private leaks",
+      "durationMs": 286.1246,
+      "status": "PASS"
+    },
+    {
+      "name": "isolated HTML negative sensitivity: rejects all 38 controlled HTML mutations with intended failure reasons",
+      "durationMs": 1644.8813,
+      "status": "PASS"
+    },
+    {
+      "name": "C-01 & C-04 positive: EXPLICIT_APPROVED_TERMS with payment wording, EXPLICIT_NONE, and zero component quantity verify cleanly",
+      "durationMs": 387.5077,
+      "status": "PASS"
+    },
+    {
+      "name": "C-01 to C-06 corrective negative sensitivity: rejects all 32 targeted semantic, ownership, branding, terms, structure, and security mutations",
+      "durationMs": 1418.5785,
+      "status": "PASS"
+    },
+    {
+      "name": "PDF input boundary, immutability, determinism, corrupt logo rejection, and unsupported glyph rejection",
+      "durationMs": 2753.5469,
+      "status": "PASS"
+    },
+    {
+      "name": "PDF positive edge cases: repeated headings/dishes, dish==inclusion, zero qty, missing logo, zero guests, approved payment terms, EXPLICIT_NONE",
+      "durationMs": 356.6135,
+      "status": "PASS"
+    },
+    {
+      "name": "PDF-only negative sensitivity: rejects 46 controlled PDF-only mutations with intended failure reasons",
+      "durationMs": 64512.6406,
+      "status": "PASS"
+    },
+    {
+      "name": "D-07 & D-06 positive: authorized payment wording across terms, customer notes, service desc/notes & multi-paragraph terms",
+      "durationMs": 1432.6712,
+      "status": "PASS"
+    },
+    {
+      "name": "D-01 to D-07 corrective PDF-only negative sensitivity: rejects 34 targeted image, ownership, description, content, page-num, and terms mutations",
+      "durationMs": 38797.5521,
+      "status": "PASS"
+    },
+    {
+      "name": "builder update forwards reviewed timestamp separately from commercial fields",
+      "durationMs": 2.033,
+      "status": "PASS"
+    },
+    {
+      "name": "independent PostgreSQL connections resolve competing quotation and agreement responses",
+      "durationMs": 666.9336,
+      "status": "PASS"
+    },
+    {
+      "name": "structured projection preserves package membership, ordering and exactly-once charges",
+      "durationMs": 13.5048,
+      "status": "PASS"
+    },
+    {
+      "name": "projection rejects invalid structured versions, links and totals",
+      "durationMs": 4.6599,
+      "status": "PASS"
+    },
+    {
+      "name": "legacy mixed pricing fixture projects the existing ₹58,275 total",
+      "durationMs": 2.4415,
+      "status": "PASS"
+    },
+    {
+      "name": "service scope is allowlisted, legacy is retained and private fields are excluded",
+      "durationMs": 1.765,
+      "status": "PASS"
+    },
+    {
+      "name": "package scope appears once and fractional independent items remain separately charged",
+      "durationMs": 1.1119,
+      "status": "PASS"
+    },
+    {
+      "name": "large valid scope preserves 100 menu occurrences, detailed scope and saved names independently of catalog metadata",
+      "durationMs": 15.4885,
+      "status": "PASS"
+    },
+    {
+      "name": "three-package ₹61,000 quotation persists, reloads and projects in a rollback-only transaction",
+      "durationMs": 270.8044,
+      "status": "PASS"
+    },
+    {
+      "name": "structured edge cases: description-only headings, child-only roots, malformed inputs and immutability",
+      "durationMs": 2.9691,
+      "status": "PASS"
+    },
+    {
+      "name": "package representation contract: shared heading, spanning headings, identical names and exactly-once summary",
+      "durationMs": 1.1515,
+      "status": "PASS"
+    },
+    {
+      "name": "legacy compatibility preserves untyped, mixed, fixed, missing-metadata and irregular historical shapes",
+      "durationMs": 1.2953,
+      "status": "PASS"
+    },
+    {
+      "name": "detailed service scope preserved on GROUP, ITEM and SERVICE without affecting totals and without truncation",
+      "durationMs": 1.0168,
+      "status": "PASS"
+    },
+    {
+      "name": "private-information allowlists strip unexpected fields at quotation, section, line and package levels and reject nested unknown keys",
+      "durationMs": 2.5282,
+      "status": "PASS"
+    },
+    {
+      "name": "PostgreSQL-backed catalog independence: mutating saved item name, description, category, alias and active status does not change projection",
+      "durationMs": 247.8343,
+      "status": "PASS"
+    },
+    {
+      "name": "deterministic ordering ties, frontend orderedReview parity and performance benchmark",
+      "durationMs": 50.7746,
+      "status": "PASS"
+    },
+    {
+      "name": "portal HTTP response endpoint requires customer authentication and review identity",
+      "durationMs": 544.0948,
+      "status": "PASS"
+    },
+    {
+      "name": "combined snapshot preserves section order, dishes and saved totals",
+      "durationMs": 3.7769,
+      "status": "PASS"
+    },
+    {
+      "name": "rollback-only PostgreSQL: versioned response and immutable issued agreement",
+      "durationMs": 488.1555,
+      "status": "PASS"
+    },
+    {
+      "name": "combined quotation through saved draft, issue, response, agreement and duplicate",
+      "durationMs": 1054.5951,
+      "status": "PASS"
+    },
+    {
+      "name": "customer request conversion preserves catalog and custom dishes and contact details",
+      "durationMs": 223.198,
+      "status": "PASS"
+    },
+    {
+      "name": "transactional create, update and duplicate preserve mixed pricing and section order",
+      "durationMs": 296.489,
+      "status": "PASS"
+    },
+    {
+      "name": "admin and customer detail responses include the same ordered server presentation",
+      "durationMs": 2.8632,
+      "status": "PASS"
+    },
+    {
+      "name": "per-person, fixed, individual and multiple groups",
+      "durationMs": 4.7981,
+      "status": "PASS"
+    },
+    {
+      "name": "combined pricing, adjustments and GST",
+      "durationMs": 0.6592,
+      "status": "PASS"
+    },
+    {
+      "name": "line amounts round half-up before summing",
+      "durationMs": 0.599,
+      "status": "PASS"
+    },
+    {
+      "name": "legacy and mixed lines remain present and legacy group defaults to per-person",
+      "durationMs": 0.5256,
+      "status": "PASS"
+    },
+    {
+      "name": "rejects invalid group structure and pricing",
+      "durationMs": 2.1247,
+      "status": "PASS"
+    },
+    {
+      "name": "presentation preserves order, fixed basis, children and legacy lines",
+      "durationMs": 2.8643,
+      "status": "PASS"
+    },
+    {
+      "name": "ambiguous and orphaned included dishes remain visible for review",
+      "durationMs": 0.6448,
+      "status": "PASS"
+    },
+    {
+      "name": "actual combined HTML and PDF renderers preserve saved order, dishes and totals",
+      "durationMs": 1603.9583,
+      "status": "PASS"
+    },
+    {
+      "name": "actual renderers retain individual kinds and complimentary rows",
+      "durationMs": 6368.5918,
+      "status": "PASS"
+    },
+    {
+      "name": "large groups produce multi-page PDF with first and last dishes",
+      "durationMs": 1600.2316,
+      "status": "PASS"
+    },
+    {
+      "name": "mixed typed and untyped rows and multiple fixed groups remain visible",
+      "durationMs": 1552.5971,
+      "status": "PASS"
+    },
+    {
+      "name": "untyped historical lines remain visible in actual renderers",
+      "durationMs": 1226.1236,
+      "status": "PASS"
+    },
+    {
+      "name": "allows roots, children, empty headings, duplicate titles and unsectioned items",
+      "durationMs": 2.5135,
+      "status": "PASS"
+    },
+    {
+      "name": "rejects blank names, invalid order, duplicates, missing parents, cycles and third level",
+      "durationMs": 0.8244,
+      "status": "PASS"
+    },
+    {
+      "name": "rejects unknown section, repeated line ID and invalid presentation order",
+      "durationMs": 0.5023,
+      "status": "PASS"
+    },
+    {
+      "name": "presentation placement is independent of the ₹56,175 mixed pricing fixture",
+      "durationMs": 2.9626,
+      "status": "PASS"
+    },
+    {
+      "name": "three-way cell/row/block semantic parity holds for complete-event, multi-package with repeated dishes, and large 100-dish quotation with frozen inputs",
+      "durationMs": 3747.467,
+      "status": "PASS"
+    },
+    {
+      "name": "negative sensitivity: isolated HTML-only and PDF-only anomalies are rejected with intended failure reasons",
+      "durationMs": 14333.6863,
+      "status": "PASS"
+    },
+    {
+      "name": "finalized, initiated and accepted commercial updates are rejected",
+      "durationMs": 1.7788,
+      "status": "PASS"
+    },
+    {
+      "name": "draft transition is blocked for initiated and accepted agreements",
+      "durationMs": 0.3154,
+      "status": "PASS"
+    },
+    {
+      "name": "finalized and rejected agreements can return to draft",
+      "durationMs": 0.2747,
+      "status": "PASS"
+    },
+    {
+      "name": "ambiguous group relationships remain guarded",
+      "durationMs": 0.3591,
+      "status": "PASS"
+    },
+    {
+      "name": "a concurrent change rejects a stale commercial update and agreement acceptance",
+      "durationMs": 2.0115,
+      "status": "PASS"
+    },
+    {
+      "name": "mocked create, reload, update and duplicate preserve pricing and order without notifications",
+      "durationMs": 3.667,
+      "status": "PASS"
+    },
+    {
+      "name": "structured update route requires JWT and administrator role, and accepts versioned payload",
+      "durationMs": 412.2545,
+      "status": "PASS"
+    },
+    {
+      "name": "capability is administrator-only and follows the default-off server gate",
+      "durationMs": 25.3219,
+      "status": "PASS"
+    },
+    {
+      "name": "private service notes are returned to administrators but not staff through the guarded detail endpoint",
+      "durationMs": 16.372,
+      "status": "PASS"
+    },
+    {
+      "name": "font resolution fails cleanly on missing directory and succeeds on bundled Noto Sans",
+      "durationMs": 15.465,
+      "status": "PASS"
+    },
+    {
+      "name": "structured PDF renderer validates boundary, rejects legacy/invalid logos, unsupported glyphs, and handles missing logo fallback",
+      "durationMs": 560.4432,
+      "status": "PASS"
+    },
+    {
+      "name": "renders ₹56,175, ₹2,44,125, and ₹61,000 fixtures with native rupee, exact charges, and private-note exclusion",
+      "durationMs": 2708.9277,
+      "status": "PASS"
+    },
+    {
+      "name": "multipage oversized text, oversized table rows, repeated headers, page numbering, and determinism",
+      "durationMs": 1734.7742,
+      "status": "PASS"
+    },
+    {
+      "name": "grapheme-safe fragmentation, long continuation headers/footers, and 16pt grand total",
+      "durationMs": 817.2494,
+      "status": "PASS"
+    },
+    {
+      "name": "missing optional fields omit null/undefined/NaN/Invalid Date and preserve numeric zero guestCount",
+      "durationMs": 164.4243,
+      "status": "PASS"
+    },
+    {
+      "name": "structured event quotation persists, moves, versions and duplicates atomically (rollback-only)",
+      "durationMs": 1133.325,
+      "status": "PASS"
+    },
+    {
+      "name": "real failed transaction leaves no partial quotation or sections",
+      "durationMs": 247.733,
+      "status": "PASS"
+    },
+    {
+      "name": "independent database connections reject competing structured edits",
+      "durationMs": 329.4696,
+      "status": "PASS"
+    },
+    {
+      "name": "concurrent price, section deletion and item moves reject stale competing writes",
+      "durationMs": 526.7356,
+      "status": "PASS"
+    },
+    {
+      "name": "formatInrString enforces 2-decimal precision, Indian grouping, and rejects >2 fractional digits or malformed inputs",
+      "durationMs": 1.9284,
+      "status": "PASS"
+    },
+    {
+      "name": "formatDocumentDate validates real calendar dates, leap years, and rejects impossible dates or malformed suffixes",
+      "durationMs": 0.5328,
+      "status": "PASS"
+    },
+    {
+      "name": "logo asset boundary restricts path traversal, rejects MIME/signature mismatches, truncated payloads, and oversized URIs",
+      "durationMs": 54.8397,
+      "status": "PASS"
+    },
+    {
+      "name": "validation boundary rejects legacy mode, unsupported versions, and unknown entry kinds",
+      "durationMs": 1.2503,
+      "status": "PASS"
+    },
+    {
+      "name": "Fixture A (₹58,275) remains on legacy compatibility path and is rejected by structured renderer",
+      "durationMs": 5.6128,
+      "status": "PASS"
+    },
+    {
+      "name": "Fixture B (₹56,175), Fixture C (₹244,125), and Fixture D (₹61,000) render accurate scope, packages and commercial totals",
+      "durationMs": 145.9163,
+      "status": "PASS"
+    },
+    {
+      "name": "ordering, repeated dishes, and exactly-once package scope (root, child, unsectioned, and missing-entry fallback)",
+      "durationMs": 113.5998,
+      "status": "PASS"
+    },
+    {
+      "name": "security: escapes HTML/XSS payloads across all fields, excludes private markers, and produces deterministic output",
+      "durationMs": 101.0692,
+      "status": "PASS"
+    },
+    {
+      "name": "large content (100 dishes, 50 specs, 50 components) and missing optional fields render cleanly without truncation",
+      "durationMs": 63.5535,
+      "status": "PASS"
+    },
+    {
+      "name": "complete event scope, private-only updates and duplication preserve ₹244,125 (PostgreSQL rollback)",
+      "durationMs": 667.3272,
+      "status": "PASS"
+    },
+    {
+      "name": "late catalog failure rolls back service details and private notes",
+      "durationMs": 300.9367,
+      "status": "PASS"
+    },
+    {
+      "name": "independent connections reject concurrent service-scope and pricing edits",
+      "durationMs": 335.0097,
+      "status": "PASS"
+    },
+    {
+      "name": "service details validate and normalize ordered scope without changing decimal quantities",
+      "durationMs": 1.964,
+      "status": "PASS"
+    },
+    {
+      "name": "service details reject unknown keys, malformed quantities, scripts, excess sizes and invalid versions",
+      "durationMs": 1.0944,
+      "status": "PASS"
+    },
+    {
+      "name": "customer and agreement projections exclude private markers at all nested levels",
+      "durationMs": 1.6781,
+      "status": "PASS"
+    }
+  ]
+}

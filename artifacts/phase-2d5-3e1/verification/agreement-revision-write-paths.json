@@ -1,0 +1,32 @@
+{
+  "runtimeWritePaths": [
+    {
+      "sourcePath": "apps/api/src/modules/quotations/quotations.service.ts",
+      "functionName": "QuotationsService.initiateAgreement",
+      "lineRange": "1327-1340",
+      "operation": "CREATE",
+      "updatesExistingRevision": false,
+      "deletesRevision": false
+    }
+  ],
+  "runtimeUpdatePathsCount": 0,
+  "runtimeDeletePathsCount": 0,
+  "quotationSoftDeleteBehavior": {
+    "sourcePath": "apps/api/src/modules/quotations/quotations.service.ts",
+    "functionName": "QuotationsService.remove",
+    "lineRange": "1951-1963",
+    "observedBehavior": "Sets isDeleted=true unconditionally without checking agreementStatus === ACCEPTED; AgreementRevision intact."
+  },
+  "testOnlyFixtureWritePaths": [
+    {
+      "sourcePath": "apps/api/src/modules/items/item-aliases.test.ts",
+      "lineRange": "52",
+      "mode": "PostgreSQL rollback-only tx"
+    },
+    {
+      "sourcePath": "apps/api/src/modules/quotations/agreement-snapshot-v2.test.ts",
+      "lineRange": "727",
+      "mode": "PostgreSQL rollback-only tx"
+    }
+  ]
+}

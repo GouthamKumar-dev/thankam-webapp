@@ -1,0 +1,24 @@
+{
+  "auditedAt": "2026-12-24T07:59:08.301Z",
+  "acceptanceTransitions": {
+    "requiredQuotationStatus": "FINALIZED",
+    "requiredAgreementStatus": "INITIATED",
+    "targetAgreementStatus": "ACCEPTED",
+    "clearsRejectReason": true,
+    "setsAcceptedAt": true,
+    "setsAcceptedAgreementId": true,
+    "setsAcceptedCommercialVersion": true,
+    "setsAcceptedByPhone": "normalized 10-digit customer phone",
+    "setsAcceptedDocumentSha256": "must equal verified original HTML SHA-256"
+  },
+  "rejectionTransitions": {
+    "requiredQuotationStatus": "FINALIZED",
+    "requiredAgreementStatus": "INITIATED",
+    "targetAgreementStatus": "REJECTED",
+    "setsRejectReason": "trimmed reason",
+    "clearsAcceptedAt": true,
+    "preservesActiveAgreementId": true,
+    "preservesAcceptedFieldsAsNull": true,
+    "doesNotMutateAgreementRevisionRow": true
+  }
+}

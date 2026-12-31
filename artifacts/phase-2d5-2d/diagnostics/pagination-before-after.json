@@ -1,0 +1,218 @@
+[
+  {
+    "document": "quotation-simple-catering.pdf",
+    "originalPages": 2,
+    "correctedPages": 2,
+    "diagnostics": {
+      "pageCount": 2,
+      "tableContinuations": 0,
+      "oversizedTextFragments": 0,
+      "oversizedTableRows": 0,
+      "headingPageBreaks": 1,
+      "headerHeightPt": 38.396,
+      "footerHeightPt": 12.396,
+      "bodyBottomYPt": 787.89,
+      "continuationTopYPt": 51
+    },
+    "pagesNumberedCorrectly": true,
+    "semanticParityPassed": true
+  },
+  {
+    "document": "quotation-structured-56175.pdf",
+    "originalPages": 1,
+    "correctedPages": 1,
+    "diagnostics": {
+      "pageCount": 1,
+      "tableContinuations": 0,
+      "oversizedTextFragments": 0,
+      "oversizedTableRows": 0,
+      "headingPageBreaks": 0,
+      "headerHeightPt": 38.396,
+      "footerHeightPt": 12.396,
+      "bodyBottomYPt": 787.89,
+      "continuationTopYPt": 51
+    },
+    "pagesNumberedCorrectly": true,
+    "semanticParityPassed": true
+  },
+  {
+    "document": "quotation-complete-event-244125.pdf",
+    "originalPages": 3,
+    "correctedPages": 3,
+    "diagnostics": {
+      "pageCount": 3,
+      "tableContinuations": 1,
+      "oversizedTextFragments": 0,
+      "oversizedTableRows": 0,
+      "headingPageBreaks": 1,
+      "headerHeightPt": 38.396,
+      "footerHeightPt": 12.396,
+      "bodyBottomYPt": 787.89,
+      "continuationTopYPt": 51
+    },
+    "pagesNumberedCorrectly": true,
+    "semanticParityPassed": true
+  },
+  {
+    "document": "quotation-multiple-packages-61000.pdf",
+    "originalPages": 2,
+    "correctedPages": 2,
+    "diagnostics": {
+      "pageCount": 2,
+      "tableContinuations": 0,
+      "oversizedTextFragments": 0,
+      "oversizedTableRows": 0,
+      "headingPageBreaks": 1,
+      "headerHeightPt": 38.396,
+      "footerHeightPt": 12.396,
+      "bodyBottomYPt": 787.89,
+      "continuationTopYPt": 51
+    },
+    "pagesNumberedCorrectly": true,
+    "semanticParityPassed": true
+  },
+  {
+    "document": "quotation-old-kerala-thattukada.pdf",
+    "originalPages": 2,
+    "correctedPages": 2,
+    "diagnostics": {
+      "pageCount": 2,
+      "tableContinuations": 1,
+      "oversizedTextFragments": 0,
+      "oversizedTableRows": 0,
+      "headingPageBreaks": 0,
+      "headerHeightPt": 38.396,
+      "footerHeightPt": 12.396,
+      "bodyBottomYPt": 787.89,
+      "continuationTopYPt": 51
+    },
+    "pagesNumberedCorrectly": true,
+    "semanticParityPassed": true
+  },
+  {
+    "document": "quotation-stage-only.pdf",
+    "originalPages": 1,
+    "correctedPages": 1,
+    "diagnostics": {
+      "pageCount": 1,
+      "tableContinuations": 0,
+      "oversizedTextFragments": 0,
+      "oversizedTableRows": 0,
+      "headingPageBreaks": 0,
+      "headerHeightPt": 38.396,
+      "footerHeightPt": 12.396,
+      "bodyBottomYPt": 787.89,
+      "continuationTopYPt": 51
+    },
+    "pagesNumberedCorrectly": true,
+    "semanticParityPassed": true
+  },
+  {
+    "document": "quotation-large-content.pdf",
+    "originalPages": 7,
+    "correctedPages": 7,
+    "diagnostics": {
+      "pageCount": 7,
+      "tableContinuations": 2,
+      "oversizedTextFragments": 3,
+      "oversizedTableRows": 0,
+      "headingPageBreaks": 2,
+      "headerHeightPt": 38.396,
+      "footerHeightPt": 12.396,
+      "bodyBottomYPt": 787.89,
+      "continuationTopYPt": 51
+    },
+    "pagesNumberedCorrectly": true,
+    "semanticParityPassed": true
+  },
+  {
+    "document": "quotation-missing-optional-fields.pdf",
+    "originalPages": 1,
+    "correctedPages": 1,
+    "diagnostics": {
+      "pageCount": 1,
+      "tableContinuations": 0,
+      "oversizedTextFragments": 0,
+      "oversizedTableRows": 0,
+      "headingPageBreaks": 0,
+      "headerHeightPt": 38.396,
+      "footerHeightPt": 12.396,
+      "bodyBottomYPt": 787.89,
+      "continuationTopYPt": 51
+    },
+    "pagesNumberedCorrectly": true,
+    "semanticParityPassed": true
+  },
+  {
+    "document": "quotation-security-escaped-content.pdf",
+    "originalPages": 1,
+    "correctedPages": 1,
+    "diagnostics": {
+      "pageCount": 1,
+      "tableContinuations": 0,
+      "oversizedTextFragments": 0,
+      "oversizedTableRows": 0,
+      "headingPageBreaks": 0,
+      "headerHeightPt": 38.396,
+      "footerHeightPt": 12.396,
+      "bodyBottomYPt": 787.89,
+      "continuationTopYPt": 51
+    },
+    "pagesNumberedCorrectly": true,
+    "semanticParityPassed": true
+  },
+  {
+    "document": "quotation-premium-wedding-full-menu.pdf",
+    "originalPages": 5,
+    "correctedPages": 5,
+    "diagnostics": {
+      "pageCount": 5,
+      "tableContinuations": 0,
+      "oversizedTextFragments": 0,
+      "oversizedTableRows": 0,
+      "headingPageBreaks": 4,
+      "headerHeightPt": 38.396,
+      "footerHeightPt": 12.396,
+      "bodyBottomYPt": 787.89,
+      "continuationTopYPt": 51
+    },
+    "pagesNumberedCorrectly": true,
+    "semanticParityPassed": true
+  },
+  {
+    "document": "stress-oversized-spec-and-component.pdf",
+    "originalPages": 6,
+    "correctedPages": 6,
+    "diagnostics": {
+      "pageCount": 6,
+      "tableContinuations": 1,
+      "oversizedTextFragments": 7,
+      "oversizedTableRows": 1,
+      "headingPageBreaks": 2,
+      "headerHeightPt": 38.396,
+      "footerHeightPt": 12.396,
+      "bodyBottomYPt": 787.89,
+      "continuationTopYPt": 51
+    },
+    "pagesNumberedCorrectly": true,
+    "semanticParityPassed": true
+  },
+  {
+    "document": "stress-multipage-commercial-table.pdf",
+    "originalPages": 4,
+    "correctedPages": 4,
+    "diagnostics": {
+      "pageCount": 4,
+      "tableContinuations": 1,
+      "oversizedTextFragments": 0,
+      "oversizedTableRows": 0,
+      "headingPageBreaks": 2,
+      "headerHeightPt": 38.396,
+      "footerHeightPt": 12.396,
+      "bodyBottomYPt": 787.89,
+      "continuationTopYPt": 51
+    },
+    "pagesNumberedCorrectly": true,
+    "semanticParityPassed": true
+  }
+]

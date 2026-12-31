@@ -1,0 +1,90 @@
+import 'reflect-metadata';
+import { test } from 'node:test';
+import { strict as assert } from 'node:assert';
+import { createHash, randomUUID } from 'node:crypto';
+import { PrismaClient, Role } from '@prisma/client';
+import { config } from 'dotenv';
+import { QuotationsService } from './quotations.service';
+import { QuotationPdfService } from './quotation-pdf.service';
+import { combinedQuotationFixture, sampleCompany } from './quotation-renderer.fixture';
+import { makeAgreementSnapshot } from './agreement-snapshot';
+
+config({ path: '.env', quiet: true });
+const rollback = new Error('intentional rollback');
+
+test('combined snapshot preserves section order, dishes and saved totals', () => {
+  const quote = combinedQuotationFixture();
+  const snapshot = makeAgreementSnapshot(quote, sampleCompany, 'fixture', new Date('2030-01-01'));
+  assert.deepEqual(snapshot.presentation.sections.map((section: any) => section.name), ['Lime Juice', 'Traditional Sadya', 'Live Appam Counter', 'Evening Snacks', 'Additional Dinner']);
+  assert.equal(snapshot.presentation.total, '58275');
+  assert.equal(snapshot.presentation.taxable, '55500.00');
+  assert.equal(snapshot.presentation.sections[3].basis, 'FIXED');
+  assert.deepEqual(snapshot.presentation.sections[3].includedDishes.map((dish: any) => dish.name), ['Pazhampori', 'Chicken Cutlet', 'Tea']);
+  quote.items[0].name = 'Changed later';
+  assert.equal(snapshot.presentation.sections[0].name, 'Lime Juice');
+});
+
+test('rollback-only PostgreSQL: versioned response and immutable issued agreement', async () => {
+  const url = new URL(process.env.DATABASE_URL!);
+  assert.ok(['localhost', '127.0.0.1', '::1'].includes(url.hostname), 'Only a local development database may be used');
+  assert.equal(url.pathname, '/thankam_events');
+  const db = new PrismaClient();
+  try {
+    await assert.rejects(db.$transaction(async tx => {
+      const admin = await tx.user.findFirstOrThrow({ where: { role: Role.ADMIN }, select: { id: true } });
+      const service: any = Object.create(QuotationsService.prototype);
+      service.prisma = new Proxy(tx as any, { get(target, key) { return key === '$transaction' ? async (fn: any) => fn(tx) : target[key]; } });
+      service.pdfService = new QuotationPdfService();
+      service.getCompanyBranding = async () => sampleCompany;
+      service.notifyCustomerByEmail = async () => undefined;
+      service.workflowGateway = new Proxy({}, { get: () => () => undefined });
+      service.generateQuotationNumber = async () => `INTEGRITY-${Date.now()}`;
+      const category = await tx.category.create({ data: { name: `INTEGRITY-${Date.now()}` } });
+      const catalogItem = await tx.item.create({ data: { name: 'Banana Fry', categoryId: category.id } });
+      const dto = { customerName: 'Fictional Test', customerPhone: '0000000000', eventDate: '2030-01-01', eventType: 'Test', venue: 'Test', guestCount: 10, gstPercent: 0, terms: 'Fictional terms', items: [{ itemId: catalogItem.id, name: 'Banana Fry', pricingKind: 'ITEM', quantity: 10, unit: 'plate', unitPrice: 25 }] };
+      const created = await service.create(dto, admin.id);
+      assert.equal(created.commercialVersion, 1);
+      await tx.quotation.update({ where: { id: created.id }, data: { source: 'CUSTOMER_PORTAL', requestStatus: 'QUOTED' } });
+      const noncommercial = await service.update(created.id, {});
+      assert.equal(noncommercial.commercialVersion, 1);
+      const changed = await service.update(created.id, { guestCount: 20, venue: 'Updated Venue' });
+      assert.equal(changed.commercialVersion, 2);
+      assert.equal(changed.reviewVersion, 2);
+      await assert.rejects(service.respondMyPortalQuotation('0000000000', created.id, 'ACCEPT', undefined, 1), (e: any) => e.status === 409);
+      await assert.rejects(service.respondMyPortalQuotation('0000000000', created.id, 'ACCEPT'), (e: any) => e.status === 409);
+      await assert.rejects(service.respondMyPortalQuotation('9999999999', created.id, 'ACCEPT', undefined, 2), (e: any) => e.status === 404);
+      await service.respondMyPortalQuotation('0000000000', created.id, 'ACCEPT', undefined, 2);
+      const issued = await service.initiateAgreement(created.id);
+      const revision = await tx.agreementRevision.findUniqueOrThrow({ where: { id: issued.agreementId } });
+      assert.equal(revision.commercialVersion, 2);
+      assert.equal(createHash('sha256').update(revision.pdf).digest('hex'), revision.pdfSha256);
+      assert.equal(createHash('sha256').update(revision.html, 'utf8').digest('hex'), revision.htmlSha256);
+      assert.ok(revision.html.includes('Banana Fry'));
+      assert.ok(revision.html.includes('Fictional terms') || JSON.stringify(revision.snapshot).includes('Fictional terms'));
+      await tx.item.update({ where: { id: catalogItem.id }, data: { name: 'Pazhampori (Banana Fry)' } });
+      service.getCompanyBranding = async () => ({ ...sampleCompany, legalName: 'Changed Company' });
+      service.renderAgreementHtml = () => { throw new Error('A changed template must not be used for an issued document'); };
+      const preserved = await service.getMyPortalAgreementHtml('0000000000', created.id);
+      assert.equal(preserved.html, revision.html);
+      assert.equal(preserved.agreementId, issued.agreementId);
+      const retrievedPdf = await service.generatePortalPdfStream('0000000000', created.id, 'AGREEMENT');
+      assert.equal(createHash('sha256').update(retrievedPdf.buffer).digest('hex'), revision.pdfSha256);
+      await assert.rejects(service.generatePortalPdfStream('9999999999', created.id, 'AGREEMENT'), (e: any) => e.status === 404);
+      await assert.rejects(service.acceptMyPortalAgreement('0000000000', created.id, randomUUID(), 2), (e: any) => e.status === 409);
+      await service.acceptMyPortalAgreement('0000000000', created.id, issued.agreementId, 2);
+      await assert.rejects(service.acceptMyPortalAgreement('0000000000', created.id, issued.agreementId, 2));
+      const accepted = await tx.quotation.findUniqueOrThrow({ where: { id: created.id } });
+      assert.equal(accepted.acceptedAgreementId, issued.agreementId);
+      assert.equal(accepted.acceptedDocumentSha256, revision.htmlSha256);
+      assert.equal(accepted.acceptedCommercialVersion, 2);
+      await assert.rejects(service.rejectMyPortalAgreement('0000000000', created.id, 'later rejection', issued.agreementId, 2));
+      await assert.rejects(service.initiateAgreement(created.id));
+      await assert.rejects(service.update(created.id, { venue: 'Forbidden' }));
+      const copy = await service.duplicate(created.id, admin.id);
+      assert.equal(copy.commercialVersion, 1);
+      assert.equal(copy.activeAgreementId, null);
+      assert.equal(copy.acceptedAgreementId, null);
+      throw rollback;
+    }, { timeout: 30000 }), error => error === rollback);
+  } finally { await db.$disconnect(); }
+});

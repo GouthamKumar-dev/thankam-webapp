@@ -1,0 +1,122 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.service.e43pbase.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.service.ts"
+index f50f7da..4408cf2 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.service.e43pbase.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.service.ts"
+@@ -1305,17 +1305,11 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+   ) {
+     validateCustomAgreementPdfRejected(customPdfBase64);
+ 
+-    const useQuotationHook = this.findOne !== QuotationsService.prototype.findOne;
+-    const useCompanyHook =
+-      this.getCompanyBranding !== QuotationsService.prototype.getCompanyBranding;
+-
+     const captured = await captureAuthoritativeInitiationState({
+       prisma: this.prisma as any,
+       quotationId: id,
+       assertDocumentCompatible: (q) => this.assertDocumentCompatible(q),
+       normalizeCompanySetting: (raw) => this.normalizeCompanySetting(raw),
+-      companyOverrideLoader: useCompanyHook ? () => this.getCompanyBranding() : undefined,
+-      quotationOverrideHook: useQuotationHook ? (qId) => this.findOne(qId) : undefined,
+     });
+ 
+     const candidate = await prepareAndVerifyCandidateAgreement({
+@@ -1334,36 +1328,78 @@ ${company.faviconUrl ? `<link rel="icon" href="${this.escapeHtml(company.favicon
+       assertDocumentCompatible: (q) => this.assertDocumentCompatible(q),
+     });
+ 
++    // E43-FIND-07: Isolate each post-commit notification channel independently so synchronous or async
++    // notification failures never prevent other channels or report committed issuance as failed.
+     if (captured.token.status !== QuotationStatus.FINALIZED) {
+-      this.workflowGateway.emitQuotationStatusUpdated({
+-        quotationId: persisted.id,
+-        quotationNumber: persisted.quotationNumber,
+-        customerPhone: persisted.customerPhone,
+-        status: persisted.status,
+-      });
++      try {
++        void Promise.resolve(
++          this.workflowGateway.emitQuotationStatusUpdated({
++            quotationId: persisted.id,
++            quotationNumber: persisted.quotationNumber,
++            customerPhone: persisted.customerPhone,
++            status: persisted.status,
++          }),
++        ).catch((err: unknown) => {
++          this.logger.error(
++            `Post-commit quotation status gateway error for ${persisted.quotationNumber}: ${
++              err instanceof Error ? err.message : String(err)
++            }`,
++          );
++        });
++      } catch (err) {
++        this.logger.error(
++          `Post-commit quotation status gateway error for ${persisted.quotationNumber}: ${
++            err instanceof Error ? err.message : String(err)
++          }`,
++        );
++      }
+     }
+ 
+-    this.workflowGateway.emitAgreementInitiated({
+-      quotationId: persisted.id,
+-      quotationNumber: persisted.quotationNumber,
+-      customerPhone: persisted.customerPhone,
+-    });
++    try {
++      void Promise.resolve(
++        this.workflowGateway.emitAgreementInitiated({
++          quotationId: persisted.id,
++          quotationNumber: persisted.quotationNumber,
++          customerPhone: persisted.customerPhone,
++        }),
++      ).catch((err: unknown) => {
++        this.logger.error(
++          `Post-commit agreement initiated gateway error for ${persisted.quotationNumber}: ${
++            err instanceof Error ? err.message : String(err)
++          }`,
++        );
++      });
++    } catch (err) {
++      this.logger.error(
++        `Post-commit agreement initiated gateway error for ${persisted.quotationNumber}: ${
++          err instanceof Error ? err.message : String(err)
++        }`,
++      );
++    }
+ 
+-    void Promise.resolve(
+-      this.notifyCustomerByEmail(
+-        persisted.id,
+-        'AGREEMENT_INITIATED',
+-        undefined,
+-        undefined,
+-        persisted.agreementId,
+-      ),
+-    ).catch((err: unknown) => {
++    try {
++      void Promise.resolve(
++        this.notifyCustomerByEmail(
++          persisted.id,
++          'AGREEMENT_INITIATED',
++          undefined,
++          undefined,
++          persisted.agreementId,
++        ),
++      ).catch((err: unknown) => {
++        this.logger.error(
++          `Post-commit notification dispatch error for quotation ${persisted.quotationNumber}: ${
++            err instanceof Error ? err.message : String(err)
++          }`,
++        );
++      });
++    } catch (err) {
+       this.logger.error(
+         `Post-commit notification dispatch error for quotation ${persisted.quotationNumber}: ${
+           err instanceof Error ? err.message : String(err)
+         }`,
+       );
+-    });
++    }
+ 
+     return {
+       message: 'Agreement initiated successfully',

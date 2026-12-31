@@ -1,0 +1,68 @@
+{
+  "executedAt": "2026-12-31T08:38:13.966Z",
+  "spF01": {
+    "pendingAbsentPermitted": true,
+    "pendingDefaultBlocked": true,
+    "pendingTypeNotNullBlocked": true,
+    "postDefaultBlocked": true
+  },
+  "spF02": {
+    "wrongColumnsAndDeleteActionBlocked": true,
+    "unvalidatedFkBlocked": true,
+    "restored40FksVerified": true
+  },
+  "syntheticProvisioning": {
+    "sanitizedExportCounts": {
+      "categories": 75,
+      "items": 660,
+      "activeFoodItems": 602,
+      "inactiveFoodItems": 25,
+      "activeNonFoodItems": 33,
+      "aliases": 22,
+      "visibilityLinks": 15,
+      "eventServiceCatalogItems": 0
+    },
+    "nonStagingBlocked": true,
+    "missingConfirmBlocked": true,
+    "wrongDbIdentityBlocked": true,
+    "disposableProvisionPassed": true,
+    "summary": {
+      "db": "thankam_sp_prov_tmp",
+      "role": "postgres",
+      "categories": 75,
+      "items": 660,
+      "activeFoodItems": 602,
+      "inactiveFoodItems": 25,
+      "activeNonFoodItems": 33,
+      "aliases": 22,
+      "visibilityLinks": 15,
+      "eventServiceCatalogItems": 0,
+      "syntheticUsers": 2,
+      "syntheticQuotations": 1
+    }
+  },
+  "spF06ReceiptValidation": {
+    "validReceiptPassed": true,
+    "rejectedCases": [
+      "OFF_SERVER_NOT_VERIFIED",
+      "ENVIRONMENT_MISMATCH",
+      "DATABASE_NAME_MISMATCH",
+      "RECEIPT_STALE",
+      "BACKUP_OP_ID_MISMATCH",
+      "ARCHIVE_DIGEST_MISMATCH"
+    ]
+  },
+  "bashSimulations": {
+    "dryRunNonMutating": true,
+    "disallowedFeatureGateBypassBlocked": true,
+    "missingExpectedBackupOpBlocked": true,
+    "wrongServiceIdentityBlocked": true,
+    "destructiveRollbackRejected": true,
+    "interruptedBackupCleanedAndResumed": true,
+    "preexistingMaintenancePreservedOnBusyLock": true,
+    "libpqSchemaQueryStripped": true,
+    "freshUnmigratedDbBackupSupported": true,
+    "iso8601ReceiptTimestampVerified": true,
+    "mockedEndToEndBackupAndReceiptVerified": true
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "verifiedAt": "2026-12-29T14:30:40.633Z",
+  "singleCommitSucceeded": true,
+  "tx12RevisionInsertFailureRolledBackQuotation": true,
+  "tx13QuotationPredicateFailureLeftZeroOrphanRevision": true,
+  "passed": true
+}

@@ -1,0 +1,27 @@
+{
+  "command": "node -r ts-node/register --test --test-concurrency=1 <26 test files>",
+  "testFilesExecuted": 26,
+  "existingTestFiles": 25,
+  "newE2TestFiles": 1,
+  "existingUniqueTests": 95,
+  "newE2UniqueTests": 4,
+  "totalUniqueTests": 99,
+  "passed": 99,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "negativeSensitivityCountsSeparate": {
+    "e2NegativeScenarios": 8,
+    "e2MatrixEvaluations": 300,
+    "e2LifecycleAssertions": 23,
+    "htmlNegativeScenarios": 70,
+    "pdfNegativeScenarios": 80
+  },
+  "acceptedFixturesPreserved": {
+    "fixtureA": "58275",
+    "fixtureB": "56175",
+    "fixtureC": "244125",
+    "fixtureD": "61000",
+    "fixtureE": "431550"
+  }
+}

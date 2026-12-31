@@ -1,0 +1,22 @@
+{
+  "command": "node -r ts-node/register --test --test-concurrency=1 <26 active test files>",
+  "activeTestFiles": 26,
+  "existingUniqueTests": 95,
+  "newE2AndE2PlusUniqueTests": 7,
+  "totalUniqueTests": 102,
+  "passed": 102,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "parameterizedAndNegativeCountsSeparate": {
+    "lifecycleCases": 23,
+    "operationMatrixEvaluations": 300,
+    "controlledFixtures": 8,
+    "e2BaseNegativeScenarios": 8,
+    "candidateIssuanceCases": 26,
+    "acceptedEvidenceCases": 12,
+    "htmlNegativeScenarios": 70,
+    "pdfNegativeScenarios": 80,
+    "verifiedSamples": 15
+  }
+}

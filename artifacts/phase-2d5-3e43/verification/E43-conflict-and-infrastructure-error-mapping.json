@@ -1,0 +1,8 @@
+{
+  "verifiedAt": "2026-12-29T14:30:40.634Z",
+  "p2025AndP2034MappedTo409StaleReview": true,
+  "p2002MappedTo409RevisionIdentityMismatch": true,
+  "integrityConflictMappedToSanitized409": true,
+  "unexpectedDbErrorsMappedToControlled500": true,
+  "passed": true
+}

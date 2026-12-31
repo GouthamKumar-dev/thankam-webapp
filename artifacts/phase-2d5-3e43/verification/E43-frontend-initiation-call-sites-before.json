@@ -1,0 +1,33 @@
+{
+  "capturedAt": "2026-12-22T09:41:51.780Z",
+  "callSites": [
+    {
+      "file": "apps/web/src/pages/admin/customer-requests.tsx",
+      "functionName": "onSendAgreement",
+      "lines": "1203-1231",
+      "generatesClientPdf": true,
+      "submitsPdfBase64": true,
+      "targetChangeE43": "Remove generateAgreementPdfBase64 call and pdfBase64/pdfFilename args; call quotationsService.initiateAgreement(selectedRow.id) cleanly and preserve error surfacing on 409 conflicts."
+    },
+    {
+      "file": "apps/web/src/pages/admin/quotation-builder.tsx",
+      "functionName": "Send agreement button",
+      "lines": "127",
+      "generatesClientPdf": false,
+      "submitsPdfBase64": false,
+      "targetChangeE43": "Already calls quotationsService.initiateAgreement(selected.id) with no PDF; preserve behavior."
+    }
+  ],
+  "sharedApiWrapper": {
+    "file": "apps/web/src/features/quotations/quotations.service.ts",
+    "method": "initiateAgreement",
+    "lines": "158-163",
+    "preE43Signature": "initiateAgreement(id: string, pdfBase64?: string, pdfFilename?: string)",
+    "targetChangeE43": "Change to initiateAgreement(id: string) sending {} / empty body with zero pdfBase64."
+  },
+  "unrelatedPdfCallsPreserved": [
+    "apps/web/src/pages/admin/customer-requests.tsx:onManualSendEmail (quotation proposal PDF email — outside E4.3)",
+    "apps/web/src/pages/admin/customer-requests.tsx:onDownloadAgreement (download button — outside E4.3)",
+    "apps/web/src/utils/quote-pdf.ts & apps/web/src/utils/agreement-pdf.ts (preview/download helpers — preserved)"
+  ]
+}

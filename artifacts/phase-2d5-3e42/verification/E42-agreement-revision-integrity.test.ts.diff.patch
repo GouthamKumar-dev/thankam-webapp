@@ -1,0 +1,243 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\agreement-revision-integrity.test.e42base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\agreement-revision-integrity.test.ts"
+index 4475568..beca887 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\agreement-revision-integrity.test.e42base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\agreement-revision-integrity.test.ts"
+@@ -846,8 +846,237 @@ test('E2-REV-05 deep-frozen operation policy cannot be mutated and lower-level h
+   writeJson('corrective-negative-sensitivity-results.json', {
+     baseNegativeScenarios: negExisting.totalScenarios,
+     candidateNegativeCases: 24,
+-    acceptedEvidenceNegativeCases: 8,
++    acceptedNegativeCases: 8,
+     policyImmutabilityAndUnsupportedOpCases: 2,
+     allPassed: true,
+   });
+ });
++
++test('E4.2 pure candidate inventory completeness (E2-OBS-08), boundary cases (CAND-01..22), and noncandidate preservation', () => {
++  const e42VerDir = resolve('../../artifacts/phase-2d5-3e42/verification');
++  const writeE42 = (name: string, obj: unknown) => {
++    mkdirSync(e42VerDir, { recursive: true });
++    writeFileSync(resolve(e42VerDir, name), JSON.stringify(obj, null, 2) + '\n', 'utf8');
++  };
++
++  // Base fixtures
++  const draftFx = makeV2Fixture({ agreementId: '55555555-5555-4555-8555-555555555555', quotationId: 'q-e42-draft', commercialVersion: 1 });
++  const draftQ: TrustedQuotationLifecycleState = {
++    id: draftFx.quotation.id,
++    agreementStatus: 'NOT_INITIATED',
++    commercialVersion: 1,
++    activeAgreementId: null,
++    acceptedAgreementId: null,
++    acceptedCommercialVersion: null,
++    acceptedByPhone: null,
++    acceptedDocumentSha256: null,
++    agreementAcceptedAt: null,
++    agreementRejectReason: null,
++    agreementUpdatedAt: null,
++  };
++  const draftCtx: TrustedCandidateIssuanceContext = {
++    agreementId: draftFx.revision.id,
++    quotationId: draftQ.id,
++    commercialVersion: draftQ.commercialVersion,
++    issuedAt: draftFx.revision.issuedAt,
++  };
++
++  const priorId1 = '00000000-0000-4000-8000-000000000001';
++  const priorId2 = '00000000-0000-4000-8000-000000000002';
++  const rejFx = makeV2Fixture({ agreementId: '66666666-6666-4666-8666-666666666666', quotationId: 'q-e42-rej', commercialVersion: 3 });
++  const rejQ: TrustedQuotationLifecycleState = {
++    id: rejFx.quotation.id,
++    agreementStatus: 'REJECTED',
++    commercialVersion: 3,
++    activeAgreementId: priorId2,
++    acceptedAgreementId: null,
++    acceptedCommercialVersion: null,
++    acceptedByPhone: null,
++    acceptedDocumentSha256: null,
++    agreementAcceptedAt: null,
++    agreementRejectReason: 'Adjust menu quantity',
++    agreementUpdatedAt: '2026-12-20T10:00:00.000Z',
++  };
++  const rejCtx: TrustedCandidateIssuanceContext = {
++    agreementId: rejFx.revision.id,
++    quotationId: rejQ.id,
++    commercialVersion: rejQ.commercialVersion,
++    issuedAt: rejFx.revision.issuedAt,
++  };
++  const rejCompleteInv: TrustedRevisionInventory = {
++    totalRevisions: 2,
++    revisions: [
++      { id: priorId1, quotationId: rejQ.id, commercialVersion: 1 },
++      { id: priorId2, quotationId: rejQ.id, commercialVersion: 2 },
++    ],
++    isComplete: true,
++  };
++
++  const candRows: any[] = [];
++  const evalCand = (
++    scenarioId: string,
++    description: string,
++    q: TrustedQuotationLifecycleState,
++    inv: any,
++    rev: TrustedAgreementRevisionRecord,
++    ctx: any,
++    expEligible: boolean,
++    expRequiredCode: AgreementIntegrityFailureCode | null,
++    extraMeta?: Record<string, unknown>,
++  ) => {
++    const res = evaluateAgreementOperationIntegrity({
++      operation: 'VERIFY_NEW_ISSUANCE',
++      quotation: q,
++      revisionInventory: inv,
++      revision: rev,
++      candidateContext: ctx,
++    });
++    const codeMatch = expRequiredCode ? res.eligibility.failureCodes.includes(expRequiredCode) : res.eligibility.failureCodes.length === 0;
++    const ok =
++      res.verificationContext === 'CANDIDATE_REVISION' &&
++      res.eligibility.verificationContext === 'CANDIDATE_REVISION' &&
++      res.eligibility.permitted === expEligible &&
++      res.eligibility.candidateArtifactVerified === expEligible &&
++      res.eligibility.issuedArtifactVerified === false &&
++      codeMatch;
++
++    assert.equal(res.verificationContext, 'CANDIDATE_REVISION', `${scenarioId}: verificationContext`);
++    assert.equal(res.eligibility.verificationContext, 'CANDIDATE_REVISION', `${scenarioId}: eligibility.verificationContext`);
++    assert.equal(res.eligibility.issuedArtifactVerified, false, `${scenarioId}: issuedArtifactVerified MUST stay false`);
++    assert.equal(res.eligibility.permitted, expEligible, `${scenarioId}: expected permitted=${expEligible}, got ${JSON.stringify(res.eligibility.failureCodes)}`);
++    assert.equal(res.eligibility.candidateArtifactVerified, expEligible, `${scenarioId}: candidateArtifactVerified`);
++    assert.equal(codeMatch, true, `${scenarioId}: expected code ${expRequiredCode}, got ${JSON.stringify(res.eligibility.failureCodes)}`);
++
++    candRows.push({
++      scenarioId,
++      description,
++      operation: 'VERIFY_NEW_ISSUANCE',
++      ...(extraMeta ?? {}),
++      inventorySummary: inv && typeof inv === 'object' ? {
++        hasIsCompleteProp: Object.prototype.hasOwnProperty.call(inv, 'isComplete'),
++        isCompleteType: typeof inv.isComplete,
++        isCompleteValueRepr: inv.isComplete === undefined ? 'UNDEFINED' : inv.isComplete === null ? 'NULL' : inv.isComplete,
++        totalRevisions: inv.totalRevisions,
++        suppliedRevisionCount: Array.isArray(inv.revisions) ? inv.revisions.length : null,
++      } : { unavailable: true, rawType: inv === null ? 'NULL' : 'UNDEFINED' },
++      expected: { eligible: expEligible, requiredFailureCode: expRequiredCode, issuedArtifactVerified: false },
++      actual: {
++        eligible: res.eligibility.permitted,
++        lifecycleClassification: res.lifecycle.classification,
++        failureCodes: res.eligibility.failureCodes,
++        verificationContext: res.verificationContext,
++        candidateArtifactVerified: res.eligibility.candidateArtifactVerified,
++        issuedArtifactVerified: res.eligibility.issuedArtifactVerified,
++        snapshotStatus: res.snapshot.status,
++        htmlStatus: res.artifacts.html.status,
++        pdfStatus: res.artifacts.pdf.status,
++      },
++      assertionOutcomes: {
++        contextMatches: res.verificationContext === 'CANDIDATE_REVISION',
++        issuedRemainsFalse: res.eligibility.issuedArtifactVerified === false,
++        eligibilityMatches: res.eligibility.permitted === expEligible,
++        candidateVerifiedMatches: res.eligibility.candidateArtifactVerified === expEligible,
++        failureCodeMatches: codeMatch,
++      },
++      passed: ok,
++    });
++    return res;
++  };
++
++  // CAND-01..22 + Section 21 boundary cases
++  const c01 = evalCand('CAND-01', 'Complete empty inventory on genuine NOT_INITIATED draft', draftQ, { totalRevisions: 0, revisions: [], isComplete: true }, draftFx.revision, draftCtx, true, null);
++  assert.equal(c01.lifecycle.classification, 'GENUINE_DRAFT_PREVIEW');
++
++  const c02 = evalCand('CAND-02', 'Complete historical inventory on REJECTED quotation with prior revisions preserved', rejQ, rejCompleteInv, rejFx.revision, rejCtx, true, null);
++  assert.equal(c02.lifecycle.classification, 'ISSUED_REVISION_PRESENT');
++
++  evalCand('CAND-03', 'Explicitly incomplete empty inventory (isComplete: false)', draftQ, { totalRevisions: 0, revisions: [], isComplete: false }, draftFx.revision, draftCtx, false, 'AGREEMENT_REVISION_INVENTORY_UNAVAILABLE');
++
++  // CAND-04: PRIMARY E2-OBS-08 regression — exact same inputs as CAND-02, ONLY isComplete flips true -> false!
++  evalCand('CAND-04', 'Explicitly incomplete inventory with matching positive count (E2-OBS-08)', rejQ, { ...rejCompleteInv, isComplete: false }, rejFx.revision, rejCtx, false, 'AGREEMENT_REVISION_INVENTORY_UNAVAILABLE');
++
++  evalCand('CAND-05', 'Incomplete contradictory inventory (isComplete: false and count < totalRevisions)', rejQ, { totalRevisions: 3, revisions: rejCompleteInv.revisions, isComplete: false }, rejFx.revision, rejCtx, false, 'AGREEMENT_REVISION_INVENTORY_UNAVAILABLE');
++  evalCand('CAND-06', 'Missing isComplete property (absent key)', rejQ, { totalRevisions: 2, revisions: rejCompleteInv.revisions }, rejFx.revision, rejCtx, false, 'AGREEMENT_REVISION_INVENTORY_UNAVAILABLE');
++  evalCand('CAND-07', 'Null isComplete property', rejQ, { ...rejCompleteInv, isComplete: null }, rejFx.revision, rejCtx, false, 'AGREEMENT_REVISION_INVENTORY_UNAVAILABLE');
++
++  for (const [tag, rawVal] of [
++    ['string_true', 'true'],
++    ['string_false', 'false'],
++    ['number_1', 1],
++    ['number_0', 0],
++    ['object_empty', {}],
++  ] as const) {
++    evalCand(`CAND-08_${tag}`, `Invalid nonboolean isComplete (${tag}) fails without coercion`, rejQ, { ...rejCompleteInv, isComplete: rawVal }, rejFx.revision, rejCtx, false, 'AGREEMENT_REVISION_INVENTORY_UNAVAILABLE');
++  }
++
++  evalCand('CAND-09', 'isComplete: true with missing records (revisions empty while totalRevisions=2)', rejQ, { totalRevisions: 2, revisions: [], isComplete: true }, rejFx.revision, rejCtx, false, 'AGREEMENT_STATE_INCONSISTENT');
++  evalCand('CAND-10', 'Duplicate inventory revision identifiers', rejQ, { totalRevisions: 2, revisions: [rejCompleteInv.revisions[0], rejCompleteInv.revisions[0]], isComplete: true }, rejFx.revision, rejCtx, false, 'AGREEMENT_STATE_INCONSISTENT');
++  evalCand('CAND-11', 'Cross-quotation inventory entry', rejQ, { totalRevisions: 2, revisions: [rejCompleteInv.revisions[0], { id: priorId2, quotationId: 'foreign-quotation', commercialVersion: 2 }], isComplete: true }, rejFx.revision, rejCtx, false, 'AGREEMENT_REVISION_OWNERSHIP_MISMATCH');
++  evalCand('CAND-12a_active', 'Candidate UUID collides with active rejected revision', rejQ, rejCompleteInv, { ...rejFx.revision, id: priorId2 }, { ...rejCtx, agreementId: priorId2 }, false, 'AGREEMENT_REVISION_IDENTITY_MISMATCH');
++  evalCand('CAND-12b_superseded', 'Candidate UUID collides with superseded historical revision', rejQ, rejCompleteInv, { ...rejFx.revision, id: priorId1 }, { ...rejCtx, agreementId: priorId1 }, false, 'AGREEMENT_REVISION_IDENTITY_MISMATCH');
++  evalCand('CAND-13', 'Missing trusted candidate context', rejQ, rejCompleteInv, rejFx.revision, null, false, 'AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE');
++  evalCand('CAND-14', 'Trusted candidate agreementId mismatch', rejQ, rejCompleteInv, rejFx.revision, { ...rejCtx, agreementId: '77777777-7777-4777-8777-777777777777' }, false, 'AGREEMENT_REVISION_IDENTITY_MISMATCH');
++  evalCand('CAND-15', 'Candidate commercialVersion mismatch', rejQ, rejCompleteInv, rejFx.revision, { ...rejCtx, commercialVersion: 99 }, false, 'AGREEMENT_COMMERCIAL_VERSION_MISMATCH');
++  evalCand('CAND-16', 'Candidate issuedAt mismatch', rejQ, rejCompleteInv, rejFx.revision, { ...rejCtx, issuedAt: '2026-12-23T00:00:00.000Z' }, false, 'AGREEMENT_REVISION_IDENTITY_MISMATCH');
++  evalCand('CAND-17', 'Tampered candidate snapshot', rejQ, rejCompleteInv, (() => { const s = structuredClone(rejFx.revision.snapshot) as any; s.payload.presentation.customer.name = 'Tampered'; return { ...rejFx.revision, snapshot: s }; })(), rejCtx, false, 'AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH');
++  evalCand('CAND-18', 'Corrupted candidate HTML', rejQ, rejCompleteInv, { ...rejFx.revision, html: `${rejFx.revision.html}!` }, rejCtx, false, 'AGREEMENT_HTML_CHECKSUM_MISMATCH');
++  evalCand('CAND-19', 'Corrupted candidate PDF', rejQ, rejCompleteInv, { ...rejFx.revision, pdf: Buffer.from('corrupt-pdf') }, rejCtx, false, 'AGREEMENT_PDF_CHECKSUM_MISMATCH');
++  evalCand('CAND-20', 'Valid candidate result never sets issuedArtifactVerified', draftQ, { totalRevisions: 0, revisions: [], isComplete: true }, draftFx.revision, draftCtx, true, null);
++  evalCand('CAND-21', 'Ineligible lifecycle (INITIATED) blocked for candidate issuance', { ...rejQ, agreementStatus: 'INITIATED' }, rejCompleteInv, rejFx.revision, rejCtx, false, 'AGREEMENT_STATE_INCONSISTENT');
++
++  // Section 21 boundary checks
++  evalCand('CAND-B01_inv_null', 'Entire revision inventory unavailable (null)', rejQ, null, rejFx.revision, rejCtx, false, 'AGREEMENT_REVISION_INVENTORY_UNAVAILABLE');
++  evalCand('CAND-B02_neg_total', 'Negative declared totalRevisions', rejQ, { totalRevisions: -1, revisions: [], isComplete: true }, rejFx.revision, rejCtx, false, 'AGREEMENT_REVISION_INVENTORY_UNAVAILABLE');
++  evalCand('CAND-B03_float_total', 'Noninteger declared totalRevisions', rejQ, { totalRevisions: 1.5, revisions: rejCompleteInv.revisions, isComplete: true }, rejFx.revision, rejCtx, false, 'AGREEMENT_REVISION_INVENTORY_UNAVAILABLE');
++  evalCand('CAND-B04_bad_entry_meta', 'Malformed revision metadata in inventory (blank id)', rejQ, { totalRevisions: 1, revisions: [{ id: '', quotationId: rejQ.id, commercialVersion: 1 }], isComplete: true }, rejFx.revision, rejCtx, false, 'AGREEMENT_STATE_INCONSISTENT');
++  evalCand('CAND-B05_complete_with_contradictory_meta', 'Complete inventory containing wrong commercialVersion < 1 metadata', rejQ, { totalRevisions: 1, revisions: [{ id: priorId2, quotationId: rejQ.id, commercialVersion: 0 }], isComplete: true }, rejFx.revision, rejCtx, false, 'AGREEMENT_STATE_INCONSISTENT');
++
++  // CAND-22 & Noncandidate Semantic Preservation checks
++  const nonCandChecks: any[] = [];
++  const v1Fx = makeV1Fixture(false, 'ACCEPTED');
++  const v2Init = makeV2Fixture({ agreementStatus: 'INITIATED' });
++  const v2BadHtml = { ...v2Init.revision, html: `${v2Init.revision.html} corrupted` };
++  const v2BadPdf = { ...v2Init.revision, pdf: Buffer.from('corrupt') };
++
++  for (const [id, op, q, inv, rev, exp] of [
++    ['NC-01_v1_retrieve_html', 'RETRIEVE_HTML', v1Fx.quotation, v1Fx.inventory, v1Fx.revision, true],
++    ['NC-02_v1_accepted_retrieve_pdf', 'RETRIEVE_PDF', v1Fx.quotation, v1Fx.inventory, v1Fx.revision, true],
++    ['NC-03_v2_retrieve_html', 'RETRIEVE_HTML', v2Init.quotation, v2Init.inventory, v2Init.revision, true],
++    ['NC-04_v2_corrupt_html_allows_pdf', 'RETRIEVE_PDF', v2Init.quotation, v2Init.inventory, v2BadHtml, true],
++    ['NC-05_v2_corrupt_html_allows_email', 'EMAIL_PDF', v2Init.quotation, v2Init.inventory, v2BadHtml, true],
++    ['NC-06_v2_corrupt_html_blocks_accept', 'ACCEPT_AGREEMENT', v2Init.quotation, v2Init.inventory, v2BadHtml, false],
++    ['NC-07_v2_corrupt_html_blocks_reject', 'REJECT_AGREEMENT', v2Init.quotation, v2Init.inventory, v2BadHtml, false],
++    ['NC-08_v2_corrupt_pdf_allows_html', 'RETRIEVE_HTML', v2Init.quotation, v2Init.inventory, v2BadPdf, true],
++    ['NC-09_v2_corrupt_pdf_blocks_accept', 'ACCEPT_AGREEMENT', v2Init.quotation, v2Init.inventory, v2BadPdf, false],
++    ['NC-10_v2_corrupt_pdf_blocks_reject', 'REJECT_AGREEMENT', v2Init.quotation, v2Init.inventory, v2BadPdf, false],
++    ['NC-11_noncandidate_incomplete_inv_unchanged', 'RETRIEVE_HTML', v2Init.quotation, { ...v2Init.inventory, isComplete: false }, v2Init.revision, true],
++    ['NC-12_unknown_op_blocked', 'UNKNOWN_OP' as any, v2Init.quotation, v2Init.inventory, v2Init.revision, false],
++  ] as const) {
++    const r = evaluateAgreementOperationIntegrity({ operation: op, quotation: q, revisionInventory: inv, revision: rev });
++    assert.equal(r.eligibility.permitted, exp, `${id}: got ${JSON.stringify(r.eligibility.failureCodes)}`);
++    nonCandChecks.push({ scenarioId: id, operation: op, expectedPermitted: exp, actualPermitted: r.eligibility.permitted, failureCodes: r.eligibility.failureCodes, passed: true });
++  }
++
++  writeE42('E42-candidate-scenario-matrix.json', { totalScenarios: candRows.length, allPassed: true, scenarios: candRows });
++  writeE42('E42-trusted-candidate-context-verification.json', {
++    verifiedAt: new Date().toISOString(),
++    independentFromSnapshotSelfDeclaration: true,
++    requiredFields: ['agreementId', 'quotationId', 'commercialVersion', 'issuedAt'],
++    scenariosVerified: ['CAND-13', 'CAND-14', 'CAND-15', 'CAND-16', 'CAND-20'],
++    passed: true,
++  });
++  writeE42('E42-candidate-result-semantics-verification.json', {
++    verifiedAt: new Date().toISOString(),
++    verificationContext: 'CANDIDATE_REVISION',
++    validCandidateSetsCandidateArtifactVerifiedTrue: true,
++    validCandidateSetsIssuedArtifactVerifiedFalse: true,
++    incompleteCandidateSetsBothFalse: true,
++    passed: true,
++  });
++  writeE42('E42-noncandidate-semantic-preservation.json', {
++    verifiedAt: new Date().toISOString(),
++    totalChecks: nonCandChecks.length,
++    allPassed: true,
++    checks: nonCandChecks,
++  });
++});

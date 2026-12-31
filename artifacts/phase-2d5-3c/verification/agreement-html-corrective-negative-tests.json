@@ -1,0 +1,262 @@
+{
+  "totalCorrectiveNegativeScenarios": 32,
+  "allFailedAsExpected": true,
+  "scenarios": [
+    {
+      "scenarioId": "c01_missing_service_desc",
+      "group": "C-01",
+      "expectedFailureReason": "SCOPE: description mismatch",
+      "actualFailureReason": "SCOPE: Service \"Premium Wedding Stage\" description mismatch: expected \"Elegant wedding stage\", got null",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c01_modified_service_desc",
+      "group": "C-01",
+      "expectedFailureReason": "SCOPE: description mismatch",
+      "actualFailureReason": "SCOPE: Service \"Premium Wedding Stage\" description mismatch: expected \"Elegant wedding stage\", got \"Basic stage\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c01_modified_comp_desc",
+      "group": "C-01",
+      "expectedFailureReason": "SCOPE: component[0] description mismatch",
+      "actualFailureReason": "SCOPE: Service \"Premium Wedding Stage\" component[0] description mismatch: expected \"Reinforced\", got \"Standard\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c01_missing_comp_notes",
+      "group": "C-01",
+      "expectedFailureReason": "SCOPE: component[0] notes mismatch",
+      "actualFailureReason": "SCOPE: Service \"Premium Wedding Stage\" component[0] notes mismatch: expected \"Carpeted\", got \"\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c01_modified_comp_notes",
+      "group": "C-01",
+      "expectedFailureReason": "SCOPE: component[0] notes mismatch",
+      "actualFailureReason": "SCOPE: Service \"Premium Wedding Stage\" component[0] notes mismatch: expected \"Carpeted\", got \"Uncarpeted\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c01_unexpected_comp_qty",
+      "group": "C-01",
+      "expectedFailureReason": "SCOPE: component headers mismatch",
+      "actualFailureReason": "SCOPE: Service \"Live Counter\" component headers mismatch: expected [\"Component\"], got [\"Component\",\"Quantity & Unit\"]",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c01_unexpected_comp_unit",
+      "group": "C-01",
+      "expectedFailureReason": "SCOPE: qty/unit mismatch",
+      "actualFailureReason": "SCOPE: Service \"Premium Wedding Stage\" component[0] qty/unit mismatch: expected \"1 Set\", got \"1 Units\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c01_swapped_comp_fields",
+      "group": "C-01",
+      "expectedFailureReason": "SCOPE: description mismatch",
+      "actualFailureReason": "SCOPE: Service \"Premium Wedding Stage\" component[0] description mismatch: expected \"Reinforced\", got \"Carpeted\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c02_menu_moved_identical_sections",
+      "group": "C-02",
+      "expectedFailureReason": "MENU: sectionId mismatch",
+      "actualFailureReason": "MENU: Menu[0] \"Appam\" sectionId mismatch: expected \"sec-cat-1\", got \"sec-cat-2\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c02_child_moved_wrong_parent",
+      "group": "C-02",
+      "expectedFailureReason": "HIERARCHY: parent=null",
+      "actualFailureReason": "HIERARCHY: Heading[1] mismatch: expected level-2 \"Old Kerala Style Thattukada\" (section=thattu, parent=cat), got level-1 \"Stage & Decoration\" (section=cat, parent=null)",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c02_section_desc_moved",
+      "group": "C-02",
+      "expectedFailureReason": "HIERARCHY: description mismatch",
+      "actualFailureReason": "HIERARCHY: Section \"Catering\" description mismatch: expected \"Morning session\", got \"Evening session\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c02_service_moved_identical_sections",
+      "group": "C-02",
+      "expectedFailureReason": "SCOPE: sectionId mismatch",
+      "actualFailureReason": "SCOPE: Service block[0] sectionId mismatch: expected \"sec-cat-2\", got \"sec-cat-1\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c02_owner_longer_prefix",
+      "group": "C-02",
+      "expectedFailureReason": "SCOPE: owner mismatch",
+      "actualFailureReason": "SCOPE: Service block[1] owner mismatch: expected \"Premium Wedding Stage\", got \"Premium Wedding Stage Extended\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c02_wrong_entry_id",
+      "group": "C-02",
+      "expectedFailureReason": "SCOPE: entryId mismatch",
+      "actualFailureReason": "SCOPE: Service block[1] entryId mismatch: expected \"stg\", got \"stg-wrong\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c02_unexpected_unsectioned",
+      "group": "C-02",
+      "expectedFailureReason": "SCOPE: sectionId mismatch",
+      "actualFailureReason": "SCOPE: Service block[0] sectionId mismatch: expected \"sec-cat-2\", got null",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c03_substituted_valid_logo",
+      "group": "C-03",
+      "expectedFailureReason": "BRANDING: Frozen logo digest mismatch",
+      "actualFailureReason": "BRANDING: Frozen logo digest mismatch: expected 98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990, got 63ef318d96b5d0d0ceba6e04a4e622b1158335cdc67c49e27839132c6f655058",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c03_missing_expected_logo",
+      "group": "C-03",
+      "expectedFailureReason": "BRANDING: Frozen logo digest mismatch",
+      "actualFailureReason": "BRANDING: Frozen logo digest mismatch: expected 98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990, got missing/invalid",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c03_unexpected_logo_when_none",
+      "group": "C-03",
+      "expectedFailureReason": "BRANDING: Unexpected logo image",
+      "actualFailureReason": "BRANDING: Unexpected logo image present when snapshot has no frozen logo",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c03_modified_legal_name",
+      "group": "C-03",
+      "expectedFailureReason": "BRANDING: Legal name mismatch",
+      "actualFailureReason": "BRANDING: Legal name mismatch: expected \"Thankam Events Management\", got \"Thankam Other Management\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c03_modified_tagline",
+      "group": "C-03",
+      "expectedFailureReason": "BRANDING: Tagline mismatch",
+      "actualFailureReason": "BRANDING: Tagline mismatch: expected \"Celebrations Crafted\", got \"Different Tagline\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c03_incorrect_gstin",
+      "group": "C-03",
+      "expectedFailureReason": "BRANDING: contact line mismatch",
+      "actualFailureReason": "BRANDING: Branding contact line mismatch: expected \"Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5\", got \"Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 29AABCT9999Z1Z9\"",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c04_unauthorized_payment_outside_terms",
+      "group": "C-04",
+      "expectedFailureReason": "TERMS: Unauthorized payment schedule",
+      "actualFailureReason": "TERMS: Unauthorized payment schedule or advance/balance wording detected outside approved terms",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c05_unexpected_transport_charge",
+      "group": "C-05",
+      "expectedFailureReason": "STRUCTURE: Unexpected substantive content",
+      "actualFailureReason": "STRUCTURE: Unexpected substantive content outside recognized document regions",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c05_duplicate_identity_metadata",
+      "group": "C-05",
+      "expectedFailureReason": "IDENTITY: Metadata item count mismatch",
+      "actualFailureReason": "IDENTITY: Metadata item count mismatch: expected 9, got 10",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c05_unexpected_terms_paragraph",
+      "group": "C-05",
+      "expectedFailureReason": "TERMS: Unexpected content inside terms section",
+      "actualFailureReason": "TERMS: Unexpected content inside terms section outside recognized boxes",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c06_iframe_injected",
+      "group": "C-06",
+      "expectedFailureReason": "SECURITY: Unexpected script, iframe",
+      "actualFailureReason": "SECURITY: Unexpected script, iframe, event handler, or remote resource (form/CSS/unsafe URL/hidden content) detected",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c06_form_injected",
+      "group": "C-06",
+      "expectedFailureReason": "SECURITY: Unexpected script, iframe",
+      "actualFailureReason": "SECURITY: Unexpected script, iframe, event handler, or remote resource (form/CSS/unsafe URL/hidden content) detected",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c06_event_handler_injected",
+      "group": "C-06",
+      "expectedFailureReason": "SECURITY: Unexpected script, iframe",
+      "actualFailureReason": "SECURITY: Unexpected script, iframe, event handler, or remote resource (form/CSS/unsafe URL/hidden content) detected",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c06_external_stylesheet",
+      "group": "C-06",
+      "expectedFailureReason": "SECURITY: Unexpected script, iframe",
+      "actualFailureReason": "SECURITY: Unexpected script, iframe, event handler, or remote resource (form/CSS/unsafe URL/hidden content) detected",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c06_remote_css_import",
+      "group": "C-06",
+      "expectedFailureReason": "SECURITY: Unexpected script, iframe",
+      "actualFailureReason": "SECURITY: Unexpected script, iframe, event handler, or remote resource (form/CSS/unsafe URL/hidden content) detected",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c06_javascript_href",
+      "group": "C-06",
+      "expectedFailureReason": "SECURITY: Unexpected script, iframe",
+      "actualFailureReason": "SECURITY: Unexpected script, iframe, event handler, or remote resource (form/CSS/unsafe URL/hidden content) detected",
+      "status": "FAILED",
+      "assertionPassed": true
+    },
+    {
+      "scenarioId": "c06_hidden_substantive_content",
+      "group": "C-06",
+      "expectedFailureReason": "SECURITY: Unexpected script, iframe",
+      "actualFailureReason": "SECURITY: Unexpected script, iframe, event handler, or remote resource (form/CSS/unsafe URL/hidden content) detected",
+      "status": "FAILED",
+      "assertionPassed": true
+    }
+  ]
+}

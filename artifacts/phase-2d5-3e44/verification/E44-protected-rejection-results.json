@@ -1,0 +1,14 @@
+{
+  "executedAt": "2026-12-29T14:30:53.402Z",
+  "rolledBack": true,
+  "scenarios": [
+    {
+      "scenarioId": "REJECT-01",
+      "passed": true
+    },
+    {
+      "scenarioId": "REJECT-02-CORRUPT-PDF-BLOCKED",
+      "passed": true
+    }
+  ]
+}

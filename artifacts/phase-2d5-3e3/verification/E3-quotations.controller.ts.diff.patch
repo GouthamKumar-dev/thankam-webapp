@@ -1,0 +1,20 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.controller.e3base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.controller.ts"
+index ea62602..9e40809 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.controller.e3base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.controller.ts"
+@@ -125,6 +125,7 @@ export class QuotationsController {
+   }
+ 
+   @Get(':id/agreement-pdf')
++  @Roles(Role.ADMIN)
+   async downloadAgreementPdf(@Param('id') id: string, @Res() res: Response) {
+     const { buffer, filename } = await this.quotationsService.generatePdfStream(id, 'AGREEMENT');
+     res.set({
+@@ -141,6 +142,7 @@ export class QuotationsController {
+   }
+ 
+   @Get(':id/agreement-html')
++  @Roles(Role.ADMIN)
+   agreementHtml(@Param('id') id: string) {
+     return this.quotationsService.getAgreementHtml(id);
+   }

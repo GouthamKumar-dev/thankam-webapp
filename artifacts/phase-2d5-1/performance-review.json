@@ -1,0 +1,9 @@
+{
+  "note": "Engineering measurements on local machine, not production guarantees",
+  "timingsMs": {
+    "lines_100": 2.47,
+    "lines_500": 5.39,
+    "lines_1000": 7.13,
+    "lines_2500": 19.16
+  }
+}

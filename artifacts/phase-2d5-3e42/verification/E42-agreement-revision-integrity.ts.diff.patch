@@ -1,0 +1,16 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\agreement-revision-integrity.e42base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\agreement-revision-integrity.ts"
+index 9b8be4a..ab32e76 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\agreement-revision-integrity.e42base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\agreement-revision-integrity.ts"
+@@ -623,9 +623,9 @@ export function evaluateAgreementOperationIntegrity(input: AgreementOperationEva
+       preReasons.push('Candidate context commercialVersion does not match target quotation commercialVersion');
+     }
+     const inv = input.revisionInventory!;
+-    if (inv.revisions.length !== inv.totalRevisions) {
++    if (inv.isComplete !== true || inv.revisions.length !== inv.totalRevisions) {
+       preCodes.push('AGREEMENT_REVISION_INVENTORY_UNAVAILABLE');
+-      preReasons.push('Complete revision inventory is required to verify candidate UUID uniqueness');
++      preReasons.push('Complete revision inventory (isComplete === true) is required to verify candidate UUID uniqueness');
+     } else if (inv.revisions.some(r => r.id === ctx.agreementId) || ctx.agreementId === q.activeAgreementId || ctx.agreementId === q.acceptedAgreementId) {
+       preCodes.push('AGREEMENT_REVISION_IDENTITY_MISMATCH');
+       preReasons.push(`Candidate agreementId "${ctx.agreementId}" collides with existing revision inventory`);

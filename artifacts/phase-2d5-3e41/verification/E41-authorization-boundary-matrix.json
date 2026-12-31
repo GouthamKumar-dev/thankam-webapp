@@ -1,0 +1,54 @@
+{
+  "endpoints": [
+    {
+      "endpoint": "GET /quotations/:id",
+      "role": "JWT + ADMIN or STAFF (notes private to ADMIN)",
+      "note": "Unchanged"
+    },
+    {
+      "endpoint": "GET /quotations/:id/pdf-data",
+      "role": "JWT (no @Roles(Role.ADMIN))",
+      "note": "STAFF accessible today; preserve E-BP-03 distinction"
+    },
+    {
+      "endpoint": "GET /quotations/:id/pdf",
+      "role": "JWT (no @Roles(Role.ADMIN))",
+      "note": "STAFF accessible today"
+    },
+    {
+      "endpoint": "GET /quotations/:id/print-html",
+      "role": "JWT (no @Roles(Role.ADMIN))",
+      "note": "STAFF accessible today"
+    },
+    {
+      "endpoint": "GET /quotations/:id/agreement-pdf",
+      "role": "JWT + @Roles(Role.ADMIN)",
+      "note": "E.3/E.3+ protected"
+    },
+    {
+      "endpoint": "GET /quotations/:id/agreement-html",
+      "role": "JWT + @Roles(Role.ADMIN)",
+      "note": "E.3/E.3+ protected"
+    },
+    {
+      "endpoint": "POST /quotations/:id/agreement/initiate",
+      "role": "JWT + @Roles(Role.ADMIN)",
+      "note": "E.4.3 target"
+    },
+    {
+      "endpoint": "POST /quotations/:id/send-email",
+      "role": "JWT + @Roles(Role.ADMIN)",
+      "note": "E.4.5 E-BP-05 target"
+    },
+    {
+      "endpoint": "DELETE /quotations/:id",
+      "role": "JWT + @Roles(Role.ADMIN)",
+      "note": "E.4.5 E-BP-04 target"
+    },
+    {
+      "endpoint": "GET/POST /portal/quotations/my/:id/agreement-*",
+      "role": "CustomerPortalAuthGuard (phone)",
+      "note": "Must verify source:CUSTOMER_PORTAL + isDeleted:false BEFORE diagnostics"
+    }
+  ]
+}

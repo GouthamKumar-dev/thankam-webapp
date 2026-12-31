@@ -1,0 +1,18 @@
+{
+  "reconciledAt": "2026-12-22T09:41:51.778Z",
+  "eligiblePathsPreserved": [
+    "Non-deleted FINALIZED ADMIN quotation with agreementStatus NOT_INITIATED and 0 historical revisions",
+    "Non-deleted FINALIZED quotation (ADMIN or CUSTOMER_PORTAL/CONVERTED) with agreementStatus REJECTED and consistent historical revision",
+    "Non-deleted CUSTOMER_PORTAL quotation with requestStatus CONVERTED (atomically transitions quotation.status to FINALIZED)"
+  ],
+  "rejectedPaths": [
+    "Soft-deleted quotation (isDeleted: true)",
+    "Structured presentationSchemaVersion != null (assertDocumentCompatible / feature gate)",
+    "Ambiguous pricing groups",
+    "agreementStatus INITIATED or ACCEPTED",
+    "Contradictory activeAgreementId / acceptedAgreementId / MISSING_HISTORICAL_ORIGINAL / INCONSISTENT_AGREEMENT_STATE",
+    "ADMIN DRAFT quotation (status !== FINALIZED and source !== CUSTOMER_PORTAL)",
+    "CUSTOMER_PORTAL quotation with requestStatus !== CONVERTED",
+    "Non-empty customPdfBase64 submission"
+  ]
+}

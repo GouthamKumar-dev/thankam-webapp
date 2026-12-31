@@ -1,0 +1,21 @@
+{
+  "route": "POST /api/portal/quotations/my/:id/agreement/reject",
+  "guard": "CustomerPortalAuthGuard",
+  "dto": "RejectAgreementDto { agreementId: string, reason: string (MinLength 3) }",
+  "omitsCommercialVersion": true,
+  "violatesEbp02": true,
+  "checksPerformed": [
+    "trimmedReason non-empty",
+    "normalized phone ownership",
+    "CUSTOMER_PORTAL source",
+    "isDeleted:false",
+    "assertDocumentCompatible",
+    "agreementId === quotation.activeAgreementId",
+    "revision id existence only"
+  ],
+  "missingIntegrityChecks": [
+    "snapshot verification",
+    "HTML verification",
+    "PDF verification (E-BP-02 violation)"
+  ]
+}

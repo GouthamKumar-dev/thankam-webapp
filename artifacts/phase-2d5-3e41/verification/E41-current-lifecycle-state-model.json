@@ -1,0 +1,52 @@
+{
+  "quotationStatusEnum": [
+    "DRAFT",
+    "FINALIZED"
+  ],
+  "customerRequestStatusEnum": [
+    "NEW",
+    "OTP_VERIFIED",
+    "CONTACTED",
+    "QUOTED",
+    "CONVERTED",
+    "CLOSED_REJECTED"
+  ],
+  "agreementStatusEnum": [
+    "NOT_INITIATED",
+    "INITIATED",
+    "REJECTED",
+    "ACCEPTED"
+  ],
+  "quotationSourceEnum": [
+    "ADMIN",
+    "CUSTOMER_PORTAL"
+  ],
+  "quotationAgreementFields": [
+    "status",
+    "source",
+    "isDeleted",
+    "commercialVersion",
+    "reviewVersion",
+    "updatedAt",
+    "agreementStatus",
+    "activeAgreementId",
+    "acceptedAgreementId",
+    "acceptedCommercialVersion",
+    "acceptedByPhone",
+    "acceptedDocumentSha256",
+    "agreementAcceptedAt",
+    "agreementRejectReason",
+    "agreementUpdatedAt"
+  ],
+  "agreementRevisionColumns": [
+    "id",
+    "quotationId",
+    "commercialVersion",
+    "snapshot",
+    "html",
+    "htmlSha256",
+    "pdf",
+    "pdfSha256",
+    "issuedAt"
+  ]
+}

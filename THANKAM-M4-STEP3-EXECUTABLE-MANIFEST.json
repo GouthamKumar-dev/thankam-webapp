@@ -1,0 +1,82 @@
+{
+  "manifestVersion": 1,
+  "manifestId": "THANKAM-M4-STEP3-EXECUTABLE-3-READY-FOOD-UPDATES",
+  "dryRunOnly": false,
+  "derivedFromManifest": "THANKAM-M4-STEP3-APPROVED-MANIFEST.json",
+  "derivedFromManifestBytes": 7953,
+  "derivedFromManifestSha256": "e967ec45e080061d62a8e14ae350f427a66ea61e49815c16146edeb7e9d96017",
+  "approvedBy": "Goutham",
+  "approvedAt": "2026-12-29T13:55:10+05:30",
+  "approvalReference": "Owner explicit local authorization for the three READY COMPOUND_UPDATE entries only from THANKAM-M4-STEP3-APPROVED-MANIFEST.json; live-counter conversions remain blocked/deferred.",
+  "excludedHeldLiveCounterIds": [
+    "ec870438-baf3-4d13-b1dd-eeba61e12b87",
+    "969429ad-a46b-4c38-9530-89101abe2498",
+    "d73923e3-dc1a-4406-a2f3-2dd1ef1e6045"
+  ],
+  "entries": [
+    {
+      "itemId": "72ad3698-f972-414b-b4d7-565cdbf46c4a",
+      "expectedCurrentName": "Filter Coffee (Live)",
+      "expectedCategoryId": "4b8555e2-5f95-4182-8979-072adb8d013f",
+      "approvalStatus": "APPROVED",
+      "action": "COMPOUND_UPDATE",
+      "approvedDisplayName": "Filter Coffee",
+      "targetCategoryId": "d33d8797-6025-49e3-8c80-39783ee923c7",
+      "secondaryCategoryIds": [],
+      "expectedCurrentUnit": "cup",
+      "approvedUnit": "cup",
+      "expectedCurrentDescription": "Freshly brewed aromatic South Indian filter kaapi served frothy and hot.",
+      "approvedDescription": "Freshly brewed aromatic South Indian filter kaapi served frothy and hot.",
+      "expectedCurrentImageUrl": "https://cdn.eypas.com/uploads/400x400_661e69797f69f26.webp",
+      "approvedImageUrl": "https://cdn.eypas.com/uploads/400x400_661e69797f69f26.webp",
+      "expectedMenuRefCount": 0,
+      "expectedQuotationRefCount": 0,
+      "expectedTemplateRefCount": 0,
+      "expectedEventServiceRefCount": 0
+    },
+    {
+      "itemId": "3fe4a4b0-3ca5-4051-a58e-e30305d5e39f",
+      "expectedCurrentName": "Puttu (Live)",
+      "expectedCategoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+      "approvalStatus": "APPROVED",
+      "action": "COMPOUND_UPDATE",
+      "approvedDisplayName": "Puttu",
+      "targetCategoryId": "ec312959-129b-4a3d-a448-bd2cd4c59ac5",
+      "secondaryCategoryIds": [
+        "91505fd1-8692-49da-9609-22ea775b589f"
+      ],
+      "expectedCurrentUnit": "plate",
+      "approvedUnit": "plate",
+      "expectedCurrentDescription": null,
+      "approvedDescription": null,
+      "expectedCurrentImageUrl": "https://cdn.eypas.com/uploads/400x400_6614bf9de5f1e26.webp",
+      "approvedImageUrl": "https://cdn.eypas.com/uploads/400x400_6614bf9de5f1e26.webp",
+      "expectedMenuRefCount": 0,
+      "expectedQuotationRefCount": 0,
+      "expectedTemplateRefCount": 0,
+      "expectedEventServiceRefCount": 0
+    },
+    {
+      "itemId": "7e38db47-4c86-41a1-8917-94bea803473d",
+      "expectedCurrentName": "Tea (Live)",
+      "expectedCategoryId": "91505fd1-8692-49da-9609-22ea775b589f",
+      "approvalStatus": "APPROVED",
+      "action": "COMPOUND_UPDATE",
+      "approvedDisplayName": "Tea",
+      "targetCategoryId": "d33d8797-6025-49e3-8c80-39783ee923c7",
+      "secondaryCategoryIds": [
+        "91505fd1-8692-49da-9609-22ea775b589f"
+      ],
+      "expectedCurrentUnit": "plate",
+      "approvedUnit": "plate",
+      "expectedCurrentDescription": null,
+      "approvedDescription": null,
+      "expectedCurrentImageUrl": "https://cdn.eypas.com/uploads/400x400_6614c2ee6235926.webp",
+      "approvedImageUrl": "https://cdn.eypas.com/uploads/400x400_6614c2ee6235926.webp",
+      "expectedMenuRefCount": 0,
+      "expectedQuotationRefCount": 0,
+      "expectedTemplateRefCount": 0,
+      "expectedEventServiceRefCount": 0
+    }
+  ]
+}

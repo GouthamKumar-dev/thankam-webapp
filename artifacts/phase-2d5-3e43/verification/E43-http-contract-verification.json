@@ -1,0 +1,48 @@
+{
+  "executedAt": "2026-12-29T14:30:42.712Z",
+  "allPassed": true,
+  "checks": [
+    {
+      "caseId": "HTTP-UNAUTH",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "caseId": "HTTP-STAFF-403",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "caseId": "HTTP-ADMIN-201",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "caseId": "HTTP-CUSTOM-PDF-400",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "caseId": "HTTP-NONWHITELIST-400",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "caseId": "HTTP-CONFLICT-409",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "caseId": "HTTP-INFRA-500",
+      "expectedStatus": 500,
+      "actualStatus": 500,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "verifiedAt": "2026-12-29T14:30:39.845Z",
+  "operation": "VERIFY_NEW_ISSUANCE",
+  "verificationContext": "CANDIDATE_REVISION",
+  "permitted": true,
+  "candidateArtifactVerified": true,
+  "issuedArtifactVerified": false,
+  "passed": true
+}

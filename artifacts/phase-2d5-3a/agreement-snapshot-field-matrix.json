@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "fields": {
+    "quotationReference": "Present (quotation.quotationNumber)",
+    "commercialVersion": "Present (quotation.commercialVersion + AgreementRevision.commercialVersion)",
+    "customerIdentity": "Present (customerName, customerPhone, customerEmail, customerAddress)",
+    "eventDetails": "Present (eventType, eventDate, venue, guestCount)",
+    "rootSections": "Missing (customerQuotation omits quotation.sections)",
+    "childSections": "Missing",
+    "serviceDetails": "Partially preserved (on items, ignored by presentQuotation)",
+    "privateNotes": "Excluded (QuotationItemPrivateNote not selected)",
+    "commercialTotals": "Present (via presentQuotation & quotation fields)",
+    "quotationTerms": "Present (quotation.terms)",
+    "companyBranding": "Present (raw company object)"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "scenarios": [
+    {
+      "scenario": "V1 snapshot with available historical fields",
+      "status": "HISTORICAL_V1_COMPATIBLE",
+      "payloadChecksumVerified": false,
+      "allowed": [
+        "RETRIEVE_HTML",
+        "RETRIEVE_PDF",
+        "EMAIL_PDF"
+      ]
+    },
+    {
+      "scenario": "V1 snapshot with unavailable quotation.id / commercialVersion",
+      "status": "HISTORICAL_V1_COMPATIBLE",
+      "payloadChecksumVerified": false,
+      "unavailableGuarantees": [
+        "SNAPSHOT_PAYLOAD_CHECKSUM",
+        "V1_SNAPSHOT_QUOTATION_ID",
+        "V1_SNAPSHOT_COMMERCIAL_VERSION"
+      ]
+    },
+    {
+      "scenario": "V2 snapshot with complete 4-field trusted context",
+      "status": "V2_REVISION_BOUND_VERIFIED",
+      "payloadChecksumVerified": true,
+      "allowed": [
+        "RETRIEVE_HTML",
+        "RETRIEVE_PDF",
+        "EMAIL_PDF"
+      ]
+    },
+    {
+      "scenario": "Unknown snapshot version / Missing / Malformed / Context mismatch / Payload mismatch",
+      "status": "FAIL_CLOSED",
+      "httpStatus": 409
+    },
+    {
+      "scenario": "Missing or empty required HTML/PDF or malformed/mismatched required checksum",
+      "status": "FAIL_CLOSED",
+      "httpStatus": 409
+    },
+    {
+      "scenario": "Contradictory activeAgreementId vs acceptedAgreementId or acceptedDocumentSha256 mismatch",
+      "status": "FAIL_CLOSED",
+      "httpStatus": 409
+    },
+    {
+      "scenario": "Nonrequired artifact corruption (e.g., corrupted PDF during RETRIEVE_HTML or corrupted HTML with consistent accepted metadata during RETRIEVE_PDF/EMAIL_PDF)",
+      "status": "PERMITTED",
+      "nonRequiredArtifact": "NOT_CHECKED"
+    }
+  ]
+}

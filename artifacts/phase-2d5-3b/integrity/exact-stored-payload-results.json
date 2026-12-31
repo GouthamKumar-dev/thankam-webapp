@@ -1,0 +1,14 @@
+{
+  "exactTamperCases": [
+    "remove_required_property",
+    "remove_nullable_property",
+    "equivalent_issued_at_offset",
+    "equivalent_event_date_offset",
+    "add_unknown_stored_property",
+    "modify_terms_whitespace",
+    "reorder_array",
+    "modify_nested_commercial",
+    "modify_nested_branding"
+  ],
+  "keyReorderingPassed": true
+}

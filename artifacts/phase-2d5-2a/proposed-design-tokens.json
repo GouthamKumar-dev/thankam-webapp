@@ -1,0 +1,33 @@
+{
+  "colors": {
+    "primaryNavy": "#0F1B3C",
+    "accentGold": "#B8860B",
+    "goldHighlight": "#F3CA52",
+    "inkDark": "#1E293B",
+    "inkMuted": "#64748B",
+    "surfaceWarm": "#FBFBF9",
+    "borderWarm": "#E2DDD5",
+    "borderSubtle": "#CBD5E1",
+    "white": "#FFFFFF"
+  },
+  "a4Points": {
+    "width": 595.28,
+    "height": 841.89,
+    "marginTop": 42,
+    "marginBottom": 52,
+    "marginLeft": 36,
+    "marginRight": 36,
+    "contentWidth": 523.28,
+    "footerY": 804
+  },
+  "typographyPt": {
+    "docTitle": 16,
+    "rootHeading": 11.5,
+    "childHeading": 10,
+    "serviceName": 9.5,
+    "body": 8.5,
+    "tableHeader": 8,
+    "tableCell": 8,
+    "mutedMeta": 7.5
+  }
+}

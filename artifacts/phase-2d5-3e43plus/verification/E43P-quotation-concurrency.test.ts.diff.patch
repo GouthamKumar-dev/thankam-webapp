@@ -1,0 +1,58 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotation-concurrency.test.e43pbase.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotation-concurrency.test.ts"
+index 16b9db8..e57a7a0 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotation-concurrency.test.e43pbase.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotation-concurrency.test.ts"
+@@ -108,10 +108,49 @@ test('independent PostgreSQL connections resolve competing quotation and agreeme
+     const issuing = service(db), revising = service(other);
+     let issueReads = 0; let releaseIssue!: () => void;
+     const issueGate = new Promise<void>(resolve => { releaseIssue = resolve; });
+-    for (const instance of [issuing, revising]) {
+-      const original = instance.findOne.bind(instance);
+-      instance.findOne = async (...args: any[]) => { const result = await original(...args); if (++issueReads === 2) releaseIssue(); await issueGate; return result; };
+-    }
++    const origRevisingFindOne = revising.findOne.bind(revising);
++    revising.findOne = async (...args: any[]) => {
++      const result = await origRevisingFindOne(...args);
++      if (++issueReads === 2) releaseIssue();
++      await issueGate;
++      return result;
++    };
++    const origDbTx = db.$transaction.bind(db);
++    let firedBarrier = false;
++    issuing.prisma = new Proxy(db as any, {
++      get(target, key) {
++        if (key === '$transaction') {
++          return (fn: any, opts: any) =>
++            origDbTx(async (tx: any) => {
++              const wrappedTx = new Proxy(tx, {
++                get(tTarget, tKey) {
++                  if (tKey === 'quotation') {
++                    return new Proxy(tTarget.quotation, {
++                      get(qTarget, qKey) {
++                        if (qKey === 'findFirst') {
++                          return async (...qArgs: any[]) => {
++                            const row = await qTarget.findFirst(...qArgs);
++                            if (!firedBarrier && row && row.agreementStatus === 'NOT_INITIATED') {
++                              firedBarrier = true;
++                              if (++issueReads === 2) releaseIssue();
++                              await issueGate;
++                            }
++                            return row;
++                          };
++                        }
++                        return (qTarget as any)[qKey];
++                      },
++                    });
++                  }
++                  return (tTarget as any)[tKey];
++                },
++              });
++              return fn(wrappedTx);
++            }, opts);
++        }
++        return (target as any)[key];
++      },
++    });
+     const issueRace = await Promise.allSettled([issuing.initiateAgreement(initiateId), revising.update(initiateId, { venue: 'Revised' })]);
+     assert.equal(issueRace.filter(result => result.status === 'fulfilled').length, 1);
+     assert.equal(issueRace.filter(result => result.status === 'rejected').length, 1);

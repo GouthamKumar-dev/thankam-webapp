@@ -1,0 +1,21 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.controller.e43base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.controller.ts"
+index 9e40809..492d567 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations.controller.e43base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations.controller.ts"
+@@ -20,6 +20,7 @@ import { RolesGuard } from '../../common/guards/roles.guard';
+ import { JwtUser } from '../../common/types/jwt-user.type';
+ import { CustomerRequestQueryDto } from './dto/customer-request-query.dto';
+ import { CreateQuotationDto } from './dto/create-quotation.dto';
++import { InitiateAgreementDto } from './dto/initiate-agreement.dto';
+ import { UpdateCustomerRequestStatusDto } from './dto/update-customer-request-status.dto';
+ import { UpdateQuotationDto } from './dto/update-quotation.dto';
+ import { QuotationsService } from './quotations.service';
+@@ -151,7 +152,7 @@ export class QuotationsController {
+   @Roles(Role.ADMIN)
+   initiateAgreement(
+     @Param('id') id: string,
+-    @Body() body?: { pdfBase64?: string; pdfFilename?: string },
++    @Body() body?: InitiateAgreementDto,
+   ) {
+     return this.quotationsService.initiateAgreement(
+       id,

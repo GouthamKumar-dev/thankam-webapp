@@ -1,0 +1,7 @@
+{
+  "baseNegativeScenarios": 8,
+  "candidateNegativeCases": 24,
+  "acceptedNegativeCases": 8,
+  "policyImmutabilityAndUnsupportedOpCases": 2,
+  "allPassed": true
+}

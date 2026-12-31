@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { isLocalOrPrivateHost, isStrictDeploymentMode } from '../../common/utils/cors-config';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { EmailNotificationService } from '../notifications/email.service';
 
@@ -9,6 +10,27 @@ export class SettingsService {
     private readonly prisma: PrismaService,
     private readonly emailService: EmailNotificationService,
   ) {}
+
+  private assertDeploymentSafeCompanySetting(value: Record<string, unknown>) {
+    if (!isStrictDeploymentMode(process.env)) return;
+    for (const field of ['logoUrl', 'faviconUrl', 'app', 'website'] as const) {
+      const raw = value[field];
+      if (typeof raw !== 'string') continue;
+      const trimmed = raw.trim();
+      if (!trimmed || trimmed.startsWith('/')) continue;
+      try {
+        const parsed = new URL(trimmed);
+        if (isLocalOrPrivateHost(parsed.hostname)) {
+          throw new BadRequestException(
+            `Company setting "${field}" cannot point to localhost or private IP "${trimmed}" in staging/production.`,
+          );
+        }
+      } catch (err) {
+        if (err instanceof BadRequestException) throw err;
+        throw new BadRequestException(`Company setting "${field}" must be an application-relative path or valid HTTPS URL.`);
+      }
+    }
+  }
 
   findAll() {
     return this.prisma.setting.findMany({ orderBy: { key: 'asc' } });
@@ -24,6 +46,58 @@ export class SettingsService {
   }
 
   async upsert(key: string, value: Record<string, unknown>) {
+    if (key === 'company') {
+      this.assertDeploymentSafeCompanySetting(value);
+      const canBumpReviewVersions =
+        typeof (this.prisma as any)?.setting?.findUnique === 'function' &&
+        typeof (this.prisma as any)?.quotation?.updateMany === 'function' &&
+        typeof (this.prisma as any)?.$transaction === 'function';
+      if (canBumpReviewVersions) {
+        const jsonValue = value as Prisma.InputJsonValue;
+        return this.prisma.$transaction(
+          async (tx) => {
+            const settingReader =
+              typeof (tx as any)?.setting?.findUnique === 'function'
+                ? (tx as any).setting
+                : this.prisma.setting;
+            const previous = await settingReader.findUnique({ where: { key: 'company' } });
+            const prevDefault =
+              previous?.value && typeof previous.value === 'object' && typeof (previous.value as any).defaultTerms === 'string'
+                ? (previous.value as any).defaultTerms.trim()
+                : '';
+            const nextDefault =
+              typeof value.defaultTerms === 'string' ? value.defaultTerms.trim() : '';
+
+            const saved = await tx.setting.upsert({
+              where: { key },
+              update: { value: jsonValue },
+              create: { key, value: jsonValue },
+            });
+
+            if (prevDefault !== nextDefault) {
+              await tx.quotation.updateMany({
+                where: {
+                  isDeleted: false,
+                  acceptedAgreementId: null,
+                  agreementStatus: { notIn: ['INITIATED', 'ACCEPTED'] },
+                  OR: [
+                    { paymentPolicyMode: 'COMPANY_DEFAULT' },
+                    { paymentPolicyMode: null },
+                  ],
+                },
+                data: { reviewVersion: { increment: 1 } },
+              });
+            }
+            return saved;
+          },
+          {
+            isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+            maxWait: 5000,
+            timeout: 10000,
+          },
+        );
+      }
+    }
     const jsonValue = value as Prisma.InputJsonValue;
     return this.prisma.setting.upsert({
       where: { key },

@@ -1,0 +1,6 @@
+deploy/scripts/staging-backup.sh bash -n exit=0
+deploy/scripts/staging-deploy.sh bash -n exit=0
+deploy/scripts/staging-rollback.sh bash -n exit=0
+deploy/scripts/staging-db-preflight.mjs node --check exit=0
+deploy/scripts/validate-backup-receipt.mjs node --check exit=0
+deploy/scripts/staging-provision-synthetic.mjs node --check exit=0

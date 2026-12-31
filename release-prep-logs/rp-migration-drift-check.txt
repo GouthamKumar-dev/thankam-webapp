@@ -1,0 +1,18 @@
+=== MIGRATIONS vs prisma/schema.prisma ===
+-- DropForeignKey
+ALTER TABLE "QuotationItem" DROP CONSTRAINT "QuotationItem_same_quotation_section_fkey";
+
+-- DropForeignKey
+ALTER TABLE "QuotationSection" DROP CONSTRAINT "QuotationSection_same_quotation_parent_fkey";
+
+-- AlterTable
+ALTER TABLE "Quotation" ADD COLUMN     "customerEmail" TEXT;
+
+-- RenameForeignKey
+ALTER TABLE "QuotationItemPrivateNote" RENAME CONSTRAINT "QuotationItemPrivateNote_item_fkey" TO "QuotationItemPrivateNote_quotationItemId_fkey";
+
+
+=== MIGRATIONS vs localhost/thankam_events ===
+-- AlterTable
+ALTER TABLE "public"."Quotation" ADD COLUMN     "customerEmail" TEXT;
+

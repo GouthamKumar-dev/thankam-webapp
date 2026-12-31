@@ -1,0 +1,11 @@
+{
+  "executedAt": "2026-12-29T14:30:54.356Z",
+  "scenarios": [
+    {
+      "scenarioId": "RESP-TX-01",
+      "name": "Mid-transaction error rolls back quotation acceptance completely",
+      "finalStatus": "INITIATED",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "totalEntrypoints": 14,
+  "entrypoints": [
+    {
+      "route": "POST /api/quotations",
+      "method": "QuotationsService.create",
+      "actor": "ADMIN",
+      "targetStage": "NONE (creates initial DRAFT/NOT_INITIATED)"
+    },
+    {
+      "route": "POST /api/portal/quotation-request",
+      "method": "QuotationsService.createPortalQuotationRequest",
+      "actor": "CUSTOMER_PORTAL",
+      "targetStage": "NONE"
+    },
+    {
+      "route": "PATCH /api/quotations/:id",
+      "method": "QuotationsService.update / writeStructured",
+      "actor": "ADMIN",
+      "targetStage": "E4.5 (verify ACCEPTED/finalized edge cases)"
+    },
+    {
+      "route": "PATCH /api/portal/quotations/my/:id",
+      "method": "QuotationsService.updateMyPortalQuotation",
+      "actor": "CUSTOMER_PORTAL",
+      "targetStage": "NONE (restricted to NEW/OTP_VERIFIED)"
+    },
+    {
+      "route": "PATCH /api/quotations/:id/request-status",
+      "method": "QuotationsService.updateCustomerRequestStatus",
+      "actor": "ADMIN",
+      "targetStage": "E4.5 (missing ACCEPTED guard)"
+    },
+    {
+      "route": "POST /api/quotations/:id/finalize",
+      "method": "QuotationsService.setStatus(FINALIZED)",
+      "actor": "ADMIN",
+      "targetStage": "E4.5"
+    },
+    {
+      "route": "POST /api/quotations/:id/draft",
+      "method": "QuotationsService.setStatus(DRAFT)",
+      "actor": "ADMIN",
+      "targetStage": "E4.5 (atomic WHERE predicate)"
+    },
+    {
+      "route": "POST /api/quotations/:id/duplicate",
+      "method": "QuotationsService.duplicate",
+      "actor": "ADMIN",
+      "targetStage": "NONE (clones as fresh NOT_INITIATED draft)"
+    },
+    {
+      "route": "DELETE /api/quotations/:id",
+      "method": "QuotationsService.remove",
+      "actor": "ADMIN",
+      "targetStage": "E4.5 (E-BP-04 block ACCEPTED soft delete)"
+    },
+    {
+      "route": "POST /api/quotations/:id/agreement/initiate",
+      "method": "QuotationsService.initiateAgreement",
+      "actor": "ADMIN",
+      "targetStage": "E4.3"
+    },
+    {
+      "route": "POST /api/quotations/my/:id/respond",
+      "method": "QuotationsService.respondMyPortalQuotation",
+      "actor": "CUSTOMER_PORTAL",
+      "targetStage": "NONE (pre-agreement CONVERTED/CLOSED_REJECTED)"
+    },
+    {
+      "route": "POST /api/portal/quotations/my/:id/agreement/accept",
+      "method": "QuotationsService.acceptMyPortalAgreement",
+      "actor": "CUSTOMER_PORTAL",
+      "targetStage": "E4.4"
+    },
+    {
+      "route": "POST /api/portal/quotations/my/:id/agreement/reject",
+      "method": "QuotationsService.rejectMyPortalAgreement",
+      "actor": "CUSTOMER_PORTAL",
+      "targetStage": "E4.4"
+    },
+    {
+      "route": "POST /api/quotations/:id/send-email",
+      "method": "QuotationsService.manuallySendQuotationEmail",
+      "actor": "ADMIN",
+      "targetStage": "E4.5 (E-BP-05)"
+    }
+  ]
+}

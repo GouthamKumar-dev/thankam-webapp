@@ -1,0 +1,271 @@
+{
+  "generatedAt": "2026-12-28T14:05:56.150Z",
+  "parentPath": "Food > GENERAL",
+  "createdCount": 25,
+  "existingLeafCount": 3,
+  "totalResolvedTargets": 28,
+  "categories": [
+    {
+      "targetPath": "Food > GENERAL > Arabic Grills & Shawarma",
+      "leafName": "Arabic Grills & Shawarma",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "e4a1215b-3447-4e78-8f90-208b5674061d",
+      "moveCount": 21
+    },
+    {
+      "targetPath": "Food > GENERAL > Biriyani",
+      "leafName": "Biriyani",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "3aff56f4-e6d2-4f1b-9709-0707a6a9393c",
+      "moveCount": 14
+    },
+    {
+      "targetPath": "Food > GENERAL > Breads & Flatbreads",
+      "leafName": "Breads & Flatbreads",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "5b199f8e-1a61-4f5d-a029-2d2ddebd12c8",
+      "moveCount": 19
+    },
+    {
+      "targetPath": "Food > GENERAL > Chaat",
+      "leafName": "Chaat",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "2835cda9-44fb-44c6-b2ae-aafbce0e02fd",
+      "moveCount": 8
+    },
+    {
+      "targetPath": "Food > GENERAL > Chicken Dishes",
+      "leafName": "Chicken Dishes",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "EXISTING_LEAF",
+      "categoryId": "f557d479-6469-42fc-b926-0c7166b4fa17",
+      "moveCount": 1
+    },
+    {
+      "targetPath": "Food > GENERAL > Confectionery & Cookies",
+      "leafName": "Confectionery & Cookies",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "b0b34e4f-aa3d-4ac6-944a-9a6c82cedfc7",
+      "moveCount": 3
+    },
+    {
+      "targetPath": "Food > GENERAL > Dips & Accompaniments",
+      "leafName": "Dips & Accompaniments",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "cf3c93b2-e6fc-4b82-98bf-78a37ccbbd6d",
+      "moveCount": 2
+    },
+    {
+      "targetPath": "Food > GENERAL > Egg Dishes",
+      "leafName": "Egg Dishes",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "a8f5280a-dd85-45bd-9ceb-503a332da00e",
+      "moveCount": 3
+    },
+    {
+      "targetPath": "Food > GENERAL > Evening Snacks",
+      "leafName": "Evening Snacks",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "EXISTING_LEAF",
+      "categoryId": "dc3bd47a-ad1c-47fe-ad45-48aca046f91b",
+      "moveCount": 4
+    },
+    {
+      "targetPath": "Food > GENERAL > Fast Food & Sides",
+      "leafName": "Fast Food & Sides",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "626493c8-e87e-4bf7-beb2-2b812e187113",
+      "moveCount": 5
+    },
+    {
+      "targetPath": "Food > GENERAL > Fish Dishes",
+      "leafName": "Fish Dishes",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "EXISTING_LEAF",
+      "categoryId": "123ca218-c8b3-451b-93df-a50f449224f9",
+      "moveCount": 1
+    },
+    {
+      "targetPath": "Food > GENERAL > Fried Rice",
+      "leafName": "Fried Rice",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "535dc9f0-1a29-40a0-a040-e343eef31c37",
+      "moveCount": 6
+    },
+    {
+      "targetPath": "Food > GENERAL > Fruits & Fruit Preparations",
+      "leafName": "Fruits & Fruit Preparations",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "564a6597-06b3-4072-a6f3-84e3f38e1b0e",
+      "moveCount": 3
+    },
+    {
+      "targetPath": "Food > GENERAL > Ice Cream & Desserts",
+      "leafName": "Ice Cream & Desserts",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "176944ca-6360-4c77-a3dd-2a8345dd6e55",
+      "moveCount": 15
+    },
+    {
+      "targetPath": "Food > GENERAL > Juices & Drinks",
+      "leafName": "Juices & Drinks",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "fde64c25-1752-41c2-8a9a-516e5f9da822",
+      "moveCount": 35
+    },
+    {
+      "targetPath": "Food > GENERAL > Mojitos & Mocktails",
+      "leafName": "Mojitos & Mocktails",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "ccf09e00-a6c0-4bfc-9271-5ed0ee0dae87",
+      "moveCount": 16
+    },
+    {
+      "targetPath": "Food > GENERAL > Momos",
+      "leafName": "Momos",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "66cb28f5-8608-4aab-bf0d-3019b3221eac",
+      "moveCount": 1
+    },
+    {
+      "targetPath": "Food > GENERAL > Payasam Varieties",
+      "leafName": "Payasam Varieties",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "137e0fc5-c4fa-4aa6-99fe-98392a5eefdc",
+      "moveCount": 2
+    },
+    {
+      "targetPath": "Food > GENERAL > Pickles & Chutneys",
+      "leafName": "Pickles & Chutneys",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "01a84991-0f05-4411-b3fa-d845acd492e3",
+      "moveCount": 3
+    },
+    {
+      "targetPath": "Food > GENERAL > Poultry & Specialty",
+      "leafName": "Poultry & Specialty",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "2f56e03d-c035-484a-9b54-375a88702e09",
+      "moveCount": 1
+    },
+    {
+      "targetPath": "Food > GENERAL > Prawns & Seafood",
+      "leafName": "Prawns & Seafood",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "6c3ac8b8-4fcb-403a-badb-3aa17df4c8c2",
+      "moveCount": 14
+    },
+    {
+      "targetPath": "Food > GENERAL > Shakes & Smoothies",
+      "leafName": "Shakes & Smoothies",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "9b6b582c-a5f1-4e76-89e0-26f4dec4867e",
+      "moveCount": 7
+    },
+    {
+      "targetPath": "Food > GENERAL > Soups",
+      "leafName": "Soups",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "46470ad4-de03-4749-804c-4f12c7675104",
+      "moveCount": 14
+    },
+    {
+      "targetPath": "Food > GENERAL > South Indian Breakfast",
+      "leafName": "South Indian Breakfast",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "ec312959-129b-4a3d-a448-bd2cd4c59ac5",
+      "moveCount": 17
+    },
+    {
+      "targetPath": "Food > GENERAL > Starters & Tandoor",
+      "leafName": "Starters & Tandoor",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "8c3c47e5-13ba-414a-8d96-31e1b6b7d2ca",
+      "moveCount": 22
+    },
+    {
+      "targetPath": "Food > GENERAL > Tea & Coffee",
+      "leafName": "Tea & Coffee",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "d33d8797-6025-49e3-8c80-39783ee923c7",
+      "moveCount": 4
+    },
+    {
+      "targetPath": "Food > GENERAL > Traditional Sweets",
+      "leafName": "Traditional Sweets",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "6c631ae6-9319-4065-8a70-028a3b3ac7a4",
+      "moveCount": 13
+    },
+    {
+      "targetPath": "Food > GENERAL > Vegetarian Dishes",
+      "leafName": "Vegetarian Dishes",
+      "parentCategoryId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "status": "CREATED_NEW_LEAF",
+      "categoryId": "1225c1f6-6393-46e0-a0c6-24309211f0d6",
+      "moveCount": 29
+    }
+  ],
+  "emptiedSixSourceCategoriesIntact": [
+    {
+      "id": "9b54acf2-3bef-4c00-b164-b764a476ea57",
+      "name": "Mocktails",
+      "parentId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "activeItemCount": 0
+    },
+    {
+      "id": "074e2f5c-95e8-4eeb-8e54-e1936922347f",
+      "name": "Prawns Dishes",
+      "parentId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "activeItemCount": 0
+    },
+    {
+      "id": "2d6a41d6-008c-4cf4-8a56-5a175fe86ed2",
+      "name": "Soup",
+      "parentId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "activeItemCount": 0
+    },
+    {
+      "id": "c86dffb0-124b-4cb9-8054-ca6e767e07e4",
+      "name": "Sweets & Fruits",
+      "parentId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "activeItemCount": 0
+    },
+    {
+      "id": "7fcb1823-d9b9-46c9-a84c-5e47eff31965",
+      "name": "Veg Dishes",
+      "parentId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "activeItemCount": 0
+    },
+    {
+      "id": "2050a875-452d-40f4-9002-a222a721be2b",
+      "name": "Welcome Drinks",
+      "parentId": "b28374f1-3df1-41c4-ae64-4d9ba7407dfa",
+      "activeItemCount": 0
+    }
+  ]
+}

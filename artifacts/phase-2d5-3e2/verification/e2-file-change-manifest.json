@@ -1,0 +1,16 @@
+{
+  "modifiedTrackedFilesByE2": [],
+  "newImplementationAndTestFilesByE2": [
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.ts",
+      "sha256": "4456bb7ead7fe8fd27d90291b9ff44ddf0e734cab62ca3f219d3f29ca97e285b",
+      "bytes": 39441
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts",
+      "sha256": "9af548ef464bdadfcd94bd9f326e94a6cbfa38f370bc641fda1d07bda8e39f76",
+      "bytes": 48517
+    }
+  ],
+  "gitDiffNote": "git diff --quiet reports empty because all E.2 code files are newly introduced untracked files; full source files are included directly in the review archive."
+}

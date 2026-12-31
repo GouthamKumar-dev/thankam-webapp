@@ -1,0 +1,49 @@
+{
+  "reconciledAt": "2026-12-22T09:41:51.781Z",
+  "decisionsImplementedInE43": [
+    "E43-D01",
+    "E43-D02",
+    "E43-D03",
+    "E43-D04",
+    "E43-D05",
+    "E43-D06",
+    "E43-D07",
+    "E43-D08",
+    "E43-D09",
+    "E43-D10",
+    "E43-D11",
+    "E43-D12",
+    "E43-D13",
+    "E43-D14",
+    "E43-D15",
+    "E43-D16",
+    "E43-D17",
+    "E43-D18",
+    "E43-D19",
+    "E43-D20",
+    "E43-D21",
+    "E43-D22",
+    "E43-D23",
+    "E43-D24",
+    "E43-D25",
+    "E43-D26",
+    "E43-D27",
+    "E43-D28"
+  ],
+  "businessPolicies": {
+    "E-BP-01": "Sanitized HTTP 409 conflicts + HTTP 500 infrastructure error separation in initiation path",
+    "E-BP-02": "Rejection integrity deferred to E4.4; preserved untouched",
+    "E-BP-03": "ADMIN-only initiation and protected agreement retrieval preserved",
+    "E-BP-04": "Accepted quotation deletion protection deferred to E4.5",
+    "E-BP-05": "Alternate email non-mutation deferred to E4.5",
+    "E-BP-06": "Historical recovery excluded; missing historical originals fail closed"
+  },
+  "businessClarifications": {
+    "E4-BC-01": "Deferred to E4.4",
+    "E4-BC-02": "STAFF quotation access preserved; agreement ADMIN-only preserved",
+    "E4-BC-03": "Client pdfBase64 removed from initiation in Stage D; backend restriction preserved",
+    "E4-BC-04": "Deferred to E4.5",
+    "E4-BC-05": "Deferred to E4.5",
+    "E4-BC-06": "No historical recovery"
+  }
+}

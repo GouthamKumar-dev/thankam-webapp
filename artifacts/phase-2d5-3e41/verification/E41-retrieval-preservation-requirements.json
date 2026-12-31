@@ -1,0 +1,10 @@
+{
+  "requirements": [
+    "Preserve @Roles(Role.ADMIN) on GET :id/agreement-html and GET :id/agreement-pdf",
+    "Preserve normalized phone + source:CUSTOMER_PORTAL + isDeleted:false BEFORE inventory/integrity loading on portal retrieval",
+    "Preserve cloneAndVerifyPdfOwnership + sanitized Content-Disposition filenames",
+    "Preserve captureGenuineDraftWithinRead + detachDraftRenderInput without reloading after transaction close",
+    "Preserve AgreementInfrastructureErrorException (HTTP 500) separation from HTTP 409",
+    "Preserve explicit intendedAgreementId binding on EMAIL_PDF notifications"
+  ]
+}

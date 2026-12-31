@@ -1,0 +1,90 @@
+{
+  "capturedAt": "2026-12-19T08:57:02.923Z",
+  "readOnlyTransaction": true,
+  "target": {
+    "database": "thankam_events",
+    "schema": "public",
+    "port": 5432
+  },
+  "appliedMigrations": [
+    {
+      "migration_name": "20260508151411_initial_db_setup",
+      "finished_at": "2026-05-08T15:14:11.875Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20260509103000_customer_portal_otp_and_request_queue",
+      "finished_at": "2026-05-09T08:19:43.019Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20260509144443_agreement_workflow",
+      "finished_at": "2026-05-09T14:44:43.615Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20260520183222_add_event_media",
+      "finished_at": "2026-05-20T18:32:22.402Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261208000000_remove_catalog_base_price",
+      "finished_at": "2026-12-08T11:37:39.221Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261208010000_quotation_pricing_groups",
+      "finished_at": "2026-12-08T13:41:33.156Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261210000000_add_group_pricing_mode",
+      "finished_at": "2026-12-10T11:00:54.218Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261211000000_commercial_integrity",
+      "finished_at": "2026-12-11T08:58:27.172Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261212000000_item_aliases",
+      "finished_at": "2026-12-12T11:16:28.787Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261214000000_quotation_presentation_foundation",
+      "finished_at": "2026-12-14T12:05:12.795Z",
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261215000000_quotation_service_details",
+      "finished_at": "2026-12-15T07:21:14.890Z",
+      "rolled_back": false
+    }
+  ],
+  "counts": {
+    "items": 660,
+    "categories": 50,
+    "aliases": 10,
+    "menuItems": 4,
+    "quotationItems": 14,
+    "quotations": 4,
+    "agreements": 0,
+    "activeFoodItems": 627,
+    "foodCategories": 34,
+    "sections": 0,
+    "privateNotes": 0
+  },
+  "fingerprints": {
+    "items": "f34a26b3cad3715feeb7c5e3dd846e5d184cc8addad3fabf693feb6461e1b7d8",
+    "categories": "3143e3ce7286473d5789559637edfe9a821b1ef39aa5d46bc13167c5002640f8",
+    "aliases": "5cb610974be2abf90dadcf86abe5a8a7e039765e6b3556f8928fa23e43bd483c",
+    "menuItems": "06bdf6a0a3dc10173e0a73e04688afcd83681c8398889091b597fa4756a17e1f",
+    "quotationItems": "80a2b1ecef9b277f9c8bc00947bf0491480b2588789e77cc9bdf82d92640d2fa",
+    "quotations": "8e450a53ec0c6b8ed9696febc6d87240099c8da9f3afdf93fab272e9a21d788a",
+    "agreements": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "sections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "privateNotes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+}

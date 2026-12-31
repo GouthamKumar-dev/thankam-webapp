@@ -1,0 +1,138 @@
+{
+  "verifiedAt": "2026-12-24T08:13:55.843Z",
+  "allPreserved": true,
+  "files": [
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.ts",
+      "beforeSha256": "75b042dcc16407ccdc6fd53c8989412de31c5f9b87544eb7acbe26d17575b85b",
+      "afterSha256": "75b042dcc16407ccdc6fd53c8989412de31c5f9b87544eb7acbe26d17575b85b",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts",
+      "beforeSha256": "d4538dd1d32bfa65cf8c32990bcb2b23a004eaa2b0144f81c14bc02a792621aa",
+      "afterSha256": "d4538dd1d32bfa65cf8c32990bcb2b23a004eaa2b0144f81c14bc02a792621aa",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-revision-retrieval.test.ts",
+      "beforeSha256": "4ac03d5595e2095680bf6443d6dd3ad520dace3bb4a40dfa5d0be3722e2e1027",
+      "afterSha256": "4ac03d5595e2095680bf6443d6dd3ad520dace3bb4a40dfa5d0be3722e2e1027",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-protected-initiation.ts",
+      "beforeSha256": "631d21a10e04af872137f3a44ceef4194cd3f14262a12bd34bc5107d44203661",
+      "afterSha256": "631d21a10e04af872137f3a44ceef4194cd3f14262a12bd34bc5107d44203661",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot.ts",
+      "beforeSha256": "ef29c97fc202b172d4f30bef323a71cda33510653036e459d95c0ea3234c3ac6",
+      "afterSha256": "ef29c97fc202b172d4f30bef323a71cda33510653036e459d95c0ea3234c3ac6",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-v2.ts",
+      "beforeSha256": "f23e1987dbb002e17ff9565669aac83cbd4ff713b733d79730be23ddabaddcaa",
+      "afterSha256": "f23e1987dbb002e17ff9565669aac83cbd4ff713b733d79730be23ddabaddcaa",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-reader.ts",
+      "beforeSha256": "57551fbcadec7b47900077c96d464ed241e9b6e745609107866a814eae2d722c",
+      "afterSha256": "57551fbcadec7b47900077c96d464ed241e9b6e745609107866a814eae2d722c",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-snapshot-integrity.ts",
+      "beforeSha256": "06b8880fddedbba9118baaf8c026a7562f083a1103504883c686ccb6489a7045",
+      "afterSha256": "06b8880fddedbba9118baaf8c026a7562f083a1103504883c686ccb6489a7045",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-html-renderer.ts",
+      "beforeSha256": "a758a331ee504d58e41817832efa782905fdd615e0ce13a5d8095231573caf8d",
+      "afterSha256": "a758a331ee504d58e41817832efa782905fdd615e0ce13a5d8095231573caf8d",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/agreement-structured-pdf-renderer.ts",
+      "beforeSha256": "e0d395311504a927a98bb1897619e095183830cf2b92d7318844d370ff01bebd",
+      "afterSha256": "e0d395311504a927a98bb1897619e095183830cf2b92d7318844d370ff01bebd",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-customer-presentation.ts",
+      "beforeSha256": "2c86356279a869637e243947b360e2907e2ffd24e552ca2006100b4aeb8c7583",
+      "afterSha256": "2c86356279a869637e243947b360e2907e2ffd24e552ca2006100b4aeb8c7583",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-document-tokens.ts",
+      "beforeSha256": "c97cacd627e82a8bdfc57fd9c506a10b4a085476c37dba0c9e81966caf7538da",
+      "afterSha256": "c97cacd627e82a8bdfc57fd9c506a10b4a085476c37dba0c9e81966caf7538da",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-pdf-layout.ts",
+      "beforeSha256": "0e7b5dc484450b08677244979eeef2712289ddd38b4206eca2fb84a58b3cc68b",
+      "afterSha256": "0e7b5dc484450b08677244979eeef2712289ddd38b4206eca2fb84a58b3cc68b",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-pdf.service.ts",
+      "beforeSha256": "3cc4892bb12b09108e45f5c36861798e8757a30bea550569d11430096fd28a3f",
+      "afterSha256": "3cc4892bb12b09108e45f5c36861798e8757a30bea550569d11430096fd28a3f",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-html-renderer.ts",
+      "beforeSha256": "99c9d3638231ffb08afb7c574336a907db9ef3d86a7ca5b2b775a5d0a8f3ef33",
+      "afterSha256": "99c9d3638231ffb08afb7c574336a907db9ef3d86a7ca5b2b775a5d0a8f3ef33",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotation-structured-pdf-renderer.ts",
+      "beforeSha256": "5241bdc235a7818df0af359a389157a8c4b90c1fa9b19ab8e2729d6b9d7f7f1e",
+      "afterSha256": "5241bdc235a7818df0af359a389157a8c4b90c1fa9b19ab8e2729d6b9d7f7f1e",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations.controller.ts",
+      "beforeSha256": "b960311581d25f5b5169706f4ae9eaa1de47fc76325e54b33b278d8254d05e3f",
+      "afterSha256": "b960311581d25f5b5169706f4ae9eaa1de47fc76325e54b33b278d8254d05e3f",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/dto/initiate-agreement.dto.ts",
+      "beforeSha256": "af65c587db6aa38074f0e175877301d4a98dd36a5d89623b8e62f6f0ea50ae51",
+      "afterSha256": "af65c587db6aa38074f0e175877301d4a98dd36a5d89623b8e62f6f0ea50ae51",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/src/modules/quotations/quotations-workflow.gateway.ts",
+      "beforeSha256": "7bd130d8f53fded6cddbd77e4d2b423127c648b3448e7a3fc6967c6780cbcafb",
+      "afterSha256": "7bd130d8f53fded6cddbd77e4d2b423127c648b3448e7a3fc6967c6780cbcafb",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/api/prisma/schema.prisma",
+      "beforeSha256": "4c7b7e2363749a65e8288efde54f1df69d1a28a7eef8fc992b585da14a44ca0c",
+      "afterSha256": "4c7b7e2363749a65e8288efde54f1df69d1a28a7eef8fc992b585da14a44ca0c",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/web/src/features/quotations/quotations.service.ts",
+      "beforeSha256": "fbd3ab2fc4e62b19fa5fc11f8090879308db3cb2b3749f8f37b738e0e1ef2eb6",
+      "afterSha256": "fbd3ab2fc4e62b19fa5fc11f8090879308db3cb2b3749f8f37b738e0e1ef2eb6",
+      "exactMatch": true
+    },
+    {
+      "path": "apps/web/src/pages/admin/customer-requests.tsx",
+      "beforeSha256": "144dd09c118b5c7f6f7d9e3d6b6e53594c16341ab2f84ee83ac5b528854a78d6",
+      "afterSha256": "144dd09c118b5c7f6f7d9e3d6b6e53594c16341ab2f84ee83ac5b528854a78d6",
+      "exactMatch": true
+    }
+  ]
+}

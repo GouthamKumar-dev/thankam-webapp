@@ -1,0 +1,9 @@
+{
+  "quotationLevelPrivateMarkerAbsent": true,
+  "sectionLevelPrivateMarkerAbsent": true,
+  "lineLevelPrivateMarkerAbsent": true,
+  "packageLevelPrivateMarkerAbsent": true,
+  "serviceDetailsUnknownKeyRejected": true,
+  "specificationUnknownKeyRejected": true,
+  "componentUnknownKeyRejected": true
+}

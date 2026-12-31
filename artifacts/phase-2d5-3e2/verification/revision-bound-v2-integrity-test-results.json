@@ -1,0 +1,103 @@
+{
+  "total": 13,
+  "allPassed": true,
+  "results": [
+    {
+      "scenario": "v2_valid_fully_bound",
+      "status": "V2_REVISION_BOUND_VERIFIED",
+      "eligible": true
+    },
+    {
+      "scenario": "missing_agreementId",
+      "status": "SNAPSHOT_CONTEXT_INCOMPLETE",
+      "eligible": false,
+      "codes": [
+        "AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE"
+      ]
+    },
+    {
+      "scenario": "missing_quotationId",
+      "status": "SNAPSHOT_CONTEXT_INCOMPLETE",
+      "eligible": false,
+      "codes": [
+        "AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE"
+      ]
+    },
+    {
+      "scenario": "missing_commercialVersion",
+      "status": "SNAPSHOT_CONTEXT_INCOMPLETE",
+      "eligible": false,
+      "codes": [
+        "AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE"
+      ]
+    },
+    {
+      "scenario": "missing_issuedAt",
+      "status": "SNAPSHOT_CONTEXT_INCOMPLETE",
+      "eligible": false,
+      "codes": [
+        "AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE"
+      ]
+    },
+    {
+      "scenario": "mismatch_agreementId",
+      "status": "SNAPSHOT_CONTEXT_MISMATCH",
+      "eligible": false,
+      "codes": [
+        "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+      ]
+    },
+    {
+      "scenario": "mismatch_quotationId",
+      "status": "SNAPSHOT_CONTEXT_MISMATCH",
+      "eligible": false,
+      "codes": [
+        "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+      ]
+    },
+    {
+      "scenario": "mismatch_commercialVersion",
+      "status": "SNAPSHOT_CONTEXT_MISMATCH",
+      "eligible": false,
+      "codes": [
+        "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+      ]
+    },
+    {
+      "scenario": "mismatch_issuedAt",
+      "status": "SNAPSHOT_CONTEXT_MISMATCH",
+      "eligible": false,
+      "codes": [
+        "AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH"
+      ]
+    },
+    {
+      "scenario": "v2_payload_tamper",
+      "status": "SNAPSHOT_PAYLOAD_INTEGRITY_FAILED",
+      "codes": [
+        "AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH"
+      ]
+    },
+    {
+      "scenario": "v2_to_v1_downgrade_blocked",
+      "status": "SNAPSHOT_MALFORMED",
+      "codes": [
+        "AGREEMENT_SNAPSHOT_INVALID"
+      ]
+    },
+    {
+      "scenario": "v2_unsupported_version",
+      "status": "SNAPSHOT_VERSION_UNSUPPORTED",
+      "codes": [
+        "AGREEMENT_SNAPSHOT_VERSION_UNSUPPORTED"
+      ]
+    },
+    {
+      "scenario": "v2_over_8mib_rejected",
+      "status": "SNAPSHOT_MALFORMED",
+      "codes": [
+        "AGREEMENT_SNAPSHOT_INVALID"
+      ]
+    }
+  ]
+}

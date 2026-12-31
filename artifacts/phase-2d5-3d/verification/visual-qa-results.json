@@ -1,0 +1,107 @@
+[
+    {
+        "slug":  "agreement-commercial-stress",
+        "pageCount":  2,
+        "sheetFile":  "agreement-commercial-stress-sheet.png",
+        "sheetBytes":  125131,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-complete-event-244125",
+        "pageCount":  3,
+        "sheetFile":  "agreement-complete-event-244125-sheet.png",
+        "sheetBytes":  160865,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-explicit-alternative-terms",
+        "pageCount":  1,
+        "sheetFile":  "agreement-explicit-alternative-terms-sheet.png",
+        "sheetBytes":  75040,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-explicit-none-terms",
+        "pageCount":  1,
+        "sheetFile":  "agreement-explicit-none-terms-sheet.png",
+        "sheetBytes":  65221,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-large-menu-100",
+        "pageCount":  3,
+        "sheetFile":  "agreement-large-menu-100-sheet.png",
+        "sheetBytes":  179408,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-missing-optional-fields",
+        "pageCount":  1,
+        "sheetFile":  "agreement-missing-optional-fields-sheet.png",
+        "sheetBytes":  53848,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-multiple-packages-61000",
+        "pageCount":  2,
+        "sheetFile":  "agreement-multiple-packages-61000-sheet.png",
+        "sheetBytes":  120998,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-old-kerala-thattukada",
+        "pageCount":  2,
+        "sheetFile":  "agreement-old-kerala-thattukada-sheet.png",
+        "sheetBytes":  103594,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-oversized-service-scope",
+        "pageCount":  5,
+        "sheetFile":  "agreement-oversized-service-scope-sheet.png",
+        "sheetBytes":  253644,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-premium-wedding-431550",
+        "pageCount":  6,
+        "sheetFile":  "agreement-premium-wedding-431550-sheet.png",
+        "sheetBytes":  400658,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-security-escaped-content",
+        "pageCount":  1,
+        "sheetFile":  "agreement-security-escaped-content-sheet.png",
+        "sheetBytes":  75836,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-simple-catering",
+        "pageCount":  1,
+        "sheetFile":  "agreement-simple-catering-sheet.png",
+        "sheetBytes":  82931,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-stage-and-decoration",
+        "pageCount":  2,
+        "sheetFile":  "agreement-stage-and-decoration-sheet.png",
+        "sheetBytes":  91716,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-structured-56175",
+        "pageCount":  2,
+        "sheetFile":  "agreement-structured-56175-sheet.png",
+        "sheetBytes":  132118,
+        "allPagesRasterized":  true
+    },
+    {
+        "slug":  "agreement-multipage-stress",
+        "pageCount":  4,
+        "sheetFile":  "agreement-multipage-stress-sheet.png",
+        "sheetBytes":  519663,
+        "allPagesRasterized":  true
+    }
+]

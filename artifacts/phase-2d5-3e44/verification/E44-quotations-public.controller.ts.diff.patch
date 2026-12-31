@@ -1,0 +1,32 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations-public.controller.e44base.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations-public.controller.ts"
+index c3ef996..7806fe7 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\quotations-public.controller.e44base.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\quotations-public.controller.ts"
+@@ -163,7 +163,12 @@ export class QuotationsPublicController {
+     @Param('id') id: string,
+     @Body() dto: RespondAgreementDto,
+   ) {
+-    return this.quotationsService.acceptMyPortalAgreement(phone, id, dto.agreementId);
++    return this.quotationsService.acceptMyPortalAgreement(
++      phone,
++      id,
++      dto.agreementId,
++      dto.commercialVersion,
++    );
+   }
+ 
+   @Post('quotations/my/:id/agreement/reject')
+@@ -173,6 +178,12 @@ export class QuotationsPublicController {
+     @Param('id') id: string,
+     @Body() dto: RejectAgreementDto,
+   ) {
+-    return this.quotationsService.rejectMyPortalAgreement(phone, id, dto.reason, dto.agreementId);
++    return this.quotationsService.rejectMyPortalAgreement(
++      phone,
++      id,
++      dto.reason,
++      dto.agreementId,
++      dto.commercialVersion,
++    );
+   }
+ }

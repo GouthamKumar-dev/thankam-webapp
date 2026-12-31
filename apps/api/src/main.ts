@@ -5,9 +5,30 @@ import { json, urlencoded } from 'express';
 import * as cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
-import { resolveUploadDirectory } from './common/utils/upload-path.util';
+import {
+  createCorsOriginCallback,
+  isAllowedCorsOrigin,
+  isStrictDeploymentMode,
+  parseAllowedCorsOrigins,
+} from './common/utils/cors-config';
+import {
+  assertStorageDirectoriesIsolated,
+  resolveUploadDirectory,
+  resolveUploadStaticRequestPath,
+} from './common/utils/upload-path.util';
+import { resolveReferenceImageDirectory } from './modules/quotations/quotation-reference-images';
 
 async function bootstrap() {
+  // Validate production/staging CORS allowlist and physical storage isolation before accepting traffic
+  const strictDeployment = isStrictDeploymentMode(process.env);
+  const corsConfig = parseAllowedCorsOrigins(process.env);
+  const uploadRoot = resolveUploadDirectory(process.env.UPLOAD_LOCAL_DIR ?? 'uploads');
+  const privateReferenceDir = resolveReferenceImageDirectory();
+  const isolatedStorage = assertStorageDirectoriesIsolated(uploadRoot, privateReferenceDir, {
+    ensureDirectories: !strictDeployment,
+    verifyDirectoriesExistAndWritable: strictDeployment,
+  });
+
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     cors: false,
     bodyParser: false,
@@ -23,40 +44,39 @@ async function bootstrap() {
   );
   app.use(cookieParser());
 
-  const configuredOrigins = (
-    process.env.FRONTEND_URLS ?? process.env.FRONTEND_URL ?? 'http://localhost:5173'
-  )
-    .split(',')
-    .map((value) => value.trim())
-    .filter(Boolean);
-
-  const isLanOrigin = (origin: string) =>
-    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin) ||
-    /^https?:\/\/192\.168\.\d{1,3}\.\d{1,3}(:\d+)?$/i.test(origin) ||
-    /^https?:\/\/10\.\d{1,3}\.\d{1,3}\.\d{1,3}(:\d+)?$/i.test(origin) ||
-    /^https?:\/\/172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}(:\d+)?$/i.test(origin);
-
   app.enableCors({
-    origin: (origin, callback) => {
-      if (!origin) {
-        callback(null, true);
-        return;
-      }
-      if (configuredOrigins.includes(origin) || isLanOrigin(origin)) {
-        callback(null, true);
-        return;
-      }
-      callback(new Error('Not allowed by CORS'));
-    },
+    origin: createCorsOriginCallback(),
     credentials: true,
+    methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
   });
 
-  const uploadRoot = resolveUploadDirectory(process.env.UPLOAD_LOCAL_DIR ?? 'uploads');
-  app.useStaticAssets(uploadRoot, {
+  // Prevent symbolic-link / junction traversal inside /uploads/ prior to static file serving
+  app.use('/uploads', (req: any, res: any, next: () => void) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      res.status(405).end();
+      return;
+    }
+    const safeFile = resolveUploadStaticRequestPath(isolatedStorage.publicUploadDir, req.path || '');
+    if (!safeFile) {
+      res.status(404).end();
+      return;
+    }
+    next();
+  });
+
+  app.useStaticAssets(isolatedStorage.publicUploadDir, {
     prefix: '/uploads/',
+    dotfiles: 'deny',
     setHeaders: (res) => {
-      res.setHeader('Access-Control-Allow-Origin', '*');
+      const reqOrigin = res.req?.headers?.origin;
+      const originStr = Array.isArray(reqOrigin) ? reqOrigin[0] : reqOrigin;
+      if (originStr && isAllowedCorsOrigin(originStr, corsConfig)) {
+        res.setHeader('Access-Control-Allow-Origin', originStr);
+        res.setHeader('Vary', 'Origin');
+      }
       res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
     },
   });
 
@@ -70,7 +90,8 @@ async function bootstrap() {
   );
 
   const port = Number(process.env.API_PORT ?? 4000);
-  await app.listen(port, '0.0.0.0');
+  const host = process.env.API_HOST?.trim() || (strictDeployment ? '127.0.0.1' : '0.0.0.0');
+  await app.listen(port, host);
 }
 
 void bootstrap();

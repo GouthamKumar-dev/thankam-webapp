@@ -1,0 +1,54 @@
+{
+  "executedAt": "2026-12-29T14:30:41.675Z",
+  "totalScenarios": 9,
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "NOTIFY-01",
+      "description": "Successful commit dispatches mocked notification",
+      "passed": true
+    },
+    {
+      "scenarioId": "NOTIFY-02",
+      "description": "Notification uses persisted agreement revision UUID",
+      "expectedSha": "09402c043f2c51951171f496a567eaa038c9dc3f3171194db7f025a5d54eee1b",
+      "actualSha": "09402c043f2c51951171f496a567eaa038c9dc3f3171194db7f025a5d54eee1b",
+      "passed": true
+    },
+    {
+      "scenarioId": "NOTIFY-08",
+      "description": "Caller-supplied PDF cannot replace intended stored PDF",
+      "passed": true
+    },
+    {
+      "scenarioId": "NOTIFY-07",
+      "description": "Mismatched intended revision blocked without substitution",
+      "passed": true
+    },
+    {
+      "scenarioId": "NOTIFY-03",
+      "description": "Failed candidate verification dispatches zero notifications",
+      "passed": true
+    },
+    {
+      "scenarioId": "NOTIFY-04",
+      "description": "Failed transaction dispatches zero notifications",
+      "passed": true
+    },
+    {
+      "scenarioId": "NOTIFY-06",
+      "description": "Notification failure keeps single committed revision without retry",
+      "passed": true
+    },
+    {
+      "scenarioId": "NOTIFY-05",
+      "description": "Losing concurrent initiation sends 0 notifications (verified in RACE-E43-01)",
+      "passed": true
+    },
+    {
+      "scenarioId": "NOTIFY-09",
+      "description": "Real notification transports disabled/mocked throughout tests",
+      "passed": true
+    }
+  ]
+}

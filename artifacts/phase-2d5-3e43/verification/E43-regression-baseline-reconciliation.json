@@ -1,0 +1,20 @@
+{
+  "reconciledAt": "2026-12-22T10:00:10.889Z",
+  "previousE42Baseline": {
+    "activeTestFiles": 27,
+    "totalTests": 106
+  },
+  "newE43TestFilesAdded": [
+    "apps/api/src/modules/quotations/agreement-protected-initiation.test.ts"
+  ],
+  "newE43TestBlocksAdded": 7,
+  "expectedTotalFiles": 28,
+  "actualTotalFiles": 28,
+  "expectedTotalTests": 113,
+  "actualTotalTests": 113,
+  "actualPassedTests": 113,
+  "actualFailedTests": 0,
+  "actualCancelledTests": 0,
+  "actualSkippedTests": 0,
+  "reconciledExactMatch": true
+}

@@ -1,0 +1,853 @@
+diff --git "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\agreement-protected-initiation.e43pbase.ts" "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\agreement-protected-initiation.ts"
+index ce59517..f5a946b 100644
+--- "a/C:\\Users\\vivom\\.gemini\\antigravity\\brain\\5fe0e1c1-d06f-42ff-974d-dcdbda33ca35\\scratch\\agreement-protected-initiation.e43pbase.ts"
++++ "b/E:\\Thankam-Events\\thankam_events\\apps\\api\\src\\modules\\quotations\\agreement-protected-initiation.ts"
+@@ -26,7 +26,6 @@ import {
+   AgreementIntegrityConflictException,
+   AgreementInfrastructureErrorException,
+   mapIntegrityFailureToHttpConflict,
+-  runConsistentRead,
+   validateInventoryRecordConsistency,
+   type ConsistentQuotationQueryClient,
+ } from './agreement-revision-retrieval';
+@@ -76,15 +75,23 @@ export interface CapturedInitiationBundle {
+   readonly company: any;
+ }
+ 
+-export interface PreparedVerifiedCandidateAgreement {
+-  readonly capturedToken: CapturedInitiationStateToken;
+-  readonly candidateContext: TrustedCandidateIssuanceContext;
+-  readonly candidateRevision: TrustedAgreementRevisionRecord;
++export interface AuthoritativeCandidateRevisionPayload {
++  readonly id: string;
++  readonly quotationId: string;
++  readonly commercialVersion: number;
++  readonly issuedAt: Date;
++  readonly issuedAtIso: string;
++  readonly snapshot: unknown;
+   readonly html: string;
+   readonly htmlSha256: string;
+   readonly pdf: Buffer;
+   readonly pdfSha256: string;
+-  readonly snapshot: unknown;
++}
++
++export interface PreparedVerifiedCandidateAgreement {
++  readonly capturedToken: CapturedInitiationStateToken;
++  readonly candidateContext: TrustedCandidateIssuanceContext;
++  readonly candidateRevision: AuthoritativeCandidateRevisionPayload;
+   readonly integrity: AgreementOperationIntegrityResult;
+ }
+ 
+@@ -180,6 +187,251 @@ export function cloneOwnedCandidatePdf(pdf: Buffer | Uint8Array): Buffer {
+   );
+ }
+ 
++function cloneOwnedTypedArraySliceOrEmpty(pdf: unknown): Buffer {
++  if (!(pdf instanceof Uint8Array)) {
++    throw new AgreementIntegrityConflictException({
++      statusCode: 409,
++      code: 'AGREEMENT_PDF_MISSING',
++      codes: ['AGREEMENT_PDF_MISSING'],
++      message: 'The original issued agreement PDF document is missing and will not be regenerated.',
++      operation: 'VERIFY_NEW_ISSUANCE',
++      classification: 'INCONSISTENT_AGREEMENT_STATE',
++      verificationContext: 'PERSISTED_REVISION',
++    });
++  }
++  if (pdf.byteLength === 0) {
++    return Buffer.alloc(0);
++  }
++  return Buffer.from(
++    Uint8Array.from(new Uint8Array(pdf.buffer, pdf.byteOffset, pdf.byteLength)),
++  );
++}
++
++/**
++ * Performs a non-normalizing own-property clone of plain objects and dense arrays,
++ * deep-freezing plain containers without altering values, omitting keys, or silently
++ * repairing malformed inputs. Invalid or non-plain nodes fail closed as invalid snapshot.
++ */
++function cloneSnapshotPreservingSemantics(node: unknown, depth = 0): unknown {
++  if (depth > 32) {
++    throw new AgreementIntegrityConflictException({
++      statusCode: 409,
++      code: 'AGREEMENT_SNAPSHOT_INVALID',
++      codes: ['AGREEMENT_SNAPSHOT_INVALID'],
++      message: 'The issued agreement snapshot record is invalid and cannot be served.',
++      operation: 'VERIFY_NEW_ISSUANCE',
++      classification: 'INCONSISTENT_AGREEMENT_STATE',
++      verificationContext: 'PERSISTED_REVISION',
++    });
++  }
++  if (node === null || typeof node === 'string' || typeof node === 'number' || typeof node === 'boolean') {
++    return node;
++  }
++  if (typeof node !== 'object') {
++    throw new AgreementIntegrityConflictException({
++      statusCode: 409,
++      code: 'AGREEMENT_SNAPSHOT_INVALID',
++      codes: ['AGREEMENT_SNAPSHOT_INVALID'],
++      message: 'The issued agreement snapshot record is invalid and cannot be served.',
++      operation: 'VERIFY_NEW_ISSUANCE',
++      classification: 'INCONSISTENT_AGREEMENT_STATE',
++      verificationContext: 'PERSISTED_REVISION',
++    });
++  }
++  const obj = node as object;
++  if (Object.getOwnPropertySymbols(obj).length > 0) {
++    throw new AgreementIntegrityConflictException({
++      statusCode: 409,
++      code: 'AGREEMENT_SNAPSHOT_INVALID',
++      codes: ['AGREEMENT_SNAPSHOT_INVALID'],
++      message: 'The issued agreement snapshot record is invalid and cannot be served.',
++      operation: 'VERIFY_NEW_ISSUANCE',
++      classification: 'INCONSISTENT_AGREEMENT_STATE',
++      verificationContext: 'PERSISTED_REVISION',
++    });
++  }
++  if (Array.isArray(obj)) {
++    if (Object.getPrototypeOf(obj) !== Array.prototype || Object.getOwnPropertyNames(obj).length !== obj.length + 1) {
++      throw new AgreementIntegrityConflictException({
++        statusCode: 409,
++        code: 'AGREEMENT_SNAPSHOT_INVALID',
++        codes: ['AGREEMENT_SNAPSHOT_INVALID'],
++        message: 'The issued agreement snapshot record is invalid and cannot be served.',
++        operation: 'VERIFY_NEW_ISSUANCE',
++        classification: 'INCONSISTENT_AGREEMENT_STATE',
++        verificationContext: 'PERSISTED_REVISION',
++      });
++    }
++    const copy = obj.map((el) => cloneSnapshotPreservingSemantics(el, depth + 1));
++    return Object.freeze(copy);
++  }
++  const proto = Object.getPrototypeOf(obj);
++  if (proto !== Object.prototype && proto !== null) {
++    throw new AgreementIntegrityConflictException({
++      statusCode: 409,
++      code: 'AGREEMENT_SNAPSHOT_INVALID',
++      codes: ['AGREEMENT_SNAPSHOT_INVALID'],
++      message: 'The issued agreement snapshot record is invalid and cannot be served.',
++      operation: 'VERIFY_NEW_ISSUANCE',
++      classification: 'INCONSISTENT_AGREEMENT_STATE',
++      verificationContext: 'PERSISTED_REVISION',
++    });
++  }
++  const out: Record<string, unknown> = {};
++  for (const key of Object.getOwnPropertyNames(obj)) {
++    if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
++      throw new AgreementIntegrityConflictException({
++        statusCode: 409,
++        code: 'AGREEMENT_SNAPSHOT_INVALID',
++        codes: ['AGREEMENT_SNAPSHOT_INVALID'],
++        message: 'The issued agreement snapshot record is invalid and cannot be served.',
++        operation: 'VERIFY_NEW_ISSUANCE',
++        classification: 'INCONSISTENT_AGREEMENT_STATE',
++        verificationContext: 'PERSISTED_REVISION',
++      });
++    }
++    const desc = Object.getOwnPropertyDescriptor(obj, key);
++    if (!desc || !('value' in desc) || !desc.enumerable) {
++      throw new AgreementIntegrityConflictException({
++        statusCode: 409,
++        code: 'AGREEMENT_SNAPSHOT_INVALID',
++        codes: ['AGREEMENT_SNAPSHOT_INVALID'],
++        message: 'The issued agreement snapshot record is invalid and cannot be served.',
++        operation: 'VERIFY_NEW_ISSUANCE',
++        classification: 'INCONSISTENT_AGREEMENT_STATE',
++        verificationContext: 'PERSISTED_REVISION',
++      });
++    }
++    out[key] = cloneSnapshotPreservingSemantics(desc.value, depth + 1);
++  }
++  return Object.freeze(out);
++}
++
++interface LocallyOwnedPersistenceCandidate {
++  readonly capturedToken: CapturedInitiationStateToken;
++  readonly candidateContext: TrustedCandidateIssuanceContext & { readonly issuedAt: Date; readonly issuedAtIso: string };
++  readonly candidateRevision: AuthoritativeCandidateRevisionPayload;
++}
++
++/**
++ * E43-FIND-01 & E43P-D02..D06: Establishes locally owned immutable copies of trusted identity,
++ * captured state token, snapshot, HTML, PDF bytes (view-safe), and checksums synchronously before
++ * entering any asynchronous reload/write path. Redundant top-level properties are ignored/absent.
++ */
++function establishLocallyOwnedCandidatePayload(
++  input: PreparedVerifiedCandidateAgreement,
++): LocallyOwnedPersistenceCandidate {
++  if (!input || typeof input !== 'object' || !input.capturedToken || !input.candidateContext || !input.candidateRevision) {
++    throw new AgreementIntegrityConflictException({
++      statusCode: 409,
++      code: 'AGREEMENT_STATE_INCONSISTENT',
++      codes: ['AGREEMENT_STATE_INCONSISTENT'],
++      message: 'Candidate agreement preparation data is incomplete.',
++      operation: 'VERIFY_NEW_ISSUANCE',
++      classification: 'INCONSISTENT_AGREEMENT_STATE',
++      verificationContext: 'PERSISTED_REVISION',
++    });
++  }
++
++  const rawTok = input.capturedToken;
++  const tokUpdatedAt = new Date(rawTok.updatedAtMs);
++  if (Number.isNaN(tokUpdatedAt.getTime()) || !rawTok.revisionInventory || rawTok.revisionInventory.isComplete !== true) {
++    throw new AgreementIntegrityConflictException({
++      statusCode: 409,
++      code: 'AGREEMENT_STATE_INCONSISTENT',
++      codes: ['AGREEMENT_STATE_INCONSISTENT'],
++      message: 'Captured initiation state token is invalid or incomplete.',
++      operation: 'VERIFY_NEW_ISSUANCE',
++      classification: 'INCONSISTENT_AGREEMENT_STATE',
++      verificationContext: 'PERSISTED_REVISION',
++    });
++  }
++
++  const clonedInventory: AuthoritativeInitiationInventory = Object.freeze({
++    totalRevisions: rawTok.revisionInventory.totalRevisions,
++    isComplete: true as const,
++    revisions: Object.freeze(
++      rawTok.revisionInventory.revisions.map((r) =>
++        Object.freeze({
++          id: String(r.id),
++          quotationId: String(r.quotationId),
++          commercialVersion: Number(r.commercialVersion),
++          issuedAt: r.issuedAt instanceof Date ? new Date(r.issuedAt.getTime()) : String(r.issuedAt),
++        }),
++      ),
++    ),
++  });
++
++  const capturedToken: CapturedInitiationStateToken = Object.freeze({
++    ...rawTok,
++    quotationId: String(rawTok.quotationId),
++    quotationNumber: String(rawTok.quotationNumber),
++    updatedAtMs: tokUpdatedAt.getTime(),
++    updatedAt: tokUpdatedAt,
++    commercialVersion: Number(rawTok.commercialVersion),
++    reviewVersion: Number(rawTok.reviewVersion),
++    revisionInventory: clonedInventory,
++    lifecycleQuotation: Object.freeze({ ...rawTok.lifecycleQuotation }),
++  });
++
++  const rawCtx = input.candidateContext;
++  const ctxIssuedIso = normalizeIsoTimestamp(rawCtx.issuedAt);
++  if (!ctxIssuedIso || typeof rawCtx.agreementId !== 'string' || !rawCtx.agreementId.trim() || typeof rawCtx.quotationId !== 'string' || !rawCtx.quotationId.trim()) {
++    throw new AgreementIntegrityConflictException({
++      statusCode: 409,
++      code: 'AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE',
++      codes: ['AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE'],
++      message: 'Candidate revision identity metadata is incomplete.',
++      operation: 'VERIFY_NEW_ISSUANCE',
++      classification: 'INCONSISTENT_AGREEMENT_STATE',
++      verificationContext: 'PERSISTED_REVISION',
++    });
++  }
++  const ctxIssuedDate = new Date(ctxIssuedIso);
++  const candidateContext = Object.freeze({
++    agreementId: String(rawCtx.agreementId),
++    quotationId: String(rawCtx.quotationId),
++    commercialVersion: Number(rawCtx.commercialVersion),
++    issuedAt: ctxIssuedDate,
++    issuedAtIso: ctxIssuedIso,
++  });
++
++  const rawRev = input.candidateRevision;
++  const revIssuedIso = normalizeIsoTimestamp(rawRev.issuedAt);
++  if (!revIssuedIso) {
++    throw new AgreementIntegrityConflictException({
++      statusCode: 409,
++      code: 'AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE',
++      codes: ['AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE'],
++      message: 'Candidate revision timestamp is invalid.',
++      operation: 'VERIFY_NEW_ISSUANCE',
++      classification: 'INCONSISTENT_AGREEMENT_STATE',
++      verificationContext: 'PERSISTED_REVISION',
++    });
++  }
++
++  const ownedPdf = cloneOwnedTypedArraySliceOrEmpty(rawRev.pdf);
++  const ownedSnapshot = cloneSnapshotPreservingSemantics(rawRev.snapshot);
++  const candidateRevision: AuthoritativeCandidateRevisionPayload = Object.freeze({
++    id: String(rawRev.id),
++    quotationId: String(rawRev.quotationId),
++    commercialVersion: Number(rawRev.commercialVersion),
++    issuedAt: new Date(revIssuedIso),
++    issuedAtIso: revIssuedIso,
++    snapshot: ownedSnapshot,
++    html: typeof rawRev.html === 'string' ? String(rawRev.html) : (rawRev.html as any),
++    htmlSha256: typeof rawRev.htmlSha256 === 'string' ? String(rawRev.htmlSha256) : (rawRev.htmlSha256 as any),
++    pdf: ownedPdf,
++    pdfSha256: typeof rawRev.pdfSha256 === 'string' ? String(rawRev.pdfSha256) : (rawRev.pdfSha256 as any),
++  });
++
++  return Object.freeze({
++    capturedToken,
++    candidateContext,
++    candidateRevision,
++  });
++}
++
+ /**
+  * Establishes complete authoritative revision inventory from an unpaginated
+  * `findMany` query inside a consistent database snapshot.
+@@ -399,98 +651,102 @@ export function buildCapturedStateToken(
+ }
+ 
+ /**
+- * Captures the authoritative non-deleted quotation, full unpaginated revision inventory,
+- * and company branding inside a single consistent `RepeatableRead` database read boundary.
++ * Explicit transaction-bound authoritative capture for rollback-only interactive tests
++ * that already hold an open PostgreSQL transaction client. Production callers must use
++ * `captureAuthoritativeInitiationState()` which enforces a RepeatableRead transaction.
+  */
+-export async function captureAuthoritativeInitiationState(args: {
+-  prisma: ConsistentQuotationQueryClient;
++export async function captureAuthoritativeInitiationInTransaction(args: {
++  tx: ConsistentQuotationQueryClient;
+   quotationId: string;
+   assertDocumentCompatible: DocumentCompatibilityValidator;
+   normalizeCompanySetting: (raw: Record<string, unknown> | null) => any;
+-  companyOverrideLoader?: () => Promise<any>;
+-  quotationOverrideHook?: (id: string) => Promise<{ updatedAt: Date | string; commercialVersion?: number; reviewVersion?: number }>;
+ }): Promise<CapturedInitiationBundle> {
+   if (!args.quotationId || typeof args.quotationId !== 'string' || !args.quotationId.trim()) {
+     throw new NotFoundException('Quotation not found');
+   }
+ 
+-  let hookedState: { updatedAt: Date | string; commercialVersion?: number; reviewVersion?: number } | null = null;
+-  if (args.quotationOverrideHook) {
+-    hookedState = await args.quotationOverrideHook(args.quotationId);
+-  }
++  const rawQuotation = await args.tx.quotation.findFirst({
++    where: { id: args.quotationId, isDeleted: false },
++    include: INITIATION_QUOTATION_INCLUDE,
++  });
+ 
+-  return runConsistentRead(args.prisma, async (db) => {
+-    const rawQuotation = await db.quotation.findFirst({
+-      where: { id: args.quotationId, isDeleted: false },
+-      include: INITIATION_QUOTATION_INCLUDE,
+-    });
++  if (!rawQuotation || rawQuotation.isDeleted === true) {
++    throw new NotFoundException('Quotation not found');
++  }
+ 
+-    if (!rawQuotation || rawQuotation.isDeleted === true) {
+-      if (hookedState) {
+-        throw new ConflictException({
+-          statusCode: 409,
+-          code: 'STALE_REVIEW',
+-          message: 'Quotation or agreement changed; reload and review before trying again.',
+-        });
+-      }
+-      throw new NotFoundException('Quotation not found');
+-    }
++  const revisionRows = await args.tx.agreementRevision.findMany({
++    where: { quotationId: rawQuotation.id },
++    orderBy: [{ issuedAt: 'asc' }, { id: 'asc' }],
++    select: INITIATION_REVISION_INVENTORY_SELECT,
++  });
+ 
+-    if (hookedState) {
+-      const hookUpdatedMs = new Date(hookedState.updatedAt).getTime();
+-      const liveUpdatedMs = new Date(rawQuotation.updatedAt).getTime();
+-      if (
+-        Number.isNaN(hookUpdatedMs) ||
+-        hookUpdatedMs !== liveUpdatedMs ||
+-        (hookedState.commercialVersion !== undefined && hookedState.commercialVersion !== rawQuotation.commercialVersion) ||
+-        (hookedState.reviewVersion !== undefined && hookedState.reviewVersion !== rawQuotation.reviewVersion)
+-      ) {
+-        throw new ConflictException({
+-          statusCode: 409,
+-          code: 'STALE_REVIEW',
+-          message: 'Quotation or agreement changed; reload and review before trying again.',
+-        });
+-      }
+-    }
++  const inventory = buildAuthoritativeCompleteInventory(rawQuotation.id, revisionRows);
+ 
+-    const revisionRows = await db.agreementRevision.findMany({
+-      where: { quotationId: rawQuotation.id },
+-      orderBy: [{ issuedAt: 'asc' }, { id: 'asc' }],
+-      select: INITIATION_REVISION_INVENTORY_SELECT,
+-    });
++  assertInitiationEligibility({
++    rawQuotation,
++    inventory,
++    assertDocumentCompatible: args.assertDocumentCompatible,
++  });
+ 
+-    const inventory = buildAuthoritativeCompleteInventory(rawQuotation.id, revisionRows);
++  const settingRow = args.tx.setting
++    ? await args.tx.setting.findUnique({
++        where: { key: 'company' },
++        select: { value: true },
++      })
++    : null;
++  const rawSetting =
++    settingRow?.value && typeof settingRow.value === 'object'
++      ? (settingRow.value as Record<string, unknown>)
++      : null;
++  const company = args.normalizeCompanySetting(rawSetting);
++
++  const token = buildCapturedStateToken(rawQuotation, inventory);
++  return {
++    token,
++    detachedQuotation: detachInitiationRenderData(rawQuotation),
++    company: detachInitiationRenderData(company),
++  };
++}
+ 
+-    assertInitiationEligibility({
+-      rawQuotation,
+-      inventory,
+-      assertDocumentCompatible: args.assertDocumentCompatible,
+-    });
++/**
++ * Production authoritative capture entrypoint.
++ * E43-FIND-02 & E43-FIND-04: Requires an explicit `$transaction`-capable Prisma client,
++ * establishes `RepeatableRead` isolation without fallback, and removes all runtime method-override hooks.
++ */
++export async function captureAuthoritativeInitiationState(args: {
++  prisma: ConsistentQuotationQueryClient;
++  quotationId: string;
++  assertDocumentCompatible: DocumentCompatibilityValidator;
++  normalizeCompanySetting: (raw: Record<string, unknown> | null) => any;
++}): Promise<CapturedInitiationBundle> {
++  if (!args.quotationId || typeof args.quotationId !== 'string' || !args.quotationId.trim()) {
++    throw new NotFoundException('Quotation not found');
++  }
++  if (!args.prisma || typeof args.prisma.$transaction !== 'function') {
++    throw new AgreementInfrastructureErrorException();
++  }
+ 
+-    let company: any;
+-    if (args.companyOverrideLoader) {
+-      company = await args.companyOverrideLoader();
+-    } else {
+-      const settingRow = db.setting
+-        ? await db.setting.findUnique({
+-            where: { key: 'company' },
+-            select: { value: true },
+-          })
+-        : null;
+-      const rawSetting =
+-        settingRow?.value && typeof settingRow.value === 'object'
+-          ? (settingRow.value as Record<string, unknown>)
+-          : null;
+-      company = args.normalizeCompanySetting(rawSetting);
++  try {
++    return await args.prisma.$transaction(
++      (tx) =>
++        captureAuthoritativeInitiationInTransaction({
++          tx,
++          quotationId: args.quotationId,
++          assertDocumentCompatible: args.assertDocumentCompatible,
++          normalizeCompanySetting: args.normalizeCompanySetting,
++        }),
++      {
++        isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead,
++        maxWait: 5000,
++        timeout: 10000,
++      },
++    );
++  } catch (err) {
++    if (err instanceof HttpException) {
++      throw err;
+     }
+-
+-    const token = buildCapturedStateToken(rawQuotation, inventory);
+-    return {
+-      token,
+-      detachedQuotation: detachInitiationRenderData(rawQuotation),
+-      company: detachInitiationRenderData(company),
+-    };
+-  });
++    throw new AgreementInfrastructureErrorException();
++  }
+ }
+ 
+ /**
+@@ -541,18 +797,22 @@ export async function prepareAndVerifyCandidateAgreement(args: {
+ 
+   const htmlSha256 = typeof html === 'string' && html.length > 0 ? calculateHtmlSha256(html) : '';
+   const pdfSha256 = pdfOwned.length > 0 ? calculatePdfSha256(pdfOwned) : '';
++  const ownedSnapshot = cloneSnapshotPreservingSemantics(snapshot);
++  const issuedAtCopy = new Date(issuedAt.getTime());
++  const issuedAtIso = issuedAtCopy.toISOString();
+ 
+-  const candidateRevision: TrustedAgreementRevisionRecord = {
++  const candidateRevision: AuthoritativeCandidateRevisionPayload = Object.freeze({
+     id: agreementId,
+     quotationId: token.quotationId,
+     commercialVersion: token.commercialVersion,
+-    issuedAt,
+-    snapshot,
++    issuedAt: issuedAtCopy,
++    issuedAtIso,
++    snapshot: ownedSnapshot,
+     html,
+     htmlSha256,
+     pdf: pdfOwned,
+     pdfSha256,
+-  };
++  });
+ 
+   const integrity = evaluateAgreementOperationIntegrity({
+     operation: 'VERIFY_NEW_ISSUANCE',
+@@ -571,17 +831,12 @@ export async function prepareAndVerifyCandidateAgreement(args: {
+     throw mapIntegrityFailureToHttpConflict(integrity);
+   }
+ 
+-  return {
++  return Object.freeze({
+     capturedToken: token,
+-    candidateContext,
++    candidateContext: Object.freeze({ ...candidateContext, issuedAt: new Date(issuedAtCopy.getTime()) }),
+     candidateRevision,
+-    html,
+-    htmlSha256,
+-    pdf: pdfOwned,
+-    pdfSha256,
+-    snapshot,
+     integrity,
+-  };
++  });
+ }
+ 
+ export interface ProtectedInitiationCommitResult {
+@@ -604,22 +859,30 @@ export interface ConsistentQuotationWriteClient extends ConsistentQuotationQuery
+   agreementRevision: {
+     findMany: (args: any) => Promise<any[]>;
+     findFirst: (args: any) => Promise<any>;
+-    create?: (args: any) => Promise<any>;
++    create: (args: any) => Promise<any>;
+   };
+ }
+ 
+-export function runSerializableWrite<T>(
+-  prisma: ConsistentQuotationWriteClient,
+-  fn: (tx: ConsistentQuotationWriteClient) => Promise<T>,
+-): Promise<T> {
+-  if (typeof prisma.$transaction === 'function') {
+-    return prisma.$transaction((tx) => fn(tx), {
+-      isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+-      maxWait: 5000,
+-      timeout: 10000,
+-    });
++/**
++ * E43-FIND-03 & E43P-D10: Confirms Prisma P2002 metadata specifically identifies
++ * an `AgreementRevision.id` primary-key collision before mapping to an identity conflict.
++ * Unrelated or ambiguous uniqueness failures fail closed as controlled HTTP 500 errors.
++ */
++export function isEstablishedAgreementRevisionIdentityCollision(
++  err: Prisma.PrismaClientKnownRequestError,
++): boolean {
++  if (err.code !== 'P2002') return false;
++  const meta = err.meta as Record<string, unknown> | undefined;
++  if (!meta || typeof meta !== 'object') return false;
++  if (meta.modelName !== 'AgreementRevision') return false;
++  const target = meta.target;
++  if (Array.isArray(target)) {
++    return target.length === 1 && target[0] === 'id';
+   }
+-  return fn(prisma);
++  if (typeof target === 'string') {
++    return target === 'AgreementRevision_pkey' || target === 'id';
++  }
++  return false;
+ }
+ 
+ export function mapInitiationPersistenceError(err: unknown): never {
+@@ -634,7 +897,7 @@ export function mapInitiationPersistenceError(err: unknown): never {
+         message: 'Quotation or agreement changed; reload and review before trying again.',
+       });
+     }
+-    if (err.code === 'P2002') {
++    if (err.code === 'P2002' && isEstablishedAgreementRevisionIdentityCollision(err)) {
+       throw new AgreementIntegrityConflictException({
+         statusCode: 409,
+         code: 'AGREEMENT_REVISION_IDENTITY_MISMATCH',
+@@ -796,122 +1059,177 @@ export function buildExplicitInitiationWherePredicate(
+  * after reloading quotation + complete inventory, comparing captured state/history,
+  * revalidating `VERIFY_NEW_ISSUANCE` integrity, and applying explicit mutation predicates.
+  */
+-export async function persistProtectedInitiation(args: {
+-  prisma: ConsistentQuotationWriteClient;
+-  candidate: PreparedVerifiedCandidateAgreement;
++async function executeProtectedPersistenceInsideTransaction(args: {
++  tx: ConsistentQuotationWriteClient;
++  owned: LocallyOwnedPersistenceCandidate;
+   assertDocumentCompatible: DocumentCompatibilityValidator;
+ }): Promise<ProtectedInitiationCommitResult> {
+-  const { prisma, candidate, assertDocumentCompatible } = args;
+-  const { capturedToken, candidateContext, candidateRevision } = candidate;
++  const { tx, owned, assertDocumentCompatible } = args;
++  const { capturedToken, candidateContext, candidateRevision } = owned;
+ 
+-  try {
+-    return await runSerializableWrite(prisma, async (tx) => {
+-      const reloaded = await tx.quotation.findFirst({
+-        where: { id: capturedToken.quotationId },
+-        include: {
+-          items: {
+-            select: {
+-              pricingKind: true,
+-              pricingGroupId: true,
+-              groupPricingMode: true,
+-            },
+-          },
++  const reloaded = await tx.quotation.findFirst({
++    where: { id: capturedToken.quotationId },
++    include: {
++      items: {
++        select: {
++          pricingKind: true,
++          pricingGroupId: true,
++          groupPricingMode: true,
+         },
+-      });
++      },
++    },
++  });
+ 
+-      assertCapturedStateUnchanged(capturedToken, reloaded);
++  assertCapturedStateUnchanged(capturedToken, reloaded);
+ 
+-      const reloadedRows = await tx.agreementRevision.findMany({
+-        where: { quotationId: reloaded.id },
+-        orderBy: [{ issuedAt: 'asc' }, { id: 'asc' }],
+-        select: INITIATION_REVISION_INVENTORY_SELECT,
+-      });
++  const reloadedRows = await tx.agreementRevision.findMany({
++    where: { quotationId: reloaded.id },
++    orderBy: [{ issuedAt: 'asc' }, { id: 'asc' }],
++    select: INITIATION_REVISION_INVENTORY_SELECT,
++  });
+ 
+-      const reloadedInventory = buildAuthoritativeCompleteInventory(reloaded.id, reloadedRows);
+-      assertHistoricalInventoryUnchanged(
+-        capturedToken.revisionInventory,
+-        reloadedInventory,
+-        candidateContext.agreementId,
+-      );
+-
+-      assertInitiationEligibility({
+-        rawQuotation: reloaded,
+-        inventory: reloadedInventory,
+-        assertDocumentCompatible,
+-      });
++  const reloadedInventory = buildAuthoritativeCompleteInventory(reloaded.id, reloadedRows);
++  assertHistoricalInventoryUnchanged(
++    capturedToken.revisionInventory,
++    reloadedInventory,
++    candidateContext.agreementId,
++  );
+ 
+-      // Re-verify exact candidate bytes & snapshot inside the persistence boundary without mutating or recalculating.
+-      const revalidated = evaluateAgreementOperationIntegrity({
+-        operation: 'VERIFY_NEW_ISSUANCE',
+-        quotation: toTrustedLifecycleState(reloaded),
+-        revisionInventory: reloadedInventory,
+-        revision: candidateRevision,
+-        candidateContext,
+-      });
++  assertInitiationEligibility({
++    rawQuotation: reloaded,
++    inventory: reloadedInventory,
++    assertDocumentCompatible,
++  });
+ 
+-      if (
+-        !revalidated.eligibility.permitted ||
+-        revalidated.verificationContext !== 'CANDIDATE_REVISION' ||
+-        !revalidated.eligibility.candidateArtifactVerified ||
+-        revalidated.eligibility.issuedArtifactVerified !== false
+-      ) {
+-        throw mapIntegrityFailureToHttpConflict(revalidated);
+-      }
+-
+-      const issuedTimestamp = new Date();
+-      const updated = await tx.quotation.update({
+-        where: buildExplicitInitiationWherePredicate(capturedToken),
+-        data: {
+-          status: QuotationStatus.FINALIZED,
+-          agreementStatus: AgreementStatus.INITIATED,
+-          agreementRejectReason: null,
+-          agreementAcceptedAt: null,
+-          agreementUpdatedAt: issuedTimestamp,
+-          activeAgreementId: candidateContext.agreementId,
+-          acceptedAgreementId: null,
+-          acceptedCommercialVersion: null,
+-          acceptedByPhone: null,
+-          acceptedDocumentSha256: null,
+-          agreementRevisions: {
+-            create: {
+-              id: candidateContext.agreementId,
+-              commercialVersion: capturedToken.commercialVersion,
+-              snapshot: candidate.snapshot as Prisma.InputJsonValue,
+-              html: candidate.html,
+-              htmlSha256: candidate.htmlSha256,
+-              pdf: Uint8Array.from(candidate.pdf),
+-              pdfSha256: candidate.pdfSha256,
+-              issuedAt:
+-                candidateContext.issuedAt instanceof Date
+-                  ? candidateContext.issuedAt
+-                  : new Date(candidateContext.issuedAt),
+-            },
+-          },
+-        },
+-        select: {
+-          id: true,
+-          quotationNumber: true,
+-          customerPhone: true,
+-          status: true,
+-          agreementStatus: true,
+-          activeAgreementId: true,
+-          commercialVersion: true,
+-        },
+-      });
++  // E43-FIND-01: Verify exact locally owned candidateRevision right before building Prisma create from that SAME object.
++  const revalidated = evaluateAgreementOperationIntegrity({
++    operation: 'VERIFY_NEW_ISSUANCE',
++    quotation: toTrustedLifecycleState(reloaded),
++    revisionInventory: reloadedInventory,
++    revision: candidateRevision,
++    candidateContext,
++  });
++
++  if (
++    !revalidated.eligibility.permitted ||
++    revalidated.verificationContext !== 'CANDIDATE_REVISION' ||
++    !revalidated.eligibility.candidateArtifactVerified ||
++    revalidated.eligibility.issuedArtifactVerified !== false
++  ) {
++    throw mapIntegrityFailureToHttpConflict(revalidated);
++  }
++
++  const persistedIssuedAt = new Date(candidateContext.issuedAt.getTime());
++  const persistedPdfBytes = Uint8Array.from(candidateRevision.pdf);
++  const updated = await tx.quotation.update({
++    where: buildExplicitInitiationWherePredicate(capturedToken),
++    data: {
++      status: QuotationStatus.FINALIZED,
++      agreementStatus: AgreementStatus.INITIATED,
++      agreementRejectReason: null,
++      agreementAcceptedAt: null,
++      agreementUpdatedAt: new Date(),
++      activeAgreementId: candidateContext.agreementId,
++      acceptedAgreementId: null,
++      acceptedCommercialVersion: null,
++      acceptedByPhone: null,
++      acceptedDocumentSha256: null,
++    },
++    select: {
++      id: true,
++      quotationNumber: true,
++      customerPhone: true,
++      status: true,
++      agreementStatus: true,
++      activeAgreementId: true,
++      commercialVersion: true,
++    },
++  });
++
++  // Create revision inside the exact same Serializable transaction so PostgreSQL
++  // enforces atomicity and Prisma reports exact AgreementRevision constraint metadata on P2002.
++  await tx.agreementRevision.create({
++    data: {
++      id: candidateRevision.id,
++      quotationId: capturedToken.quotationId,
++      commercialVersion: candidateRevision.commercialVersion,
++      snapshot: candidateRevision.snapshot as Prisma.InputJsonValue,
++      html: candidateRevision.html,
++      htmlSha256: candidateRevision.htmlSha256,
++      pdf: persistedPdfBytes,
++      pdfSha256: candidateRevision.pdfSha256,
++      issuedAt: persistedIssuedAt,
++    },
++  });
+ 
+-      return {
+-        id: updated.id,
+-        quotationNumber: updated.quotationNumber,
+-        customerPhone: updated.customerPhone,
+-        status: updated.status,
+-        agreementStatus: updated.agreementStatus ?? AgreementStatus.INITIATED,
+-        agreementId: updated.activeAgreementId ?? candidateContext.agreementId,
+-        commercialVersion: updated.commercialVersion ?? capturedToken.commercialVersion,
+-        htmlSha256: candidate.htmlSha256,
+-        pdfSha256: candidate.pdfSha256,
+-      };
++  return {
++    id: updated.id,
++    quotationNumber: updated.quotationNumber,
++    customerPhone: updated.customerPhone,
++    status: updated.status,
++    agreementStatus: updated.agreementStatus ?? AgreementStatus.INITIATED,
++    agreementId: updated.activeAgreementId ?? candidateRevision.id,
++    commercialVersion: updated.commercialVersion ?? candidateRevision.commercialVersion,
++    htmlSha256: candidateRevision.htmlSha256,
++    pdfSha256: candidateRevision.pdfSha256,
++  };
++}
++
++/**
++ * Explicit transaction-bound protected persistence entrypoint for controlled rollback-only tests
++ * that execute within an already-open caller transaction. Production callers must use
++ * `persistProtectedInitiation()` which enforces `Serializable` transaction isolation.
++ */
++export async function persistProtectedInitiationInTransaction(args: {
++  tx: ConsistentQuotationWriteClient;
++  candidate: PreparedVerifiedCandidateAgreement;
++  assertDocumentCompatible: DocumentCompatibilityValidator;
++}): Promise<ProtectedInitiationCommitResult> {
++  const owned = establishLocallyOwnedCandidatePayload(args.candidate);
++  try {
++    return await executeProtectedPersistenceInsideTransaction({
++      tx: args.tx,
++      owned,
++      assertDocumentCompatible: args.assertDocumentCompatible,
+     });
+   } catch (err) {
+     return mapInitiationPersistenceError(err);
+   }
+ }
++
++/**
++ * Production protected persistence entrypoint.
++ * E43-FIND-02: Enforces `$transaction` with `Prisma.TransactionIsolationLevel.Serializable`
++ * and fails closed when transaction capability is absent (never executes direct unisolated writes).
++ */
++export async function persistProtectedInitiation(args: {
++  prisma: ConsistentQuotationWriteClient;
++  candidate: PreparedVerifiedCandidateAgreement;
++  assertDocumentCompatible: DocumentCompatibilityValidator;
++}): Promise<ProtectedInitiationCommitResult> {
++  const { prisma, candidate, assertDocumentCompatible } = args;
++  // Establish locally owned copies synchronously BEFORE entering any async operation.
++  const owned = establishLocallyOwnedCandidatePayload(candidate);
++
++  if (!prisma || typeof prisma.$transaction !== 'function') {
++    throw new AgreementInfrastructureErrorException();
++  }
++
++  try {
++    return await prisma.$transaction(
++      (tx) =>
++        executeProtectedPersistenceInsideTransaction({
++          tx,
++          owned,
++          assertDocumentCompatible,
++        }),
++      {
++        isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
++        maxWait: 5000,
++        timeout: 10000,
++      },
++    );
++  } catch (err) {
++    return mapInitiationPersistenceError(err);
++  }
++}

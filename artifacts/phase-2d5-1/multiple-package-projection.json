@@ -1,0 +1,242 @@
+{
+  "projectionSchemaVersion": 1,
+  "presentationMode": "STRUCTURED",
+  "quotation": {
+    "reference": "FICTIONAL",
+    "status": null,
+    "date": null
+  },
+  "customer": {
+    "name": "[REDACTED FICTIONAL NAME]"
+  },
+  "event": {
+    "date": "2030-01-01T00:00:00.000Z",
+    "type": "Test",
+    "venue": "Test",
+    "guestCount": 100
+  },
+  "sections": [
+    {
+      "id": "a",
+      "title": "Food",
+      "description": null,
+      "sortOrder": 0,
+      "entries": [
+        {
+          "id": "g1",
+          "name": "Breakfast Package",
+          "kind": "PACKAGE",
+          "packageId": "one",
+          "serviceDetails": null
+        }
+      ],
+      "children": [
+        {
+          "id": "c",
+          "title": "Live counter",
+          "description": null,
+          "sortOrder": 1,
+          "entries": [
+            {
+              "id": "d1",
+              "name": "Appam",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "d2",
+              "name": "Appam",
+              "kind": "INCLUDED_DISH",
+              "packageId": "two",
+              "serviceDetails": null
+            },
+            {
+              "id": "juice",
+              "name": "Fresh Juice",
+              "kind": "ITEM",
+              "packageId": null,
+              "serviceDetails": null
+            },
+            {
+              "id": "z",
+              "name": "Free item",
+              "kind": "ITEM",
+              "packageId": null,
+              "serviceDetails": null
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "title": "Food",
+      "description": null,
+      "sortOrder": 0,
+      "entries": [
+        {
+          "id": "g2",
+          "name": "Evening Package",
+          "kind": "PACKAGE",
+          "packageId": "two",
+          "serviceDetails": null
+        },
+        {
+          "id": "g3",
+          "name": "Fixed Snacks Package",
+          "kind": "PACKAGE",
+          "packageId": "three",
+          "serviceDetails": null
+        }
+      ],
+      "children": []
+    }
+  ],
+  "unsectionedEntries": [
+    {
+      "id": "d3",
+      "name": "Snack",
+      "kind": "INCLUDED_DISH",
+      "packageId": "three",
+      "serviceDetails": null
+    },
+    {
+      "id": "s",
+      "name": "Traditional Counter Setup",
+      "kind": "SERVICE",
+      "packageId": null,
+      "serviceDetails": null
+    }
+  ],
+  "commercialPackages": [
+    {
+      "id": "one",
+      "lineId": "g1",
+      "name": "Breakfast Package",
+      "displayReference": "Package A",
+      "pricingMode": "PER_PERSON",
+      "quantity": "100",
+      "unit": "person",
+      "rate": "250",
+      "amount": "25000",
+      "includedEntryIds": [
+        "d1"
+      ],
+      "sectionId": "a",
+      "serviceDetails": null
+    },
+    {
+      "id": "two",
+      "lineId": "g2",
+      "name": "Evening Package",
+      "displayReference": "Package B",
+      "pricingMode": "PER_PERSON",
+      "quantity": "60",
+      "unit": "person",
+      "rate": "350",
+      "amount": "21000",
+      "includedEntryIds": [
+        "d2"
+      ],
+      "sectionId": "b",
+      "serviceDetails": null
+    },
+    {
+      "id": "three",
+      "lineId": "g3",
+      "name": "Fixed Snacks Package",
+      "displayReference": "Package C",
+      "pricingMode": "FIXED",
+      "quantity": "1",
+      "unit": "set",
+      "rate": "8000",
+      "amount": "8000",
+      "includedEntryIds": [
+        "d3"
+      ],
+      "sectionId": "b",
+      "serviceDetails": null
+    }
+  ],
+  "commercialSummary": {
+    "rows": [
+      {
+        "id": "g1",
+        "name": "Breakfast Package",
+        "kind": "GROUP",
+        "packageId": "one",
+        "quantity": "100",
+        "unit": "person",
+        "rate": "250",
+        "amount": "25000"
+      },
+      {
+        "id": "g2",
+        "name": "Evening Package",
+        "kind": "GROUP",
+        "packageId": "two",
+        "quantity": "60",
+        "unit": "person",
+        "rate": "350",
+        "amount": "21000"
+      },
+      {
+        "id": "g3",
+        "name": "Fixed Snacks Package",
+        "kind": "GROUP",
+        "packageId": "three",
+        "quantity": "1",
+        "unit": "set",
+        "rate": "8000",
+        "amount": "8000"
+      },
+      {
+        "id": "juice",
+        "name": "Fresh Juice",
+        "kind": "ITEM",
+        "packageId": null,
+        "quantity": "50",
+        "unit": null,
+        "rate": "40",
+        "amount": "2000"
+      },
+      {
+        "id": "s",
+        "name": "Traditional Counter Setup",
+        "kind": "SERVICE",
+        "packageId": null,
+        "quantity": "1",
+        "unit": null,
+        "rate": "5000",
+        "amount": "5000"
+      },
+      {
+        "id": "z",
+        "name": "Free item",
+        "kind": "ITEM",
+        "packageId": null,
+        "quantity": "1",
+        "unit": null,
+        "rate": "0",
+        "amount": "0"
+      }
+    ],
+    "subtotal": "61000",
+    "discount": "0",
+    "extraCharges": "0",
+    "taxable": "61000.00",
+    "gstPercent": "0",
+    "gst": "0",
+    "total": "61000"
+  },
+  "terms": {
+    "notes": null,
+    "terms": null
+  },
+  "review": {
+    "commercialVersion": null,
+    "reviewVersion": null
+  }
+}

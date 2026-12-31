@@ -1,0 +1,58 @@
+{
+  "fixtureA_legacy_58275": {
+    "total": "58275",
+    "legacyPathPreserved": true
+  },
+  "samples": [
+    {
+      "filename": "quotation-simple-catering.pdf",
+      "grandTotal": "₹36,750.00",
+      "pageCount": 2
+    },
+    {
+      "filename": "quotation-structured-56175.pdf",
+      "grandTotal": "₹56,175.00",
+      "pageCount": 1
+    },
+    {
+      "filename": "quotation-complete-event-244125.pdf",
+      "grandTotal": "₹2,44,125.00",
+      "pageCount": 3
+    },
+    {
+      "filename": "quotation-multiple-packages-61000.pdf",
+      "grandTotal": "₹61,000.00",
+      "pageCount": 2
+    },
+    {
+      "filename": "quotation-old-kerala-thattukada.pdf",
+      "grandTotal": "₹25,000.00",
+      "pageCount": 2
+    },
+    {
+      "filename": "quotation-stage-only.pdf",
+      "grandTotal": "₹45,000.00",
+      "pageCount": 1
+    },
+    {
+      "filename": "quotation-large-content.pdf",
+      "grandTotal": "₹2,50,000.00",
+      "pageCount": 7
+    },
+    {
+      "filename": "quotation-missing-optional-fields.pdf",
+      "grandTotal": "₹5,000.00",
+      "pageCount": 1
+    },
+    {
+      "filename": "quotation-security-escaped-content.pdf",
+      "grandTotal": "₹2,500.00",
+      "pageCount": 1
+    },
+    {
+      "filename": "quotation-premium-wedding-full-menu.pdf",
+      "grandTotal": "₹4,31,550.00",
+      "pageCount": 5
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "executedAt": "2026-12-29T14:25:45.808Z",
+  "tempDb": "thankam_sp_f09_concurrency_tmp",
+  "independentClientsUsed": true,
+  "tests": {
+    "staleCustomerReviewBlocked": {
+      "passed": true,
+      "bumpedReviewVersion": 2,
+      "postAcceptStatus": "CONVERTED"
+    },
+    "interleavedSettingsUpdateBlocksPersist": {
+      "passed": true,
+      "agreementRevisionCount": 0
+    },
+    "parallelSerializableContention": {
+      "passed": true,
+      "outcomes": [
+        "fulfilled",
+        "rejected"
+      ],
+      "persistedRevisions": 0,
+      "finalReviewVersion": 4
+    }
+  }
+}

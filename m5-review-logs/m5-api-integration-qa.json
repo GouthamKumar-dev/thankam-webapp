@@ -1,0 +1,39 @@
+{
+  "startedAt": "2026-12-29T11:25:33.509Z",
+  "qaDatabase": "thankam_events_m5_qa",
+  "disabledFlagChecks": {
+    "health": "200 ok",
+    "structuredDraftsCapability": false,
+    "structuredCreateRejectedStatus": 400,
+    "templatesRejectedWhenDisabledStatus": 400,
+    "rbac": {
+      "eventServicesUnauth": 401,
+      "eventServicesCustomerJwt": 401,
+      "eventServicesStaffRead": 200,
+      "eventServicesStaffWrite": 403
+    },
+    "customerOtpDevSinkWorkedWithoutExternalSms": true
+  },
+  "enabledFlagAndEndToEndChecks": {
+    "structuredDraftsCapability": true,
+    "aliasSearchResolvedSinglePuttuAndFilterCoffee": true,
+    "portalRequestSubmittedWithLiveCounterAndPuttu": "a162813e-5706-4a89-a9ea-1c1606202653",
+    "legacyXssEscapedInHtml": true,
+    "structuredQuotationCreated": "e813c10d-e360-48a2-bbd4-4702db77966d",
+    "polyglotImageUploadRejectedStatus": 400,
+    "negatedTermsBlockedBeforeIssuance": {
+      "status": 400
+    },
+    "staleCommercialVersionRejected": 409,
+    "privateOperationalNotesHiddenFromCustomer": true,
+    "crossCustomerDeniedStatuses": {
+      "view": 404,
+      "image": 404,
+      "accept": 404
+    },
+    "quotationPdfBytes": 1127351,
+    "agreementIssuedAndAccepted": true,
+    "acceptedQuotationMutationRejectedStatus": 409,
+    "agreementPdfBytes": 1130016
+  }
+}

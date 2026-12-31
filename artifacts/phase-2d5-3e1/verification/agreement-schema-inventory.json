@@ -1,0 +1,235 @@
+{
+  "schemaFile": "apps/api/prisma/schema.prisma",
+  "migrations": [
+    "apps/api/prisma/migrations/20260509144443_agreement_workflow/migration.sql",
+    "apps/api/prisma/migrations/20261211000000_commercial_integrity/migration.sql"
+  ],
+  "enumAgreementStatus": {
+    "lineRange": "34-39",
+    "values": [
+      "NOT_INITIATED",
+      "INITIATED",
+      "REJECTED",
+      "ACCEPTED"
+    ]
+  },
+  "quotationAgreementFields": [
+    {
+      "field": "agreementStatus",
+      "dbType": "AgreementStatus",
+      "nullable": false,
+      "default": "NOT_INITIATED",
+      "lines": "175",
+      "writePaths": [
+        "initiateAgreement",
+        "acceptMyPortalAgreement",
+        "rejectMyPortalAgreement"
+      ]
+    },
+    {
+      "field": "agreementRejectReason",
+      "dbType": "TEXT",
+      "nullable": true,
+      "default": null,
+      "lines": "176",
+      "writePaths": [
+        "initiateAgreement",
+        "acceptMyPortalAgreement",
+        "rejectMyPortalAgreement"
+      ]
+    },
+    {
+      "field": "agreementUpdatedAt",
+      "dbType": "TIMESTAMP(3)",
+      "nullable": true,
+      "default": null,
+      "lines": "177",
+      "writePaths": [
+        "initiateAgreement",
+        "acceptMyPortalAgreement",
+        "rejectMyPortalAgreement"
+      ]
+    },
+    {
+      "field": "agreementAcceptedAt",
+      "dbType": "TIMESTAMP(3)",
+      "nullable": true,
+      "default": null,
+      "lines": "178",
+      "writePaths": [
+        "initiateAgreement",
+        "acceptMyPortalAgreement",
+        "rejectMyPortalAgreement"
+      ]
+    },
+    {
+      "field": "commercialVersion",
+      "dbType": "INTEGER",
+      "nullable": false,
+      "default": 1,
+      "lines": "179",
+      "writePaths": [
+        "update",
+        "writeStructured"
+      ]
+    },
+    {
+      "field": "reviewVersion",
+      "dbType": "INTEGER",
+      "nullable": false,
+      "default": 1,
+      "lines": "180",
+      "writePaths": [
+        "update",
+        "writeStructured",
+        "setStatus",
+        "updateCustomerRequestStatus"
+      ]
+    },
+    {
+      "field": "activeAgreementId",
+      "dbType": "TEXT",
+      "nullable": true,
+      "default": null,
+      "fk": "NONE",
+      "lines": "181",
+      "writePaths": [
+        "initiateAgreement"
+      ]
+    },
+    {
+      "field": "acceptedAgreementId",
+      "dbType": "TEXT",
+      "nullable": true,
+      "default": null,
+      "fk": "NONE",
+      "lines": "182",
+      "writePaths": [
+        "initiateAgreement",
+        "acceptMyPortalAgreement"
+      ]
+    },
+    {
+      "field": "acceptedCommercialVersion",
+      "dbType": "INTEGER",
+      "nullable": true,
+      "default": null,
+      "lines": "183",
+      "writePaths": [
+        "initiateAgreement",
+        "acceptMyPortalAgreement"
+      ]
+    },
+    {
+      "field": "acceptedByPhone",
+      "dbType": "TEXT",
+      "nullable": true,
+      "default": null,
+      "lines": "184",
+      "writePaths": [
+        "initiateAgreement",
+        "acceptMyPortalAgreement"
+      ]
+    },
+    {
+      "field": "acceptedDocumentSha256",
+      "dbType": "TEXT",
+      "nullable": true,
+      "default": null,
+      "meaning": "Stores revision.htmlSha256 on acceptance",
+      "lines": "185",
+      "writePaths": [
+        "initiateAgreement",
+        "acceptMyPortalAgreement"
+      ]
+    },
+    {
+      "field": "presentationSchemaVersion",
+      "dbType": "INTEGER",
+      "nullable": true,
+      "default": null,
+      "lines": "186",
+      "writePaths": [
+        "writeStructured"
+      ]
+    },
+    {
+      "field": "updatedAt",
+      "dbType": "TIMESTAMP(3)",
+      "nullable": false,
+      "default": "@updatedAt",
+      "lines": "209",
+      "writePaths": [
+        "Prisma @updatedAt"
+      ]
+    }
+  ],
+  "agreementRevisionModel": {
+    "lineRange": "221-233",
+    "fields": [
+      {
+        "field": "id",
+        "dbType": "TEXT PRIMARY KEY",
+        "nullable": false,
+        "lines": "222"
+      },
+      {
+        "field": "quotationId",
+        "dbType": "TEXT",
+        "nullable": false,
+        "fk": "Quotation(id) ON DELETE RESTRICT ON UPDATE CASCADE",
+        "indexed": true,
+        "lines": "223,230,232"
+      },
+      {
+        "field": "commercialVersion",
+        "dbType": "INTEGER",
+        "nullable": false,
+        "lines": "224"
+      },
+      {
+        "field": "snapshot",
+        "dbType": "JSONB",
+        "nullable": false,
+        "lines": "225"
+      },
+      {
+        "field": "html",
+        "dbType": "TEXT",
+        "nullable": false,
+        "lines": "226"
+      },
+      {
+        "field": "htmlSha256",
+        "dbType": "TEXT",
+        "nullable": false,
+        "lines": "227"
+      },
+      {
+        "field": "pdf",
+        "dbType": "BYTEA",
+        "nullable": false,
+        "lines": "228"
+      },
+      {
+        "field": "pdfSha256",
+        "dbType": "TEXT",
+        "nullable": false,
+        "lines": "229"
+      },
+      {
+        "field": "issuedAt",
+        "dbType": "TIMESTAMP(3)",
+        "nullable": false,
+        "default": "CURRENT_TIMESTAMP",
+        "lines": "230"
+      }
+    ],
+    "immutabilityMechanisms": [
+      "PostgreSQL FK ON DELETE RESTRICT prevents hard delete of Quotations with revisions",
+      "Application runtime has zero update/upsert/delete calls on AgreementRevision",
+      "GAP: No DB trigger/rule forbidding UPDATE/DELETE on AgreementRevision",
+      "GAP: No FK from Quotation.activeAgreementId / acceptedAgreementId to AgreementRevision.id"
+    ]
+  }
+}

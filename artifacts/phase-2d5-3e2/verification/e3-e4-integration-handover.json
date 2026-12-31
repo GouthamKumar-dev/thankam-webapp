@@ -1,0 +1,16 @@
+{
+  "e3Responsibilities": [
+    "Load quotation lifecycle state + full revision inventory + target revision inside QuotationsService",
+    "Select acceptedAgreementId when agreementStatus === ACCEPTED",
+    "Call evaluateAgreementOperationIntegrity(RETRIEVE_HTML / RETRIEVE_PDF / EMAIL_PDF)",
+    "Allow admin draft fallback strictly when lifecycle.classification === GENUINE_DRAFT_PREVIEW",
+    "Map integrity failures to HTTP 409 Conflict with sanitized machine-readable failure codes (E-BP-01)",
+    "Restrict GET /quotations/:id/agreement-html & /agreement-pdf to Role.ADMIN (E-BP-03)"
+  ],
+  "e4Responsibilities": [
+    "Execute interactive $transaction calling evaluateAgreementOperationIntegrity(ACCEPT_AGREEMENT / REJECT_AGREEMENT) before conditional quotation.update",
+    "Bind submitted agreementId & commercialVersion when supplied",
+    "Strengthen initiateAgreement conditional WHERE predicates & block DELETE on ACCEPTED quotations (E-BP-04)",
+    "Ensure alternate email address in manuallySendQuotationEmail does not mutate ACCEPTED quotation customerEmail (E-BP-05)"
+  ]
+}

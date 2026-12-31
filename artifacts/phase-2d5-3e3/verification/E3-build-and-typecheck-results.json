@@ -1,0 +1,30 @@
+{
+  "executedAt": "2026-12-19T12:34:46.382Z",
+  "checks": [
+    {
+      "target": "apps/api",
+      "command": "npx tsc -p tsconfig.build.json --noEmit",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "target": "apps/api",
+      "command": "npm run build",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "target": "apps/web",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "target": "apps/web",
+      "command": "npm run build",
+      "exitCode": 0,
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}

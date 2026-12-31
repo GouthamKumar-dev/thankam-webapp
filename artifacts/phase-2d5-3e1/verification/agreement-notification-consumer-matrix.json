@@ -1,0 +1,30 @@
+{
+  "paths": [
+    {
+      "trigger": "AGREEMENT_INITIATED",
+      "lines": "1357-1362,2409-2418",
+      "attachmentSource": "In-memory newly rendered PDF",
+      "checksumVerified": false,
+      "relativeToCommit": "Post-commit async"
+    },
+    {
+      "trigger": "AGREEMENT_ACCEPTED",
+      "lines": "1890,2419-2429",
+      "attachmentSource": "generatePdfStream(id, AGREEMENT) -> revision.pdf",
+      "checksumVerified": false,
+      "relativeToCommit": "Post-commit async"
+    },
+    {
+      "trigger": "REJECTED",
+      "lines": "1940-1946",
+      "attachmentSource": "None (WebSocket only)",
+      "emailSent": false
+    },
+    {
+      "trigger": "POST /quotations/:id/send-email",
+      "lines": "2628-2656",
+      "attachmentSource": "Optional customPdfBase64 or QUOTATION_UPDATED PDF",
+      "lockDefect": "overrideEmail mutates customerEmail even when ACCEPTED"
+    }
+  ]
+}

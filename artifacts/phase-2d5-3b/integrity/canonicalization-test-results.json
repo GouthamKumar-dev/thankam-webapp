@@ -1,0 +1,18 @@
+{
+  "canonicalization": "CANONICAL_JSON_V1",
+  "knownVectorSha256": "3f622a55ab2fa70ebbb59db04daf3527acbdb75466b75950c3d07de73bf3e488",
+  "rejectedUnsafeCases": [
+    "undefined",
+    "NaN",
+    "Infinity",
+    "BigInt",
+    "function",
+    "symbol",
+    "sparse_array",
+    "date_instance",
+    "cycle",
+    "unsafe_constructor",
+    "unsafe_prototype",
+    "unsafe_proto"
+  ]
+}

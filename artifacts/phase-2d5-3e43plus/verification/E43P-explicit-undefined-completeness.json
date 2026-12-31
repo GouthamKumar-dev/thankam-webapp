@@ -1,0 +1,21 @@
+{
+  "checkpoint": "E.4.3+",
+  "observation": "E42-OBS-05",
+  "verifiedAt": "2026-12-29T14:30:43.441Z",
+  "absentKeyCase": {
+    "hasOwnIsCompleteProperty": false,
+    "permitted": false,
+    "failureCodes": [
+      "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+    ]
+  },
+  "explicitUndefinedKeyCase": {
+    "hasOwnIsCompleteProperty": true,
+    "runtimeValueType": "undefined",
+    "isStrictlyUndefined": true,
+    "permitted": false,
+    "failureCodes": [
+      "AGREEMENT_REVISION_INVENTORY_UNAVAILABLE"
+    ]
+  }
+}

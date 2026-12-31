@@ -1,0 +1,5 @@
+{
+  "fixture": "fictional; rollback-only PostgreSQL",
+  "projectionUnchangedAfterCatalogMutation": true,
+  "savedLineNamePreserved": true
+}

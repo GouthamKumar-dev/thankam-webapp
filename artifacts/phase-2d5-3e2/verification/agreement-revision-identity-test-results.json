@@ -1,0 +1,104 @@
+{
+  "total": 10,
+  "allPassed": true,
+  "results": [
+    {
+      "scenario": "valid_matching_identity",
+      "expectedValid": true,
+      "actualValid": true,
+      "expectedCode": null,
+      "actualCodes": [],
+      "passed": true
+    },
+    {
+      "scenario": "revision_foreign_quotation",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedCode": "AGREEMENT_REVISION_OWNERSHIP_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_REVISION_OWNERSHIP_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "unexpected_revision_uuid",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_REVISION_IDENTITY_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "invalid_cv_zero",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedCode": "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_COMMERCIAL_VERSION_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "missing_revision_record",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedCode": "AGREEMENT_REVISION_MISSING",
+      "actualCodes": [
+        "AGREEMENT_REVISION_MISSING"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "invalid_issued_at",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_REVISION_IDENTITY_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "older_historical_cv_for_retrieval",
+      "expectedValid": true,
+      "actualValid": true,
+      "expectedCode": null,
+      "actualCodes": [],
+      "passed": true
+    },
+    {
+      "scenario": "active_accept_stale_cv",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedCode": "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_COMMERCIAL_VERSION_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "accepted_cv_mismatch",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedCode": "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "submitted_context_mismatch",
+      "expectedValid": false,
+      "actualValid": false,
+      "expectedCode": "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+      "actualCodes": [
+        "AGREEMENT_REVISION_IDENTITY_MISMATCH",
+        "AGREEMENT_COMMERCIAL_VERSION_MISMATCH"
+      ],
+      "passed": true
+    }
+  ]
+}

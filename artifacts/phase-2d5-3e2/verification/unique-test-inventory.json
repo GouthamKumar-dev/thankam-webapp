@@ -1,0 +1,166 @@
+{
+  "totalTestFilesExecuted": 26,
+  "totalUniqueTests": 99,
+  "files": [
+    {
+      "file": "apps/api/src/modules/quotations/agreement-revision-integrity.test.ts",
+      "tests": 4,
+      "isNewE2": true,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/agreement-snapshot-v2.test.ts",
+      "tests": 5,
+      "isNewE2": false,
+      "dbWrites": "Rollback-only (1 test)"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/agreement-structured-html-renderer.test.ts",
+      "tests": 4,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/agreement-structured-pdf-renderer.test.ts",
+      "tests": 5,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-integrity.test.ts",
+      "tests": 2,
+      "isNewE2": false,
+      "dbWrites": "Rollback-only"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-concurrency.test.ts",
+      "tests": 1,
+      "isNewE2": false,
+      "dbWrites": "Standalone cleanup UUIDs"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-lifecycle.test.ts",
+      "tests": 2,
+      "isNewE2": false,
+      "dbWrites": "Rollback-only"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-http.test.ts",
+      "tests": 1,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-state.test.ts",
+      "tests": 6,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-structured-http.test.ts",
+      "tests": 3,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/items/item-aliases.test.ts",
+      "tests": 4,
+      "isNewE2": false,
+      "dbWrites": "Rollback-only"
+    },
+    {
+      "file": "apps/api/src/modules/items/item-alias-http.test.ts",
+      "tests": 1,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-builder-update.test.ts",
+      "tests": 1,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-customer-presentation.test.ts",
+      "tests": 14,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-persistence.test.ts",
+      "tests": 1,
+      "isNewE2": false,
+      "dbWrites": "Rollback-only"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-presentation-controller.test.ts",
+      "tests": 1,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-pricing.test.ts",
+      "tests": 7,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-renderer.test.ts",
+      "tests": 5,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-sections.test.ts",
+      "tests": 4,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-semantic-parity.test.ts",
+      "tests": 2,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-structured-pdf-renderer.test.ts",
+      "tests": 6,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-structured-persistence.test.ts",
+      "tests": 4,
+      "isNewE2": false,
+      "dbWrites": "Rollback-only"
+    },
+    {
+      "file": "apps/api/src/modules/quotations/quotation-structured-renderer.test.ts",
+      "tests": 9,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/service-details.test.ts",
+      "tests": 3,
+      "isNewE2": false,
+      "dbWrites": false
+    },
+    {
+      "file": "apps/api/src/modules/quotations/service-details-persistence.test.ts",
+      "tests": 3,
+      "isNewE2": false,
+      "dbWrites": "Rollback-only"
+    },
+    {
+      "file": "apps/api/scripts/phase-2d3-frontend-contract.test.ts",
+      "tests": 1,
+      "isNewE2": false,
+      "dbWrites": "Rollback-only"
+    }
+  ],
+  "excludedObsoleteScripts": [
+    "apps/api/prisma/approved-seed.test.ts",
+    "apps/api/scripts/approved-naming-*.test.ts"
+  ]
+}

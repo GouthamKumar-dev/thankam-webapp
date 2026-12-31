@@ -1,0 +1,40 @@
+{
+  "checkpoint": "E.4.3+",
+  "recordedAt": "2026-12-22T12:57:44.911Z",
+  "checks": [
+    {
+      "target": "apps/api",
+      "exitCode": 0,
+      "command": "npx tsc -p tsconfig.build.json --noEmit",
+      "cwd": "E:\\Thankam-Events\\thankam_events\\apps\\api",
+      "durationMs": 3821,
+      "passed": true
+    },
+    {
+      "target": "apps/api",
+      "exitCode": 0,
+      "command": "npm run build",
+      "cwd": "E:\\Thankam-Events\\thankam_events\\apps\\api",
+      "durationMs": 9032,
+      "passed": true
+    },
+    {
+      "target": "apps/web",
+      "exitCode": 0,
+      "command": "npx tsc -p tsconfig.app.json --noEmit",
+      "cwd": "E:\\Thankam-Events\\thankam_events\\apps\\web",
+      "durationMs": 16438,
+      "passed": true
+    },
+    {
+      "target": "apps/web",
+      "exitCode": 0,
+      "command": "npm run build",
+      "cwd": "E:\\Thankam-Events\\thankam_events\\apps\\web",
+      "durationMs": 38165,
+      "passed": true
+    }
+  ],
+  "note": "Application-level TypeScript configurations verified after all changes; obsolete Item.basePrice maintenance scripts remain outside checkpoint scope.",
+  "allPassed": true
+}

@@ -1,0 +1,21 @@
+{
+  "executedAt": "2026-12-29T12:19:24.706Z",
+  "sourceDisposableDb": "thankam_events_rp_src",
+  "restoredDisposableDb": "thankam_events_rp_dst",
+  "backupDumpBytes": 3904933,
+  "backupDumpSha256": "4c78d1fc57d7faf812036ddb623473ba24bf10ac4e877ecd4f09e279adfa91f5",
+  "restoredPrivateAssetSha256": "f2aecb4545b06d0688ee411735d33fb04a310e92737c0d5ac7dfaca3a41c8c71",
+  "privateAssetIsolatedFromPublicUploads": true,
+  "agreementId": "ede196ab-1f36-43fd-a2e0-c87599b82db5",
+  "agreementSnapshotStatus": "SNAPSHOT_CHECKSUM_VERIFIED",
+  "agreementContextVerified": true,
+  "restoredHtmlSha256Matched": true,
+  "restoredPdfSha256Matched": true,
+  "restoredImageBytesMatched": true,
+  "sampleFiles": {
+    "quotationHtmlSha256": "7fb1bad2452a926530ef56439968b9cde6777e9b0514123a186e330393b630a3",
+    "quotationPdfSha256": "add0f48d0acc96d59a8532959ecfc0fe0a53265f9655d860caf82ae569e9adb8",
+    "agreementHtmlSha256": "c9975576092c7e7afa67ce465acbdc960e438fd2513a7abc9c649c40f6c5725f",
+    "agreementPdfSha256": "660e8a751516f503b1de8d78ba9b020e6a4c3b5d1897c65ab8f711d5e0d4f2e9"
+  }
+}

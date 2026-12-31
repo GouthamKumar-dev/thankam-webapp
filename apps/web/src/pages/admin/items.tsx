@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { useConfirmModal } from '@/hooks/use-confirm-modal';
 
-type CategoryOption = { id: string; path: string };
+type CategoryOption = { id: string; path: string; isLeaf: boolean };
 
 const UNIT_OPTIONS = ['plate', 'bowl', 'glass', 'piece', 'scoop'] as const;
 
@@ -26,11 +26,14 @@ export function ItemsPage() {
   const [createOpen, setCreateOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [selected, setSelected] = useState<ItemRow | null>(null);
+  const [aliasInput, setAliasInput] = useState('');
+  const [aliasBusy, setAliasBusy] = useState(false);
+  const [secondaryCategoryId, setSecondaryCategoryId] = useState('');
+  const [secondaryBusy, setSecondaryBusy] = useState(false);
   const [form, setForm] = useState({
     name: '',
     description: '',
     unit: 'plate',
-    basePrice: '0',
     categoryId: '',
   });
 
@@ -42,7 +45,7 @@ export function ItemsPage() {
       const walk = (nodes: CategoryNode[], parentPath = '') => {
         for (const node of nodes) {
           const path = parentPath ? `${parentPath} > ${node.name}` : node.name;
-          flat.push({ id: node.id, path });
+          flat.push({ id: node.id, path, isLeaf: (node.children ?? []).length === 0 });
           walk(node.children, path);
         }
       };
@@ -64,18 +67,56 @@ export function ItemsPage() {
         header: 'Actions',
         Cell: ({ row }) => {
           const item = row.original;
-          return (
+          const addSecondaryCategory = async () => {
+    if (!selected || !secondaryCategoryId) return;
+    try {
+      setSecondaryBusy(true);
+      const created = await itemsService.addSecondaryCategory(selected.id, secondaryCategoryId);
+      setSelected({
+        ...selected,
+        secondaryCategories: [...(selected.secondaryCategories ?? []), created],
+      });
+      setSecondaryCategoryId('');
+      refresh();
+      toast.success('Secondary category visibility added');
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message ?? 'Could not add secondary category');
+    } finally {
+      setSecondaryBusy(false);
+    }
+  };
+
+  const removeSecondaryCategory = async (categoryId: string) => {
+    if (!selected) return;
+    try {
+      setSecondaryBusy(true);
+      await itemsService.removeSecondaryCategory(selected.id, categoryId);
+      setSelected({
+        ...selected,
+        secondaryCategories: (selected.secondaryCategories ?? []).filter((s) => s.categoryId !== categoryId),
+      });
+      refresh();
+      toast.success('Secondary category visibility removed');
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message ?? 'Could not remove secondary category');
+    } finally {
+      setSecondaryBusy(false);
+    }
+  };
+
+  return (
             <div className="flex gap-2">
               <Button
                 variant="outline"
                 className="h-8 px-2.5"
                 onClick={() => {
                   setSelected(item);
+                  setAliasInput('');
+                  setSecondaryCategoryId('');
                   setForm({
                     name: item.name,
                     description: item.description ?? '',
                     unit: item.unit && UNIT_OPTIONS.includes(item.unit as any) ? item.unit : 'plate',
-                    basePrice: String(item.basePrice),
                     categoryId: item.category.id,
                   });
                   setEditOpen(true);
@@ -100,12 +141,11 @@ export function ItemsPage() {
         name: form.name,
         description: form.description || undefined,
         unit: form.unit || undefined,
-        basePrice: Number(form.basePrice),
         categoryId: form.categoryId,
       });
       toast.success('Item created');
       setCreateOpen(false);
-      setForm({ name: '', description: '', unit: 'plate', basePrice: '0', categoryId: '' });
+      setForm({ name: '', description: '', unit: 'plate', categoryId: '' });
       refresh();
     } catch (error: any) {
       toast.error(error?.response?.data?.message ?? 'Failed to create item');
@@ -120,7 +160,6 @@ export function ItemsPage() {
         name: form.name,
         description: form.description || undefined,
         unit: form.unit || undefined,
-        basePrice: Number(form.basePrice),
       });
       toast.success('Item updated');
       setEditOpen(false);
@@ -148,6 +187,56 @@ export function ItemsPage() {
     }
   };
 
+  const addAlias = async () => {
+    if (!selected) return;
+    try { setAliasBusy(true); const added = await itemsService.addAlias(selected.id, aliasInput); setSelected({ ...selected, aliases: [...(selected.aliases ?? []), added] }); setAliasInput(''); refresh(); }
+    catch (error: any) { toast.error(error?.response?.data?.message ?? 'Could not add alias'); }
+    finally { setAliasBusy(false); }
+  };
+  const removeAlias = async (id: string) => {
+    if (!selected) return;
+    try { setAliasBusy(true); await itemsService.removeAlias(selected.id, id); setSelected({ ...selected, aliases: (selected.aliases ?? []).filter(alias => alias.id !== id) }); refresh(); }
+    catch (error: any) { toast.error(error?.response?.data?.message ?? 'Could not remove alias'); }
+    finally { setAliasBusy(false); }
+  };
+
+  const addSecondaryCategory = async () => {
+    if (!selected || !secondaryCategoryId) return;
+    try {
+      setSecondaryBusy(true);
+      const created = await itemsService.addSecondaryCategory(selected.id, secondaryCategoryId);
+      setSelected({
+        ...selected,
+        secondaryCategories: [...(selected.secondaryCategories ?? []), created],
+      });
+      setSecondaryCategoryId('');
+      refresh();
+      toast.success('Secondary category visibility added');
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message ?? 'Could not add secondary category');
+    } finally {
+      setSecondaryBusy(false);
+    }
+  };
+
+  const removeSecondaryCategory = async (categoryId: string) => {
+    if (!selected) return;
+    try {
+      setSecondaryBusy(true);
+      await itemsService.removeSecondaryCategory(selected.id, categoryId);
+      setSelected({
+        ...selected,
+        secondaryCategories: (selected.secondaryCategories ?? []).filter((s) => s.categoryId !== categoryId),
+      });
+      refresh();
+      toast.success('Secondary category visibility removed');
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message ?? 'Could not remove secondary category');
+    } finally {
+      setSecondaryBusy(false);
+    }
+  };
+
   return (
     <PageShell title="Items" subtitle="Leaf-node items used in menus and quotations">
       <Card>
@@ -157,7 +246,7 @@ export function ItemsPage() {
           actionLabel="Add Item"
           actionIcon={<Plus size={16} className="mr-2" />}
           onAction={() => {
-            setForm({ name: '', description: '', unit: 'plate', basePrice: '0', categoryId: '' });
+            setForm({ name: '', description: '', unit: 'plate', categoryId: '' });
             setCreateOpen(true);
           }}
         />
@@ -223,6 +312,38 @@ export function ItemsPage() {
               value={form.description}
               onChange={(e) => setForm((s) => ({ ...s, description: e.target.value }))}
             />
+          </div>
+          <div className="space-y-2 rounded-lg border p-3">
+            <p className="text-sm font-semibold">Alternative names</p>
+            <p className="text-xs text-slate-600">Previous names are saved when you rename an item. Changes to aliases take effect immediately.</p>
+            {(selected?.aliases ?? []).map(alias => <div key={alias.id} className="flex items-center justify-between gap-2 text-sm"><span>{alias.alias}</span><Button variant="outline" disabled={aliasBusy} onClick={() => void removeAlias(alias.id)}>Remove</Button></div>)}
+            <div className="flex gap-2"><Input value={aliasInput} onChange={event => setAliasInput(event.target.value)} placeholder="Alternative name" /><Button variant="outline" disabled={aliasBusy || !aliasInput.trim()} onClick={() => void addAlias()}>Add</Button></div>
+          </div>
+          <div className="space-y-2 rounded-lg border p-3">
+            <p className="text-sm font-semibold">Secondary category visibility</p>
+            <p className="text-xs text-slate-600">Display this canonical dish in additional browsing categories without duplicating the item record.</p>
+            {(selected?.secondaryCategories ?? []).map((sec) => (
+              <div key={sec.categoryId} className="flex items-center justify-between gap-2 text-sm">
+                <span>{categories.find((c) => c.id === sec.categoryId)?.path ?? sec.category.name}</span>
+                <Button variant="outline" disabled={secondaryBusy} onClick={() => void removeSecondaryCategory(sec.categoryId)}>Remove</Button>
+              </div>
+            ))}
+            <div className="flex gap-2">
+              <SelectInput value={secondaryCategoryId} onChange={(e) => setSecondaryCategoryId(e.target.value)}>
+                <option value="">Select leaf category</option>
+                {categories
+                  .filter(
+                    (c) =>
+                      c.isLeaf &&
+                      c.id !== selected?.category.id &&
+                      !(selected?.secondaryCategories ?? []).some((s) => s.categoryId === c.id),
+                  )
+                  .map((c) => (
+                    <option key={c.id} value={c.id}>{c.path}</option>
+                  ))}
+              </SelectInput>
+              <Button variant="outline" disabled={secondaryBusy || !secondaryCategoryId} onClick={() => void addSecondaryCategory()}>Add</Button>
+            </div>
           </div>
 
           <FormDialogFooter className="flex justify-end gap-2">

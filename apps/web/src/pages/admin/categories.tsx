@@ -30,8 +30,8 @@ import { itemsService } from '@/features/items/items.service';
 import { uploadService } from '@/features/upload/upload.service';
 import { useConfirmModal } from '@/hooks/use-confirm-modal';
 import { PageShell } from '@/layouts/page-shell';
-import { formatInr } from '@/utils/currency';
 import { toMediaUrl } from '@/utils/media-url';
+import { normalizeItemSearch } from '@/utils/item-search';
 
 const UNIT_OPTIONS = [
   'plate',
@@ -56,7 +56,6 @@ type CategoryForm = {
 type ItemForm = {
   name: string;
   description: string;
-  basePrice: string;
   unit: string;
   imageFile: File | null;
   imagePreview: string;
@@ -113,12 +112,13 @@ export function CategoriesPage() {
   const activeDishes = useMemo(() => {
     if (!currentCategory) return [];
     const items = currentCategory.items ?? [];
-    const q = dishSearch.trim().toLowerCase();
+    const q = normalizeItemSearch(dishSearch);
     if (!q) return items;
     return items.filter(
       (item) =>
-        item.name.toLowerCase().includes(q) ||
-        (item.description && item.description.toLowerCase().includes(q)),
+        normalizeItemSearch(item.name).includes(q) ||
+        (item.aliases ?? []).some(alias => alias.normalizedAlias.includes(q)) ||
+        (item.description && normalizeItemSearch(item.description).includes(q)),
     );
   }, [currentCategory, dishSearch]);
 
@@ -299,7 +299,6 @@ export function CategoriesPage() {
       name: item.name,
       description: item.description ?? '',
       unit: item.unit && UNIT_OPTIONS.includes(item.unit as any) ? item.unit : 'plate',
-      basePrice: String(item.basePrice ?? '0'),
       imageFile: null,
       imagePreview: item.imageUrl ?? '',
     });
@@ -333,7 +332,6 @@ export function CategoriesPage() {
           name: itemForm.name.trim(),
           description: itemForm.description.trim() || undefined,
           unit: itemForm.unit || undefined,
-          basePrice: Number(itemForm.basePrice || '0'),
           imageUrl,
         });
         toast.success('Dish updated');
@@ -342,7 +340,6 @@ export function CategoriesPage() {
           name: itemForm.name.trim(),
           description: itemForm.description.trim() || undefined,
           unit: itemForm.unit || undefined,
-          basePrice: Number(itemForm.basePrice || '0'),
           categoryId: currentCategory?.id,
           imageUrl,
         });
@@ -551,11 +548,6 @@ export function CategoriesPage() {
                           <p className="text-[10px] text-slate-400 truncate">
                             {res.hierarchyPath}
                           </p>
-                          {Number(res.item.basePrice) > 0 && (
-                            <p className="text-[11px] font-mono font-bold text-[#B8860B]">
-                              {formatInr(Number(res.item.basePrice))}
-                            </p>
-                          )}
                         </div>
                       </div>
 
@@ -715,7 +707,7 @@ export function CategoriesPage() {
                         Catering &amp; Menu Catalog
                       </h2>
                       <p className="mt-0.5 text-xs text-slate-500 leading-relaxed max-w-lg">
-                        Select a category from the hierarchy on the left to manage its subcategories, add or edit dishes, and adjust pricing.
+                        Select a category from the hierarchy on the left to manage its subcategories and dishes.
                       </p>
                     </div>
 
@@ -1055,7 +1047,6 @@ export function CategoriesPage() {
                             <tr>
                               <th className="px-3.5 py-2.5 text-left w-12">#</th>
                               <th className="px-3.5 py-2.5 text-left">Dish / Item</th>
-                              <th className="px-3.5 py-2.5 text-right w-32">Price (₹)</th>
                               <th className="px-3 py-2.5 text-center w-24">Actions</th>
                             </tr>
                           </thead>
@@ -1091,9 +1082,6 @@ export function CategoriesPage() {
                                       )}
                                     </div>
                                   </div>
-                                </td>
-                                <td className="px-3.5 py-2.5 text-right font-mono font-bold text-slate-800">
-                                  {Number(dish.basePrice) > 0 ? formatInr(Number(dish.basePrice)) : '—'}
                                 </td>
                                 <td className="px-3 py-2.5 text-center">
                                   <div className="flex items-center justify-center gap-1">
@@ -1246,17 +1234,6 @@ export function CategoriesPage() {
               onChange={(e) => setItemForm((s) => ({ ...s, name: e.target.value }))}
               placeholder="e.g. Thalassery Mutton Dum Biriyani, Appam, Palada Payasam…"
               className="h-10 text-sm font-semibold rounded-xl"
-            />
-          </FormField>
-
-          <FormField label="Base Rate (₹)">
-            <Input
-              type="number"
-              min={0}
-              value={itemForm.basePrice}
-              onChange={(e) => setItemForm((s) => ({ ...s, basePrice: e.target.value }))}
-              placeholder="0"
-              className="h-10 text-sm font-bold rounded-xl"
             />
           </FormField>
 
@@ -1574,7 +1551,6 @@ function initialItemForm(): ItemForm {
   return {
     name: '',
     description: '',
-    basePrice: '0',
     unit: 'plate',
     imageFile: null,
     imagePreview: '',
@@ -1675,7 +1651,7 @@ type ItemSearchResult = {
 };
 
 function searchHierarchy(tree: CategoryNode[], query: string) {
-  const normalizedQuery = query.trim().toLowerCase();
+  const normalizedQuery = normalizeItemSearch(query);
   const categories: CategorySearchResult[] = [];
   const items: ItemSearchResult[] = [];
 
@@ -1685,7 +1661,7 @@ function searchHierarchy(tree: CategoryNode[], query: string) {
       const nextPathNames = [...pathNames, node.name];
       const hierarchyPath = nextPathNames.join(' > ');
 
-      if (node.name.toLowerCase().includes(normalizedQuery)) {
+      if (normalizeItemSearch(node.name).includes(normalizedQuery)) {
         categories.push({
           node,
           hierarchyPath,
@@ -1695,8 +1671,9 @@ function searchHierarchy(tree: CategoryNode[], query: string) {
 
       for (const item of node.items ?? []) {
         if (
-          item.name.toLowerCase().includes(normalizedQuery) ||
-          (item.description && item.description.toLowerCase().includes(normalizedQuery))
+          normalizeItemSearch(item.name).includes(normalizedQuery) ||
+          (item.aliases ?? []).some(alias => alias.normalizedAlias.includes(normalizedQuery)) ||
+          (item.description && normalizeItemSearch(item.description).includes(normalizedQuery))
         ) {
           items.push({
             item,

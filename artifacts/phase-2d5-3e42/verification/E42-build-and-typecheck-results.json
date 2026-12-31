@@ -1,0 +1,31 @@
+{
+  "executedAt": "2026-12-22T08:12:04.268Z",
+  "checks": [
+    {
+      "target": "apps/api",
+      "command": "npx tsc -p tsconfig.build.json --noEmit",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "target": "apps/api",
+      "command": "npm run build",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "target": "apps/web",
+      "command": "npx tsc -p tsconfig.app.json --noEmit",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "target": "apps/web",
+      "command": "npm run build",
+      "exitCode": 0,
+      "passed": true
+    }
+  ],
+  "note": "Application-level TypeScript configurations checked; obsolete Item.basePrice maintenance scripts remain outside checkpoint scope.",
+  "allPassed": true
+}

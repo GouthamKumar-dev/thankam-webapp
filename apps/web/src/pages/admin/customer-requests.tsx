@@ -1,3 +1,4 @@
+import { requiresNewPresentation } from '@/features/quotations/presentation-compatibility';
 import {
   ArrowLeft,
   ArrowRight,
@@ -45,7 +46,6 @@ import { downloadElementPdf } from '@/utils/document-pdf';
 import {
   generateAgreementHtml,
   downloadAgreementPdf,
-  generateAgreementPdfBase64,
   fetchImageBase64,
   AgreementInput,
 } from '@/utils/agreement-pdf';
@@ -87,7 +87,6 @@ type CatalogItem = {
   id: string;
   name: string;
   unit?: string | null;
-  basePrice: number;
   categoryName: string;
   imageUrl?: string | null;
 };
@@ -160,7 +159,6 @@ function flattenCatalog(nodes: CategoryNode[]): CatalogItem[] {
         id: item.id,
         name: item.name,
         unit: item.unit,
-        basePrice: Number(item.basePrice ?? 0),
         categoryName: node.name,
         imageUrl: item.imageUrl,
       });
@@ -640,6 +638,7 @@ export function CustomerRequestsPage() {
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [taxInvoiceOpen, setTaxInvoiceOpen] = useState(false);
   const [quotationPreviewOpen, setQuotationPreviewOpen] = useState(false);
+  const [serverQuoteHtml, setServerQuoteHtml] = useState<string | null>(null);
   const [company, setCompany] = useState<{ name: string; tagline: string; logoUrl?: string; gstNumber?: string; address?: string; phone?: string } | null>(null);
 
   /* quote fields */
@@ -869,6 +868,7 @@ export function CustomerRequestsPage() {
 
   const buildPdfInput = () => {
     if (!detail) return null;
+    if (requiresNewPresentation(detail.items ?? [])) return null;
     const disc = parseCurrency(discountAmt);
     const extra = parseCurrency(extraCharges);
     const pct = parsePct(gstPct);
@@ -924,6 +924,7 @@ export function CustomerRequestsPage() {
   };
 
   const onSaveQuote = async () => {
+    if (detail?.items?.some(item => item.pricingKind)) { toast.error('Use the flexible quotation editor to update this quotation.'); return; }
     if (!detail) return;
     setSaving(true);
     try {
@@ -1014,30 +1015,41 @@ export function CustomerRequestsPage() {
 
   const onManualSendEmail = async () => {
     if (!detail) return;
+    const isStructuredDoc =
+      detail.presentationSchemaVersion === 1 ||
+      requiresNewPresentation(detail.items ?? []);
     const emailToSend = notifyCustomerEmail.trim();
     if (!emailToSend) {
       toast.error('Please enter a customer email address first');
       return;
     }
+    const isAgreementIssuedOrAccepted =
+      detail.agreementStatus === 'ACCEPTED' || detail.agreementStatus === 'INITIATED' || detail.agreementStatus === 'REJECTED';
     setSendingEmail(true);
     try {
-      const pdfInput = buildPdfInput();
       let pdfBase64: string | undefined;
-      if (pdfInput) {
-        try {
-          pdfBase64 = await generateQuotePdfBase64(pdfInput);
-        } catch (pdfErr) {
-          console.warn('Could not generate client-side PDF, falling back to server PDF', pdfErr);
+      if (!isAgreementIssuedOrAccepted && !isStructuredDoc) {
+        const pdfInput = buildPdfInput();
+        if (pdfInput) {
+          try {
+            pdfBase64 = await generateQuotePdfBase64(pdfInput);
+          } catch (pdfErr) {
+            console.warn('Could not generate client-side PDF, falling back to server PDF', pdfErr);
+          }
         }
       }
       const res = await quotationsService.sendEmail(
         detail.id,
         emailToSend,
         pdfBase64,
-        `Quotation-${detail.quotationNumber}.pdf`,
+        isAgreementIssuedOrAccepted || isStructuredDoc ? undefined : `Quotation-${detail.quotationNumber}.pdf`,
       );
       if (res.success) {
-        toast.success(`Proposal email sent to ${emailToSend} via ${res.method || 'MSG91'}`);
+        toast.success(
+          isAgreementIssuedOrAccepted
+            ? `Verified agreement sent to ${emailToSend} without altering stored customer email`
+            : `Proposal email sent to ${emailToSend} via ${res.method || 'MSG91'}`,
+        );
       } else {
         toast.error(`Email dispatch failed: ${res.error || 'Check email configuration'}`);
       }
@@ -1049,6 +1061,7 @@ export function CustomerRequestsPage() {
   };
 
   const onSaveRevision = async () => {
+    if (detail?.items?.some(item => item.pricingKind)) { toast.error('Use the flexible quotation editor to update this quotation.'); return; }
     if (!detail) return;
     setSaving(true);
     try {
@@ -1120,6 +1133,7 @@ export function CustomerRequestsPage() {
 
   const buildAgreementInput = async (): Promise<AgreementInput | null> => {
     if (!detail) return null;
+    if (requiresNewPresentation(detail.items ?? [])) throw new Error('Document support for this pricing is not yet available');
     const logoBase64 = await fetchImageBase64(company?.logoUrl);
     const isPP = quoteMode === 'PER_PERSON';
 
@@ -1183,6 +1197,13 @@ export function CustomerRequestsPage() {
     if (!detail) return;
     setAgLoading(true);
     try {
+      if (detail.presentationSchemaVersion === 1 || requiresNewPresentation(detail.items ?? [])) {
+        const res = await quotationsService.getAgreementHtml(detail.id);
+        setAgHtml(res.html);
+        setAgSent(false);
+        setAgOpen(true);
+        return;
+      }
       const input = await buildAgreementInput();
       if (!input) return;
       const html = generateAgreementHtml(input);
@@ -1200,27 +1221,17 @@ export function CustomerRequestsPage() {
     if (!selectedRow) return;
     setAgLoading(true);
     try {
-      let pdfBase64: string | undefined;
-      try {
-        const input = await buildAgreementInput();
-        if (input) {
-          pdfBase64 = await generateAgreementPdfBase64(input);
-        }
-      } catch (pdfErr) {
-        console.warn('Could not generate client-side agreement PDF', pdfErr);
-      }
-
-      await quotationsService.initiateAgreement(
-        selectedRow.id,
-        pdfBase64,
-        `Agreement-${selectedRow.quotationNumber}.pdf`,
-      );
+      await quotationsService.initiateAgreement(selectedRow.id);
       setAgSent(true);
       toast.success('Agreement sent to customer with official PDF attached');
       refresh();
       void openDetail(selectedRow.id);
     } catch (e: any) {
       toast.error(e?.response?.data?.message ?? 'Failed to send');
+      if (e?.response?.status === 409) {
+        refresh();
+        void openDetail(selectedRow.id);
+      }
     } finally {
       setAgLoading(false);
     }
@@ -1228,15 +1239,20 @@ export function CustomerRequestsPage() {
 
   const onDownloadAgreement = async () => {
     if (!selectedRow) return;
-    try {
-      const input = await buildAgreementInput();
-      if (input) {
-        await downloadAgreementPdf(input);
-        toast.success('Official Agreement PDF downloaded');
-        return;
+    if (
+      detail?.presentationSchemaVersion !== 1 &&
+      !requiresNewPresentation(detail?.items ?? [])
+    ) {
+      try {
+        const input = await buildAgreementInput();
+        if (input) {
+          await downloadAgreementPdf(input);
+          toast.success('Official Agreement PDF downloaded');
+          return;
+        }
+      } catch (e) {
+        console.warn('Client direct agreement PDF download fallback to backend', e);
       }
-    } catch (e) {
-      console.warn('Client direct agreement PDF download fallback to backend', e);
     }
 
     try {
@@ -1474,6 +1490,15 @@ export function CustomerRequestsPage() {
     const nextStatus = STATUS_FLOW[idx + 1];
     return { label: STATUS_LABELS[nextStatus], status: nextStatus };
   }, [st, isLocked, detail]);
+
+  const parsedLocation = useMemo(
+    () => parseAddressAndMap(detail?.customerAddress),
+    [detail?.customerAddress],
+  );
+  const cleanCustomerNotes = useMemo(
+    () => parseCustomerCleanNotes(detail?.notes),
+    [detail?.notes],
+  );
 
   /* ═══════════════════════════════════════════════════════════════
      VIEW 1: INQUIRIES PIPELINE TABLE (WHEN NO REQUEST IS SELECTED)
@@ -1958,15 +1983,6 @@ export function CustomerRequestsPage() {
   const cleanPhone = (detail?.customerPhone ?? selectedRow?.customerPhone ?? '').replace(/[^\d]/g, '');
   const waPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
 
-  const parsedLocation = useMemo(
-    () => parseAddressAndMap(detail?.customerAddress),
-    [detail?.customerAddress],
-  );
-  const cleanCustomerNotes = useMemo(
-    () => parseCustomerCleanNotes(detail?.notes),
-    [detail?.notes],
-  );
-
   return (
     <PageShell
       title={detail?.quotationNumber || selectedRow?.quotationNumber || "Request details"}
@@ -2001,7 +2017,13 @@ export function CustomerRequestsPage() {
             {/* Quotation Preview Modal Trigger */}
             <button
               type="button"
-              onClick={() => setQuotationPreviewOpen(true)}
+              onClick={() => {
+                if (detail && (detail.presentationSchemaVersion === 1 || requiresNewPresentation(detail.items ?? []))) {
+                  void quotationsService.getPrintHtml(detail.id).then((res) => setServerQuoteHtml(res.html)).catch((e: any) => toast.error(e?.response?.data?.message ?? 'Document preview failed'));
+                  return;
+                }
+                setQuotationPreviewOpen(true);
+              }}
               className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200/90 bg-amber-50/80 px-4 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100/90 shadow-2xs transition-all"
             >
               <Eye size={14} className="text-amber-700" />
@@ -2251,8 +2273,16 @@ export function CustomerRequestsPage() {
                       <Mail size={14} />
                     </div>
                     <div>
-                      <p className="font-bold text-slate-900 text-xs">Client Notification Email</p>
-                      <p className="text-[10px] text-slate-500">Auto-delivers official quotation PDF &amp; booking updates</p>
+                      <p className="font-bold text-slate-900 text-xs">
+                        {detail.agreementStatus === 'ACCEPTED' || detail.agreementStatus === 'INITIATED'
+                          ? 'Alternate Agreement Delivery Email'
+                          : 'Client Notification Email'}
+                      </p>
+                      <p className="text-[10px] text-slate-500">
+                        {detail.agreementStatus === 'ACCEPTED' || detail.agreementStatus === 'INITIATED'
+                          ? 'Delivers the verified original agreement PDF without changing stored customer details'
+                          : 'Auto-delivers official quotation PDF & booking updates'}
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -3016,7 +3046,13 @@ export function CustomerRequestsPage() {
 
                       <button
                         type="button"
-                        onClick={() => setQuotationPreviewOpen(true)}
+                        onClick={() => {
+                          if (detail && (detail.presentationSchemaVersion === 1 || requiresNewPresentation(detail.items ?? []))) {
+                            void quotationsService.getPrintHtml(detail.id).then((res) => setServerQuoteHtml(res.html)).catch((e: any) => toast.error(e?.response?.data?.message ?? 'Document preview failed'));
+                            return;
+                          }
+                          setQuotationPreviewOpen(true);
+                        }}
                         className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50/80 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-100 shadow-2xs transition-all"
                       >
                         <Eye size={13} className="text-amber-700" /> Preview Quotation
@@ -3123,8 +3159,35 @@ export function CustomerRequestsPage() {
               className="flex-1 w-full border-0 bg-white"
               srcDoc={agHtml}
               title="Agreement"
-              sandbox="allow-same-origin allow-scripts allow-popups"
+              sandbox=""
             />
+          </div>
+        )}
+
+        {serverQuoteHtml && detail && (
+          <div role="dialog" aria-modal="true" aria-label="Quotation Preview" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+            <div className="flex h-[90vh] w-full max-w-5xl flex-col rounded-xl bg-white shadow-2xl">
+              <div className="flex items-center justify-between border-b p-4">
+                <strong>Quotation Preview — {detail.quotationNumber}</strong>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => void quotationsService.downloadPdf(detail.id, `Quotation-${detail.quotationNumber}.pdf`)}
+                    className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                  >
+                    Download PDF
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setServerQuoteHtml(null)}
+                    className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+              <iframe title="Quotation Preview" sandbox="" srcDoc={serverQuoteHtml} className="w-full flex-1 border-0" />
+            </div>
           </div>
         )}
 

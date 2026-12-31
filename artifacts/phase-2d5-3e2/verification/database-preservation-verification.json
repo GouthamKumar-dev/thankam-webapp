@@ -1,0 +1,8 @@
+{
+  "targetMatch": true,
+  "migrationsMatch": true,
+  "countMatch": true,
+  "fingerprintMatch": true,
+  "lifecycleDistMatch": true,
+  "preserved": true
+}

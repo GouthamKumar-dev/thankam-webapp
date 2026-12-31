@@ -1,0 +1,74 @@
+{
+  "findings": [
+    {
+      "id": "E1-ARTIFACT-001",
+      "foundationStatus": "IMPLEMENTED_IN_E2",
+      "runtimeStatus": "UNINTEGRATED_DEFERRED_E3_E4"
+    },
+    {
+      "id": "E1-RETRIEVAL-001",
+      "foundationStatus": "IMPLEMENTED_IN_E2",
+      "runtimeStatus": "UNINTEGRATED_DEFERRED_E3"
+    },
+    {
+      "id": "E1-RETRIEVAL-002",
+      "foundationStatus": "IMPLEMENTED_IN_E2",
+      "runtimeStatus": "UNINTEGRATED_DEFERRED_E3"
+    },
+    {
+      "id": "E1-SNAPSHOT-001",
+      "foundationStatus": "IMPLEMENTED_IN_E2",
+      "runtimeStatus": "UNINTEGRATED_DEFERRED_E3_E4"
+    },
+    {
+      "id": "E1-ACCEPTANCE-001",
+      "foundationStatus": "IMPLEMENTED_IN_E2",
+      "runtimeStatus": "UNINTEGRATED_DEFERRED_E4"
+    },
+    {
+      "id": "E1-INITIATION-001",
+      "foundationStatus": "CANDIDATE_VERIFY_READY",
+      "runtimeStatus": "UNINTEGRATED_DEFERRED_E4"
+    },
+    {
+      "id": "E1-NOTIFICATION-001",
+      "foundationStatus": "EMAIL_PDF_POLICY_IMPLEMENTED",
+      "runtimeStatus": "UNINTEGRATED_DEFERRED_E3_E4"
+    },
+    {
+      "id": "E1-FRONTEND-001",
+      "foundationStatus": "OUT_OF_SCOPE_PHASE_2D5_4",
+      "runtimeStatus": "DEFERRED_2D5_4"
+    },
+    {
+      "id": "E1-RETRIEVAL-003",
+      "foundationStatus": "IMPLEMENTED_IN_E2",
+      "runtimeStatus": "UNINTEGRATED_DEFERRED_E3"
+    },
+    {
+      "id": "E1-STORAGE-001",
+      "foundationStatus": "DEFERRED_E4_AND_DDL",
+      "runtimeStatus": "UNINTEGRATED"
+    },
+    {
+      "id": "E1-CONCURRENCY-001",
+      "foundationStatus": "DEFERRED_E4",
+      "runtimeStatus": "UNINTEGRATED"
+    },
+    {
+      "id": "E1-AUTHORIZATION-001",
+      "foundationStatus": "POLICY_APPROVED_EBP03",
+      "runtimeStatus": "UNINTEGRATED_DEFERRED_E3"
+    },
+    {
+      "id": "E1-REJECTION-001",
+      "foundationStatus": "IMPLEMENTED_IN_E2_EBP02",
+      "runtimeStatus": "UNINTEGRATED_DEFERRED_E4"
+    },
+    {
+      "id": "E1-ACCEPTANCE-002",
+      "foundationStatus": "PRESERVED",
+      "runtimeStatus": "PRESERVED"
+    }
+  ]
+}

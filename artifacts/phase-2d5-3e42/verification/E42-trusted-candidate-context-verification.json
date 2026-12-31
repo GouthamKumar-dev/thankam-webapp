@@ -1,0 +1,18 @@
+{
+  "verifiedAt": "2026-12-29T14:31:20.476Z",
+  "independentFromSnapshotSelfDeclaration": true,
+  "requiredFields": [
+    "agreementId",
+    "quotationId",
+    "commercialVersion",
+    "issuedAt"
+  ],
+  "scenariosVerified": [
+    "CAND-13",
+    "CAND-14",
+    "CAND-15",
+    "CAND-16",
+    "CAND-20"
+  ],
+  "passed": true
+}

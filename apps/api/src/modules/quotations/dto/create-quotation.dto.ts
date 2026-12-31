@@ -6,6 +6,7 @@ import {
   IsDateString,
   IsEnum,
   IsInt,
+  IsIn,
   IsNotEmpty,
   IsNumber,
   IsOptional,
@@ -14,9 +15,38 @@ import {
   Length,
   Min,
   ValidateNested,
+  Allow,
 } from 'class-validator';
 
 class QuotationLineDto {
+  @Allow()
+  serviceDetails?: unknown | null;
+
+  @Allow()
+  privateOperationalNotes?: string | null;
+  @IsOptional() @IsUUID()
+  id?: string;
+
+  @IsOptional() @IsString()
+  clientId?: string;
+
+  @Allow()
+  sectionId?: string | null;
+
+  @IsOptional() @IsInt() @Min(0)
+  presentationSortOrder?: number | null;
+  @IsOptional()
+  @IsIn(['PER_PERSON', 'FIXED'])
+  groupPricingMode?: string;
+
+  @IsOptional()
+  @IsString()
+  pricingGroupId?: string;
+
+  @IsOptional()
+  @IsIn(['GROUP', 'GROUP_DISH', 'ITEM', 'SERVICE'])
+  pricingKind?: string;
+
   @IsOptional()
   @IsUUID()
   itemId?: string;
@@ -40,6 +70,16 @@ class QuotationLineDto {
 }
 
 export class CreateQuotationDto {
+  @IsOptional() @IsInt() @IsIn([1])
+  presentationSchemaVersion?: number;
+
+  // The full collection is validated as a graph in the transactional service.
+  @IsOptional() @IsArray()
+  @Allow()
+  presentationSections?: Array<{ id?: string; clientId?: string; parentId?: string | null; title: string; description?: string | null; sortOrder: number }>;
+
+  @IsOptional() @IsArray() @IsUUID('all', { each: true })
+  removeItemIds?: string[];
   @IsString()
   @IsNotEmpty()
   @Length(2, 120)
@@ -110,6 +150,10 @@ export class CreateQuotationDto {
   @IsOptional()
   @IsString()
   terms?: string;
+
+  @IsOptional()
+  @IsIn(['COMPANY_DEFAULT', 'CUSTOM'])
+  paymentPolicyMode?: 'COMPANY_DEFAULT' | 'CUSTOM';
 
   @IsOptional()
   @IsEnum(TemplateStyle)

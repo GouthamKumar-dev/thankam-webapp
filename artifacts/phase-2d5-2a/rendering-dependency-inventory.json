@@ -1,0 +1,22 @@
+{
+  "backend": {
+    "pdfkit": "0.20.2",
+    "typesPdfkit": "^0.17.7",
+    "puppeteerInstalled": false,
+    "playwrightInstalled": false,
+    "wkhtmltopdfInstalled": false
+  },
+  "frontend": {
+    "jspdf": "^4.2.1",
+    "html2pdfJs": "^0.14.0",
+    "html2canvas": "^1.4.1"
+  },
+  "localTools": {
+    "pdftoppm": false,
+    "ghostscript": false,
+    "libreoffice": false,
+    "chromeInstalled": true,
+    "edgeInstalled": true,
+    "note": "Previous Windows headless Chrome GPU failure documented; server PDF must not depend on headless Chrome."
+  }
+}

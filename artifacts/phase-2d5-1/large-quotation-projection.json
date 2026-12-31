@@ -1,0 +1,1606 @@
+{
+  "projectionSchemaVersion": 1,
+  "presentationMode": "STRUCTURED",
+  "quotation": {
+    "reference": "FICTIONAL",
+    "status": null,
+    "date": null
+  },
+  "customer": {
+    "name": "[REDACTED FICTIONAL NAME]"
+  },
+  "event": {
+    "date": "2030-01-01T00:00:00.000Z",
+    "type": "Test",
+    "venue": "Test",
+    "guestCount": 100
+  },
+  "sections": [
+    {
+      "id": "a",
+      "title": "Food",
+      "description": null,
+      "sortOrder": 0,
+      "entries": [
+        {
+          "id": "g1",
+          "name": "Breakfast Package",
+          "kind": "PACKAGE",
+          "packageId": "one",
+          "serviceDetails": null
+        }
+      ],
+      "children": [
+        {
+          "id": "c",
+          "title": "Live counter",
+          "description": null,
+          "sortOrder": 1,
+          "entries": [
+            {
+              "id": "d1",
+              "name": "Appam",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "d2",
+              "name": "Appam",
+              "kind": "INCLUDED_DISH",
+              "packageId": "two",
+              "serviceDetails": null
+            },
+            {
+              "id": "juice",
+              "name": "Fresh Juice",
+              "kind": "ITEM",
+              "packageId": null,
+              "serviceDetails": null
+            },
+            {
+              "id": "z",
+              "name": "Free item",
+              "kind": "ITEM",
+              "packageId": null,
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-000",
+              "name": "Dish 0",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-001",
+              "name": "Dish 1",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-002",
+              "name": "Dish 2",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-003",
+              "name": "Dish 3",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-004",
+              "name": "Dish 4",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-005",
+              "name": "Dish 5",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-006",
+              "name": "Dish 6",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-007",
+              "name": "Dish 7",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-008",
+              "name": "Dish 8",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-009",
+              "name": "Dish 9",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-010",
+              "name": "Dish 10",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-011",
+              "name": "Dish 11",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-012",
+              "name": "Dish 12",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-013",
+              "name": "Dish 13",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-014",
+              "name": "Dish 14",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-015",
+              "name": "Dish 15",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-016",
+              "name": "Dish 16",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-017",
+              "name": "Dish 17",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-018",
+              "name": "Dish 18",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-019",
+              "name": "Dish 19",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-020",
+              "name": "Dish 20",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-021",
+              "name": "Dish 21",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-022",
+              "name": "Dish 22",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-023",
+              "name": "Dish 23",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-024",
+              "name": "Dish 24",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-025",
+              "name": "Dish 25",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-026",
+              "name": "Dish 26",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-027",
+              "name": "Dish 27",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-028",
+              "name": "Dish 28",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-029",
+              "name": "Dish 29",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-030",
+              "name": "Dish 30",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-031",
+              "name": "Dish 31",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-032",
+              "name": "Dish 32",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-033",
+              "name": "Dish 33",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-034",
+              "name": "Dish 34",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-035",
+              "name": "Dish 35",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-036",
+              "name": "Dish 36",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-037",
+              "name": "Dish 37",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-038",
+              "name": "Dish 38",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-039",
+              "name": "Dish 39",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-040",
+              "name": "Dish 40",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-041",
+              "name": "Dish 41",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-042",
+              "name": "Dish 42",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-043",
+              "name": "Dish 43",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-044",
+              "name": "Dish 44",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-045",
+              "name": "Dish 45",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-046",
+              "name": "Dish 46",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-047",
+              "name": "Dish 47",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-048",
+              "name": "Dish 48",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-049",
+              "name": "Dish 49",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-050",
+              "name": "Dish 50",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-051",
+              "name": "Dish 51",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-052",
+              "name": "Dish 52",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-053",
+              "name": "Dish 53",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-054",
+              "name": "Dish 54",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-055",
+              "name": "Dish 55",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-056",
+              "name": "Dish 56",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-057",
+              "name": "Dish 57",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-058",
+              "name": "Dish 58",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-059",
+              "name": "Dish 59",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-060",
+              "name": "Dish 60",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-061",
+              "name": "Dish 61",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-062",
+              "name": "Dish 62",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-063",
+              "name": "Dish 63",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-064",
+              "name": "Dish 64",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-065",
+              "name": "Dish 65",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-066",
+              "name": "Dish 66",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-067",
+              "name": "Dish 67",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-068",
+              "name": "Dish 68",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-069",
+              "name": "Dish 69",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-070",
+              "name": "Dish 70",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-071",
+              "name": "Dish 71",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-072",
+              "name": "Dish 72",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-073",
+              "name": "Dish 73",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-074",
+              "name": "Dish 74",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-075",
+              "name": "Dish 75",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-076",
+              "name": "Dish 76",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-077",
+              "name": "Dish 77",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-078",
+              "name": "Dish 78",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-079",
+              "name": "Dish 79",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-080",
+              "name": "Dish 80",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-081",
+              "name": "Dish 81",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-082",
+              "name": "Dish 82",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-083",
+              "name": "Dish 83",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-084",
+              "name": "Dish 84",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-085",
+              "name": "Dish 85",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-086",
+              "name": "Dish 86",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-087",
+              "name": "Dish 87",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-088",
+              "name": "Dish 88",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-089",
+              "name": "Dish 89",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-090",
+              "name": "Dish 90",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-091",
+              "name": "Dish 91",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-092",
+              "name": "Dish 92",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-093",
+              "name": "Dish 93",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-094",
+              "name": "Dish 94",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-095",
+              "name": "Dish 95",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-096",
+              "name": "Dish 96",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-097",
+              "name": "Dish 97",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-098",
+              "name": "Dish 98",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            },
+            {
+              "id": "dish-099",
+              "name": "Dish 99",
+              "kind": "INCLUDED_DISH",
+              "packageId": "one",
+              "serviceDetails": null
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "title": "Food",
+      "description": null,
+      "sortOrder": 0,
+      "entries": [
+        {
+          "id": "g2",
+          "name": "Evening Package",
+          "kind": "PACKAGE",
+          "packageId": "two",
+          "serviceDetails": null
+        },
+        {
+          "id": "g3",
+          "name": "Fixed Snacks Package",
+          "kind": "PACKAGE",
+          "packageId": "three",
+          "serviceDetails": null
+        }
+      ],
+      "children": []
+    }
+  ],
+  "unsectionedEntries": [
+    {
+      "id": "d3",
+      "name": "Snack",
+      "kind": "INCLUDED_DISH",
+      "packageId": "three",
+      "serviceDetails": null
+    },
+    {
+      "id": "s",
+      "name": "Traditional Counter Setup",
+      "kind": "SERVICE",
+      "packageId": null,
+      "serviceDetails": {
+        "schemaVersion": 1,
+        "description": "Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage Detailed stage",
+        "specifications": [
+          {
+            "label": "Feature 0",
+            "value": "Value 0"
+          },
+          {
+            "label": "Feature 1",
+            "value": "Value 1"
+          },
+          {
+            "label": "Feature 2",
+            "value": "Value 2"
+          },
+          {
+            "label": "Feature 3",
+            "value": "Value 3"
+          },
+          {
+            "label": "Feature 4",
+            "value": "Value 4"
+          },
+          {
+            "label": "Feature 5",
+            "value": "Value 5"
+          },
+          {
+            "label": "Feature 6",
+            "value": "Value 6"
+          },
+          {
+            "label": "Feature 7",
+            "value": "Value 7"
+          },
+          {
+            "label": "Feature 8",
+            "value": "Value 8"
+          },
+          {
+            "label": "Feature 9",
+            "value": "Value 9"
+          },
+          {
+            "label": "Feature 10",
+            "value": "Value 10"
+          },
+          {
+            "label": "Feature 11",
+            "value": "Value 11"
+          },
+          {
+            "label": "Feature 12",
+            "value": "Value 12"
+          },
+          {
+            "label": "Feature 13",
+            "value": "Value 13"
+          },
+          {
+            "label": "Feature 14",
+            "value": "Value 14"
+          },
+          {
+            "label": "Feature 15",
+            "value": "Value 15"
+          },
+          {
+            "label": "Feature 16",
+            "value": "Value 16"
+          },
+          {
+            "label": "Feature 17",
+            "value": "Value 17"
+          },
+          {
+            "label": "Feature 18",
+            "value": "Value 18"
+          },
+          {
+            "label": "Feature 19",
+            "value": "Value 19"
+          },
+          {
+            "label": "Feature 20",
+            "value": "Value 20"
+          },
+          {
+            "label": "Feature 21",
+            "value": "Value 21"
+          },
+          {
+            "label": "Feature 22",
+            "value": "Value 22"
+          },
+          {
+            "label": "Feature 23",
+            "value": "Value 23"
+          },
+          {
+            "label": "Feature 24",
+            "value": "Value 24"
+          },
+          {
+            "label": "Feature 25",
+            "value": "Value 25"
+          },
+          {
+            "label": "Feature 26",
+            "value": "Value 26"
+          },
+          {
+            "label": "Feature 27",
+            "value": "Value 27"
+          },
+          {
+            "label": "Feature 28",
+            "value": "Value 28"
+          },
+          {
+            "label": "Feature 29",
+            "value": "Value 29"
+          },
+          {
+            "label": "Feature 30",
+            "value": "Value 30"
+          },
+          {
+            "label": "Feature 31",
+            "value": "Value 31"
+          },
+          {
+            "label": "Feature 32",
+            "value": "Value 32"
+          },
+          {
+            "label": "Feature 33",
+            "value": "Value 33"
+          },
+          {
+            "label": "Feature 34",
+            "value": "Value 34"
+          },
+          {
+            "label": "Feature 35",
+            "value": "Value 35"
+          },
+          {
+            "label": "Feature 36",
+            "value": "Value 36"
+          },
+          {
+            "label": "Feature 37",
+            "value": "Value 37"
+          },
+          {
+            "label": "Feature 38",
+            "value": "Value 38"
+          },
+          {
+            "label": "Feature 39",
+            "value": "Value 39"
+          },
+          {
+            "label": "Feature 40",
+            "value": "Value 40"
+          },
+          {
+            "label": "Feature 41",
+            "value": "Value 41"
+          },
+          {
+            "label": "Feature 42",
+            "value": "Value 42"
+          },
+          {
+            "label": "Feature 43",
+            "value": "Value 43"
+          },
+          {
+            "label": "Feature 44",
+            "value": "Value 44"
+          },
+          {
+            "label": "Feature 45",
+            "value": "Value 45"
+          },
+          {
+            "label": "Feature 46",
+            "value": "Value 46"
+          },
+          {
+            "label": "Feature 47",
+            "value": "Value 47"
+          },
+          {
+            "label": "Feature 48",
+            "value": "Value 48"
+          },
+          {
+            "label": "Feature 49",
+            "value": "Value 49"
+          }
+        ],
+        "components": [
+          {
+            "name": "Component 0",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 1",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 2",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 3",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 4",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 5",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 6",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 7",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 8",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 9",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 10",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 11",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 12",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 13",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 14",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 15",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 16",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 17",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 18",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 19",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 20",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 21",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 22",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 23",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 24",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 25",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 26",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 27",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 28",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 29",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 30",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 31",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 32",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 33",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 34",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 35",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 36",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 37",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 38",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 39",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 40",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 41",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 42",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 43",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 44",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 45",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 46",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 47",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 48",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          },
+          {
+            "name": "Component 49",
+            "description": null,
+            "quantity": "1",
+            "unit": "set",
+            "notes": null
+          }
+        ],
+        "inclusions": [
+          "Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation Installation"
+        ],
+        "exclusions": [
+          "Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue Venue"
+        ],
+        "customerNotes": "Customer note"
+      }
+    }
+  ],
+  "commercialPackages": [
+    {
+      "id": "one",
+      "lineId": "g1",
+      "name": "Breakfast Package",
+      "displayReference": "Package A",
+      "pricingMode": "PER_PERSON",
+      "quantity": "100",
+      "unit": "person",
+      "rate": "250",
+      "amount": "25000",
+      "includedEntryIds": [
+        "d1",
+        "dish-000",
+        "dish-001",
+        "dish-002",
+        "dish-003",
+        "dish-004",
+        "dish-005",
+        "dish-006",
+        "dish-007",
+        "dish-008",
+        "dish-009",
+        "dish-010",
+        "dish-011",
+        "dish-012",
+        "dish-013",
+        "dish-014",
+        "dish-015",
+        "dish-016",
+        "dish-017",
+        "dish-018",
+        "dish-019",
+        "dish-020",
+        "dish-021",
+        "dish-022",
+        "dish-023",
+        "dish-024",
+        "dish-025",
+        "dish-026",
+        "dish-027",
+        "dish-028",
+        "dish-029",
+        "dish-030",
+        "dish-031",
+        "dish-032",
+        "dish-033",
+        "dish-034",
+        "dish-035",
+        "dish-036",
+        "dish-037",
+        "dish-038",
+        "dish-039",
+        "dish-040",
+        "dish-041",
+        "dish-042",
+        "dish-043",
+        "dish-044",
+        "dish-045",
+        "dish-046",
+        "dish-047",
+        "dish-048",
+        "dish-049",
+        "dish-050",
+        "dish-051",
+        "dish-052",
+        "dish-053",
+        "dish-054",
+        "dish-055",
+        "dish-056",
+        "dish-057",
+        "dish-058",
+        "dish-059",
+        "dish-060",
+        "dish-061",
+        "dish-062",
+        "dish-063",
+        "dish-064",
+        "dish-065",
+        "dish-066",
+        "dish-067",
+        "dish-068",
+        "dish-069",
+        "dish-070",
+        "dish-071",
+        "dish-072",
+        "dish-073",
+        "dish-074",
+        "dish-075",
+        "dish-076",
+        "dish-077",
+        "dish-078",
+        "dish-079",
+        "dish-080",
+        "dish-081",
+        "dish-082",
+        "dish-083",
+        "dish-084",
+        "dish-085",
+        "dish-086",
+        "dish-087",
+        "dish-088",
+        "dish-089",
+        "dish-090",
+        "dish-091",
+        "dish-092",
+        "dish-093",
+        "dish-094",
+        "dish-095",
+        "dish-096",
+        "dish-097",
+        "dish-098",
+        "dish-099"
+      ],
+      "sectionId": "a",
+      "serviceDetails": null
+    },
+    {
+      "id": "two",
+      "lineId": "g2",
+      "name": "Evening Package",
+      "displayReference": "Package B",
+      "pricingMode": "PER_PERSON",
+      "quantity": "60",
+      "unit": "person",
+      "rate": "350",
+      "amount": "21000",
+      "includedEntryIds": [
+        "d2"
+      ],
+      "sectionId": "b",
+      "serviceDetails": null
+    },
+    {
+      "id": "three",
+      "lineId": "g3",
+      "name": "Fixed Snacks Package",
+      "displayReference": "Package C",
+      "pricingMode": "FIXED",
+      "quantity": "1",
+      "unit": "set",
+      "rate": "8000",
+      "amount": "8000",
+      "includedEntryIds": [
+        "d3"
+      ],
+      "sectionId": "b",
+      "serviceDetails": null
+    }
+  ],
+  "commercialSummary": {
+    "rows": [
+      {
+        "id": "g1",
+        "name": "Breakfast Package",
+        "kind": "GROUP",
+        "packageId": "one",
+        "quantity": "100",
+        "unit": "person",
+        "rate": "250",
+        "amount": "25000"
+      },
+      {
+        "id": "g2",
+        "name": "Evening Package",
+        "kind": "GROUP",
+        "packageId": "two",
+        "quantity": "60",
+        "unit": "person",
+        "rate": "350",
+        "amount": "21000"
+      },
+      {
+        "id": "g3",
+        "name": "Fixed Snacks Package",
+        "kind": "GROUP",
+        "packageId": "three",
+        "quantity": "1",
+        "unit": "set",
+        "rate": "8000",
+        "amount": "8000"
+      },
+      {
+        "id": "juice",
+        "name": "Fresh Juice",
+        "kind": "ITEM",
+        "packageId": null,
+        "quantity": "50",
+        "unit": null,
+        "rate": "40",
+        "amount": "2000"
+      },
+      {
+        "id": "s",
+        "name": "Traditional Counter Setup",
+        "kind": "SERVICE",
+        "packageId": null,
+        "quantity": "1",
+        "unit": null,
+        "rate": "5000",
+        "amount": "5000"
+      },
+      {
+        "id": "z",
+        "name": "Free item",
+        "kind": "ITEM",
+        "packageId": null,
+        "quantity": "1",
+        "unit": null,
+        "rate": "0",
+        "amount": "0"
+      }
+    ],
+    "subtotal": "61000",
+    "discount": "0",
+    "extraCharges": "0",
+    "taxable": "61000.00",
+    "gstPercent": "0",
+    "gst": "0",
+    "total": "61000"
+  },
+  "terms": {
+    "notes": null,
+    "terms": null
+  },
+  "review": {
+    "commercialVersion": null,
+    "reviewVersion": null
+  }
+}

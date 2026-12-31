@@ -1,0 +1,79 @@
+{
+  "checkpoint": "E.4.3+",
+  "verifiedAt": "2026-12-29T14:30:44.065Z",
+  "totalScenarios": 14,
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "POST-02",
+      "description": "Status gateway sync throw keeps committed revision and runs remaining channels",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-03",
+      "description": "Agreement gateway sync throw keeps committed revision and dispatches email",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-04",
+      "description": "QuotationsWorkflowGateway emit methods are synchronous (Promise.resolve isolation guards async mocks too)",
+      "status": "NOT_APPLICABLE_SYNCHRONOUS_GATEWAY_WITH_ASYNC_GUARD",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-05",
+      "description": "Sync email throw leaves single committed revision intact",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-01",
+      "description": "Successful persistence & mocked post-commit notification preserved",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-06",
+      "description": "Async email rejection handled without unhandled rejection or rollback",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-07",
+      "description": "Simultaneous gateway & email failures leave single committed revision",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-08",
+      "description": "Persistence failure emits zero post-commit notifications (verified in PFAIL-10)",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-09",
+      "description": "Losing concurrent initiation sends 0 notifications (verified in RACE-E43-01)",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-10",
+      "description": "Notification receives exact committed agreementId",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-11",
+      "description": "Mismatched/corrupted intended revision fails closed in EMAIL_PDF (verified in NOTIFY-07/08)",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-12",
+      "description": "Committed agreement remains authoritative in DB after notification failure",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-13",
+      "description": "Zero automatic initiation retries occur on notification failure",
+      "passed": true
+    },
+    {
+      "scenarioId": "POST-14",
+      "description": "Safe logger messages expose no document content or PII",
+      "passed": true
+    }
+  ]
+}

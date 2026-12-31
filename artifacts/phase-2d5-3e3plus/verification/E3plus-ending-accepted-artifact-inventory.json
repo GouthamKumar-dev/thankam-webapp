@@ -1,0 +1,766 @@
+{
+  "capturedAt": "2026-12-19T13:12:04.860Z",
+  "fileCount": 152,
+  "files": [
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-commercial-stress-desktop.png",
+      "bytes": 71059,
+      "sha256": "0332fa6bc0a281d49faddc1672723e965bccfa36f198fdb5afafd61912eee342"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-commercial-stress-mobile.png",
+      "bytes": 48168,
+      "sha256": "142d2cc02ab0701ff69114471a6d74c81b49fefa64dcd5155ab93a36bd1fd4ae"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-commercial-stress-print.pdf",
+      "bytes": 1199323,
+      "sha256": "9b89e255fc3942f44339b14e0ba41281c7f290f8ede642f641440a38edb6ae88"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-missing-optional-fields-desktop.png",
+      "bytes": 48128,
+      "sha256": "33a2d2403928834cbdb8f3b43367050690012faeaa75cb70c0dda3766299a9d5"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-missing-optional-fields-mobile.png",
+      "bytes": 33050,
+      "sha256": "409f30031e96f254164113bb3d69e13e7b49f56916be306a6b80f782ea094253"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-missing-optional-fields-print.pdf",
+      "bytes": 62021,
+      "sha256": "5e9a75aaa778400cbb574ef690cff5fcacf040cbf779abb59093b98d62881206"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-oversized-service-scope-desktop.png",
+      "bytes": 77537,
+      "sha256": "6b0db8ed819d1dc0906abe9862524acaa9ba838d26b30ec5b46ca9ec2de084b2"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-oversized-service-scope-mobile.png",
+      "bytes": 44964,
+      "sha256": "6573063e554802a3c41a4580cecdb830015187f8103b46032e38c5d3cb45bb7d"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-oversized-service-scope-print.pdf",
+      "bytes": 1266152,
+      "sha256": "b276d620470165a5980d61c5918be8134588bd0e7d1ca1117ee83ca6d5156238"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-premium-wedding-431550-desktop.png",
+      "bytes": 74264,
+      "sha256": "3a2fbbe70ec420d8b588e64586e0777e1b7ba55a82c119c7706b24e3edeadda8"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-premium-wedding-431550-mobile.png",
+      "bytes": 49752,
+      "sha256": "d880b8856201d4be5b613366b906068b0662a6eb0d962a5dd7631eff40f540a0"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-premium-wedding-431550-print.pdf",
+      "bytes": 1308397,
+      "sha256": "654f6f69554a156ef2a972f36fb2111cb3ce649e30b6621662dab993769c5181"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-structured-56175-desktop.png",
+      "bytes": 60826,
+      "sha256": "2b453c5137bc016b84954b41243127caf0dc6a70d37462c49f31a43b7bc3c35c"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-structured-56175-mobile.png",
+      "bytes": 46806,
+      "sha256": "59ac7aec3e327755a63c039ea225563403bdc2fdca3be10a9074e12c4a27cdb2"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/browser-qa/agreement-structured-56175-print.pdf",
+      "bytes": 1207173,
+      "sha256": "2b106010e7ff7e47025700e73462d6a6682550a52b9682448c74929e33961bfb"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-commercial-stress.html",
+      "bytes": 1731467,
+      "sha256": "954239cffa4a4f1280b14e9151f836238048c64c2d33c035762c75155ddc2caf"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-complete-event-244125.html",
+      "bytes": 1733407,
+      "sha256": "2c6fc6765702662cdcbc6b04622a9ad976f9dbcb4fff527ffbd2094dd13440f6"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-explicit-alternative-terms.html",
+      "bytes": 1729764,
+      "sha256": "564d15eb8e2b7a16561954dafbda3b1f221dabbfdfa3cc25dc9a47b307527778"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-explicit-none-terms.html",
+      "bytes": 1729345,
+      "sha256": "b5923f0f16399ceb92df8621da93ca123df5dd43ede340787580f83356d78b71"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-large-menu-100.html",
+      "bytes": 1731705,
+      "sha256": "177e5421a233501557c324628c62f1babcb137dc0538e2ceac4479bdaa03c16c"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-missing-optional-fields.html",
+      "bytes": 10911,
+      "sha256": "9632b9ac9c62d179d7d443a6407386f555c9817a8991bb85073706e4e02db48e"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-multiple-packages-61000.html",
+      "bytes": 1732121,
+      "sha256": "e74ec543b2813f7d38f04ff4eb9f9545c5f95af31bc0ede45168c8d8f2b393b3"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-old-kerala-thattukada.html",
+      "bytes": 1730514,
+      "sha256": "b139244e5bc5c0cc8754bc50fab26ce5ef76b16c2508a2d398dd64a53c6a0a5f"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-oversized-service-scope.html",
+      "bytes": 1737849,
+      "sha256": "63ed5da81801192d93d9d5001ce1d90b2d1caa1c1bcf6f2396c327f3f5f74bfa"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-premium-wedding-431550.html",
+      "bytes": 1744071,
+      "sha256": "2711c7c9edd464275f55f41dc58df10ea5a4a19d8a35f4181c6a5953c80f6aa9"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-security-escaped-content.html",
+      "bytes": 1729922,
+      "sha256": "297e52c433606ad5b122d485b43a26d2800eb24118a62fc2d307fec7fcd4c60d"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-simple-catering.html",
+      "bytes": 1730050,
+      "sha256": "1446ca0e8d341f5c9599a97c08dab2ff568fd5e3c78e3463a3c299df34acda68"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-stage-and-decoration.html",
+      "bytes": 1730362,
+      "sha256": "f049eeca13c7c1d87612f84be8fad241ffc45bc099aab86726ac7e4fc0ea86a4"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/html/agreement-structured-56175.html",
+      "bytes": 1733207,
+      "sha256": "63e563cb5410644509f84dd33e882c6e9b78436c570c1e40aa41fb0154a600db"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-commercial-stress-envelope.json",
+      "bytes": 1723487,
+      "sha256": "29c918d0d237fffa957f3fc27d99e707adcda2bc883ad5d3849c5036ff4cd512"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-commercial-stress-presentation.json",
+      "bytes": 1722938,
+      "sha256": "a5463a6935694cd6fb6c15f0b0a22ae77708afabf323f97a92287be468db0d1a"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-complete-event-244125-envelope.json",
+      "bytes": 1725440,
+      "sha256": "1a3ff0a5b2e7585e6ae5fca1cfbf8eeb8d48e69c9f3d36d58ae14a3ac8aebfa5"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-complete-event-244125-presentation.json",
+      "bytes": 1724771,
+      "sha256": "43199a9d902cb97fd53ed9bc191c8a56ec11200254bdb7465949475f4602c4ac"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-explicit-alternative-terms-envelope.json",
+      "bytes": 1720684,
+      "sha256": "cac03b8eb9d4464141fcec37fbf343ee7f6f986cceefdd9fc839add7d0ffd2ad"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-explicit-alternative-terms-presentation.json",
+      "bytes": 1720349,
+      "sha256": "bf0a2bb878893d63bf645ac9e8afa541e32660a48e84d37aa0086a3ef62f4d75"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-explicit-none-terms-envelope.json",
+      "bytes": 1720581,
+      "sha256": "0f90fb674b5a49c9d1da9392f9c3080ddb6b715b6780142d8a22f1dec35c0734"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-explicit-none-terms-presentation.json",
+      "bytes": 1720246,
+      "sha256": "533e6c940e57f68806ab57c95a32f92f5f8b97f5928d275a43e2fa08b148fa19"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-large-menu-100-envelope.json",
+      "bytes": 1743838,
+      "sha256": "0ef721929c70955446f3035893d58a2fb4f3b587da08df542be5f46c3236acef"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-large-menu-100-presentation.json",
+      "bytes": 1741853,
+      "sha256": "2e24f4f34a9fcd9f82efe05085b29ebe66a7a47a99a5c54dfcc2a66d9acae0aa"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-missing-optional-fields-envelope.json",
+      "bytes": 2273,
+      "sha256": "fc1b5234d32900a488649dd42d070bcf773671670c7137154df9213182ff699e"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-missing-optional-fields-presentation.json",
+      "bytes": 1938,
+      "sha256": "064c41585869e3213818ea89b4669bd8ee5f13f4b93e7d12f96e7eab6e1b11e3"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-multiple-packages-61000-envelope.json",
+      "bytes": 1725161,
+      "sha256": "360f8f02e97947e3b5d330d723d77a758135b3f955f624ceb33a8cb0d9b1e4f8"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-multiple-packages-61000-presentation.json",
+      "bytes": 1724462,
+      "sha256": "fe795d79723031cb17280398fc67f01ea4412d305f05ebc7cf9ff34a0be66757"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-old-kerala-thattukada-envelope.json",
+      "bytes": 1723028,
+      "sha256": "767b88a20c1b1b041ef5ec1dd72b24d0aa37fb2d818f3ec1284bf34d9c941f98"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-old-kerala-thattukada-presentation.json",
+      "bytes": 1722515,
+      "sha256": "e3aff11c4e1d8e0ade4562fdb1627d8ac151415139e434076f40e9655559ceb9"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-oversized-service-scope-envelope.json",
+      "bytes": 1739530,
+      "sha256": "72fc4e522af913bfcd49d4ca86d740219f7ded736c9159cd87e36f04c5586e65"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-oversized-service-scope-presentation.json",
+      "bytes": 1738047,
+      "sha256": "e207ecdf0de77564e0aeac2bcf47e3c6997464b9606d899fdaebd576cbda4086"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-premium-wedding-431550-envelope.json",
+      "bytes": 1745229,
+      "sha256": "61b479ae8559cd283e473837b0fbc2306f192547f097d900b65d5acfa2bae867"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-premium-wedding-431550-presentation.json",
+      "bytes": 1743378,
+      "sha256": "667abe737dc78bc14877f61ace1863439b43e719ab622aeb3f65110b88518fe8"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-security-escaped-content-envelope.json",
+      "bytes": 1720856,
+      "sha256": "d745448f43f135cb2fb48d10ba57093169e96c2eaa0976dc0a9ebee0df8e8b12"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-security-escaped-content-presentation.json",
+      "bytes": 1720503,
+      "sha256": "554d4e1cc85a044e9321f85f098bf857d37a05ca3a15fbfd89d35b2ab0a984f4"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-simple-catering-envelope.json",
+      "bytes": 1722352,
+      "sha256": "3765aed849f3491f4f87f09d95cc736c4c9974e2ce032ef648633e627df33c17"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-simple-catering-presentation.json",
+      "bytes": 1721887,
+      "sha256": "6b8805a90fe603dda58dea3ccc5888eb1608c7985c48b858dd861aa7eb3cf93b"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-stage-and-decoration-envelope.json",
+      "bytes": 1721500,
+      "sha256": "9a121c798579f867f5c2656783de3c09e2921f6e9f778b10b118b203a1fbf1e4"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-stage-and-decoration-presentation.json",
+      "bytes": 1721097,
+      "sha256": "64f179845eff1081d889904b2c3efa888d8a6a3b9efae12a9ea3584981e97f95"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-structured-56175-envelope.json",
+      "bytes": 1726769,
+      "sha256": "6ee484b03fab559db65e9cf7b5533c9d440bd0ce88758e57b1897fc204e606d4"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/samples/agreement-structured-56175-presentation.json",
+      "bytes": 1725994,
+      "sha256": "6272900f9ff5be71fdd3f4fefdf47aa495371238f876ecb3927a82972f5fc77f"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/agreement-html-corrective-negative-tests.json",
+      "bytes": 11398,
+      "sha256": "fb1b70cb01064310df7fc666a34b063fe85d0982346b041a4a95aa62750aec28"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/agreement-html-negative-tests.json",
+      "bytes": 13399,
+      "sha256": "0758d1e867b37d5b2516aaa2db75a6f4bf5e1f97750565d140c09e9ff5689640"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/agreement-html-samples-verification.json",
+      "bytes": 147098,
+      "sha256": "1ddf306a84fa0d274389f30a8aa051c059638d6e4cfecbdccc769bee59da8689"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/browser-qa-results.json",
+      "bytes": 1114,
+      "sha256": "93f53512e847e1e3313aa031cb4d59dfd2efdfa5fc84db6c4621127e51c65af7"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/compiled-smoke-test.json",
+      "bytes": 345,
+      "sha256": "fa9bac119515fb980d7763b0691ef54cfb77d0b5c122fa51ffb734d4057727ff"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/database-preservation-verification.json",
+      "bytes": 2547,
+      "sha256": "a99de5710685d6ffbca93ba3ddbfec31064fb4054a28f319651b16fc2e1e6be8"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/ending-inventory.json",
+      "bytes": 1151,
+      "sha256": "4818dfa81493026f2ab11139d34d4ce4044711c6af51f425479c6d0acf20d11a"
+    },
+    {
+      "path": "artifacts/phase-2d5-3c/verification/starting-inventory.json",
+      "bytes": 1151,
+      "sha256": "4818dfa81493026f2ab11139d34d4ce4044711c6af51f425479c6d0acf20d11a"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-commercial-stress.pdf",
+      "bytes": 1128866,
+      "sha256": "62b2aa219c2089e841867d3191fa8de8438f863f5575b5682378cdb996c38b63"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-complete-event-244125.pdf",
+      "bytes": 1131594,
+      "sha256": "e2ec08a027b8b0cfa7eae8c69f11d09b9c0f66892b7b02530f4169ff4554d98a"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-explicit-alternative-terms.pdf",
+      "bytes": 1124585,
+      "sha256": "1a658bc03120794c317447532a7776679e486174f80792789791f163d019b1fc"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-explicit-none-terms.pdf",
+      "bytes": 1124266,
+      "sha256": "0d8aec2e3a31820237cc98f11b72ee264f9ef0038669acadacf11f5ad8f65f15"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-large-menu-100.pdf",
+      "bytes": 1128356,
+      "sha256": "97f5ff54a431ba4dd786fcfa77457e78d68be7e00f5cdb0d6470340a114623b5"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-missing-optional-fields.pdf",
+      "bytes": 19022,
+      "sha256": "6f8512191d079a4b4461fef222a0914c6a237e46eddbe6a40c3eea85cf5dbdbb"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-multiple-packages-61000.pdf",
+      "bytes": 1128365,
+      "sha256": "bfeb25433a177fd142cd76f1bb91e82db5875e8ad0be8164c6300f95a76c7299"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-old-kerala-thattukada.pdf",
+      "bytes": 1128038,
+      "sha256": "5f1c36030039df222f3eb92db9277670765ba9f1ecd56f11b43e299052c1fc9f"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-oversized-service-scope.pdf",
+      "bytes": 1133700,
+      "sha256": "e728352bb7dee9835ca7f4921572d30f24d57a0bff8ad183c52c730825f35fb2"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-premium-wedding-431550.pdf",
+      "bytes": 1140467,
+      "sha256": "fa3abeee1e43d693fcb2a852d49456b80b6fa97a513d731cd3e139233c2b26c6"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-security-escaped-content.pdf",
+      "bytes": 1125727,
+      "sha256": "072eaa33c293274373555b4b10577f8cd2175558894fbfc229a7a4d613b77bee"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-simple-catering.pdf",
+      "bytes": 1125881,
+      "sha256": "c1f9e8959dda9b3697bab7c8c71435be02570c0fd2da4d2cdb18aecb5513ac38"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-stage-and-decoration.pdf",
+      "bytes": 1127303,
+      "sha256": "39a35db5bd94160cf8e008f36adf686c3caaadfaf593d6ac7c18205de4c83127"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/pdf/agreement-structured-56175.pdf",
+      "bytes": 1129206,
+      "sha256": "099aecae69ea854e53f940ba243e2d855d7b91cf941740b8e2833099b60ad724"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/stress-pdf/agreement-multipage-stress-envelope.json",
+      "bytes": 1734398,
+      "sha256": "e8387095f2d5a662b0a7fea2e937140ce95321c161ddaece27066d0abb9a9877"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/stress-pdf/agreement-multipage-stress-presentation.json",
+      "bytes": 1733977,
+      "sha256": "a77ac4f638e7330e4af60da73ce373494ffe80b22a921c18c727114e8e103da9"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/stress-pdf/agreement-multipage-stress.html",
+      "bytes": 1739743,
+      "sha256": "04b2e4793d9154b75d630c29d4c8c1f5bc00be3d66f81d4520e1c21629f93b6b"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/stress-pdf/agreement-multipage-stress.pdf",
+      "bytes": 1133329,
+      "sha256": "ea3430c3c5fee8c42410cd6d6136e582fba521904374a9b2e6e77f4092f9f4f3"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/agreement-pdf-corrective-negative-tests.json",
+      "bytes": 20563,
+      "sha256": "5103aa174f974ecd9df0a4345facc96f1d599a7142e30c3d40d3942f2b725316"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/agreement-pdf-negative-tests.json",
+      "bytes": 25483,
+      "sha256": "61576d471d859fbd2504a1e01531302b905c40d7f62018a0ed0151219994e107"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/agreement-pdf-samples-verification.json",
+      "bytes": 324320,
+      "sha256": "846bf77378fed55eebc8843a2976cdc1d5e491ad72a52dcca17062793f6b6dbb"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/compiled-smoke-test.json",
+      "bytes": 448,
+      "sha256": "cca929361de866eaf0a9298cc6ea6771bde9b01213df5ba36b277abf75d03230"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/database-preservation-verification.json",
+      "bytes": 2547,
+      "sha256": "a99de5710685d6ffbca93ba3ddbfec31064fb4054a28f319651b16fc2e1e6be8"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/ending-inventory.json",
+      "bytes": 1151,
+      "sha256": "4818dfa81493026f2ab11139d34d4ce4044711c6af51f425479c6d0acf20d11a"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/independent-pdf-parser-check.json",
+      "bytes": 2862,
+      "sha256": "889f29ed3050b0c1ca09414c555f63699555642fa4257f2a066cfd7938a7aa2b"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/starting-inventory.json",
+      "bytes": 1151,
+      "sha256": "4818dfa81493026f2ab11139d34d4ce4044711c6af51f425479c6d0acf20d11a"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/verification/visual-qa-results.json",
+      "bytes": 3433,
+      "sha256": "3d4bcc292c1f0f3e97fd341ae2a8a03641b27840014cd26ba67db0cccfcde45f"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-commercial-stress-sheet.png",
+      "bytes": 125131,
+      "sha256": "5420972c23f29c4af4197217d7c6559aab179c4879551a270d1ebac4d977c4b6"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-complete-event-244125-sheet.png",
+      "bytes": 160865,
+      "sha256": "144f9f65012459d05de060af074159ffb8a57dc25ae5a5cb4d8f71ae23e7f17a"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-explicit-alternative-terms-sheet.png",
+      "bytes": 75040,
+      "sha256": "91efe49668b6117c1599e6b98e84dc290b933853a3ae5d395549bfb20bc6f87b"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-explicit-none-terms-sheet.png",
+      "bytes": 65221,
+      "sha256": "0b8385a28858e927b0d969947486e2c3ee4bc5f6b6024cb7dda12a0e214ccfc0"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-large-menu-100-sheet.png",
+      "bytes": 179408,
+      "sha256": "8f7ce3f9701fa2b4fdb760d8cdc2fc55352aa0a1fbedb2d16c6048b6216c8716"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-missing-optional-fields-sheet.png",
+      "bytes": 53848,
+      "sha256": "6fd1d1cfbaff98c204b629224e3bfdc6fa4fb7bdaf909eb556838c9a35267931"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-multipage-stress-sheet.png",
+      "bytes": 519663,
+      "sha256": "9cd03ab33d99be09a3490e69f387b13e36e5dd7b3a83243678af784c2f0086c2"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-multiple-packages-61000-sheet.png",
+      "bytes": 120998,
+      "sha256": "32376dc926b687090733eddbb5cd984005c44654a5392f3e17e9b6e2a4ce48bb"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-old-kerala-thattukada-sheet.png",
+      "bytes": 103594,
+      "sha256": "59afac9fe76177e61649bcad00f9668ace6c5a108aba0636da8cef3030a9057f"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-oversized-service-scope-sheet.png",
+      "bytes": 253644,
+      "sha256": "181ac531bb7f4619ad336db0f71b060b8ab20d78271dfc53d661c1cc4b5cad81"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-premium-wedding-431550-sheet.png",
+      "bytes": 400658,
+      "sha256": "b6b26f1e54b33acfce3425456d766a3b930db0f7ecc2ba906825041c62e6a86d"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-security-escaped-content-sheet.png",
+      "bytes": 75836,
+      "sha256": "b2bd61badd8fccef1e2c709a1791cf8fc511c9f914d4f17a9556dfcdb7e3a3fe"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-simple-catering-sheet.png",
+      "bytes": 82931,
+      "sha256": "1fdad4ac22581973bb1cde3ccc203e2aa70cf06f80c5c93e9ec6320ecd5fe8b3"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-stage-and-decoration-sheet.png",
+      "bytes": 91716,
+      "sha256": "f78d32faa1b590806729a9855e544c919fa2710ff581dd84084d77967e1f940f"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/contact-sheets/agreement-structured-56175-sheet.png",
+      "bytes": 132118,
+      "sha256": "258b68a17154504883b89323f81d5a6793a4099bbf6c2f171f8d36bf50410737"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-commercial-stress-p1.png",
+      "bytes": 160003,
+      "sha256": "bfe3add363e098a0523e1faba11cca992286265b241468f7b078422455d83c48"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-commercial-stress-p2.png",
+      "bytes": 55435,
+      "sha256": "fd02417dc36047ce169ccceeaddc957c164434ee62343e5312a9107ee21aefee"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-complete-event-244125-p1.png",
+      "bytes": 132966,
+      "sha256": "32d809d2a863ce6c202f9a44a0d971233b1ee8d4fe5c06b848e22a30c366ff85"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-complete-event-244125-p2.png",
+      "bytes": 112407,
+      "sha256": "3729eb3779decb30bd2faf03b7bca2326bb1fe23263506fc5aa32fbc0a5b1809"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-complete-event-244125-p3.png",
+      "bytes": 46086,
+      "sha256": "099fd0784063de7ab72531bbcd0ce89409b4e6b318a054f74281ea2b25f1fab0"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-explicit-alternative-terms-p1.png",
+      "bytes": 133512,
+      "sha256": "a6e14bef60c22b5f68b3af9093144fd148ab900a411817aab384c30fb880a386"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-explicit-none-terms-p1.png",
+      "bytes": 117746,
+      "sha256": "a79c7b3eb68ee553dce6889a22a5c0cceb12c220f4fb2b711e42d18f73225af4"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-large-menu-100-p1.png",
+      "bytes": 141009,
+      "sha256": "3aa09ab39cc288db9e4706defa3b9a04a685a8427fa3c19d29ede5f7ee89c0a4"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-large-menu-100-p2.png",
+      "bytes": 95369,
+      "sha256": "de2dab905ee25ae1a9fa3577d65c696002b9b742b1368ec99edfa90ee5d78ee0"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-large-menu-100-p3.png",
+      "bytes": 48446,
+      "sha256": "4235671e65e91a55d75175e09a5c37d2504f89aa794575bbce65daf90f5be4f9"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-missing-optional-fields-p1.png",
+      "bytes": 86443,
+      "sha256": "df3a3ccb719d7133a894668156f3314050cb8a96f3c1aa385e77369faf96c6e7"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-multipage-stress-p1.png",
+      "bytes": 201155,
+      "sha256": "a276baf94361040fbf6bfa919b0f6bd910bd3034c9cacc20ce9ff3161e6db743"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-multipage-stress-p2.png",
+      "bytes": 219223,
+      "sha256": "6245ab0da0ad9bc861c3198a0bcaa1d115c700ca143e6c3dd2e3eddfe9854a52"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-multipage-stress-p3.png",
+      "bytes": 125992,
+      "sha256": "99aee4c244835174db21d304cc4f3ef83af3832688bbb3f69f40311c90a8541c"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-multipage-stress-p4.png",
+      "bytes": 310438,
+      "sha256": "85cc41b60720350d4d38431b0a9f03f3bd7efd11e583175befd49374ba22e858"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-multiple-packages-61000-p1.png",
+      "bytes": 131711,
+      "sha256": "7e9b5d011b0d6125bc81c427cf737d2c929f35d2aa1f40409ef2793399d7f192"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-multiple-packages-61000-p2.png",
+      "bytes": 82717,
+      "sha256": "44b2d73b717861a581531a5cee9a4ade203b5e28c8e50dbeeffc3e0d33e99744"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-old-kerala-thattukada-p1.png",
+      "bytes": 139216,
+      "sha256": "0c99c7391b37fdb3b234254bd9fb5c2e57b89fdb3b2c25c4cdda4f75a0302ea4"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-old-kerala-thattukada-p2.png",
+      "bytes": 45220,
+      "sha256": "074b98b6e01a50730b9f78838f903a4cc368d28adb1fc17597e1b62b21616f48"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-oversized-service-scope-p1.png",
+      "bytes": 166044,
+      "sha256": "2b95bfa164df3ffc27e2ec82b56a2807f2b4eeaa667905edb03fb29841c75e37"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-oversized-service-scope-p2.png",
+      "bytes": 83608,
+      "sha256": "429424cf9ce67f7dad1a6a63a7f8d152ae01b7c4c6f98de9cd1dc1372fe20d47"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-oversized-service-scope-p3.png",
+      "bytes": 87308,
+      "sha256": "7445ace309b8f12c48a4a3b5fce5222c36253aa834dda7e47d336520507d792f"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-oversized-service-scope-p4.png",
+      "bytes": 87796,
+      "sha256": "c6d5e122e63bc8125c9a91879b7225e5a2214fa5ee94e62c7112dba9e47786c5"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-oversized-service-scope-p5.png",
+      "bytes": 84270,
+      "sha256": "d77718c45f6eb95218285f8db96414036fa12b1b6aea47fbc28caa2345932fd5"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-premium-wedding-431550-p1.png",
+      "bytes": 152559,
+      "sha256": "7db5abf456e9c57eb8957bd6c8d315059efae90dff23deb7d9dd4235af3497c8"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-premium-wedding-431550-p2.png",
+      "bytes": 169819,
+      "sha256": "d0afffce2aebbd7e9e803c5305ee9e6ec50b2966dd7273f1098af17499c75648"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-premium-wedding-431550-p3.png",
+      "bytes": 116532,
+      "sha256": "c470955acd39e9fc1a7fa318c888b39d8811cdc3c0fe94c1fd55e25cb0e3815b"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-premium-wedding-431550-p4.png",
+      "bytes": 106143,
+      "sha256": "108245a5aa02c75d9fe8be341cd10638fbcea7ad8f5030870f41901885fdbdd3"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-premium-wedding-431550-p5.png",
+      "bytes": 121988,
+      "sha256": "360884baccacdbfa7a7d4706a9e1c8389eb0189db0e50ea02c6b77cec9ee619c"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-premium-wedding-431550-p6.png",
+      "bytes": 52527,
+      "sha256": "1a618b62587588ed5397cf0d6885bee31d0646b63a9d2d30c965f72fb0ae16cf"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-security-escaped-content-p1.png",
+      "bytes": 134009,
+      "sha256": "9f7fc753f81a2f564813d0d6c163cbafbcbe8db8ba25fb794784e2dfa96bc98c"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-simple-catering-p1.png",
+      "bytes": 144646,
+      "sha256": "2a6bfd7c0a4969a05c3c2f28d6d72a0e5cbc541a1830eccffd0403da87f29ed7"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-stage-and-decoration-p1.png",
+      "bytes": 123002,
+      "sha256": "be2f891583547f3bed46dff4723c584d22eaa563dc95cba04c6563b9e4a5c62c"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-stage-and-decoration-p2.png",
+      "bytes": 47054,
+      "sha256": "27b34bb6644cafce5a5a6ce6b14ac36d38bd5a19d5ec32835dcdc75d5d6cbf60"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-structured-56175-p1.png",
+      "bytes": 125313,
+      "sha256": "fbe7375a5410678f35fb305aa03c45b0a751589c90cd892117f020c3b7c49964"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/pages/agreement-structured-56175-p2.png",
+      "bytes": 105003,
+      "sha256": "fd9c64f28ba582c3b186a5fec5f711773659f98bd2c9721969a0322466435ad6"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-commercial-stress-p2.png",
+      "bytes": 55435,
+      "sha256": "fd02417dc36047ce169ccceeaddc957c164434ee62343e5312a9107ee21aefee"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-complete-event-244125-p2.png",
+      "bytes": 112407,
+      "sha256": "3729eb3779decb30bd2faf03b7bca2326bb1fe23263506fc5aa32fbc0a5b1809"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-complete-event-244125-p3.png",
+      "bytes": 46086,
+      "sha256": "099fd0784063de7ab72531bbcd0ce89409b4e6b318a054f74281ea2b25f1fab0"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-missing-optional-fields-p1.png",
+      "bytes": 86443,
+      "sha256": "df3a3ccb719d7133a894668156f3314050cb8a96f3c1aa385e77369faf96c6e7"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-multipage-stress-p2.png",
+      "bytes": 219223,
+      "sha256": "6245ab0da0ad9bc861c3198a0bcaa1d115c700ca143e6c3dd2e3eddfe9854a52"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-oversized-service-scope-p2.png",
+      "bytes": 83608,
+      "sha256": "429424cf9ce67f7dad1a6a63a7f8d152ae01b7c4c6f98de9cd1dc1372fe20d47"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-premium-wedding-431550-p1.png",
+      "bytes": 152559,
+      "sha256": "7db5abf456e9c57eb8957bd6c8d315059efae90dff23deb7d9dd4235af3497c8"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-premium-wedding-431550-p5.png",
+      "bytes": 121988,
+      "sha256": "360884baccacdbfa7a7d4706a9e1c8389eb0189db0e50ea02c6b77cec9ee619c"
+    },
+    {
+      "path": "artifacts/phase-2d5-3d/visual-evidence/selected-pages/agreement-premium-wedding-431550-p6.png",
+      "bytes": 52527,
+      "sha256": "1a618b62587588ed5397cf0d6885bee31d0646b63a9d2d30c965f72fb0ae16cf"
+    }
+  ]
+}

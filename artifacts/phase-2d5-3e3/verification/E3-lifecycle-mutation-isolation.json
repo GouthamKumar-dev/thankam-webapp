@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-12-19T12:34:46.382Z",
+  "deferredToPhase2D53E4": [
+    "initiateAgreement concurrency predicates and V2 snapshot creation",
+    "acceptMyPortalAgreement transactional integrity and acceptance guards",
+    "rejectMyPortalAgreement transactional integrity and reason guards",
+    "remove() accepted-quotation deletion locking",
+    "manuallySendQuotationEmail() customerEmail mutation & attachment verification",
+    "E2-OBS-08 candidate issuance non-empty incomplete inventory guard"
+  ],
+  "onlyIntendedAgreementIdArgumentsPassedInEmailDispatch": true,
+  "lifecycleMutationLogicUntouched": true
+}

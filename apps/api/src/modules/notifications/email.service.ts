@@ -1,6 +1,10 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as nodemailer from 'nodemailer';
+import {
+  maskEmailForLog,
+  sanitizeNotificationError,
+} from '../../common/utils/log-redaction.util';
 import { Msg91Service } from './msg91.service';
 
 export interface EmailAttachment {
@@ -20,10 +24,72 @@ export interface SendNotificationEmailOptions {
   attachments?: EmailAttachment[];
 }
 
+export interface SmtpTransportConfig {
+  readonly host: string;
+  readonly port: number;
+  readonly secure: boolean;
+  readonly requireTLS?: boolean;
+  readonly auth: {
+    readonly user: string;
+    readonly pass: string;
+  };
+  readonly tls: {
+    readonly rejectUnauthorized: true;
+    readonly minVersion: 'TLSv1.2';
+    readonly servername: string;
+  };
+}
+
+export function buildSmtpTransportConfig(
+  configService: Pick<ConfigService, 'get'>,
+): SmtpTransportConfig | null {
+  const hostRaw =
+    configService.get<string>('SMTP_HOST') ||
+    (configService.get<string>('SMTP_PASS') ? 'smtp.hostinger.com' : undefined);
+  const host = hostRaw?.trim();
+  const user = (
+    configService.get<string>('SMTP_USER') ||
+    configService.get<string>('SMTP_FROM_EMAIL') ||
+    'info@thankamevents.in'
+  ).trim();
+  const pass = configService.get<string>('SMTP_PASS');
+  if (!host || !user || !pass) {
+    return null;
+  }
+
+  const rawInsecureFlag = configService.get<string>('SMTP_TLS_REJECT_UNAUTHORIZED');
+  if (rawInsecureFlag !== undefined && rawInsecureFlag.trim().toLowerCase() === 'false') {
+    throw new Error(
+      'Insecure SMTP TLS override is prohibited: certificate verification must remain enabled.',
+    );
+  }
+
+  const rawPort = configService.get<string>('SMTP_PORT');
+  const port = rawPort !== undefined && rawPort !== '' ? Number(rawPort) : 465;
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error(`Invalid SMTP_PORT value "${rawPort}".`);
+  }
+
+  const secure = port === 465;
+  return {
+    host,
+    port,
+    secure,
+    ...(secure ? {} : { requireTLS: true }),
+    auth: { user, pass },
+    tls: {
+      rejectUnauthorized: true,
+      minVersion: 'TLSv1.2',
+      servername: host,
+    },
+  };
+}
+
 @Injectable()
 export class EmailNotificationService {
   private readonly logger = new Logger(EmailNotificationService.name);
   private smtpTransporter: nodemailer.Transporter | null = null;
+  private smtpConfigError: string | null = null;
 
   constructor(
     private readonly configService: ConfigService,
@@ -33,31 +99,25 @@ export class EmailNotificationService {
   }
 
   private initSmtp() {
-    const host =
-      this.configService.get<string>('SMTP_HOST') ||
-      (this.configService.get<string>('SMTP_PASS') ? 'smtp.hostinger.com' : undefined);
-    const user =
-      this.configService.get<string>('SMTP_USER') ||
-      this.configService.get<string>('SMTP_FROM_EMAIL') ||
-      'info@thankamevents.in';
-    const pass = this.configService.get<string>('SMTP_PASS');
-    const port = Number(this.configService.get<string>('SMTP_PORT') ?? 465);
-    const secure = port === 465;
+    this.smtpConfigError = null;
+    let smtpConfig: SmtpTransportConfig | null = null;
+    try {
+      smtpConfig = buildSmtpTransportConfig(this.configService);
+    } catch (err) {
+      this.smtpConfigError = sanitizeNotificationError(err);
+      this.smtpTransporter = null;
+      this.logger.error(`Invalid SMTP configuration: ${this.smtpConfigError}`);
+      return;
+    }
 
-    if (host && user && pass) {
+    if (smtpConfig) {
       try {
-        this.smtpTransporter = nodemailer.createTransport({
-          host,
-          port,
-          secure,
-          auth: { user, pass },
-          tls: {
-            rejectUnauthorized: false,
-          },
-        });
-        this.logger.log(`SMTP transporter initialized for ${user}@${host}:${port}`);
+        this.smtpTransporter = nodemailer.createTransport(smtpConfig);
+        this.logger.log(
+          `SMTP transporter initialized with strict TLS verification (${smtpConfig.host}:${smtpConfig.port}, secure=${smtpConfig.secure})`,
+        );
       } catch (err) {
-        this.logger.error('Failed to initialize SMTP transporter', err);
+        this.logger.error(`Failed to initialize SMTP transporter: ${sanitizeNotificationError(err)}`);
       }
     }
   }
@@ -107,18 +167,18 @@ export class EmailNotificationService {
         });
 
         this.logger.log(
-          `Email dispatched via MSG91 (default) to ${options.toEmail} — "${options.subject}"`,
+          `Email dispatched via MSG91 (default) to ${maskEmailForLog(options.toEmail)}`,
         );
         return { success: true, method: 'MSG91' };
       } catch (error: any) {
-        msg91Error = error instanceof Error ? error.message : String(error);
+        msg91Error = sanitizeNotificationError(error);
         this.logger.warn(
-          `MSG91 email delivery failed for ${options.toEmail}: ${msg91Error}. Falling back to SMTP...`,
+          `MSG91 email delivery failed for ${maskEmailForLog(options.toEmail)}: ${msg91Error}. Falling back to SMTP...`,
         );
       }
     } else {
       this.logger.log(
-        `MSG91_AUTH_KEY not configured. Falling back to SMTP for ${options.toEmail}...`,
+        `MSG91_AUTH_KEY not configured. Falling back to SMTP for ${maskEmailForLog(options.toEmail)}...`,
       );
     }
 
@@ -148,12 +208,12 @@ export class EmailNotificationService {
         });
 
         this.logger.log(
-          `Email dispatched via SMTP (fallback) to ${options.toEmail} — "${options.subject}"`,
+          `Email dispatched via SMTP (fallback) to ${maskEmailForLog(options.toEmail)}`,
         );
         return { success: true, method: msg91Attempted ? 'SMTP (fallback)' : 'SMTP' };
       } catch (error: any) {
-        const smtpError = error instanceof Error ? error.message : String(error);
-        this.logger.error(`SMTP fallback delivery failed to ${options.toEmail}: ${smtpError}`);
+        const smtpError = sanitizeNotificationError(error);
+        this.logger.error(`SMTP fallback delivery failed to ${maskEmailForLog(options.toEmail)}: ${smtpError}`);
         return {
           success: false,
           method: 'FAILED',
@@ -164,13 +224,16 @@ export class EmailNotificationService {
 
     // ── Neither Provider Succeeded / Configured ──────────────────────────────
     this.logger.warn(
-      `No email delivery provider succeeded for ${options.toEmail}. MSG91: ${msg91Error || 'Not configured'}. SMTP: Not configured.`,
+      `No email delivery provider succeeded for ${maskEmailForLog(options.toEmail)}. MSG91: ${msg91Error || 'Not configured'}. SMTP: Not configured.`,
     );
 
     return {
       success: false,
       method: 'NONE',
-      error: msg91Error || 'Neither MSG91 nor SMTP is configured in environment.',
+      error:
+        msg91Error ||
+        this.smtpConfigError ||
+        'Neither MSG91 nor SMTP is configured in environment.',
     };
   }
 }

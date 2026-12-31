@@ -1,0 +1,30 @@
+{
+  "allPassed": true,
+  "matrix": [
+    {
+      "scenario": "draft_not_initiated_0_revisions",
+      "expected": "GENUINE_DRAFT_PREVIEW",
+      "status": 200
+    },
+    {
+      "scenario": "v2_initiated_active_revision_selected",
+      "expected": "00361fdc-91a4-4a7c-9660-8342e6cc3eb2",
+      "status": 200
+    },
+    {
+      "scenario": "v1_accepted_acceptedAgreementId_selected",
+      "expected": "6648fad1-e302-4b5f-83ac-e38bcec7aa27",
+      "status": 200
+    },
+    {
+      "scenario": "missing_historical_original",
+      "expected": "AGREEMENT_REVISION_MISSING",
+      "status": 409
+    },
+    {
+      "scenario": "contradictory_not_initiated_with_orphan",
+      "expected": "AGREEMENT_STATE_INCONSISTENT",
+      "status": 409
+    }
+  ]
+}

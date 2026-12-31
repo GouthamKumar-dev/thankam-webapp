@@ -1,0 +1,322 @@
+{
+  "projectionSchemaVersion": 1,
+  "presentationMode": "STRUCTURED",
+  "quotation": {
+    "reference": "PHASE2D3-1798104840227-0",
+    "status": "DRAFT",
+    "date": "2026-12-24T09:34:00.233Z"
+  },
+  "customer": {
+    "name": "[REDACTED FICTIONAL NAME]"
+  },
+  "event": {
+    "date": "2030-01-01T00:00:00.000Z",
+    "type": "Test",
+    "venue": "Test venue",
+    "guestCount": 100
+  },
+  "sections": [
+    {
+      "id": "a19019f0-84c4-47d8-bb2c-8d90bb029e1e",
+      "title": "Stage & Decoration (edited)",
+      "description": null,
+      "sortOrder": 1,
+      "entries": [],
+      "children": [
+        {
+          "id": "d1de2a53-a181-47a8-a960-e369da8af1bf",
+          "title": "Stage Setup",
+          "description": null,
+          "sortOrder": 0,
+          "entries": [
+            {
+              "id": "878d8ad1-b6de-42a1-ba55-6934a82e003e",
+              "name": "Stage package",
+              "kind": "PACKAGE",
+              "packageId": "stage-price",
+              "serviceDetails": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ec6f670e-0cbc-4a20-bf1d-4369cf2757ac",
+          "title": "Entrance Decoration",
+          "description": null,
+          "sortOrder": 1,
+          "entries": [
+            {
+              "id": "cc4d32cf-e651-4458-afc2-ca163ad56354",
+              "name": "Entrance",
+              "kind": "INCLUDED_DISH",
+              "packageId": "stage-price",
+              "serviceDetails": null
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "3dfb6ee6-7e0d-47fe-8fa8-ce64f331be0a",
+      "title": "Sound & Lighting",
+      "description": null,
+      "sortOrder": 2,
+      "entries": [
+        {
+          "id": "b2ef3b1e-7564-4e43-9c8c-fe25f043e716",
+          "name": "Sound",
+          "kind": "SERVICE",
+          "packageId": null,
+          "serviceDetails": null
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "ee207c0d-7367-46da-8560-131464376cdb",
+      "title": "Catering",
+      "description": null,
+      "sortOrder": 4,
+      "entries": [
+        {
+          "id": "25c86fd8-bba9-40a3-bd1b-0d7c8ac15ba4",
+          "name": "Catering package",
+          "kind": "PACKAGE",
+          "packageId": "catering-price",
+          "serviceDetails": null
+        }
+      ],
+      "children": [
+        {
+          "id": "f601491a-8d73-4aef-9101-22e0e759a8e2",
+          "title": "Starters",
+          "description": null,
+          "sortOrder": 1,
+          "entries": [
+            {
+              "id": "3bc2c009-88ee-4601-9fda-d748e57331ec",
+              "name": "Food item",
+              "kind": "ITEM",
+              "packageId": null,
+              "serviceDetails": null
+            },
+            {
+              "id": "af5612da-d9b0-43bc-9350-fd328c85e4ce",
+              "name": "Fictional dish 1",
+              "kind": "INCLUDED_DISH",
+              "packageId": "catering-price",
+              "serviceDetails": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "a4fe0aba-8067-463a-98a3-99d1db09512f",
+          "title": "Old Kerala Style Thattukada",
+          "description": null,
+          "sortOrder": 2,
+          "entries": [
+            {
+              "id": "f1215e2f-1b9c-452b-81f5-665e1b7622e2",
+              "name": "Fictional dish 3",
+              "kind": "INCLUDED_DISH",
+              "packageId": "catering-price",
+              "serviceDetails": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "3399db4e-68d7-4f76-a2bc-d1873d580610",
+          "title": "Main Course",
+          "description": null,
+          "sortOrder": 3,
+          "entries": [
+            {
+              "id": "316e1d07-f854-4739-b9cc-8046e420954d",
+              "name": "Fictional dish 2",
+              "kind": "INCLUDED_DISH",
+              "packageId": "catering-price",
+              "serviceDetails": null
+            },
+            {
+              "id": "71d5cba5-c72d-4bb5-ac3f-6bf14d761638",
+              "name": "Fictional dish 0",
+              "kind": "INCLUDED_DISH",
+              "packageId": "catering-price",
+              "serviceDetails": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "c7e060b9-1600-405d-bdee-3d3db67f3b9c",
+          "title": "Desserts",
+          "description": null,
+          "sortOrder": 4,
+          "entries": [
+            {
+              "id": "3d75eae0-5a30-4130-b5ee-cc46eb8ccf21",
+              "name": "Fictional dish 4",
+              "kind": "INCLUDED_DISH",
+              "packageId": "catering-price",
+              "serviceDetails": null
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "unsectionedEntries": [
+    {
+      "id": "151791b8-e72e-4580-8101-eb493e20308b",
+      "name": "Counter setup",
+      "kind": "SERVICE",
+      "packageId": null,
+      "serviceDetails": {
+        "schemaVersion": 1,
+        "description": "Fictional counter",
+        "specifications": [
+          {
+            "label": "Style",
+            "value": "Traditional"
+          }
+        ],
+        "components": [],
+        "inclusions": [],
+        "exclusions": [],
+        "customerNotes": null
+      }
+    }
+  ],
+  "commercialPackages": [
+    {
+      "id": "catering-price",
+      "lineId": "25c86fd8-bba9-40a3-bd1b-0d7c8ac15ba4",
+      "name": "Catering package",
+      "displayReference": "Package A",
+      "pricingMode": "PER_PERSON",
+      "quantity": "100",
+      "unit": "person",
+      "rate": "300",
+      "amount": "30000",
+      "includedEntryIds": [
+        "316e1d07-f854-4739-b9cc-8046e420954d",
+        "3d75eae0-5a30-4130-b5ee-cc46eb8ccf21",
+        "af5612da-d9b0-43bc-9350-fd328c85e4ce",
+        "f1215e2f-1b9c-452b-81f5-665e1b7622e2",
+        "71d5cba5-c72d-4bb5-ac3f-6bf14d761638"
+      ],
+      "sectionId": "ee207c0d-7367-46da-8560-131464376cdb",
+      "serviceDetails": null
+    },
+    {
+      "id": "stage-price",
+      "lineId": "878d8ad1-b6de-42a1-ba55-6934a82e003e",
+      "name": "Stage package",
+      "displayReference": "Package B",
+      "pricingMode": "FIXED",
+      "quantity": "1",
+      "unit": "group",
+      "rate": "15000",
+      "amount": "15000",
+      "includedEntryIds": [
+        "cc4d32cf-e651-4458-afc2-ca163ad56354"
+      ],
+      "sectionId": "d1de2a53-a181-47a8-a960-e369da8af1bf",
+      "serviceDetails": {
+        "schemaVersion": 1,
+        "description": "Fictional stage",
+        "specifications": [
+          {
+            "label": "Dimensions",
+            "value": "24 × 12 ft"
+          }
+        ],
+        "components": [
+          {
+            "name": "Lights",
+            "description": null,
+            "quantity": "10",
+            "unit": "Nos",
+            "notes": null
+          }
+        ],
+        "inclusions": [],
+        "exclusions": [],
+        "customerNotes": null
+      }
+    }
+  ],
+  "commercialSummary": {
+    "rows": [
+      {
+        "id": "25c86fd8-bba9-40a3-bd1b-0d7c8ac15ba4",
+        "name": "Catering package",
+        "kind": "GROUP",
+        "packageId": "catering-price",
+        "quantity": "100",
+        "unit": "person",
+        "rate": "300",
+        "amount": "30000"
+      },
+      {
+        "id": "3bc2c009-88ee-4601-9fda-d748e57331ec",
+        "name": "Food item",
+        "kind": "ITEM",
+        "packageId": null,
+        "quantity": "50",
+        "unit": "item",
+        "rate": "40",
+        "amount": "2000"
+      },
+      {
+        "id": "878d8ad1-b6de-42a1-ba55-6934a82e003e",
+        "name": "Stage package",
+        "kind": "GROUP",
+        "packageId": "stage-price",
+        "quantity": "1",
+        "unit": "group",
+        "rate": "15000",
+        "amount": "15000"
+      },
+      {
+        "id": "b2ef3b1e-7564-4e43-9c8c-fe25f043e716",
+        "name": "Sound",
+        "kind": "SERVICE",
+        "packageId": null,
+        "quantity": "2",
+        "unit": "item",
+        "rate": "2500",
+        "amount": "5000"
+      },
+      {
+        "id": "151791b8-e72e-4580-8101-eb493e20308b",
+        "name": "Counter setup",
+        "kind": "SERVICE",
+        "packageId": null,
+        "quantity": "1",
+        "unit": "item",
+        "rate": "2000",
+        "amount": "2000"
+      }
+    ],
+    "subtotal": "54000",
+    "discount": "1000",
+    "extraCharges": "500",
+    "taxable": "53500.00",
+    "gstPercent": "5",
+    "gst": "2675",
+    "total": "56175"
+  },
+  "terms": {
+    "notes": null,
+    "terms": null
+  },
+  "review": {
+    "commercialVersion": 2,
+    "reviewVersion": 2
+  }
+}

@@ -1,0 +1,4673 @@
+{
+  "sampleCount": 14,
+  "allVerified": true,
+  "results": [
+    {
+      "sample": "agreement-structured-56175.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 8,
+          "actual": 8
+        },
+        "menuOccurrences": {
+          "expected": 6,
+          "actual": 6
+        },
+        "packageScopeOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "serviceDetailsBlocks": {
+          "expected": 0,
+          "actual": 0
+        },
+        "commercialRows": {
+          "expected": 5,
+          "actual": 5
+        },
+        "totalsRows": {
+          "expected": 6,
+          "actual": 6
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "c1111111-1111-4111-8111-111111111111",
+        "quotationReference": "Q-2030-SAMPLE-56175",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "Fictional Customer B",
+        "eventType": "Engagement Ceremony",
+        "eventDate": "14 Feb 2030",
+        "venue": "Fictional Courtyard Venue",
+        "guestCount": "100",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c1111111-1111-4111-8111-111111111111",
+        "orderedSectionHeadings": [
+          {
+            "sectionId": "catering",
+            "parentSectionId": null,
+            "title": "Catering",
+            "level": 1,
+            "description": null
+          },
+          {
+            "sectionId": "welcome",
+            "parentSectionId": "catering",
+            "title": "welcome",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "starters",
+            "parentSectionId": "catering",
+            "title": "starters",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "main",
+            "parentSectionId": "catering",
+            "title": "main",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "thattukada",
+            "parentSectionId": "catering",
+            "title": "thattukada",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "desserts",
+            "parentSectionId": "catering",
+            "title": "desserts",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "stage",
+            "parentSectionId": null,
+            "title": "Stage",
+            "level": 1,
+            "description": null
+          },
+          {
+            "sectionId": "sound",
+            "parentSectionId": null,
+            "title": "Sound",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "orderedMenuOccurrences": [
+          {
+            "entryId": "dish-0",
+            "name": "Dish 0",
+            "packageRef": "Package A",
+            "sectionId": "welcome",
+            "sectionTitle": "welcome"
+          },
+          {
+            "entryId": "dish-1",
+            "name": "Dish 1",
+            "packageRef": "Package A",
+            "sectionId": "starters",
+            "sectionTitle": "starters"
+          },
+          {
+            "entryId": "dish-2",
+            "name": "Dish 2",
+            "packageRef": "Package A",
+            "sectionId": "main",
+            "sectionTitle": "main"
+          },
+          {
+            "entryId": "dish-3",
+            "name": "Dish 3",
+            "packageRef": "Package A",
+            "sectionId": "thattukada",
+            "sectionTitle": "thattukada"
+          },
+          {
+            "entryId": "dish-4",
+            "name": "Dish 4",
+            "packageRef": "Package A",
+            "sectionId": "desserts",
+            "sectionTitle": "desserts"
+          },
+          {
+            "entryId": "stage-child",
+            "name": "Stage component",
+            "packageRef": "Package B",
+            "sectionId": "stage",
+            "sectionTitle": "Stage"
+          }
+        ],
+        "serviceScopeEntries": [
+          {
+            "entryId": "catering-charge",
+            "fallbackPackageId": null,
+            "ownerName": "Catering",
+            "expectedTitle": "Catering [Package A] Per-Person Package",
+            "kind": "PACKAGE",
+            "packageRef": "Package A",
+            "sectionId": "catering",
+            "sectionTitle": "Catering",
+            "details": null
+          },
+          {
+            "entryId": "food",
+            "fallbackPackageId": null,
+            "ownerName": "Food item",
+            "expectedTitle": "Food item",
+            "kind": "ITEM",
+            "packageRef": null,
+            "sectionId": "starters",
+            "sectionTitle": "starters",
+            "details": null
+          },
+          {
+            "entryId": "counter",
+            "fallbackPackageId": null,
+            "ownerName": "Counter setup",
+            "expectedTitle": "Counter setup",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "thattukada",
+            "sectionTitle": "thattukada",
+            "details": null
+          },
+          {
+            "entryId": "stage-charge",
+            "fallbackPackageId": null,
+            "ownerName": "Stage",
+            "expectedTitle": "Stage [Package B] Fixed Package",
+            "kind": "PACKAGE",
+            "packageRef": "Package B",
+            "sectionId": "stage",
+            "sectionTitle": "Stage",
+            "details": null
+          },
+          {
+            "entryId": "sound-line",
+            "fallbackPackageId": null,
+            "ownerName": "Sound",
+            "expectedTitle": "Sound",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "sound",
+            "sectionTitle": "Sound",
+            "details": null
+          }
+        ],
+        "packageScopeCount": 0,
+        "commercialRows": [
+          {
+            "rowId": "catering-charge",
+            "particulars": "Catering [Package A]",
+            "quantity": "100",
+            "unit": "person",
+            "rate": "₹300.00",
+            "amount": "₹30,000.00"
+          },
+          {
+            "rowId": "food",
+            "particulars": "Food item",
+            "quantity": "50",
+            "unit": "plate",
+            "rate": "₹40.00",
+            "amount": "₹2,000.00"
+          },
+          {
+            "rowId": "stage-charge",
+            "particulars": "Stage [Package B] (Fixed)",
+            "quantity": "1",
+            "unit": "set",
+            "rate": "₹15,000.00",
+            "amount": "₹15,000.00"
+          },
+          {
+            "rowId": "sound-line",
+            "particulars": "Sound",
+            "quantity": "2",
+            "unit": "service",
+            "rate": "₹2,500.00",
+            "amount": "₹5,000.00"
+          },
+          {
+            "rowId": "counter",
+            "particulars": "Counter setup",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹2,000.00",
+            "amount": "₹2,000.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹54,000.00"
+          },
+          {
+            "label": "Discount",
+            "value": "− ₹1,000.00"
+          },
+          {
+            "label": "Additional Charges",
+            "value": "+ ₹500.00"
+          },
+          {
+            "label": "Taxable Amount",
+            "value": "₹53,500.00"
+          },
+          {
+            "label": "GST (5%)",
+            "value": "₹2,675.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹56,175.00"
+          }
+        ],
+        "customerNotes": null,
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "SAVED_QUOTATION_TERMS",
+          "content": "1. Fictional agreement condition B."
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c1111111-1111-4111-8111-111111111111",
+        "metaPairCount": 9,
+        "headings": [
+          {
+            "sectionId": "catering",
+            "parentSectionId": null,
+            "title": "Catering",
+            "level": 1,
+            "description": null
+          },
+          {
+            "sectionId": "welcome",
+            "parentSectionId": "catering",
+            "title": "welcome",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "starters",
+            "parentSectionId": "catering",
+            "title": "starters",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "main",
+            "parentSectionId": "catering",
+            "title": "main",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "thattukada",
+            "parentSectionId": "catering",
+            "title": "thattukada",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "desserts",
+            "parentSectionId": "catering",
+            "title": "desserts",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "stage",
+            "parentSectionId": null,
+            "title": "Stage",
+            "level": 1,
+            "description": null
+          },
+          {
+            "sectionId": "sound",
+            "parentSectionId": null,
+            "title": "Sound",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "menuOccurrenceCount": 6,
+        "serviceScopeBlockCount": 0,
+        "packageScopeBlockCount": 0,
+        "commercialRowCount": 5,
+        "totalsRowCount": 6,
+        "applicableTermsBoxCount": 1
+      },
+      "payloadSha256": "6a6ee87a0101618c82b7fa881bcf9d890f2e771fe131a34e4f355a5a4e820c6e",
+      "htmlSha256": "63e563cb5410644509f84dd33e882c6e9b78436c570c1e40aa41fb0154a600db",
+      "htmlBytes": 1733207,
+      "total": "56175"
+    },
+    {
+      "sample": "agreement-complete-event-244125.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 3,
+          "actual": 3
+        },
+        "menuOccurrences": {
+          "expected": 1,
+          "actual": 1
+        },
+        "packageScopeOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "serviceDetailsBlocks": {
+          "expected": 1,
+          "actual": 1
+        },
+        "commercialRows": {
+          "expected": 6,
+          "actual": 6
+        },
+        "totalsRows": {
+          "expected": 6,
+          "actual": 6
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "c2222222-2222-4222-8222-222222222222",
+        "quotationReference": "Q-2030-SAMPLE-244125",
+        "commercialVersionLabel": "v2",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "Fictional Complete Event",
+        "eventType": "Wedding Reception",
+        "eventDate": "10 Mar 2030",
+        "venue": "Fictional Grand Auditorium",
+        "guestCount": "150",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c2222222-2222-4222-8222-222222222222",
+        "orderedSectionHeadings": [
+          {
+            "sectionId": "cat",
+            "parentSectionId": null,
+            "title": "Catering",
+            "level": 1,
+            "description": "Curated reception menu"
+          },
+          {
+            "sectionId": "thattu",
+            "parentSectionId": "cat",
+            "title": "Old Kerala Style Thattukada",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "stage",
+            "parentSectionId": null,
+            "title": "Stage & Decoration",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "orderedMenuOccurrences": [
+          {
+            "entryId": "d1",
+            "name": "Pazhampori",
+            "packageRef": null,
+            "sectionId": "thattu",
+            "sectionTitle": "Old Kerala Style Thattukada"
+          }
+        ],
+        "serviceScopeEntries": [
+          {
+            "entryId": "c1",
+            "fallbackPackageId": null,
+            "ownerName": "Catering Package",
+            "expectedTitle": "Catering Package Per-Person Package",
+            "kind": "PACKAGE",
+            "packageRef": null,
+            "sectionId": "cat",
+            "sectionTitle": "Catering",
+            "details": null
+          },
+          {
+            "entryId": "tht",
+            "fallbackPackageId": null,
+            "ownerName": "Thattukada setup",
+            "expectedTitle": "Thattukada setup",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "thattu",
+            "sectionTitle": "Old Kerala Style Thattukada",
+            "details": null
+          },
+          {
+            "entryId": "stg",
+            "fallbackPackageId": null,
+            "ownerName": "Premium Wedding Stage",
+            "expectedTitle": "Premium Wedding Stage",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "stage",
+            "sectionTitle": "Stage & Decoration",
+            "details": {
+              "schemaVersion": 1,
+              "description": "Elegant wedding stage",
+              "specifications": [
+                {
+                  "label": "Dimensions",
+                  "value": "24 × 12 ft"
+                },
+                {
+                  "label": "Theme",
+                  "value": "Ivory & Gold"
+                }
+              ],
+              "components": [
+                {
+                  "name": "Stage platform",
+                  "description": "Reinforced",
+                  "quantity": "1",
+                  "unit": "Set",
+                  "notes": "Carpeted"
+                }
+              ],
+              "inclusions": [
+                "Installation",
+                "Dismantling"
+              ],
+              "exclusions": [
+                "Venue rental"
+              ],
+              "customerNotes": "Handover 2 hours prior."
+            }
+          },
+          {
+            "entryId": "ent",
+            "fallbackPackageId": null,
+            "ownerName": "Entrance Decoration",
+            "expectedTitle": "Entrance Decoration",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "stage",
+            "sectionTitle": "Stage & Decoration",
+            "details": null
+          },
+          {
+            "entryId": "snd",
+            "fallbackPackageId": null,
+            "ownerName": "Sound & Lighting",
+            "expectedTitle": "Sound & Lighting",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "stage",
+            "sectionTitle": "Stage & Decoration",
+            "details": null
+          },
+          {
+            "entryId": "fur",
+            "fallbackPackageId": null,
+            "ownerName": "Furniture",
+            "expectedTitle": "Furniture",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "stage",
+            "sectionTitle": "Stage & Decoration",
+            "details": null
+          }
+        ],
+        "packageScopeCount": 0,
+        "commercialRows": [
+          {
+            "rowId": "c1",
+            "particulars": "Catering Package",
+            "quantity": "150",
+            "unit": "person",
+            "rate": "₹850.00",
+            "amount": "₹1,27,500.00"
+          },
+          {
+            "rowId": "stg",
+            "particulars": "Premium Wedding Stage",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹45,000.00",
+            "amount": "₹45,000.00"
+          },
+          {
+            "rowId": "ent",
+            "particulars": "Entrance Decoration",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹15,000.00",
+            "amount": "₹15,000.00"
+          },
+          {
+            "rowId": "snd",
+            "particulars": "Sound & Lighting",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹25,000.00",
+            "amount": "₹25,000.00"
+          },
+          {
+            "rowId": "fur",
+            "particulars": "Furniture",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹18,000.00",
+            "amount": "₹18,000.00"
+          },
+          {
+            "rowId": "tht",
+            "particulars": "Thattukada setup",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹5,000.00",
+            "amount": "₹5,000.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹2,35,500.00"
+          },
+          {
+            "label": "Discount",
+            "value": "− ₹5,000.00"
+          },
+          {
+            "label": "Additional Charges",
+            "value": "+ ₹2,000.00"
+          },
+          {
+            "label": "Taxable Amount",
+            "value": "₹2,32,500.00"
+          },
+          {
+            "label": "GST (5%)",
+            "value": "₹11,625.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹2,44,125.00"
+          }
+        ],
+        "customerNotes": "Arrive 2 hours prior.",
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "SAVED_QUOTATION_TERMS",
+          "content": "1. Fictional booking term one.\n2. Fictional booking term two."
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c2222222-2222-4222-8222-222222222222",
+        "metaPairCount": 9,
+        "headings": [
+          {
+            "sectionId": "cat",
+            "parentSectionId": null,
+            "title": "Catering",
+            "level": 1,
+            "description": "Curated reception menu"
+          },
+          {
+            "sectionId": "thattu",
+            "parentSectionId": "cat",
+            "title": "Old Kerala Style Thattukada",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "stage",
+            "parentSectionId": null,
+            "title": "Stage & Decoration",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "menuOccurrenceCount": 1,
+        "serviceScopeBlockCount": 1,
+        "packageScopeBlockCount": 0,
+        "commercialRowCount": 6,
+        "totalsRowCount": 6,
+        "applicableTermsBoxCount": 1
+      },
+      "payloadSha256": "9d6d4c72b936bba457d337b735355abd98e3100cef4c7e737a9dea9d07d38f11",
+      "htmlSha256": "2c6fc6765702662cdcbc6b04622a9ad976f9dbcb4fff527ffbd2094dd13440f6",
+      "htmlBytes": 1733407,
+      "total": "244125"
+    },
+    {
+      "sample": "agreement-multiple-packages-61000.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 3,
+          "actual": 3
+        },
+        "menuOccurrences": {
+          "expected": 3,
+          "actual": 3
+        },
+        "packageScopeOccurrences": {
+          "expected": 1,
+          "actual": 1
+        },
+        "serviceDetailsBlocks": {
+          "expected": 1,
+          "actual": 1
+        },
+        "commercialRows": {
+          "expected": 6,
+          "actual": 6
+        },
+        "totalsRows": {
+          "expected": 2,
+          "actual": 2
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "c3333333-3333-4333-8333-333333333333",
+        "quotationReference": "Q-2030-SAMPLE-61000",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "Fictional Multi",
+        "eventType": "Corporate",
+        "eventDate": "01 May 2030",
+        "venue": "Hall D",
+        "guestCount": "100",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c3333333-3333-4333-8333-333333333333",
+        "orderedSectionHeadings": [
+          {
+            "sectionId": "a",
+            "parentSectionId": null,
+            "title": "Catering",
+            "level": 1,
+            "description": null
+          },
+          {
+            "sectionId": "b",
+            "parentSectionId": null,
+            "title": "Catering",
+            "level": 1,
+            "description": null
+          },
+          {
+            "sectionId": null,
+            "parentSectionId": null,
+            "title": "Additional Items & Services",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "orderedMenuOccurrences": [
+          {
+            "entryId": "d1",
+            "name": "Appam",
+            "packageRef": "Package A",
+            "sectionId": "a",
+            "sectionTitle": "Catering"
+          },
+          {
+            "entryId": "d2",
+            "name": "Appam",
+            "packageRef": "Package B",
+            "sectionId": "b",
+            "sectionTitle": "Catering"
+          },
+          {
+            "entryId": "d3",
+            "name": "Pazhampori",
+            "packageRef": "Package C",
+            "sectionId": null,
+            "sectionTitle": "Additional Items & Services"
+          }
+        ],
+        "serviceScopeEntries": [
+          {
+            "entryId": "g1",
+            "fallbackPackageId": null,
+            "ownerName": "Gold Package",
+            "expectedTitle": "Gold Package [Package A] Per-Person Package",
+            "kind": "PACKAGE",
+            "packageRef": "Package A",
+            "sectionId": "a",
+            "sectionTitle": "Catering",
+            "details": {
+              "schemaVersion": 1,
+              "description": "Gold A Scope",
+              "specifications": [],
+              "components": [],
+              "inclusions": [],
+              "exclusions": [],
+              "customerNotes": null
+            }
+          },
+          {
+            "entryId": "i1",
+            "fallbackPackageId": null,
+            "ownerName": "Juice",
+            "expectedTitle": "Juice",
+            "kind": "ITEM",
+            "packageRef": null,
+            "sectionId": "a",
+            "sectionTitle": "Catering",
+            "details": null
+          },
+          {
+            "entryId": "z1",
+            "fallbackPackageId": null,
+            "ownerName": "Free Water",
+            "expectedTitle": "Free Water",
+            "kind": "ITEM",
+            "packageRef": null,
+            "sectionId": "a",
+            "sectionTitle": "Catering",
+            "details": null
+          },
+          {
+            "entryId": "g2",
+            "fallbackPackageId": null,
+            "ownerName": "Gold Package",
+            "expectedTitle": "Gold Package [Package B] Per-Person Package",
+            "kind": "PACKAGE",
+            "packageRef": "Package B",
+            "sectionId": "b",
+            "sectionTitle": "Catering",
+            "details": null
+          },
+          {
+            "entryId": "g3",
+            "fallbackPackageId": null,
+            "ownerName": "Fixed Snacks",
+            "expectedTitle": "Fixed Snacks [Package C] Fixed Package",
+            "kind": "PACKAGE",
+            "packageRef": "Package C",
+            "sectionId": null,
+            "sectionTitle": "Additional Items & Services",
+            "details": null
+          },
+          {
+            "entryId": "s1",
+            "fallbackPackageId": null,
+            "ownerName": "Setup",
+            "expectedTitle": "Setup",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": null,
+            "sectionTitle": "Additional Items & Services",
+            "details": null
+          }
+        ],
+        "packageScopeCount": 1,
+        "commercialRows": [
+          {
+            "rowId": "g1",
+            "particulars": "Gold Package [Package A]",
+            "quantity": "100",
+            "unit": "person",
+            "rate": "₹250.00",
+            "amount": "₹25,000.00"
+          },
+          {
+            "rowId": "g2",
+            "particulars": "Gold Package [Package B]",
+            "quantity": "60",
+            "unit": "person",
+            "rate": "₹350.00",
+            "amount": "₹21,000.00"
+          },
+          {
+            "rowId": "g3",
+            "particulars": "Fixed Snacks [Package C] (Fixed)",
+            "quantity": "1",
+            "unit": "set",
+            "rate": "₹8,000.00",
+            "amount": "₹8,000.00"
+          },
+          {
+            "rowId": "i1",
+            "particulars": "Juice",
+            "quantity": "50",
+            "unit": "glass",
+            "rate": "₹40.00",
+            "amount": "₹2,000.00"
+          },
+          {
+            "rowId": "s1",
+            "particulars": "Setup",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹5,000.00",
+            "amount": "₹5,000.00"
+          },
+          {
+            "rowId": "z1",
+            "particulars": "Free Water",
+            "quantity": "1",
+            "unit": "unit",
+            "rate": "₹0.00",
+            "amount": "₹0.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹61,000.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹61,000.00"
+          }
+        ],
+        "customerNotes": null,
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "EXPLICIT_NONE",
+          "content": ""
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c3333333-3333-4333-8333-333333333333",
+        "metaPairCount": 9,
+        "headings": [
+          {
+            "sectionId": "a",
+            "parentSectionId": null,
+            "title": "Catering",
+            "level": 1,
+            "description": null
+          },
+          {
+            "sectionId": "b",
+            "parentSectionId": null,
+            "title": "Catering",
+            "level": 1,
+            "description": null
+          },
+          {
+            "sectionId": null,
+            "parentSectionId": null,
+            "title": "Additional Items & Services",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "menuOccurrenceCount": 3,
+        "serviceScopeBlockCount": 1,
+        "packageScopeBlockCount": 1,
+        "commercialRowCount": 6,
+        "totalsRowCount": 2,
+        "applicableTermsBoxCount": 0
+      },
+      "payloadSha256": "992e3f1b0337c943e02be7ef996adc003a78455e9fad78e1a535a40584432de4",
+      "htmlSha256": "e74ec543b2813f7d38f04ff4eb9f9545c5f95af31bc0ede45168c8d8f2b393b3",
+      "htmlBytes": 1732121,
+      "total": "61000"
+    },
+    {
+      "sample": "agreement-premium-wedding-431550.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 9,
+          "actual": 9
+        },
+        "menuOccurrences": {
+          "expected": 42,
+          "actual": 42
+        },
+        "packageScopeOccurrences": {
+          "expected": 1,
+          "actual": 1
+        },
+        "serviceDetailsBlocks": {
+          "expected": 6,
+          "actual": 6
+        },
+        "commercialRows": {
+          "expected": 7,
+          "actual": 7
+        },
+        "totalsRows": {
+          "expected": 6,
+          "actual": 6
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "c4444444-4444-4444-8444-444444444444",
+        "quotationReference": "Q-2030-SAMPLE-WEDDING",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "Fictional Wedding Host",
+        "eventType": "Wedding Reception & Sadya",
+        "eventDate": "24 Nov 2030",
+        "venue": "Fictional Lakefront Convention Centre, Kollam",
+        "guestCount": "300",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c4444444-4444-4444-8444-444444444444",
+        "orderedSectionHeadings": [
+          {
+            "sectionId": "catering",
+            "parentSectionId": null,
+            "title": "Catering & Culinary Experience",
+            "level": 1,
+            "description": "Curated multi-course reception menu"
+          },
+          {
+            "sectionId": "welcome",
+            "parentSectionId": "catering",
+            "title": "Welcome Drinks",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "starters",
+            "parentSectionId": "catering",
+            "title": "Starters",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "mains",
+            "parentSectionId": "catering",
+            "title": "Main Course",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "salads",
+            "parentSectionId": "catering",
+            "title": "Salads & Accompaniments",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "thattukada",
+            "parentSectionId": "catering",
+            "title": "Old Kerala Style Thattukada",
+            "level": 2,
+            "description": "Live evening street-food experience"
+          },
+          {
+            "sectionId": "desserts",
+            "parentSectionId": "catering",
+            "title": "Desserts",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "beverages",
+            "parentSectionId": "catering",
+            "title": "Hot Beverages",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "event-services",
+            "parentSectionId": null,
+            "title": "Event Production & Infrastructure",
+            "level": 1,
+            "description": "Complete stage, decor, audio-visual, and seating"
+          }
+        ],
+        "orderedMenuOccurrences": [
+          {
+            "entryId": "wd-0",
+            "name": "Mint Lime Cooler",
+            "packageRef": "Package A",
+            "sectionId": "welcome",
+            "sectionTitle": "Welcome Drinks"
+          },
+          {
+            "entryId": "wd-1",
+            "name": "Watermelon Basil Fresher",
+            "packageRef": "Package A",
+            "sectionId": "welcome",
+            "sectionTitle": "Welcome Drinks"
+          },
+          {
+            "entryId": "wd-2",
+            "name": "Pineapple Ginger Fizz",
+            "packageRef": "Package A",
+            "sectionId": "welcome",
+            "sectionTitle": "Welcome Drinks"
+          },
+          {
+            "entryId": "wd-3",
+            "name": "Tender Coconut Water",
+            "packageRef": "Package A",
+            "sectionId": "welcome",
+            "sectionTitle": "Welcome Drinks"
+          },
+          {
+            "entryId": "st-0",
+            "name": "Chicken Tikka Skewers",
+            "packageRef": "Package A",
+            "sectionId": "starters",
+            "sectionTitle": "Starters"
+          },
+          {
+            "entryId": "st-1",
+            "name": "Paneer Malai Tikka",
+            "packageRef": "Package A",
+            "sectionId": "starters",
+            "sectionTitle": "Starters"
+          },
+          {
+            "entryId": "st-2",
+            "name": "Crispy Cauliflower Manchurian",
+            "packageRef": "Package A",
+            "sectionId": "starters",
+            "sectionTitle": "Starters"
+          },
+          {
+            "entryId": "st-3",
+            "name": "Mutton Pepper Fry",
+            "packageRef": "Package A",
+            "sectionId": "starters",
+            "sectionTitle": "Starters"
+          },
+          {
+            "entryId": "st-4",
+            "name": "Fish Finger with Tartar",
+            "packageRef": "Package A",
+            "sectionId": "starters",
+            "sectionTitle": "Starters"
+          },
+          {
+            "entryId": "st-5",
+            "name": "Vegetable Spring Rolls",
+            "packageRef": "Package A",
+            "sectionId": "starters",
+            "sectionTitle": "Starters"
+          },
+          {
+            "entryId": "mc-0",
+            "name": "Malabar Chicken Biriyani",
+            "packageRef": "Package A",
+            "sectionId": "mains",
+            "sectionTitle": "Main Course"
+          },
+          {
+            "entryId": "mc-1",
+            "name": "Ghee Rice",
+            "packageRef": "Package A",
+            "sectionId": "mains",
+            "sectionTitle": "Main Course"
+          },
+          {
+            "entryId": "mc-2",
+            "name": "Appam",
+            "packageRef": "Package A",
+            "sectionId": "mains",
+            "sectionTitle": "Main Course"
+          },
+          {
+            "entryId": "mc-3",
+            "name": "Kerala Parotta",
+            "packageRef": "Package A",
+            "sectionId": "mains",
+            "sectionTitle": "Main Course"
+          },
+          {
+            "entryId": "mc-4",
+            "name": "Butter Naan",
+            "packageRef": "Package A",
+            "sectionId": "mains",
+            "sectionTitle": "Main Course"
+          },
+          {
+            "entryId": "mc-5",
+            "name": "Malabar Chicken Curry",
+            "packageRef": "Package A",
+            "sectionId": "mains",
+            "sectionTitle": "Main Course"
+          },
+          {
+            "entryId": "mc-6",
+            "name": "Mutton Rogan Josh",
+            "packageRef": "Package A",
+            "sectionId": "mains",
+            "sectionTitle": "Main Course"
+          },
+          {
+            "entryId": "mc-7",
+            "name": "Fish Moilee",
+            "packageRef": "Package A",
+            "sectionId": "mains",
+            "sectionTitle": "Main Course"
+          },
+          {
+            "entryId": "mc-8",
+            "name": "Paneer Butter Masala",
+            "packageRef": "Package A",
+            "sectionId": "mains",
+            "sectionTitle": "Main Course"
+          },
+          {
+            "entryId": "mc-9",
+            "name": "Dal Tadka",
+            "packageRef": "Package A",
+            "sectionId": "mains",
+            "sectionTitle": "Main Course"
+          },
+          {
+            "entryId": "mc-10",
+            "name": "Vegetable Kurma",
+            "packageRef": "Package A",
+            "sectionId": "mains",
+            "sectionTitle": "Main Course"
+          },
+          {
+            "entryId": "mc-11",
+            "name": "Steamed Matta Rice",
+            "packageRef": "Package A",
+            "sectionId": "mains",
+            "sectionTitle": "Main Course"
+          },
+          {
+            "entryId": "sl-0",
+            "name": "Garden Green Salad",
+            "packageRef": "Package A",
+            "sectionId": "salads",
+            "sectionTitle": "Salads & Accompaniments"
+          },
+          {
+            "entryId": "sl-1",
+            "name": "Pineapple Raita",
+            "packageRef": "Package A",
+            "sectionId": "salads",
+            "sectionTitle": "Salads & Accompaniments"
+          },
+          {
+            "entryId": "sl-2",
+            "name": "Kachumber Salad",
+            "packageRef": "Package A",
+            "sectionId": "salads",
+            "sectionTitle": "Salads & Accompaniments"
+          },
+          {
+            "entryId": "sl-3",
+            "name": "Roasted Papad",
+            "packageRef": "Package A",
+            "sectionId": "salads",
+            "sectionTitle": "Salads & Accompaniments"
+          },
+          {
+            "entryId": "sl-4",
+            "name": "Mango Pickle",
+            "packageRef": "Package A",
+            "sectionId": "salads",
+            "sectionTitle": "Salads & Accompaniments"
+          },
+          {
+            "entryId": "sl-5",
+            "name": "Dates & Tamarind Chutney",
+            "packageRef": "Package A",
+            "sectionId": "salads",
+            "sectionTitle": "Salads & Accompaniments"
+          },
+          {
+            "entryId": "th-0",
+            "name": "Pazhampori",
+            "packageRef": "Package B",
+            "sectionId": "thattukada",
+            "sectionTitle": "Old Kerala Style Thattukada"
+          },
+          {
+            "entryId": "th-1",
+            "name": "Onion Pakoda",
+            "packageRef": "Package B",
+            "sectionId": "thattukada",
+            "sectionTitle": "Old Kerala Style Thattukada"
+          },
+          {
+            "entryId": "th-2",
+            "name": "Live Dosa",
+            "packageRef": "Package B",
+            "sectionId": "thattukada",
+            "sectionTitle": "Old Kerala Style Thattukada"
+          },
+          {
+            "entryId": "th-3",
+            "name": "Uzhunnu Vada",
+            "packageRef": "Package B",
+            "sectionId": "thattukada",
+            "sectionTitle": "Old Kerala Style Thattukada"
+          },
+          {
+            "entryId": "th-4",
+            "name": "Parippu Vada",
+            "packageRef": "Package B",
+            "sectionId": "thattukada",
+            "sectionTitle": "Old Kerala Style Thattukada"
+          },
+          {
+            "entryId": "th-5",
+            "name": "Kappa & Chammanthi",
+            "packageRef": "Package B",
+            "sectionId": "thattukada",
+            "sectionTitle": "Old Kerala Style Thattukada"
+          },
+          {
+            "entryId": "ds-0",
+            "name": "Ada Pradhaman",
+            "packageRef": "Package A",
+            "sectionId": "desserts",
+            "sectionTitle": "Desserts"
+          },
+          {
+            "entryId": "ds-1",
+            "name": "Palada Payasam",
+            "packageRef": "Package A",
+            "sectionId": "desserts",
+            "sectionTitle": "Desserts"
+          },
+          {
+            "entryId": "ds-2",
+            "name": "Vanilla Ice Cream",
+            "packageRef": "Package A",
+            "sectionId": "desserts",
+            "sectionTitle": "Desserts"
+          },
+          {
+            "entryId": "ds-3",
+            "name": "Gulab Jamun",
+            "packageRef": "Package A",
+            "sectionId": "desserts",
+            "sectionTitle": "Desserts"
+          },
+          {
+            "entryId": "ds-4",
+            "name": "Fresh Fruit Trifle",
+            "packageRef": "Package A",
+            "sectionId": "desserts",
+            "sectionTitle": "Desserts"
+          },
+          {
+            "entryId": "hb-0",
+            "name": "Live Samovar Tea",
+            "packageRef": "Package A",
+            "sectionId": "beverages",
+            "sectionTitle": "Hot Beverages"
+          },
+          {
+            "entryId": "hb-1",
+            "name": "Filter Coffee",
+            "packageRef": "Package A",
+            "sectionId": "beverages",
+            "sectionTitle": "Hot Beverages"
+          },
+          {
+            "entryId": "hb-2",
+            "name": "Sulaimani",
+            "packageRef": "Package A",
+            "sectionId": "beverages",
+            "sectionTitle": "Hot Beverages"
+          }
+        ],
+        "serviceScopeEntries": [
+          {
+            "entryId": "pkg-main",
+            "fallbackPackageId": null,
+            "ownerName": "Royal Reception Banquet Package",
+            "expectedTitle": "Royal Reception Banquet Package [Package A] Per-Person Package",
+            "kind": "PACKAGE",
+            "packageRef": "Package A",
+            "sectionId": "catering",
+            "sectionTitle": "Catering & Culinary Experience",
+            "details": {
+              "schemaVersion": 1,
+              "description": "Full-service buffet and live counter hospitality team",
+              "specifications": [
+                {
+                  "label": "Service style",
+                  "value": "Buffet + Live Stations"
+                },
+                {
+                  "label": "Uniformed staff",
+                  "value": "24 Stewards & 4 Captains"
+                }
+              ],
+              "components": [
+                {
+                  "name": "Chafing dishes & warmers",
+                  "description": null,
+                  "quantity": "18",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Porcelain dinnerware & cutlery",
+                  "description": null,
+                  "quantity": "350",
+                  "unit": "Sets",
+                  "notes": null
+                }
+              ],
+              "inclusions": [
+                "Crockery & cutlery",
+                "Service crew",
+                "Buffet table linen"
+              ],
+              "exclusions": [
+                "Venue kitchen water supply"
+              ],
+              "customerNotes": "Separate vegetarian buffet counter arranged."
+            }
+          },
+          {
+            "entryId": "pkg-thattu",
+            "fallbackPackageId": null,
+            "ownerName": "Evening Thattukada Food Package",
+            "expectedTitle": "Evening Thattukada Food Package [Package B] Fixed Package",
+            "kind": "PACKAGE",
+            "packageRef": "Package B",
+            "sectionId": "thattukada",
+            "sectionTitle": "Old Kerala Style Thattukada",
+            "details": null
+          },
+          {
+            "entryId": "svc-tht",
+            "fallbackPackageId": null,
+            "ownerName": "Thattukada Counter Setup & Infrastructure",
+            "expectedTitle": "Thattukada Counter Setup & Infrastructure",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "thattukada",
+            "sectionTitle": "Old Kerala Style Thattukada",
+            "details": {
+              "schemaVersion": 1,
+              "description": "Traditional wooden Thattukada counter with warmers and brassware",
+              "specifications": [
+                {
+                  "label": "Operating duration",
+                  "value": "4 hours"
+                }
+              ],
+              "components": [
+                {
+                  "name": "Thatched counter canopy",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "No",
+                  "notes": null
+                },
+                {
+                  "name": "Samovar & tea utensils",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Set",
+                  "notes": null
+                }
+              ],
+              "inclusions": [
+                "Counter setup & operator"
+              ],
+              "exclusions": [
+                "Dedicated 15A power point"
+              ],
+              "customerNotes": null
+            }
+          },
+          {
+            "entryId": "svc-stage",
+            "fallbackPackageId": null,
+            "ownerName": "Stage & Decoration",
+            "expectedTitle": "Stage & Decoration",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "event-services",
+            "sectionTitle": "Event Production & Infrastructure",
+            "details": {
+              "schemaVersion": 1,
+              "description": "Custom floral & fabric reception stage",
+              "specifications": [
+                {
+                  "label": "Dimensions",
+                  "value": "28 × 14 ft"
+                },
+                {
+                  "label": "Theme",
+                  "value": "Ivory, Navy & Gold"
+                }
+              ],
+              "components": [
+                {
+                  "name": "Stage platform & skirting",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Set",
+                  "notes": null
+                },
+                {
+                  "name": "Bridal sofa & side chairs",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Set",
+                  "notes": null
+                },
+                {
+                  "name": "Fresh floral backdrop",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Lot",
+                  "notes": null
+                }
+              ],
+              "inclusions": [
+                "Installation",
+                "Dismantling",
+                "Transport"
+              ],
+              "exclusions": [
+                "Venue rigging fees"
+              ],
+              "customerNotes": null
+            }
+          },
+          {
+            "entryId": "svc-ent",
+            "fallbackPackageId": null,
+            "ownerName": "Entrance Decoration",
+            "expectedTitle": "Entrance Decoration",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "event-services",
+            "sectionTitle": "Event Production & Infrastructure",
+            "details": {
+              "schemaVersion": 1,
+              "description": "Floral welcome arch & pathway lamps",
+              "specifications": [
+                {
+                  "label": "Arch span",
+                  "value": "12 ft"
+                }
+              ],
+              "components": [
+                {
+                  "name": "Floral arch",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "No",
+                  "notes": null
+                },
+                {
+                  "name": "Brass Nilavilakku",
+                  "description": null,
+                  "quantity": "4",
+                  "unit": "Nos",
+                  "notes": null
+                }
+              ],
+              "inclusions": [
+                "Setup & floral arrangement"
+              ],
+              "exclusions": [],
+              "customerNotes": null
+            }
+          },
+          {
+            "entryId": "svc-snd",
+            "fallbackPackageId": null,
+            "ownerName": "Sound & Lighting",
+            "expectedTitle": "Sound & Lighting",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "event-services",
+            "sectionTitle": "Event Production & Infrastructure",
+            "details": {
+              "schemaVersion": 1,
+              "description": "Line-array PA system & warm ambient stage lighting",
+              "specifications": [
+                {
+                  "label": "Coverage",
+                  "value": "400 guests indoor/outdoor"
+                }
+              ],
+              "components": [
+                {
+                  "name": "PA Speakers",
+                  "description": null,
+                  "quantity": "4",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "LED Par Cans",
+                  "description": null,
+                  "quantity": "16",
+                  "unit": "Nos",
+                  "notes": null
+                }
+              ],
+              "inclusions": [
+                "Sound engineer on site"
+              ],
+              "exclusions": [
+                "Silent generator backup"
+              ],
+              "customerNotes": null
+            }
+          },
+          {
+            "entryId": "svc-fur",
+            "fallbackPackageId": null,
+            "ownerName": "Furniture & Seating",
+            "expectedTitle": "Furniture & Seating",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "event-services",
+            "sectionTitle": "Event Production & Infrastructure",
+            "details": {
+              "schemaVersion": 1,
+              "description": "Banquet round tables & cushioned chairs with ivory covers",
+              "specifications": [
+                {
+                  "label": "Seating capacity",
+                  "value": "200 concurrent seats"
+                }
+              ],
+              "components": [
+                {
+                  "name": "Round tables",
+                  "description": null,
+                  "quantity": "25",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Banquet chairs",
+                  "description": null,
+                  "quantity": "200",
+                  "unit": "Nos",
+                  "notes": null
+                }
+              ],
+              "inclusions": [
+                "Placement & clearing"
+              ],
+              "exclusions": [],
+              "customerNotes": null
+            }
+          }
+        ],
+        "packageScopeCount": 1,
+        "commercialRows": [
+          {
+            "rowId": "pkg-main",
+            "particulars": "Royal Reception Banquet Package [Package A]",
+            "quantity": "300",
+            "unit": "person",
+            "rate": "₹950.00",
+            "amount": "₹2,85,000.00"
+          },
+          {
+            "rowId": "pkg-thattu",
+            "particulars": "Evening Thattukada Food Package [Package B] (Fixed)",
+            "quantity": "1",
+            "unit": "set",
+            "rate": "₹28,000.00",
+            "amount": "₹28,000.00"
+          },
+          {
+            "rowId": "svc-stage",
+            "particulars": "Stage & Decoration",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹45,000.00",
+            "amount": "₹45,000.00"
+          },
+          {
+            "rowId": "svc-ent",
+            "particulars": "Entrance Decoration",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹15,000.00",
+            "amount": "₹15,000.00"
+          },
+          {
+            "rowId": "svc-snd",
+            "particulars": "Sound & Lighting",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹22,000.00",
+            "amount": "₹22,000.00"
+          },
+          {
+            "rowId": "svc-fur",
+            "particulars": "Furniture & Seating",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹16,000.00",
+            "amount": "₹16,000.00"
+          },
+          {
+            "rowId": "svc-tht",
+            "particulars": "Thattukada Counter Setup & Infrastructure",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹5,000.00",
+            "amount": "₹5,000.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹4,16,000.00"
+          },
+          {
+            "label": "Discount",
+            "value": "− ₹10,000.00"
+          },
+          {
+            "label": "Additional Charges",
+            "value": "+ ₹5,000.00"
+          },
+          {
+            "label": "Taxable Amount",
+            "value": "₹4,11,000.00"
+          },
+          {
+            "label": "GST (5%)",
+            "value": "₹20,550.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹4,31,550.00"
+          }
+        ],
+        "customerNotes": "Fictional sample quotation. All culinary and service timings subject to venue access.",
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "SAVED_QUOTATION_TERMS",
+          "content": "1. Fictional sample booking condition.\n2. Final guest count confirmation 72 hours prior."
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c4444444-4444-4444-8444-444444444444",
+        "metaPairCount": 9,
+        "headings": [
+          {
+            "sectionId": "catering",
+            "parentSectionId": null,
+            "title": "Catering & Culinary Experience",
+            "level": 1,
+            "description": "Curated multi-course reception menu"
+          },
+          {
+            "sectionId": "welcome",
+            "parentSectionId": "catering",
+            "title": "Welcome Drinks",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "starters",
+            "parentSectionId": "catering",
+            "title": "Starters",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "mains",
+            "parentSectionId": "catering",
+            "title": "Main Course",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "salads",
+            "parentSectionId": "catering",
+            "title": "Salads & Accompaniments",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "thattukada",
+            "parentSectionId": "catering",
+            "title": "Old Kerala Style Thattukada",
+            "level": 2,
+            "description": "Live evening street-food experience"
+          },
+          {
+            "sectionId": "desserts",
+            "parentSectionId": "catering",
+            "title": "Desserts",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "beverages",
+            "parentSectionId": "catering",
+            "title": "Hot Beverages",
+            "level": 2,
+            "description": null
+          },
+          {
+            "sectionId": "event-services",
+            "parentSectionId": null,
+            "title": "Event Production & Infrastructure",
+            "level": 1,
+            "description": "Complete stage, decor, audio-visual, and seating"
+          }
+        ],
+        "menuOccurrenceCount": 42,
+        "serviceScopeBlockCount": 6,
+        "packageScopeBlockCount": 1,
+        "commercialRowCount": 7,
+        "totalsRowCount": 6,
+        "applicableTermsBoxCount": 1
+      },
+      "payloadSha256": "090943b55de36a6edf1175bb464a38baf8e02d3114a1717619c0fd7f1dd820d3",
+      "htmlSha256": "2711c7c9edd464275f55f41dc58df10ea5a4a19d8a35f4181c6a5953c80f6aa9",
+      "htmlBytes": 1744071,
+      "total": "431550"
+    },
+    {
+      "sample": "agreement-simple-catering.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 1,
+          "actual": 1
+        },
+        "menuOccurrences": {
+          "expected": 5,
+          "actual": 5
+        },
+        "packageScopeOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "serviceDetailsBlocks": {
+          "expected": 0,
+          "actual": 0
+        },
+        "commercialRows": {
+          "expected": 1,
+          "actual": 1
+        },
+        "totalsRows": {
+          "expected": 3,
+          "actual": 3
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "c5555555-5555-4555-8555-555555555555",
+        "quotationReference": "Q-2030-SIMPLE",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "Fictional Simple Host",
+        "eventType": "Housewarming Sadya",
+        "eventDate": "20 Jan 2030",
+        "venue": "Fictional Residence",
+        "guestCount": "100",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c5555555-5555-4555-8555-555555555555",
+        "orderedSectionHeadings": [
+          {
+            "sectionId": "s",
+            "parentSectionId": null,
+            "title": "Traditional Sadya",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "orderedMenuOccurrences": [
+          {
+            "entryId": "d-0",
+            "name": "Matta Rice",
+            "packageRef": null,
+            "sectionId": "s",
+            "sectionTitle": "Traditional Sadya"
+          },
+          {
+            "entryId": "d-1",
+            "name": "Sambar",
+            "packageRef": null,
+            "sectionId": "s",
+            "sectionTitle": "Traditional Sadya"
+          },
+          {
+            "entryId": "d-2",
+            "name": "Avial",
+            "packageRef": null,
+            "sectionId": "s",
+            "sectionTitle": "Traditional Sadya"
+          },
+          {
+            "entryId": "d-3",
+            "name": "Thoran",
+            "packageRef": null,
+            "sectionId": "s",
+            "sectionTitle": "Traditional Sadya"
+          },
+          {
+            "entryId": "d-4",
+            "name": "Ada Pradhaman",
+            "packageRef": null,
+            "sectionId": "s",
+            "sectionTitle": "Traditional Sadya"
+          }
+        ],
+        "serviceScopeEntries": [
+          {
+            "entryId": "g",
+            "fallbackPackageId": null,
+            "ownerName": "Traditional Sadya Package",
+            "expectedTitle": "Traditional Sadya Package Per-Person Package",
+            "kind": "PACKAGE",
+            "packageRef": null,
+            "sectionId": "s",
+            "sectionTitle": "Traditional Sadya",
+            "details": null
+          }
+        ],
+        "packageScopeCount": 0,
+        "commercialRows": [
+          {
+            "rowId": "g",
+            "particulars": "Traditional Sadya Package",
+            "quantity": "100",
+            "unit": "person",
+            "rate": "₹350.00",
+            "amount": "₹35,000.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹35,000.00"
+          },
+          {
+            "label": "GST (5%)",
+            "value": "₹1,750.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹36,750.00"
+          }
+        ],
+        "customerNotes": null,
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "SAVED_QUOTATION_TERMS",
+          "content": "1. Fictional simple term."
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c5555555-5555-4555-8555-555555555555",
+        "metaPairCount": 9,
+        "headings": [
+          {
+            "sectionId": "s",
+            "parentSectionId": null,
+            "title": "Traditional Sadya",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "menuOccurrenceCount": 5,
+        "serviceScopeBlockCount": 0,
+        "packageScopeBlockCount": 0,
+        "commercialRowCount": 1,
+        "totalsRowCount": 3,
+        "applicableTermsBoxCount": 1
+      },
+      "payloadSha256": "4a444e39340d8580411b1840c2c31022b73393d5d9a7803d54a96d70e1c4f85f",
+      "htmlSha256": "1446ca0e8d341f5c9599a97c08dab2ff568fd5e3c78e3463a3c299df34acda68",
+      "htmlBytes": 1730050,
+      "total": "36750"
+    },
+    {
+      "sample": "agreement-old-kerala-thattukada.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 1,
+          "actual": 1
+        },
+        "menuOccurrences": {
+          "expected": 4,
+          "actual": 4
+        },
+        "packageScopeOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "serviceDetailsBlocks": {
+          "expected": 1,
+          "actual": 1
+        },
+        "commercialRows": {
+          "expected": 2,
+          "actual": 2
+        },
+        "totalsRows": {
+          "expected": 2,
+          "actual": 2
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "c6666666-6666-4666-8666-666666666666",
+        "quotationReference": "Q-2030-THATTUKADA",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "Fictional Thattukada Host",
+        "eventType": "Evening Reception",
+        "eventDate": "12 Apr 2030",
+        "venue": "Fictional Garden",
+        "guestCount": "150",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c6666666-6666-4666-8666-666666666666",
+        "orderedSectionHeadings": [
+          {
+            "sectionId": "t",
+            "parentSectionId": null,
+            "title": "Old Kerala Style Thattukada",
+            "level": 1,
+            "description": "Live street-food counter"
+          }
+        ],
+        "orderedMenuOccurrences": [
+          {
+            "entryId": "td-0",
+            "name": "Pazhampori",
+            "packageRef": null,
+            "sectionId": "t",
+            "sectionTitle": "Old Kerala Style Thattukada"
+          },
+          {
+            "entryId": "td-1",
+            "name": "Uzhunnu Vada",
+            "packageRef": null,
+            "sectionId": "t",
+            "sectionTitle": "Old Kerala Style Thattukada"
+          },
+          {
+            "entryId": "td-2",
+            "name": "Live Dosa",
+            "packageRef": null,
+            "sectionId": "t",
+            "sectionTitle": "Old Kerala Style Thattukada"
+          },
+          {
+            "entryId": "td-3",
+            "name": "Samovar Tea",
+            "packageRef": null,
+            "sectionId": "t",
+            "sectionTitle": "Old Kerala Style Thattukada"
+          }
+        ],
+        "serviceScopeEntries": [
+          {
+            "entryId": "g",
+            "fallbackPackageId": null,
+            "ownerName": "Thattukada Package",
+            "expectedTitle": "Thattukada Package Fixed Package",
+            "kind": "PACKAGE",
+            "packageRef": null,
+            "sectionId": "t",
+            "sectionTitle": "Old Kerala Style Thattukada",
+            "details": null
+          },
+          {
+            "entryId": "cs",
+            "fallbackPackageId": null,
+            "ownerName": "Counter Setup",
+            "expectedTitle": "Counter Setup",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "t",
+            "sectionTitle": "Old Kerala Style Thattukada",
+            "details": {
+              "schemaVersion": 1,
+              "description": "Wooden counter",
+              "specifications": [
+                {
+                  "label": "Duration",
+                  "value": "4 hours"
+                }
+              ],
+              "components": [],
+              "inclusions": [
+                "Operator"
+              ],
+              "exclusions": [],
+              "customerNotes": null
+            }
+          }
+        ],
+        "packageScopeCount": 0,
+        "commercialRows": [
+          {
+            "rowId": "g",
+            "particulars": "Thattukada Package (Fixed)",
+            "quantity": "1",
+            "unit": "set",
+            "rate": "₹20,000.00",
+            "amount": "₹20,000.00"
+          },
+          {
+            "rowId": "cs",
+            "particulars": "Counter Setup",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹5,000.00",
+            "amount": "₹5,000.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹25,000.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹25,000.00"
+          }
+        ],
+        "customerNotes": null,
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "EXPLICIT_NONE",
+          "content": ""
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c6666666-6666-4666-8666-666666666666",
+        "metaPairCount": 9,
+        "headings": [
+          {
+            "sectionId": "t",
+            "parentSectionId": null,
+            "title": "Old Kerala Style Thattukada",
+            "level": 1,
+            "description": "Live street-food counter"
+          }
+        ],
+        "menuOccurrenceCount": 4,
+        "serviceScopeBlockCount": 1,
+        "packageScopeBlockCount": 0,
+        "commercialRowCount": 2,
+        "totalsRowCount": 2,
+        "applicableTermsBoxCount": 0
+      },
+      "payloadSha256": "d893a84fb9020c36311eaddf5bdcb218a502e214aeee7547daa07af06d34d5c3",
+      "htmlSha256": "b139244e5bc5c0cc8754bc50fab26ce5ef76b16c2508a2d398dd64a53c6a0a5f",
+      "htmlBytes": 1730514,
+      "total": "25000"
+    },
+    {
+      "sample": "agreement-stage-and-decoration.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 1,
+          "actual": 1
+        },
+        "menuOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "packageScopeOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "serviceDetailsBlocks": {
+          "expected": 1,
+          "actual": 1
+        },
+        "commercialRows": {
+          "expected": 1,
+          "actual": 1
+        },
+        "totalsRows": {
+          "expected": 2,
+          "actual": 2
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "c7777777-7777-4777-8777-777777777777",
+        "quotationReference": "Q-2030-STAGE",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "Fictional Stage Host",
+        "eventType": "Engagement",
+        "eventDate": "18 May 2030",
+        "venue": "Fictional Hall",
+        "guestCount": "200",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c7777777-7777-4777-8777-777777777777",
+        "orderedSectionHeadings": [
+          {
+            "sectionId": "st",
+            "parentSectionId": null,
+            "title": "Stage & Decoration",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "orderedMenuOccurrences": [],
+        "serviceScopeEntries": [
+          {
+            "entryId": "s1",
+            "fallbackPackageId": null,
+            "ownerName": "Royal Stage",
+            "expectedTitle": "Royal Stage",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "st",
+            "sectionTitle": "Stage & Decoration",
+            "details": {
+              "schemaVersion": 1,
+              "description": "Floral stage",
+              "specifications": [
+                {
+                  "label": "Dimensions",
+                  "value": "24 × 12 ft"
+                }
+              ],
+              "components": [
+                {
+                  "name": "Stage platform",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Set",
+                  "notes": null
+                }
+              ],
+              "inclusions": [
+                "Installation"
+              ],
+              "exclusions": [
+                "Rigging"
+              ],
+              "customerNotes": null
+            }
+          }
+        ],
+        "packageScopeCount": 0,
+        "commercialRows": [
+          {
+            "rowId": "s1",
+            "particulars": "Royal Stage",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹45,000.00",
+            "amount": "₹45,000.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹45,000.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹45,000.00"
+          }
+        ],
+        "customerNotes": null,
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "EXPLICIT_NONE",
+          "content": ""
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c7777777-7777-4777-8777-777777777777",
+        "metaPairCount": 9,
+        "headings": [
+          {
+            "sectionId": "st",
+            "parentSectionId": null,
+            "title": "Stage & Decoration",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "menuOccurrenceCount": 0,
+        "serviceScopeBlockCount": 1,
+        "packageScopeBlockCount": 0,
+        "commercialRowCount": 1,
+        "totalsRowCount": 2,
+        "applicableTermsBoxCount": 0
+      },
+      "payloadSha256": "1d254fbb3436ac7388411be1dd8ee87e0168959b0056a732adcdd1f795fcca63",
+      "htmlSha256": "f049eeca13c7c1d87612f84be8fad241ffc45bc099aab86726ac7e4fc0ea86a4",
+      "htmlBytes": 1730362,
+      "total": "45000"
+    },
+    {
+      "sample": "agreement-large-menu-100.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 1,
+          "actual": 1
+        },
+        "menuOccurrences": {
+          "expected": 100,
+          "actual": 100
+        },
+        "packageScopeOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "serviceDetailsBlocks": {
+          "expected": 0,
+          "actual": 0
+        },
+        "commercialRows": {
+          "expected": 1,
+          "actual": 1
+        },
+        "totalsRows": {
+          "expected": 2,
+          "actual": 2
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "c8888888-8888-4888-8888-888888888888",
+        "quotationReference": "Q-2030-LARGE-100",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "Fictional Large Host",
+        "eventType": "Grand Banquet",
+        "eventDate": "01 Jul 2030",
+        "venue": "Fictional Arena",
+        "guestCount": "500",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c8888888-8888-4888-8888-888888888888",
+        "orderedSectionHeadings": [
+          {
+            "sectionId": "m",
+            "parentSectionId": null,
+            "title": "Grand Menu",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "orderedMenuOccurrences": [
+          {
+            "entryId": "ld-0",
+            "name": "Dish Item 001",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-1",
+            "name": "Dish Item 002",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-2",
+            "name": "Dish Item 003",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-3",
+            "name": "Dish Item 004",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-4",
+            "name": "Dish Item 005",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-5",
+            "name": "Dish Item 006",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-6",
+            "name": "Dish Item 007",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-7",
+            "name": "Dish Item 008",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-8",
+            "name": "Dish Item 009",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-9",
+            "name": "Dish Item 010",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-10",
+            "name": "Dish Item 011",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-11",
+            "name": "Dish Item 012",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-12",
+            "name": "Dish Item 013",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-13",
+            "name": "Dish Item 014",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-14",
+            "name": "Dish Item 015",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-15",
+            "name": "Dish Item 016",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-16",
+            "name": "Dish Item 017",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-17",
+            "name": "Dish Item 018",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-18",
+            "name": "Dish Item 019",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-19",
+            "name": "Dish Item 020",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-20",
+            "name": "Dish Item 021",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-21",
+            "name": "Dish Item 022",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-22",
+            "name": "Dish Item 023",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-23",
+            "name": "Dish Item 024",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-24",
+            "name": "Dish Item 025",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-25",
+            "name": "Dish Item 026",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-26",
+            "name": "Dish Item 027",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-27",
+            "name": "Dish Item 028",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-28",
+            "name": "Dish Item 029",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-29",
+            "name": "Dish Item 030",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-30",
+            "name": "Dish Item 031",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-31",
+            "name": "Dish Item 032",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-32",
+            "name": "Dish Item 033",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-33",
+            "name": "Dish Item 034",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-34",
+            "name": "Dish Item 035",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-35",
+            "name": "Dish Item 036",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-36",
+            "name": "Dish Item 037",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-37",
+            "name": "Dish Item 038",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-38",
+            "name": "Dish Item 039",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-39",
+            "name": "Dish Item 040",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-40",
+            "name": "Dish Item 041",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-41",
+            "name": "Dish Item 042",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-42",
+            "name": "Dish Item 043",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-43",
+            "name": "Dish Item 044",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-44",
+            "name": "Dish Item 045",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-45",
+            "name": "Dish Item 046",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-46",
+            "name": "Dish Item 047",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-47",
+            "name": "Dish Item 048",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-48",
+            "name": "Dish Item 049",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-49",
+            "name": "Dish Item 050",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-50",
+            "name": "Dish Item 051",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-51",
+            "name": "Dish Item 052",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-52",
+            "name": "Dish Item 053",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-53",
+            "name": "Dish Item 054",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-54",
+            "name": "Dish Item 055",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-55",
+            "name": "Dish Item 056",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-56",
+            "name": "Dish Item 057",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-57",
+            "name": "Dish Item 058",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-58",
+            "name": "Dish Item 059",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-59",
+            "name": "Dish Item 060",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-60",
+            "name": "Dish Item 061",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-61",
+            "name": "Dish Item 062",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-62",
+            "name": "Dish Item 063",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-63",
+            "name": "Dish Item 064",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-64",
+            "name": "Dish Item 065",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-65",
+            "name": "Dish Item 066",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-66",
+            "name": "Dish Item 067",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-67",
+            "name": "Dish Item 068",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-68",
+            "name": "Dish Item 069",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-69",
+            "name": "Dish Item 070",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-70",
+            "name": "Dish Item 071",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-71",
+            "name": "Dish Item 072",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-72",
+            "name": "Dish Item 073",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-73",
+            "name": "Dish Item 074",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-74",
+            "name": "Dish Item 075",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-75",
+            "name": "Dish Item 076",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-76",
+            "name": "Dish Item 077",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-77",
+            "name": "Dish Item 078",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-78",
+            "name": "Dish Item 079",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-79",
+            "name": "Dish Item 080",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-80",
+            "name": "Dish Item 081",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-81",
+            "name": "Dish Item 082",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-82",
+            "name": "Dish Item 083",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-83",
+            "name": "Dish Item 084",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-84",
+            "name": "Dish Item 085",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-85",
+            "name": "Dish Item 086",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-86",
+            "name": "Dish Item 087",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-87",
+            "name": "Dish Item 088",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-88",
+            "name": "Dish Item 089",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-89",
+            "name": "Dish Item 090",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-90",
+            "name": "Dish Item 091",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-91",
+            "name": "Dish Item 092",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-92",
+            "name": "Dish Item 093",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-93",
+            "name": "Dish Item 094",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-94",
+            "name": "Dish Item 095",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-95",
+            "name": "Dish Item 096",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-96",
+            "name": "Dish Item 097",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-97",
+            "name": "Dish Item 098",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-98",
+            "name": "Dish Item 099",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          },
+          {
+            "entryId": "ld-99",
+            "name": "Dish Item 100",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu"
+          }
+        ],
+        "serviceScopeEntries": [
+          {
+            "entryId": "g",
+            "fallbackPackageId": null,
+            "ownerName": "Banquet Package",
+            "expectedTitle": "Banquet Package Per-Person Package",
+            "kind": "PACKAGE",
+            "packageRef": null,
+            "sectionId": "m",
+            "sectionTitle": "Grand Menu",
+            "details": null
+          }
+        ],
+        "packageScopeCount": 0,
+        "commercialRows": [
+          {
+            "rowId": "g",
+            "particulars": "Banquet Package",
+            "quantity": "500",
+            "unit": "person",
+            "rate": "₹500.00",
+            "amount": "₹2,50,000.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹2,50,000.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹2,50,000.00"
+          }
+        ],
+        "customerNotes": null,
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "EXPLICIT_NONE",
+          "content": ""
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: c8888888-8888-4888-8888-888888888888",
+        "metaPairCount": 9,
+        "headings": [
+          {
+            "sectionId": "m",
+            "parentSectionId": null,
+            "title": "Grand Menu",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "menuOccurrenceCount": 100,
+        "serviceScopeBlockCount": 0,
+        "packageScopeBlockCount": 0,
+        "commercialRowCount": 1,
+        "totalsRowCount": 2,
+        "applicableTermsBoxCount": 0
+      },
+      "payloadSha256": "6c6aaaa5ad1dccca25d16f1a26992af4d310862af54f1663e02aac0d03b8b082",
+      "htmlSha256": "177e5421a233501557c324628c62f1babcb137dc0538e2ceac4479bdaa03c16c",
+      "htmlBytes": 1731705,
+      "total": "250000"
+    },
+    {
+      "sample": "agreement-missing-optional-fields.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 0,
+          "actual": 0
+        },
+        "menuOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "packageScopeOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "serviceDetailsBlocks": {
+          "expected": 0,
+          "actual": 0
+        },
+        "commercialRows": {
+          "expected": 1,
+          "actual": 1
+        },
+        "totalsRows": {
+          "expected": 2,
+          "actual": 2
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "c9999999-9999-4999-8999-999999999999",
+        "quotationReference": "Q-2030-MINIMAL",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "Minimal Host",
+        "eventType": "Private Dinner",
+        "eventDate": "01 Aug 2030",
+        "venue": "TBD",
+        "guestCount": "0",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": null,
+          "contactLine": "",
+          "logoSha256": null
+        },
+        "brandingContactLineParts": [],
+        "footerMeta": "Thankam Events · Agreement ID: c9999999-9999-4999-8999-999999999999",
+        "orderedSectionHeadings": [],
+        "orderedMenuOccurrences": [],
+        "serviceScopeEntries": [
+          {
+            "entryId": "s",
+            "fallbackPackageId": null,
+            "ownerName": "Consultation Service",
+            "expectedTitle": "Consultation Service",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": null,
+            "sectionTitle": null,
+            "details": null
+          }
+        ],
+        "packageScopeCount": 0,
+        "commercialRows": [
+          {
+            "rowId": "s",
+            "particulars": "Consultation Service",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹5,000.00",
+            "amount": "₹5,000.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹5,000.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹5,000.00"
+          }
+        ],
+        "customerNotes": null,
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "EXPLICIT_NONE",
+          "content": ""
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": null,
+        "companyMeta": "",
+        "logoSha256": null,
+        "footerMeta": "Thankam Events · Agreement ID: c9999999-9999-4999-8999-999999999999",
+        "metaPairCount": 9,
+        "headings": [],
+        "menuOccurrenceCount": 0,
+        "serviceScopeBlockCount": 0,
+        "packageScopeBlockCount": 0,
+        "commercialRowCount": 1,
+        "totalsRowCount": 2,
+        "applicableTermsBoxCount": 0
+      },
+      "payloadSha256": "8716db8eadafd5652ac4ea2996dbd1e67de71c71edd573b7b2bde60b2f83780b",
+      "htmlSha256": "9632b9ac9c62d179d7d443a6407386f555c9817a8991bb85073706e4e02db48e",
+      "htmlBytes": 10911,
+      "total": "5000"
+    },
+    {
+      "sample": "agreement-explicit-none-terms.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 0,
+          "actual": 0
+        },
+        "menuOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "packageScopeOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "serviceDetailsBlocks": {
+          "expected": 0,
+          "actual": 0
+        },
+        "commercialRows": {
+          "expected": 1,
+          "actual": 1
+        },
+        "totalsRows": {
+          "expected": 2,
+          "actual": 2
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "caaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "quotationReference": "Q-2030-NO-TERMS",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "No-Terms Host",
+        "eventType": "Luncheon",
+        "eventDate": "15 Aug 2030",
+        "venue": "Fictional Terrace",
+        "guestCount": "50",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: caaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "orderedSectionHeadings": [],
+        "orderedMenuOccurrences": [],
+        "serviceScopeEntries": [
+          {
+            "entryId": "s",
+            "fallbackPackageId": null,
+            "ownerName": "Buffet Setup",
+            "expectedTitle": "Buffet Setup",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": null,
+            "sectionTitle": null,
+            "details": null
+          }
+        ],
+        "packageScopeCount": 0,
+        "commercialRows": [
+          {
+            "rowId": "s",
+            "particulars": "Buffet Setup",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹15,000.00",
+            "amount": "₹15,000.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹15,000.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹15,000.00"
+          }
+        ],
+        "customerNotes": null,
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "EXPLICIT_NONE",
+          "content": ""
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: caaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "metaPairCount": 9,
+        "headings": [],
+        "menuOccurrenceCount": 0,
+        "serviceScopeBlockCount": 0,
+        "packageScopeBlockCount": 0,
+        "commercialRowCount": 1,
+        "totalsRowCount": 2,
+        "applicableTermsBoxCount": 0
+      },
+      "payloadSha256": "5e0baaa5db87ab6f1b0cf243e71b713ab8c4fa73ca0c442ca5707b2c51ee5eb2",
+      "htmlSha256": "b5923f0f16399ceb92df8621da93ca123df5dd43ede340787580f83356d78b71",
+      "htmlBytes": 1729345,
+      "total": "15000"
+    },
+    {
+      "sample": "agreement-explicit-alternative-terms.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 0,
+          "actual": 0
+        },
+        "menuOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "packageScopeOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "serviceDetailsBlocks": {
+          "expected": 0,
+          "actual": 0
+        },
+        "commercialRows": {
+          "expected": 1,
+          "actual": 1
+        },
+        "totalsRows": {
+          "expected": 2,
+          "actual": 2
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "cbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "quotationReference": "Q-2030-ALT-TERMS",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "Alt-Terms Host",
+        "eventType": "Gala",
+        "eventDate": "01 Sep 2030",
+        "venue": "Fictional Ballroom",
+        "guestCount": "100",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: cbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "orderedSectionHeadings": [],
+        "orderedMenuOccurrences": [],
+        "serviceScopeEntries": [
+          {
+            "entryId": "s",
+            "fallbackPackageId": null,
+            "ownerName": "Gala Service",
+            "expectedTitle": "Gala Service",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": null,
+            "sectionTitle": null,
+            "details": null
+          }
+        ],
+        "packageScopeCount": 0,
+        "commercialRows": [
+          {
+            "rowId": "s",
+            "particulars": "Gala Service",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹30,000.00",
+            "amount": "₹30,000.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹30,000.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹30,000.00"
+          }
+        ],
+        "customerNotes": null,
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "EXPLICIT_APPROVED_TERMS",
+          "content": "1. Approved Agreement Clause Alpha.\n2. Approved Agreement Clause Beta (₹)."
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: cbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "metaPairCount": 9,
+        "headings": [],
+        "menuOccurrenceCount": 0,
+        "serviceScopeBlockCount": 0,
+        "packageScopeBlockCount": 0,
+        "commercialRowCount": 1,
+        "totalsRowCount": 2,
+        "applicableTermsBoxCount": 1
+      },
+      "payloadSha256": "a27138ffd44ac1d7afc9bda902ba85a204ef2d3fc0825ca8bd3e81035f0008c8",
+      "htmlSha256": "564d15eb8e2b7a16561954dafbda3b1f221dabbfdfa3cc25dc9a47b307527778",
+      "htmlBytes": 1729764,
+      "total": "30000"
+    },
+    {
+      "sample": "agreement-security-escaped-content.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 1,
+          "actual": 1
+        },
+        "menuOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "packageScopeOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "serviceDetailsBlocks": {
+          "expected": 0,
+          "actual": 0
+        },
+        "commercialRows": {
+          "expected": 1,
+          "actual": 1
+        },
+        "totalsRows": {
+          "expected": 2,
+          "actual": 2
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "quotationReference": "Q-2030-SEC",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "O'Connor & <img src=x onerror=alert(1)>",
+        "eventType": "Reception <script>alert(1)</script>",
+        "eventDate": "10 Sep 2030",
+        "venue": "Hall & \"Pavilion\"",
+        "guestCount": "50",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "orderedSectionHeadings": [
+          {
+            "sectionId": "sec",
+            "parentSectionId": null,
+            "title": "Scope <b>Bold</b>",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "orderedMenuOccurrences": [],
+        "serviceScopeEntries": [
+          {
+            "entryId": "i",
+            "fallbackPackageId": null,
+            "ownerName": "Service & <Tag>",
+            "expectedTitle": "Service & <Tag>",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "sec",
+            "sectionTitle": "Scope <b>Bold</b>",
+            "details": null
+          }
+        ],
+        "packageScopeCount": 0,
+        "commercialRows": [
+          {
+            "rowId": "i",
+            "particulars": "Service & <Tag>",
+            "quantity": "1",
+            "unit": "unit",
+            "rate": "₹2,500.00",
+            "amount": "₹2,500.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹2,500.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹2,500.00"
+          }
+        ],
+        "customerNotes": null,
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "SAVED_QUOTATION_TERMS",
+          "content": "<script>evil()</script> & \"quoted\""
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "metaPairCount": 9,
+        "headings": [
+          {
+            "sectionId": "sec",
+            "parentSectionId": null,
+            "title": "Scope <b>Bold</b>",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "menuOccurrenceCount": 0,
+        "serviceScopeBlockCount": 0,
+        "packageScopeBlockCount": 0,
+        "commercialRowCount": 1,
+        "totalsRowCount": 2,
+        "applicableTermsBoxCount": 1
+      },
+      "payloadSha256": "c4bcd6faa28e64cc1ba0f7a8417b1df036546f51d3b3bdb8883d95028ad2560d",
+      "htmlSha256": "297e52c433606ad5b122d485b43a26d2800eb24118a62fc2d307fec7fcd4c60d",
+      "htmlBytes": 1729922,
+      "total": "2500"
+    },
+    {
+      "sample": "agreement-oversized-service-scope.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 1,
+          "actual": 1
+        },
+        "menuOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "packageScopeOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "serviceDetailsBlocks": {
+          "expected": 1,
+          "actual": 1
+        },
+        "commercialRows": {
+          "expected": 1,
+          "actual": 1
+        },
+        "totalsRows": {
+          "expected": 2,
+          "actual": 2
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "cddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "quotationReference": "Q-2030-OVERSIZED",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "Fictional Expo Client",
+        "eventType": "Exhibition",
+        "eventDate": "01 Oct 2030",
+        "venue": "Fictional Expo Center",
+        "guestCount": "400",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: cddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "orderedSectionHeadings": [
+          {
+            "sectionId": "ov",
+            "parentSectionId": null,
+            "title": "Production Scope",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "orderedMenuOccurrences": [],
+        "serviceScopeEntries": [
+          {
+            "entryId": "ov-s",
+            "fallbackPackageId": null,
+            "ownerName": "Full Production Rig",
+            "expectedTitle": "Full Production Rig",
+            "kind": "SERVICE",
+            "packageRef": null,
+            "sectionId": "ov",
+            "sectionTitle": "Production Scope",
+            "details": {
+              "schemaVersion": 1,
+              "description": "Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description. Long narrative description.",
+              "specifications": [
+                {
+                  "label": "Spec 1",
+                  "value": "Value 1"
+                },
+                {
+                  "label": "Spec 2",
+                  "value": "Value 2"
+                },
+                {
+                  "label": "Spec 3",
+                  "value": "Value 3"
+                },
+                {
+                  "label": "Spec 4",
+                  "value": "Value 4"
+                },
+                {
+                  "label": "Spec 5",
+                  "value": "Value 5"
+                },
+                {
+                  "label": "Spec 6",
+                  "value": "Value 6"
+                },
+                {
+                  "label": "Spec 7",
+                  "value": "Value 7"
+                },
+                {
+                  "label": "Spec 8",
+                  "value": "Value 8"
+                },
+                {
+                  "label": "Spec 9",
+                  "value": "Value 9"
+                },
+                {
+                  "label": "Spec 10",
+                  "value": "Value 10"
+                },
+                {
+                  "label": "Spec 11",
+                  "value": "Value 11"
+                },
+                {
+                  "label": "Spec 12",
+                  "value": "Value 12"
+                },
+                {
+                  "label": "Spec 13",
+                  "value": "Value 13"
+                },
+                {
+                  "label": "Spec 14",
+                  "value": "Value 14"
+                },
+                {
+                  "label": "Spec 15",
+                  "value": "Value 15"
+                },
+                {
+                  "label": "Spec 16",
+                  "value": "Value 16"
+                },
+                {
+                  "label": "Spec 17",
+                  "value": "Value 17"
+                },
+                {
+                  "label": "Spec 18",
+                  "value": "Value 18"
+                },
+                {
+                  "label": "Spec 19",
+                  "value": "Value 19"
+                },
+                {
+                  "label": "Spec 20",
+                  "value": "Value 20"
+                },
+                {
+                  "label": "Spec 21",
+                  "value": "Value 21"
+                },
+                {
+                  "label": "Spec 22",
+                  "value": "Value 22"
+                },
+                {
+                  "label": "Spec 23",
+                  "value": "Value 23"
+                },
+                {
+                  "label": "Spec 24",
+                  "value": "Value 24"
+                },
+                {
+                  "label": "Spec 25",
+                  "value": "Value 25"
+                },
+                {
+                  "label": "Spec 26",
+                  "value": "Value 26"
+                },
+                {
+                  "label": "Spec 27",
+                  "value": "Value 27"
+                },
+                {
+                  "label": "Spec 28",
+                  "value": "Value 28"
+                },
+                {
+                  "label": "Spec 29",
+                  "value": "Value 29"
+                },
+                {
+                  "label": "Spec 30",
+                  "value": "Value 30"
+                },
+                {
+                  "label": "Spec 31",
+                  "value": "Value 31"
+                },
+                {
+                  "label": "Spec 32",
+                  "value": "Value 32"
+                },
+                {
+                  "label": "Spec 33",
+                  "value": "Value 33"
+                },
+                {
+                  "label": "Spec 34",
+                  "value": "Value 34"
+                },
+                {
+                  "label": "Spec 35",
+                  "value": "Value 35"
+                },
+                {
+                  "label": "Spec 36",
+                  "value": "Value 36"
+                },
+                {
+                  "label": "Spec 37",
+                  "value": "Value 37"
+                },
+                {
+                  "label": "Spec 38",
+                  "value": "Value 38"
+                },
+                {
+                  "label": "Spec 39",
+                  "value": "Value 39"
+                },
+                {
+                  "label": "Spec 40",
+                  "value": "Value 40"
+                },
+                {
+                  "label": "Spec 41",
+                  "value": "Value 41"
+                },
+                {
+                  "label": "Spec 42",
+                  "value": "Value 42"
+                },
+                {
+                  "label": "Spec 43",
+                  "value": "Value 43"
+                },
+                {
+                  "label": "Spec 44",
+                  "value": "Value 44"
+                },
+                {
+                  "label": "Spec 45",
+                  "value": "Value 45"
+                },
+                {
+                  "label": "Spec 46",
+                  "value": "Value 46"
+                },
+                {
+                  "label": "Spec 47",
+                  "value": "Value 47"
+                },
+                {
+                  "label": "Spec 48",
+                  "value": "Value 48"
+                },
+                {
+                  "label": "Spec 49",
+                  "value": "Value 49"
+                },
+                {
+                  "label": "Spec 50",
+                  "value": "Value 50"
+                }
+              ],
+              "components": [
+                {
+                  "name": "Component 1",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 2",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 3",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 4",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 5",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 6",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 7",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 8",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 9",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 10",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 11",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 12",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 13",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 14",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 15",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 16",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 17",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 18",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 19",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 20",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 21",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 22",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 23",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 24",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 25",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 26",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 27",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 28",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 29",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 30",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 31",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 32",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 33",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 34",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 35",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 36",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 37",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 38",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 39",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 40",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 41",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 42",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 43",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 44",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 45",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 46",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 47",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 48",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 49",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                },
+                {
+                  "name": "Component 50",
+                  "description": null,
+                  "quantity": "1",
+                  "unit": "Nos",
+                  "notes": null
+                }
+              ],
+              "inclusions": [
+                "Crew",
+                "Rigging"
+              ],
+              "exclusions": [
+                "Venue power"
+              ],
+              "customerNotes": "Long scope verified."
+            }
+          }
+        ],
+        "packageScopeCount": 0,
+        "commercialRows": [
+          {
+            "rowId": "ov-s",
+            "particulars": "Full Production Rig",
+            "quantity": "1",
+            "unit": "service",
+            "rate": "₹90,000.00",
+            "amount": "₹90,000.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹90,000.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹90,000.00"
+          }
+        ],
+        "customerNotes": null,
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "EXPLICIT_NONE",
+          "content": ""
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: cddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "metaPairCount": 9,
+        "headings": [
+          {
+            "sectionId": "ov",
+            "parentSectionId": null,
+            "title": "Production Scope",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "menuOccurrenceCount": 0,
+        "serviceScopeBlockCount": 1,
+        "packageScopeBlockCount": 0,
+        "commercialRowCount": 1,
+        "totalsRowCount": 2,
+        "applicableTermsBoxCount": 0
+      },
+      "payloadSha256": "fa1c669ed256dfc978786803d10977247c73f2bf3e57a3953a9c05ceb7f65f44",
+      "htmlSha256": "63ed5da81801192d93d9d5001ce1d90b2d1caa1c1bcf6f2396c327f3f5f74bfa",
+      "htmlBytes": 1737849,
+      "total": "90000"
+    },
+    {
+      "sample": "agreement-commercial-stress.html",
+      "status": "VERIFIED",
+      "failures": [],
+      "unverified": [],
+      "counts": {
+        "headings": {
+          "expected": 1,
+          "actual": 1
+        },
+        "menuOccurrences": {
+          "expected": 2,
+          "actual": 2
+        },
+        "packageScopeOccurrences": {
+          "expected": 0,
+          "actual": 0
+        },
+        "serviceDetailsBlocks": {
+          "expected": 0,
+          "actual": 0
+        },
+        "commercialRows": {
+          "expected": 4,
+          "actual": 4
+        },
+        "totalsRows": {
+          "expected": 6,
+          "actual": 6
+        }
+      },
+      "expectedManifest": {
+        "agreementId": "ceeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+        "quotationReference": "Q-2030-COMM-STRESS",
+        "commercialVersionLabel": "v1",
+        "issuedAtUtc": "2026-12-17 10:00:00 UTC",
+        "customerName": "Fictional Summit Host",
+        "eventType": "Multi-Day Summit",
+        "eventDate": "20 Oct 2030",
+        "venue": "Fictional Convention Hall",
+        "guestCount": "200",
+        "brandingName": "Thankam Events",
+        "branding": {
+          "name": "Thankam Events",
+          "legalName": "Thankam Events Management",
+          "tagline": "Celebrations Crafted with Tradition & Precision",
+          "contactLine": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+          "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990"
+        },
+        "brandingContactLineParts": [
+          "Kollam, Kerala",
+          "+91 00000 00000",
+          "info@thankamevents.in",
+          "https://thankamevents.in",
+          "GSTIN: 32AABCT0000A1Z5"
+        ],
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: ceeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+        "orderedSectionHeadings": [
+          {
+            "sectionId": "cs",
+            "parentSectionId": null,
+            "title": "Commercial Stress Items",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "orderedMenuOccurrences": [
+          {
+            "entryId": "d1",
+            "name": "Appam",
+            "packageRef": "Package A",
+            "sectionId": "cs",
+            "sectionTitle": "Commercial Stress Items"
+          },
+          {
+            "entryId": "d2",
+            "name": "Mic Set",
+            "packageRef": "Package B",
+            "sectionId": "cs",
+            "sectionTitle": "Commercial Stress Items"
+          }
+        ],
+        "serviceScopeEntries": [
+          {
+            "entryId": "p1",
+            "fallbackPackageId": null,
+            "ownerName": "Executive Package Alpha",
+            "expectedTitle": "Executive Package Alpha [Package A] Per-Person Package",
+            "kind": "PACKAGE",
+            "packageRef": "Package A",
+            "sectionId": "cs",
+            "sectionTitle": "Commercial Stress Items",
+            "details": null
+          },
+          {
+            "entryId": "p2",
+            "fallbackPackageId": null,
+            "ownerName": "Fixed AV Bundle",
+            "expectedTitle": "Fixed AV Bundle [Package B] Fixed Package",
+            "kind": "PACKAGE",
+            "packageRef": "Package B",
+            "sectionId": "cs",
+            "sectionTitle": "Commercial Stress Items",
+            "details": null
+          },
+          {
+            "entryId": "f1",
+            "fallbackPackageId": null,
+            "ownerName": "Fractional Coffee Urns (2.5 Ltr)",
+            "expectedTitle": "Fractional Coffee Urns (2.5 Ltr)",
+            "kind": "ITEM",
+            "packageRef": null,
+            "sectionId": "cs",
+            "sectionTitle": "Commercial Stress Items",
+            "details": null
+          },
+          {
+            "entryId": "z1",
+            "fallbackPackageId": null,
+            "ownerName": "Complimentary Water Station",
+            "expectedTitle": "Complimentary Water Station",
+            "kind": "ITEM",
+            "packageRef": null,
+            "sectionId": "cs",
+            "sectionTitle": "Commercial Stress Items",
+            "details": null
+          }
+        ],
+        "packageScopeCount": 0,
+        "commercialRows": [
+          {
+            "rowId": "p1",
+            "particulars": "Executive Package Alpha [Package A]",
+            "quantity": "100",
+            "unit": "person",
+            "rate": "₹200.00",
+            "amount": "₹20,000.00"
+          },
+          {
+            "rowId": "p2",
+            "particulars": "Fixed AV Bundle [Package B] (Fixed)",
+            "quantity": "1",
+            "unit": "bundle",
+            "rate": "₹10,000.00",
+            "amount": "₹10,000.00"
+          },
+          {
+            "rowId": "f1",
+            "particulars": "Fractional Coffee Urns (2.5 Ltr)",
+            "quantity": "2.5",
+            "unit": "lot",
+            "rate": "₹1,000.00",
+            "amount": "₹2,500.00"
+          },
+          {
+            "rowId": "z1",
+            "particulars": "Complimentary Water Station",
+            "quantity": "1",
+            "unit": "unit",
+            "rate": "₹0.00",
+            "amount": "₹0.00"
+          }
+        ],
+        "totals": [
+          {
+            "label": "Subtotal",
+            "value": "₹32,500.00"
+          },
+          {
+            "label": "Discount",
+            "value": "− ₹500.00"
+          },
+          {
+            "label": "Additional Charges",
+            "value": "+ ₹1,000.00"
+          },
+          {
+            "label": "Taxable Amount",
+            "value": "₹33,000.00"
+          },
+          {
+            "label": "GST (5%)",
+            "value": "₹1,650.00"
+          },
+          {
+            "label": "Agreement Total",
+            "value": "₹34,650.00"
+          }
+        ],
+        "customerNotes": null,
+        "applicableTerms": {
+          "schemaVersion": 1,
+          "source": "EXPLICIT_NONE",
+          "content": ""
+        }
+      },
+      "actualExtraction": {
+        "docType": "AGREEMENT",
+        "companyName": "Thankam Events",
+        "legalName": "Thankam Events Management",
+        "tagline": "Celebrations Crafted with Tradition & Precision",
+        "companyMeta": "Kollam, Kerala · +91 00000 00000 · info@thankamevents.in · https://thankamevents.in · GSTIN: 32AABCT0000A1Z5",
+        "logoSha256": "98e1e1970ed85cd21746a7ebeb5025c7cb2c77fd34875ce685eaac5fd63e0990",
+        "footerMeta": "Thankam Events · +91 00000 00000 · https://thankamevents.in · Agreement ID: ceeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+        "metaPairCount": 9,
+        "headings": [
+          {
+            "sectionId": "cs",
+            "parentSectionId": null,
+            "title": "Commercial Stress Items",
+            "level": 1,
+            "description": null
+          }
+        ],
+        "menuOccurrenceCount": 2,
+        "serviceScopeBlockCount": 0,
+        "packageScopeBlockCount": 0,
+        "commercialRowCount": 4,
+        "totalsRowCount": 6,
+        "applicableTermsBoxCount": 0
+      },
+      "payloadSha256": "a95d1cb85ca5c9b0334536bda5b6a4c1d3450d917fc81bd6d8b9766a701049e9",
+      "htmlSha256": "954239cffa4a4f1280b14e9151f836238048c64c2d33c035762c75155ddc2caf",
+      "htmlBytes": 1731467,
+      "total": "34650"
+    }
+  ]
+}

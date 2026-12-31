@@ -1,0 +1,11 @@
+{
+  "softDeleteEndpoint": "DELETE /api/quotations/:id -> QuotationsService.remove",
+  "currentlyBlocksAccepted": false,
+  "currentlyUsesAtomicWherePredicate": false,
+  "hardDeleteDatabaseConstraint": "AgreementRevision_quotationId_fkey ON DELETE RESTRICT prevents SQL DELETE on Quotation when AgreementRevision rows exist",
+  "frontendAdminBehavior": "apps/web/src/pages/admin/quotations.tsx renders Delete button on ACCEPTED rows",
+  "requiredE45Behavior": [
+    "Reject DELETE on ACCEPTED (or acceptedAgreementId != null) with HTTP 409",
+    "Enforce transactional or atomic WHERE predicate preventing concurrent accept-vs-delete race"
+  ]
+}

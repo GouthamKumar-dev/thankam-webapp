@@ -1,0 +1,107 @@
+{
+  "executedAt": "2026-12-29T14:30:41.027Z",
+  "totalScenarios": 14,
+  "allPassed": true,
+  "scenarios": [
+    {
+      "scenarioId": "INIT-01",
+      "description": "Eligible finalized genuine draft",
+      "expectedOutcome": "ALLOWED",
+      "actualOutcome": "ALLOWED",
+      "agreementId": "d000270e-58ec-4e57-94be-ca1aefe8741e",
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-02",
+      "description": "Eligible rejected agreement preserves historical revision",
+      "expectedOutcome": "ALLOWED",
+      "actualOutcome": "ALLOWED",
+      "revisionCount": 2,
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-03",
+      "description": "Converted customer request atomic transition",
+      "expectedOutcome": "ALLOWED",
+      "actualOutcome": "ALLOWED",
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-04",
+      "description": "Already initiated blocked",
+      "expectedOutcome": "BLOCKED_400",
+      "actualOutcome": "BLOCKED_400",
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-05",
+      "description": "Accepted quotation blocked without mutation",
+      "expectedOutcome": "BLOCKED",
+      "actualOutcome": "BLOCKED",
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-06",
+      "description": "Soft-deleted quotation blocked",
+      "expectedOutcome": "BLOCKED_404",
+      "actualOutcome": "BLOCKED_404",
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-07",
+      "description": "Admin DRAFT blocked",
+      "expectedOutcome": "BLOCKED_400",
+      "actualOutcome": "BLOCKED_400",
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-08",
+      "description": "Customer portal QUOTED blocked",
+      "expectedOutcome": "BLOCKED_400",
+      "actualOutcome": "BLOCKED_400",
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-09",
+      "description": "Contradictory active identity on NOT_INITIATED blocked",
+      "expectedOutcome": "BLOCKED_409",
+      "actualOutcome": "BLOCKED_409",
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-10",
+      "description": "Missing historical original on REJECTED blocked",
+      "expectedOutcome": "BLOCKED_409",
+      "actualOutcome": "BLOCKED_409",
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-11",
+      "description": "Structured issuance restriction preserved",
+      "expectedOutcome": "BLOCKED_400",
+      "actualOutcome": "BLOCKED_400",
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-12",
+      "description": "Client custom PDF rejected, 0 revisions",
+      "expectedOutcome": "BLOCKED_400",
+      "actualOutcome": "BLOCKED_400",
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-14",
+      "description": "Missing quotation blocked",
+      "expectedOutcome": "BLOCKED_404",
+      "actualOutcome": "BLOCKED_404",
+      "passed": true
+    },
+    {
+      "scenarioId": "INIT-13",
+      "description": "Unauthorized initiation verified in Nest HTTP guard suite",
+      "expectedOutcome": "BLOCKED_401_403",
+      "actualOutcome": "VERIFIED_IN_HTTP_SUITE",
+      "passed": true
+    }
+  ]
+}

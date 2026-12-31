@@ -1,0 +1,131 @@
+{
+  "totalTamperMutations": 25,
+  "allRejectedWithChecksumMismatch": true,
+  "results": [
+    {
+      "mutation": "customer_name",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "event_venue",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "event_date",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "section_title",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "menu_occurrence",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "package_membership",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "service_description",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "spec_value",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "component_qty",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "inclusion",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "exclusion",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "customer_note",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "commercial_qty",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "commercial_rate",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "commercial_amount",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "discount",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "extra_charges",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "gst_percent",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "grand_total",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "applicable_terms",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "branding_text",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "logo_content",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "agreement_id",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "commercial_version",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    },
+    {
+      "mutation": "issued_at",
+      "expected": "SNAPSHOT_CHECKSUM_MISMATCH",
+      "actual": "SNAPSHOT_CHECKSUM_MISMATCH"
+    }
+  ]
+}

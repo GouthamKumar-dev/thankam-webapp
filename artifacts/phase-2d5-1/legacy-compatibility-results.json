@@ -1,0 +1,9 @@
+{
+  "untypedLegacyTotal": "15000",
+  "untypedEntryKind": "LEGACY",
+  "irregularLegacyTotal": "25000",
+  "matchesPresentQuotationRowCount": true,
+  "matchesPresentQuotationTotal": true,
+  "orphanAndAmbiguousDishesPreservedAsLegacy": true,
+  "missingOptionalMetadataHandled": true
+}

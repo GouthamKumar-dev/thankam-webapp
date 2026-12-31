@@ -1,0 +1,296 @@
+{
+  "reconciledAt": "2026-12-22T12:57:45.635Z",
+  "e42EndingFileCount": 727,
+  "e43StartingFileCount": 671,
+  "presentInBothMatchingHashCount": 671,
+  "presentInBothChangedHashCount": 0,
+  "presentInBothChangedHash": [],
+  "presentOnlyInE42ExcludedByDocumentedRuleCount": 56,
+  "presentOnlyInE42ExcludedByDocumentedRule": [
+    {
+      "path": "artifacts/phase-2d2/.gitignore",
+      "sha256": "287bad6f22bffb15536a90b21696aa8b6d3df035ada653e9a730124d1ef7bc32",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d2/commercial-version-verification.json",
+      "sha256": "3df78f33b8718b939f255e919ae871473141a8ed8c38b73c9cb6e19f9c6f45ce",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d2/concurrency-test-results.json",
+      "sha256": "818b4b46d49a15d474198e79755e219930326a8a194b4a6321b0ab03574a372f",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d2/duplicate-quotation-verification.json",
+      "sha256": "610061383fd8ca68432fe905850e0e2c2ced9223f782d406832fdfd3749cb717",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d2/inventory-after.json",
+      "sha256": "2d83d6a9226b30105a8ac5c47a697149d656dd16b431dd63fc43a4ca8750d7bb",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d2/inventory-before.json",
+      "sha256": "28ca9c680af38811a66e70351e82b0adbd19448b46f5bbb68ea27a0573e0d185",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d2/inventory-verification.json",
+      "sha256": "98a1d45a0a2bb48d48c0a9a1fa5b05b9e76fb59afcec69f7ba81b344b105ce85",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d2/migration-summary.md",
+      "sha256": "79427602abbe6bb9885b94d900b0d23188404f1eb602afde1b5bebbe86fce89f",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d2/pricing-regression-results.json",
+      "sha256": "a3e9893079972ff034561e35bc4474d2ba6c499762c8ccec93cdfb19e30b152b",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d2/structured-quotation-fixture.json",
+      "sha256": "a3da60411ba0878968642d256dd0101ad064016d3fdce7b4925769a4f84720ea",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d2/structured-quotation-response.json",
+      "sha256": "07e6df7c39a14f562353d8b10d56f09d526f522bcb8e02ccbcb154aa465d20f3",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d2/transaction-rollback-verification.json",
+      "sha256": "d2cf574f1b77dd4dc9bbea46a619fa00193438fbc376214deeaf10634aee6b4a",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d3/.gitignore",
+      "sha256": "bfd7b0774230e32b41a319efb949f73ce95ae927f70881f9c8548a5a6fd1326d",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d3/final-verification.md",
+      "sha256": "1e1ede7e42bd3e9980f87d800847ba63ecc363c86c6f86ebd59bd649a021971a",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d3/identity-reconciliation.json",
+      "sha256": "80acc3e49dedf29ca3f2a21bd03c8d9ed334a72e0c57bc7f559295e53e74b06e",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d3/inventory-before.json",
+      "sha256": "28ca9c680af38811a66e70351e82b0adbd19448b46f5bbb68ea27a0573e0d185",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d3/inventory-verification.json",
+      "sha256": "a899acfc7710bb6f53edccba685cb17ed2e3928519d948f6bfd61852628eff54",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d3/manual-browser-checklist.md",
+      "sha256": "88cee437b8298f7913b338bdc4becec532c1042a91e6fcd534b8a979b3e4a9a2",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d3/ordering-regression-results.json",
+      "sha256": "8633e316582e506405ae23a6e788e49347ca27a86135c5f5bb4e3f5636762bb8",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d3/pricing-regression-results.json",
+      "sha256": "ee0845853e921db8a249f1bc3c3179801773c574f91dfed523750bf08aad7fe3",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d3/structured-create-payload.json",
+      "sha256": "3103e0fbb6cc2cb6b3db7a117a5e81d02d22995530ee0f282f18fe9e479f51cd",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d3/structured-update-payload.json",
+      "sha256": "683b634150adb85b3d9140cb211c78b6abdbab1106832250680985273e8e4d71",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/.gitignore",
+      "sha256": "bfd7b0774230e32b41a319efb949f73ce95ae927f70881f9c8548a5a6fd1326d",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/final-verification.md",
+      "sha256": "dc29d7496191a9a42b9ded86508ea1d521769ba0660e49781d907ada20fcd52d",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/inventory-before.json",
+      "sha256": "7a3f995b52821fde910b85dc47c906b70c4f8cf3ef371bc354c109f69e750bc2",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/inventory-verification.json",
+      "sha256": "df4b46707df877dcf9a3f0ea04e0e1cb878e6aa0db3ab7d79c9bc486712c5b68",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/manual-browser-checklist.md",
+      "sha256": "c3c2d4cf9b9ac148ce4cd34660ff90c5859effbdde00ba2be49543207e06e242",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/migration-summary.md",
+      "sha256": "3381e80f5f98bacc29638eb91d89aeb2073b119ea4646a505e5f5b283de9afea",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/private-note-leakage-results.json",
+      "sha256": "d71b571ed33eaf40b58843a4668f729ee06a09451551339f095d5d1add7ace32",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/sanitization.md",
+      "sha256": "4dfc4b84494e5b4869ff59abba40c7bc8049cc15740eb3b3b9b71c55a8b80c80",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/service-details-create-payload.json",
+      "sha256": "575cc36e88e6a6074fd355719e0c60730dc2fa3323cc29f8d2b80752dde71430",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/service-details-duplicate-evidence.json",
+      "sha256": "d7adb74f01485ecccc20c94dedaf05e3be15db02502944dda4605b1632c929a9",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/service-details-reload-evidence.json",
+      "sha256": "0ca5836224729b453f0cf9934c0748b0bec9bde5b1821c4e5f28bf043f75b1ab",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/service-details-update-payload.json",
+      "sha256": "6273d732f80f2c11d8127884510620069f698170172b187e08d34a0d4c287716",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d4/service-fixture-verification.json",
+      "sha256": "8a74eb2da0cb6029a0839fd5bd4dd5eede3d2273742ca10598005dfc1b060afc",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/agreement-access-control-matrix.json",
+      "sha256": "02db61f7d0890f0d823878e1254f2d1af223de8ba41a7ce4182026f9d2d9f972",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/agreement-consumer-inventory.json",
+      "sha256": "8ba3a40766552ef6485417dac77375132cf6cd2b56bf69f948c69c5e7d5b8552",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/agreement-endpoint-inventory.json",
+      "sha256": "c2001adf6a20766d9d3a5699ed40449eb8080de01b8e202ca2d93b7c9f99c2bd",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/agreement-lifecycle-transitions.json",
+      "sha256": "f8682c5679707cdef9fb94340a435fe37c298b59e2c3b8bc1f79bfcb74a42d06",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/agreement-model-inventory.json",
+      "sha256": "47804b35e75707af062737d9e724fc0a36c05b63b7f78dd6d017405fd4a52946",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/agreement-revision-integrity-matrix.json",
+      "sha256": "00c351c837505d6926762284d6f8a3a84d5e6f4160f8bdc6523446de9c317a60",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/agreement-security-findings.json",
+      "sha256": "724378c572ecb335ac12104759e56e0c51cd03e14f0ab1d5257d822436adde0b",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/agreement-snapshot-field-matrix.json",
+      "sha256": "73b7564fe3cbe1932916c0bca4d80c3d541fe100cb1db46dc9eb16699d5dc848",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/agreement-test-inventory.json",
+      "sha256": "31c25dcb794693a1f12456b2121cf407652105c9e87938af0d1d5b9ed1029fc9",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/agreement-transaction-boundaries.json",
+      "sha256": "28058319aab12eba1d968d4b8811fee6eb55f0dc9e59bb126b996c16b1f3ba67",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/architecture-decision-register.json",
+      "sha256": "b2f96bdc672dbdc849dd25fe7111283d3dea5c6e4c3ea24902bb6abd5f3a8204",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/commercial-version-impact-matrix.json",
+      "sha256": "88a1659ecf4e4a59cd91e9beeb3b20d04bd91b3cef1f7b9c6a1b3e36e761939d",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/database-preservation-verification.json",
+      "sha256": "504fbcdf9df461e2a43187b538460b18bd1c327fa99d28c9530ad9b75d51062c",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/ending-inventory.json",
+      "sha256": "4818dfa81493026f2ab11139d34d4ce4044711c6af51f425479c6d0acf20d11a",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/final-audit-summary.md",
+      "sha256": "213e590b7806d3f30073174de106ccf61126eedc1f7e7c593e2b940735d7d3ce",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/historical-compatibility-matrix.json",
+      "sha256": "1e1719a29a93c82fb2457b5eeaa6cec31fbc0f30744eb8b76d60cc3506536bbb",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/proposed-checkpoint-b-contract.json",
+      "sha256": "c27d05abc40df8df26e39d804e1ccd532f82872bf831a4c8b2a3d5d58c909be2",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/read-only-scope-verification.md",
+      "sha256": "e15b9a53829e5c8ad6d8f8e82dacaa063be9bc6472d35314eda1e5a4f8c21635",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/renderer-reuse-matrix.json",
+      "sha256": "4a1f146f59a688fdccba05642165288e223154c78044d21885da62cb1bd4e992",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/repository-baseline.json",
+      "sha256": "744e8507c69b76b32e987492dc9484830f6cf68695ae43e2eb85a8c655048cd1",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    },
+    {
+      "path": "artifacts/phase-2d5-3a/starting-inventory.json",
+      "sha256": "4818dfa81493026f2ab11139d34d4ce4044711c6af51f425479c6d0acf20d11a",
+      "rule": "Excluded generated/historical artifact directory in E.4.3 manifest"
+    }
+  ],
+  "presentOnlyInE42UnexplainedCount": 0,
+  "presentOnlyInE42Unexplained": [],
+  "presentOnlyInE43StartCount": 0,
+  "presentOnlyInE43Start": [],
+  "fullyReconciled": true
+}

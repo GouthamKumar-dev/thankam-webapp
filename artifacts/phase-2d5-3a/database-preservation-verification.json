@@ -1,0 +1,19 @@
+{
+  "target": {
+    "database": "thankam_events",
+    "schema": "public",
+    "port": 5432
+  },
+  "countsMatch": true,
+  "fingerprintsMatch": {
+    "items": true,
+    "categories": true,
+    "aliases": true,
+    "menuItems": true,
+    "quotationItems": true,
+    "quotations": true,
+    "agreements": true,
+    "sections": true,
+    "privateNotes": true
+  }
+}

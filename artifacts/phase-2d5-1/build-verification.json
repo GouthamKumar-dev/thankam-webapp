@@ -1,0 +1,35 @@
+{
+  "apiRepoWideNoEmit": {
+    "command": "npx tsc --noEmit",
+    "cwd": "apps/api",
+    "passed": false,
+    "errorCount": 7,
+    "affectedFiles": [
+      "scripts/normalize-sadya-common-names.ts",
+      "scripts/seed-category-missing-items.ts",
+      "scripts/seed-missing-items.ts",
+      "scripts/seed-sadya-thodukari.ts"
+    ],
+    "reason": "Pre-existing obsolete Item.basePrice references conflicting with Prisma schema after 20261208000000_remove_catalog_base_price; scripts are inactive and not referenced in apps/api/package.json"
+  },
+  "apiBuildConfigNoEmit": {
+    "command": "npx tsc -p tsconfig.build.json --noEmit",
+    "cwd": "apps/api",
+    "passed": true
+  },
+  "apiNormalBuild": {
+    "command": "npm run build",
+    "cwd": "apps/api",
+    "passed": true
+  },
+  "webAppNoEmit": {
+    "command": "npx tsc -p tsconfig.app.json --noEmit",
+    "cwd": "apps/web",
+    "passed": true
+  },
+  "webNormalBuild": {
+    "command": "npm run build",
+    "cwd": "apps/web",
+    "passed": true
+  }
+}

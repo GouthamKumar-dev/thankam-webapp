@@ -1,0 +1,8 @@
+{
+  "allPassed": true,
+  "verifiedRev2AttachedOverSpoofedBuffer": true,
+  "staleRev1BlockedAfterReplacement": true,
+  "softDeletedEmailBlockedInRev01": true,
+  "v1AcceptedEmailVerifiedInRev05": true,
+  "manuallySendQuotationEmailUntouchedDeferredE4": true
+}

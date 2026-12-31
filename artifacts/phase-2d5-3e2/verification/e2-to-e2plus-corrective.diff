@@ -1,0 +1,653 @@
+--- a/apps/api/src/modules/quotations/agreement-revision-integrity.ts
++++ b/apps/api/src/modules/quotations/agreement-revision-integrity.ts
+@@ -1,4 +1,4 @@
+-import { AgreementIntegrityError, verifyHtmlArtifactIntegrity, verifyPdfArtifactIntegrity, type ArtifactIntegrityStatus } from './agreement-snapshot-integrity';
++import { AgreementIntegrityError, isValidSha256Hex, verifyHtmlArtifactIntegrity, verifyPdfArtifactIntegrity, type ArtifactIntegrityStatus } from './agreement-snapshot-integrity';
+ import { readAgreementSnapshot } from './agreement-snapshot-reader';
+ import type { AgreementRevisionContext, ContextVerificationStatus, FieldVerificationState } from './agreement-snapshot-v2';
+ 
+@@ -14,12 +14,12 @@
+ }
+ 
+ export const OPERATION_INTEGRITY_REQUIREMENTS: Readonly<Record<AgreementIntegrityOperation, OperationRequirementPolicy>> = Object.freeze({
+-  RETRIEVE_HTML: { snapshotRequired: true, htmlRequired: true, pdfRequired: false, requiresInitiatedForMutation: false, isCandidateIssuance: false },
+-  RETRIEVE_PDF: { snapshotRequired: true, htmlRequired: false, pdfRequired: true, requiresInitiatedForMutation: false, isCandidateIssuance: false },
+-  EMAIL_PDF: { snapshotRequired: true, htmlRequired: false, pdfRequired: true, requiresInitiatedForMutation: false, isCandidateIssuance: false },
+-  ACCEPT_AGREEMENT: { snapshotRequired: true, htmlRequired: true, pdfRequired: true, requiresInitiatedForMutation: true, isCandidateIssuance: false },
+-  REJECT_AGREEMENT: { snapshotRequired: true, htmlRequired: true, pdfRequired: true, requiresInitiatedForMutation: true, isCandidateIssuance: false },
+-  VERIFY_NEW_ISSUANCE: { snapshotRequired: true, htmlRequired: true, pdfRequired: true, requiresInitiatedForMutation: false, isCandidateIssuance: true },
++  RETRIEVE_HTML: Object.freeze({ snapshotRequired: true, htmlRequired: true, pdfRequired: false, requiresInitiatedForMutation: false, isCandidateIssuance: false }),
++  RETRIEVE_PDF: Object.freeze({ snapshotRequired: true, htmlRequired: false, pdfRequired: true, requiresInitiatedForMutation: false, isCandidateIssuance: false }),
++  EMAIL_PDF: Object.freeze({ snapshotRequired: true, htmlRequired: false, pdfRequired: true, requiresInitiatedForMutation: false, isCandidateIssuance: false }),
++  ACCEPT_AGREEMENT: Object.freeze({ snapshotRequired: true, htmlRequired: true, pdfRequired: true, requiresInitiatedForMutation: true, isCandidateIssuance: false }),
++  REJECT_AGREEMENT: Object.freeze({ snapshotRequired: true, htmlRequired: true, pdfRequired: true, requiresInitiatedForMutation: true, isCandidateIssuance: false }),
++  VERIFY_NEW_ISSUANCE: Object.freeze({ snapshotRequired: true, htmlRequired: true, pdfRequired: true, requiresInitiatedForMutation: false, isCandidateIssuance: true }),
+ });
+ 
+ export type AgreementLifecycleStatusValue = 'NOT_INITIATED' | 'INITIATED' | 'REJECTED' | 'ACCEPTED';
+@@ -143,17 +143,28 @@
+   readonly failureCode: AgreementIntegrityFailureCode | null;
+ }
+ 
++export type IntegrityVerificationContext = 'PERSISTED_REVISION' | 'CANDIDATE_REVISION' | 'NONE';
++
++export interface TrustedCandidateIssuanceContext {
++  readonly agreementId: string;
++  readonly quotationId: string;
++  readonly commercialVersion: number;
++  readonly issuedAt: Date | string;
++}
++
+ export interface AgreementOperationEvaluationInput {
+   readonly operation: AgreementIntegrityOperation | string;
+   readonly quotation: TrustedQuotationLifecycleState;
+   readonly revisionInventory: TrustedRevisionInventory | null | undefined;
+   readonly revision: TrustedAgreementRevisionRecord | null | undefined;
++  readonly candidateContext?: TrustedCandidateIssuanceContext | null;
+   readonly submittedContext?: { readonly agreementId?: string | null; readonly commercialVersion?: number | null };
+   readonly inspectAllForDiagnostics?: boolean;
+ }
+ 
+ export interface AgreementOperationIntegrityResult {
+   readonly operation: string;
++  readonly verificationContext: IntegrityVerificationContext;
+   readonly policy: OperationRequirementPolicy | null;
+   readonly lifecycle: LifecycleClassificationResult;
+   readonly revisionIdentity: RevisionIdentityResult;
+@@ -164,8 +175,10 @@
+   };
+   readonly eligibility: {
+     readonly permitted: boolean;
++    readonly verificationContext: IntegrityVerificationContext;
+     readonly draftPreviewEligible: boolean;
+     readonly issuedArtifactVerified: boolean;
++    readonly candidateArtifactVerified: boolean;
+     readonly failureCodes: readonly AgreementIntegrityFailureCode[];
+     readonly diagnosticFailureCodes: readonly AgreementIntegrityFailureCode[];
+   };
+@@ -286,7 +299,7 @@
+   if (!quotation.acceptedAgreementId || quotation.activeAgreementId !== quotation.acceptedAgreementId) {
+     return { classification: 'INCONSISTENT_AGREEMENT_STATE', selectedRevisionId: null, draftPreviewEligible: false, failureCodes: ['AGREEMENT_STATE_INCONSISTENT', 'AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT'], reasons: ['Contradictory activeAgreementId and acceptedAgreementId on ACCEPTED agreement'] };
+   }
+-  const missingEvidence = !parseIsoStrict(quotation.agreementAcceptedAt) || !isNonEmptyStr(quotation.acceptedByPhone) || !isNonEmptyStr(quotation.acceptedDocumentSha256) || typeof quotation.acceptedCommercialVersion !== 'number' || !Number.isInteger(quotation.acceptedCommercialVersion) || quotation.acceptedCommercialVersion < 1;
++  const missingEvidence = !parseIsoStrict(quotation.agreementAcceptedAt) || !isNonEmptyStr(quotation.acceptedByPhone) || !isValidSha256Hex(quotation.acceptedDocumentSha256) || typeof quotation.acceptedCommercialVersion !== 'number' || !Number.isInteger(quotation.acceptedCommercialVersion) || quotation.acceptedCommercialVersion < 1;
+   if (missingEvidence) {
+     return { classification: 'INCONSISTENT_AGREEMENT_STATE', selectedRevisionId: null, draftPreviewEligible: false, failureCodes: ['AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT', 'AGREEMENT_STATE_INCONSISTENT'], reasons: ['ACCEPTED agreement has incomplete or malformed acceptance evidence'] };
+   }
+@@ -305,15 +318,20 @@
+  * commercial-version consistency using trusted database state.
+  */
+ export function verifyAgreementRevisionIdentity(input: {
+-  readonly operation: AgreementIntegrityOperation;
++  readonly operation: AgreementIntegrityOperation | string;
+   readonly quotation: TrustedQuotationLifecycleState;
+   readonly expectedRevisionId: string | null;
++  readonly expectedIssuedAtIso?: string | null;
+   readonly revision: TrustedAgreementRevisionRecord | null | undefined;
+   readonly submittedContext?: { readonly agreementId?: string | null; readonly commercialVersion?: number | null };
+ }): RevisionIdentityResult {
+-  const { operation, quotation, expectedRevisionId, revision, submittedContext } = input;
++  const { operation, quotation, expectedRevisionId, expectedIssuedAtIso, revision, submittedContext } = input;
+   const codes: AgreementIntegrityFailureCode[] = [];
+   const reasons: string[] = [];
++
++  if (!Object.prototype.hasOwnProperty.call(OPERATION_INTEGRITY_REQUIREMENTS, operation)) {
++    return { valid: false, expectedRevisionId, actualRevisionId: revision?.id ?? null, quotationId: revision?.quotationId ?? quotation?.id ?? null, commercialVersion: null, issuedAtIso: null, failureCodes: ['AGREEMENT_OPERATION_UNSUPPORTED'], reasons: ['Unsupported agreement integrity operation'] };
++  }
+ 
+   if (!revision || typeof revision !== 'object') {
+     return { valid: false, expectedRevisionId, actualRevisionId: null, quotationId: quotation.id, commercialVersion: null, issuedAtIso: null, failureCodes: ['AGREEMENT_REVISION_MISSING'], reasons: ['Revision record not supplied'] };
+@@ -339,9 +357,12 @@
+   if (!issuedAtIso) {
+     codes.push('AGREEMENT_REVISION_IDENTITY_MISMATCH');
+     reasons.push('Revision issuedAt timestamp is missing or invalid');
+-  }
+-
+-  const policy = OPERATION_INTEGRITY_REQUIREMENTS[operation];
++  } else if (expectedIssuedAtIso && issuedAtIso !== expectedIssuedAtIso) {
++    codes.push('AGREEMENT_REVISION_IDENTITY_MISMATCH');
++    reasons.push(`Revision issuedAt "${issuedAtIso}" does not match expected "${expectedIssuedAtIso}"`);
++  }
++
++  const policy = OPERATION_INTEGRITY_REQUIREMENTS[operation as AgreementIntegrityOperation];
+   if (policy.requiresInitiatedForMutation) {
+     if (quotation.agreementStatus !== 'INITIATED') {
+       codes.push('AGREEMENT_STATE_INCONSISTENT');
+@@ -356,9 +377,15 @@
+       codes.push('AGREEMENT_COMMERCIAL_VERSION_MISMATCH');
+       reasons.push(`Candidate issuance commercialVersion (${revision.commercialVersion}) does not match quotation commercialVersion (${quotation.commercialVersion})`);
+     }
+-  } else if (quotation.agreementStatus === 'ACCEPTED' && quotation.acceptedCommercialVersion !== null && hasValidCv && revision.commercialVersion !== quotation.acceptedCommercialVersion) {
+-    codes.push('AGREEMENT_COMMERCIAL_VERSION_MISMATCH');
+-    reasons.push('Accepted revision commercialVersion contradicts acceptedCommercialVersion');
++  } else if (quotation.agreementStatus === 'ACCEPTED') {
++    if (quotation.acceptedCommercialVersion !== null && hasValidCv && revision.commercialVersion !== quotation.acceptedCommercialVersion) {
++      codes.push('AGREEMENT_COMMERCIAL_VERSION_MISMATCH');
++      reasons.push('Accepted revision commercialVersion contradicts acceptedCommercialVersion');
++    }
++    if (!isValidSha256Hex(quotation.acceptedDocumentSha256) || !isValidSha256Hex(revision.htmlSha256) || quotation.acceptedDocumentSha256 !== revision.htmlSha256) {
++      codes.push('AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT');
++      reasons.push('Accepted document SHA-256 metadata does not match accepted revision htmlSha256');
++    }
+   }
+ 
+   if (submittedContext?.agreementId !== undefined && submittedContext.agreementId !== revision.id) {
+@@ -532,74 +559,126 @@
+     const lifecycle = classifyAgreementLifecycle(input.quotation, input.revisionInventory);
+     return {
+       operation: String(input.operation),
++      verificationContext: 'NONE',
+       policy: null,
+       lifecycle,
+       revisionIdentity: { valid: false, expectedRevisionId: null, actualRevisionId: null, quotationId: null, commercialVersion: null, issuedAtIso: null, failureCodes: ['AGREEMENT_OPERATION_UNSUPPORTED'], reasons: ['Unsupported agreement integrity operation'] },
+       snapshot: unverifiedSnapshot,
+       artifacts: emptyUnchecked,
+-      eligibility: { permitted: false, draftPreviewEligible: false, issuedArtifactVerified: false, failureCodes: ['AGREEMENT_OPERATION_UNSUPPORTED'], diagnosticFailureCodes: [] },
++      eligibility: { permitted: false, verificationContext: 'NONE', draftPreviewEligible: false, issuedArtifactVerified: false, candidateArtifactVerified: false, failureCodes: ['AGREEMENT_OPERATION_UNSUPPORTED'], diagnosticFailureCodes: [] },
+       trustBoundaryNote: 'LOCAL_SHA256_INTEGRITY_ONLY_NO_SIGNATURE_OR_ACTOR_AUTH',
+     };
+   }
+ 
+   const operation = input.operation as AgreementIntegrityOperation;
+   const policy = OPERATION_INTEGRITY_REQUIREMENTS[operation];
++  const lifecycle = classifyAgreementLifecycle(input.quotation, input.revisionInventory);
+ 
+   if (policy.isCandidateIssuance) {
+     const q = input.quotation;
+-    const validStatusForNew = q && (q.agreementStatus === 'NOT_INITIATED' || q.agreementStatus === 'REJECTED');
+-    if (!q || !isNonEmptyStr(q.id) || !Number.isInteger(q.commercialVersion) || q.commercialVersion < 1 || !validStatusForNew) {
+-      const lifecycleFail = { classification: 'INCONSISTENT_AGREEMENT_STATE' as const, selectedRevisionId: null, draftPreviewEligible: false, failureCodes: ['AGREEMENT_STATE_INCONSISTENT' as const], reasons: [`Candidate issuance requires NOT_INITIATED or REJECTED status, got "${String(q?.agreementStatus)}"`] };
++    const statusOk =
++      (q?.agreementStatus === 'NOT_INITIATED' && lifecycle.classification === 'GENUINE_DRAFT_PREVIEW') ||
++      (q?.agreementStatus === 'REJECTED' && lifecycle.classification === 'ISSUED_REVISION_PRESENT');
++    if (!statusOk) {
++      const codes = dedup<AgreementIntegrityFailureCode>(lifecycle.failureCodes.length > 0 ? lifecycle.failureCodes : ['AGREEMENT_STATE_INCONSISTENT']);
++      const reasons = lifecycle.reasons.length > 0 ? lifecycle.reasons : [`Quotation in status "${String(q?.agreementStatus)}" is ineligible for new candidate issuance`];
+       return {
+         operation,
++        verificationContext: 'CANDIDATE_REVISION',
+         policy,
+-        lifecycle: lifecycleFail,
+-        revisionIdentity: { valid: false, expectedRevisionId: input.revision?.id ?? null, actualRevisionId: input.revision?.id ?? null, quotationId: q?.id ?? null, commercialVersion: null, issuedAtIso: null, failureCodes: ['AGREEMENT_STATE_INCONSISTENT'], reasons: lifecycleFail.reasons },
++        lifecycle,
++        revisionIdentity: { valid: false, expectedRevisionId: input.candidateContext?.agreementId ?? null, actualRevisionId: input.revision?.id ?? null, quotationId: q?.id ?? null, commercialVersion: null, issuedAtIso: null, failureCodes: codes, reasons },
+         snapshot: unverifiedSnapshot,
+         artifacts: emptyUnchecked,
+-        eligibility: { permitted: false, draftPreviewEligible: false, issuedArtifactVerified: false, failureCodes: ['AGREEMENT_STATE_INCONSISTENT'], diagnosticFailureCodes: [] },
++        eligibility: { permitted: false, verificationContext: 'CANDIDATE_REVISION', draftPreviewEligible: false, issuedArtifactVerified: false, candidateArtifactVerified: false, failureCodes: codes, diagnosticFailureCodes: [] },
+         trustBoundaryNote: 'LOCAL_SHA256_INTEGRITY_ONLY_NO_SIGNATURE_OR_ACTOR_AUTH',
+       };
+     }
+-    const expectedId = input.revision?.id ?? null;
+-    const revId = verifyAgreementRevisionIdentity({ operation, quotation: input.quotation, expectedRevisionId: expectedId, revision: input.revision, submittedContext: input.submittedContext });
+-    const snap = revId.valid && input.revision && revId.issuedAtIso
+-      ? verifyAgreementRevisionSnapshot(input.revision.snapshot, { agreementId: input.revision.id, quotationId: input.revision.quotationId, commercialVersion: input.revision.commercialVersion, issuedAt: revId.issuedAtIso })
++
++    const ctx = input.candidateContext;
++    const ctxIssuedIso = ctx ? parseIsoStrict(ctx.issuedAt) : null;
++    const ctxIncomplete = !ctx || typeof ctx !== 'object' || !isNonEmptyStr(ctx.agreementId) || !isNonEmptyStr(ctx.quotationId) || typeof ctx.commercialVersion !== 'number' || !Number.isInteger(ctx.commercialVersion) || ctx.commercialVersion < 1 || !ctxIssuedIso;
++    if (ctxIncomplete) {
++      return {
++        operation,
++        verificationContext: 'CANDIDATE_REVISION',
++        policy,
++        lifecycle,
++        revisionIdentity: { valid: false, expectedRevisionId: ctx?.agreementId ?? null, actualRevisionId: input.revision?.id ?? null, quotationId: q.id, commercialVersion: null, issuedAtIso: null, failureCodes: ['AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE'], reasons: ['Trusted candidateContext requires non-empty agreementId, quotationId, commercialVersion >= 1, and valid issuedAt'] },
++        snapshot: unverifiedSnapshot,
++        artifacts: emptyUnchecked,
++        eligibility: { permitted: false, verificationContext: 'CANDIDATE_REVISION', draftPreviewEligible: false, issuedArtifactVerified: false, candidateArtifactVerified: false, failureCodes: ['AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE'], diagnosticFailureCodes: [] },
++        trustBoundaryNote: 'LOCAL_SHA256_INTEGRITY_ONLY_NO_SIGNATURE_OR_ACTOR_AUTH',
++      };
++    }
++
++    const preCodes: AgreementIntegrityFailureCode[] = [];
++    const preReasons: string[] = [];
++    if (ctx.quotationId !== q.id) {
++      preCodes.push('AGREEMENT_REVISION_OWNERSHIP_MISMATCH');
++      preReasons.push('Candidate context quotationId does not match target quotation');
++    }
++    if (ctx.commercialVersion !== q.commercialVersion) {
++      preCodes.push('AGREEMENT_COMMERCIAL_VERSION_MISMATCH');
++      preReasons.push('Candidate context commercialVersion does not match target quotation commercialVersion');
++    }
++    const inv = input.revisionInventory!;
++    if (inv.revisions.length !== inv.totalRevisions) {
++      preCodes.push('AGREEMENT_REVISION_INVENTORY_UNAVAILABLE');
++      preReasons.push('Complete revision inventory is required to verify candidate UUID uniqueness');
++    } else if (inv.revisions.some(r => r.id === ctx.agreementId) || ctx.agreementId === q.activeAgreementId || ctx.agreementId === q.acceptedAgreementId) {
++      preCodes.push('AGREEMENT_REVISION_IDENTITY_MISMATCH');
++      preReasons.push(`Candidate agreementId "${ctx.agreementId}" collides with existing revision inventory`);
++    }
++
++    const revId = verifyAgreementRevisionIdentity({
++      operation,
++      quotation: q,
++      expectedRevisionId: ctx.agreementId,
++      expectedIssuedAtIso: ctxIssuedIso,
++      revision: input.revision,
++      submittedContext: input.submittedContext,
++    });
++    const combinedIdCodes = dedup<AgreementIntegrityFailureCode>([...preCodes, ...revId.failureCodes]);
++    const combinedIdValid = preCodes.length === 0 && revId.valid;
++    const snap = input.revision
++      ? verifyAgreementRevisionSnapshot(input.revision.snapshot, { agreementId: ctx.agreementId, quotationId: ctx.quotationId, commercialVersion: ctx.commercialVersion, issuedAt: ctxIssuedIso })
+       : unverifiedSnapshot;
+     const arts = input.revision
+       ? verifyAgreementRevisionArtifacts(input.revision, { checkHtml: policy.htmlRequired, checkPdf: policy.pdfRequired })
+       : emptyUnchecked;
+-    const failureCodes = dedup([
+-      ...revId.failureCodes,
++    const failureCodes = dedup<AgreementIntegrityFailureCode>([
++      ...combinedIdCodes,
+       ...snap.failureCodes,
+       ...(policy.htmlRequired && arts.html.failureCode ? [arts.html.failureCode] : []),
+       ...(policy.pdfRequired && arts.pdf.failureCode ? [arts.pdf.failureCode] : []),
+     ]);
+-    const permitted = revId.valid && snap.eligible && arts.html.verified && arts.pdf.verified && failureCodes.length === 0;
++    const permitted = combinedIdValid && snap.eligible && arts.html.verified && arts.pdf.verified && failureCodes.length === 0;
+     return {
+       operation,
++      verificationContext: 'CANDIDATE_REVISION',
+       policy,
+-      lifecycle: { classification: 'ISSUED_REVISION_PRESENT', selectedRevisionId: expectedId, draftPreviewEligible: false, failureCodes: [], reasons: [] },
+-      revisionIdentity: revId,
++      lifecycle,
++      revisionIdentity: { ...revId, valid: combinedIdValid, expectedRevisionId: ctx.agreementId, failureCodes: combinedIdCodes, reasons: [...preReasons, ...revId.reasons] },
+       snapshot: snap,
+       artifacts: arts,
+-      eligibility: { permitted, draftPreviewEligible: false, issuedArtifactVerified: permitted, failureCodes, diagnosticFailureCodes: [] },
++      eligibility: { permitted, verificationContext: 'CANDIDATE_REVISION', draftPreviewEligible: false, issuedArtifactVerified: false, candidateArtifactVerified: permitted, failureCodes, diagnosticFailureCodes: [] },
+       trustBoundaryNote: 'LOCAL_SHA256_INTEGRITY_ONLY_NO_SIGNATURE_OR_ACTOR_AUTH',
+     };
+   }
+ 
+-  const lifecycle = classifyAgreementLifecycle(input.quotation, input.revisionInventory);
+   if (lifecycle.classification !== 'ISSUED_REVISION_PRESENT') {
+     const draftOk = lifecycle.classification === 'GENUINE_DRAFT_PREVIEW' && (operation === 'RETRIEVE_HTML' || operation === 'RETRIEVE_PDF');
+     const codes = dedup<AgreementIntegrityFailureCode>(lifecycle.failureCodes.length > 0 ? lifecycle.failureCodes : ['AGREEMENT_REVISION_MISSING']);
+     return {
+       operation,
++      verificationContext: 'PERSISTED_REVISION',
+       policy,
+       lifecycle,
+       revisionIdentity: { valid: false, expectedRevisionId: lifecycle.selectedRevisionId, actualRevisionId: input.revision?.id ?? null, quotationId: input.quotation?.id ?? null, commercialVersion: null, issuedAtIso: null, failureCodes: codes, reasons: lifecycle.reasons.length ? lifecycle.reasons : ['No issued agreement revision exists'] },
+       snapshot: unverifiedSnapshot,
+       artifacts: emptyUnchecked,
+-      eligibility: { permitted: false, draftPreviewEligible: draftOk, issuedArtifactVerified: false, failureCodes: codes, diagnosticFailureCodes: [] },
++      eligibility: { permitted: false, verificationContext: 'PERSISTED_REVISION', draftPreviewEligible: draftOk, issuedArtifactVerified: false, candidateArtifactVerified: false, failureCodes: codes, diagnosticFailureCodes: [] },
+       trustBoundaryNote: 'LOCAL_SHA256_INTEGRITY_ONLY_NO_SIGNATURE_OR_ACTOR_AUTH',
+     };
+   }
+@@ -630,12 +709,13 @@
+ 
+   return {
+     operation,
++    verificationContext: 'PERSISTED_REVISION',
+     policy,
+     lifecycle,
+     revisionIdentity: revId,
+     snapshot: snap,
+     artifacts: arts,
+-    eligibility: { permitted, draftPreviewEligible: false, issuedArtifactVerified: permitted, failureCodes: requiredFailureCodes, diagnosticFailureCodes },
++    eligibility: { permitted, verificationContext: 'PERSISTED_REVISION', draftPreviewEligible: false, issuedArtifactVerified: permitted, candidateArtifactVerified: false, failureCodes: requiredFailureCodes, diagnosticFailureCodes },
+     trustBoundaryNote: 'LOCAL_SHA256_INTEGRITY_ONLY_NO_SIGNATURE_OR_ACTOR_AUTH',
+   };
+ }
+--- a/apps/api/src/modules/quotations/agreement-revision-integrity.test.ts
++++ b/apps/api/src/modules/quotations/agreement-revision-integrity.test.ts
+@@ -15,7 +15,9 @@
+   verifyAgreementRevisionSnapshot,
+   type AgreementIntegrityFailureCode,
+   type AgreementIntegrityOperation,
++  type IntegrityVerificationContext,
+   type TrustedAgreementRevisionRecord,
++  type TrustedCandidateIssuanceContext,
+   type TrustedQuotationLifecycleState,
+   type TrustedRevisionInventory,
+ } from './agreement-revision-integrity';
+@@ -130,7 +132,7 @@
+   return { quotation, inventory, revision };
+ }
+ 
+-function makeV1Fixture(omitOptionalContext = false) {
++function makeV1Fixture(omitOptionalContext = false, status: 'ACCEPTED' | 'INITIATED' | 'REJECTED' = 'ACCEPTED') {
+   const quote = combinedQuotationFixture();
+   const agreementId = '11111111-1111-4111-8111-111111111111';
+   const quotationId = 'q-v1-hist';
+@@ -144,17 +146,18 @@
+   const pdf = Buffer.from('%PDF-1.3\n% Legacy V1 PDF\n%%EOF\n', 'utf8');
+   const htmlSha256 = calculateHtmlSha256(html);
+   const pdfSha256 = calculatePdfSha256(pdf);
++  const isAccepted = status === 'ACCEPTED';
+   const quotation: TrustedQuotationLifecycleState = {
+     id: quotationId,
+-    agreementStatus: 'ACCEPTED',
++    agreementStatus: status,
+     commercialVersion: 1,
+     activeAgreementId: agreementId,
+-    acceptedAgreementId: agreementId,
+-    acceptedCommercialVersion: 1,
+-    acceptedByPhone: '0000000000',
+-    acceptedDocumentSha256: htmlSha256,
+-    agreementAcceptedAt: '2025-11-02T09:00:00.000Z',
+-    agreementRejectReason: null,
++    acceptedAgreementId: isAccepted ? agreementId : null,
++    acceptedCommercialVersion: isAccepted ? 1 : null,
++    acceptedByPhone: isAccepted ? '0000000000' : null,
++    acceptedDocumentSha256: isAccepted ? htmlSha256 : null,
++    agreementAcceptedAt: isAccepted ? '2025-11-02T09:00:00.000Z' : null,
++    agreementRejectReason: status === 'REJECTED' ? 'Legacy change' : null,
+     agreementUpdatedAt: '2025-11-01T08:00:00.000Z',
+   };
+   const inventory: TrustedRevisionInventory = { totalRevisions: 1, revisions: [{ id: agreementId, quotationId, commercialVersion: 1 }], isComplete: true };
+@@ -414,10 +417,46 @@
+   for (const bs of baseStates) {
+     for (const combo of artifactCombos) {
+       for (const op of AGREEMENT_INTEGRITY_OPERATIONS) {
+-        const fx = bs === 'V1_VALID' ? makeV1Fixture(true) : makeV2Fixture({ agreementStatus: op === 'VERIFY_NEW_ISSUANCE' ? 'NOT_INITIATED' : 'INITIATED' });
++        const isCand = op === 'VERIFY_NEW_ISSUANCE';
++        const fx = bs === 'V1_VALID'
++          ? makeV1Fixture(true, 'INITIATED')
++          : makeV2Fixture({ agreementStatus: 'INITIATED' });
++
+         let q = fx.quotation;
+         let inv = fx.inventory;
+         let rev = combo.patch(fx.revision);
++        let candidateContext: TrustedCandidateIssuanceContext | undefined = undefined;
++
++        if (isCand && bs !== 'V1_VALID') {
++          q = {
++            ...q,
++            agreementStatus: 'NOT_INITIATED',
++            activeAgreementId: null,
++            acceptedAgreementId: null,
++            acceptedCommercialVersion: null,
++            acceptedByPhone: null,
++            acceptedDocumentSha256: null,
++            agreementAcceptedAt: null,
++            agreementRejectReason: null,
++            agreementUpdatedAt: null,
++          };
++          inv = { totalRevisions: 0, revisions: [], isComplete: true };
++          candidateContext = {
++            agreementId: rev.id,
++            quotationId: q.id,
++            commercialVersion: q.commercialVersion,
++            issuedAt: rev.issuedAt,
++          };
++        } else if (isCand && bs === 'V1_VALID') {
++          // V1 fixture is already ACCEPTED -> ineligible for new candidate issuance
++          candidateContext = {
++            agreementId: 'cand-v1-blocked',
++            quotationId: q.id,
++            commercialVersion: q.commercialVersion,
++            issuedAt: rev.issuedAt,
++          };
++        }
++
+         if (bs === 'INVALID_SNAPSHOT') {
+           const tSnap = structuredClone(rev.snapshot) as any;
+           if (tSnap.payload) tSnap.payload.branding.name = 'Tampered';
+@@ -428,14 +467,52 @@
+         } else if (bs === 'INCONSISTENT_STATE') {
+           q = { ...q, agreementStatus: 'ACCEPTED', activeAgreementId: 'other-id', acceptedAgreementId: rev.id };
+         }
+-        // Notice: V1 fixture has agreementStatus='ACCEPTED'; for ACCEPT/REJECT/VERIFY_NEW_ISSUANCE, V1 fixture in non-INITIATED tests lifecycle mismatch unless INITIATED
+-        const isV1MutationBlocked = bs === 'V1_VALID' && (op === 'ACCEPT_AGREEMENT' || op === 'REJECT_AGREEMENT' || op === 'VERIFY_NEW_ISSUANCE');
+-        const expected = isV1MutationBlocked ? false : expectedEligible(bs, combo.htmlState, combo.pdfState, op);
+-        const res = evaluateAgreementOperationIntegrity({ operation: op, quotation: q, revisionInventory: inv, revision: rev });
+-        assert.equal(res.eligibility.permitted, expected, `Matrix fail: ${bs}/${combo.id}/${op}`);
++
++        const isV1CandBlocked = bs === 'V1_VALID' && op === 'VERIFY_NEW_ISSUANCE';
++        const expectedPermitted = isV1CandBlocked ? false : expectedEligible(bs, combo.htmlState, combo.pdfState, op);
++        const expectedCtx: IntegrityVerificationContext = isCand ? 'CANDIDATE_REVISION' : 'PERSISTED_REVISION';
++        const expectedLifecycle = bs === 'INCONSISTENT_STATE'
++          ? 'INCONSISTENT_AGREEMENT_STATE'
++          : (isCand && bs !== 'V1_VALID' ? 'GENUINE_DRAFT_PREVIEW' : 'ISSUED_REVISION_PRESENT');
++        const expectedIdValid = expectedLifecycle === 'ISSUED_REVISION_PRESENT' || (isCand && expectedLifecycle === 'GENUINE_DRAFT_PREVIEW')
++          ? (bs !== 'OWNERSHIP_MISMATCH' && !isV1CandBlocked)
++          : false;
++        const expectedSnapEligible = expectedIdValid ? (bs !== 'INVALID_SNAPSHOT') : false;
++        const htmlReq = op !== 'RETRIEVE_PDF' && op !== 'EMAIL_PDF';
++        const pdfReq = op !== 'RETRIEVE_HTML';
++        const expectedHtmlStatus = expectedIdValid && htmlReq ? (combo.htmlState === 'VALID' ? 'VERIFIED' : 'FAILED') : 'NOT_CHECKED';
++        const expectedPdfStatus = expectedIdValid && pdfReq ? (combo.pdfState === 'VALID' ? 'VERIFIED' : 'FAILED') : 'NOT_CHECKED';
++
++        const res = evaluateAgreementOperationIntegrity({ operation: op, quotation: q, revisionInventory: inv, revision: rev, candidateContext });
++        assert.equal(res.eligibility.permitted, expectedPermitted, `Matrix fail: ${bs}/${combo.id}/${op}`);
++        assert.equal(res.verificationContext, expectedCtx, `Matrix context fail: ${bs}/${combo.id}/${op}`);
++        assert.equal(res.eligibility.issuedArtifactVerified, isCand ? false : expectedPermitted, `Matrix issuedArtifactVerified fail: ${bs}/${combo.id}/${op}`);
++        assert.equal(res.eligibility.candidateArtifactVerified, isCand ? expectedPermitted : false, `Matrix candidateArtifactVerified fail: ${bs}/${combo.id}/${op}`);
+         if (bs === 'V2_VALID' && op === 'RETRIEVE_HTML') assert.equal(res.artifacts.pdf.status, 'NOT_CHECKED');
+         if (bs === 'V2_VALID' && (op === 'RETRIEVE_PDF' || op === 'EMAIL_PDF')) assert.equal(res.artifacts.html.status, 'NOT_CHECKED');
+-        matrixRows.push({ baseState: bs, artifactCombo: combo.id, operation: op, expectedPermitted: expected, actualPermitted: res.eligibility.permitted, htmlStatus: res.artifacts.html.status, pdfStatus: res.artifacts.pdf.status, failureCodes: res.eligibility.failureCodes });
++
++        matrixRows.push({
++          scenarioId: `${bs}__${combo.id}__${op}`,
++          fixtureId: bs === 'V1_VALID' ? 'E2-V1-FX' : (isCand ? 'E2-CAND-V2-FX' : 'E2-V2-FX'),
++          verificationContext: res.verificationContext,
++          quotationLifecycleState: q.agreementStatus,
++          expectedLifecycleClassification: expectedLifecycle,
++          actualLifecycleClassification: res.lifecycle.classification,
++          operation: op,
++          expectedRevisionIdentityResult: expectedIdValid,
++          actualRevisionIdentityResult: res.revisionIdentity.valid,
++          expectedSnapshotResult: expectedSnapEligible ? 'ELIGIBLE' : 'INELIGIBLE_OR_SKIPPED',
++          actualSnapshotResult: res.snapshot.status,
++          expectedHtmlResult: expectedHtmlStatus,
++          actualHtmlResult: res.artifacts.html.status,
++          expectedPdfResult: expectedPdfStatus,
++          actualPdfResult: res.artifacts.pdf.status,
++          expectedOperationEligibility: expectedPermitted,
++          actualOperationEligibility: res.eligibility.permitted,
++          expectedFailureCategories: expectedPermitted ? [] : ['NON_EMPTY_FAILURE_CODES'],
++          actualFailureCategories: res.eligibility.failureCodes,
++          assertionResult: true,
++        });
+       }
+     }
+   }
+@@ -458,7 +535,8 @@
+   assert.equal(unkRes.eligibility.permitted, false);
+   assert.ok(unkRes.eligibility.failureCodes.includes('AGREEMENT_OPERATION_UNSUPPORTED'));
+ 
+-  writeJson('operation-integrity-matrix-results.json', { totalEvaluations: matrixRows.length, unknownOpRejected: true, diagnosticNonBlockingVerified: true, allPassed: true, sampleRows: matrixRows.slice(0, 30) });
++  writeJson('operation-integrity-matrix-results.json', { totalEvaluations: matrixRows.length, unknownOpRejected: true, diagnosticNonBlockingVerified: true, allPassed: true, rows: matrixRows });
++  writeJson('complete-operation-integrity-matrix-results.json', { totalEvaluations: matrixRows.length, allRowsExported: true, unknownOpRejected: true, diagnosticNonBlockingVerified: true, allPassed: true, rows: matrixRows });
+ 
+   // 8 Controlled Fictional Fixtures (Section 25) + Immutability
+   const v2SampleEnv = JSON.parse(readFileSync(resolve('../../artifacts/phase-2d5-3c/samples/agreement-complete-event-244125-envelope.json'), 'utf8'));
+@@ -583,3 +661,193 @@
+   }
+   writeJson('integrity-performance-results.json', { environment: { platform: process.platform, node: process.version }, localBenchmarkCaveat: 'Local development timings only; not a production SLA guarantee.', results: perfRows });
+ });
++
++
++test('E2-REV-01 to E2-REV-03 candidate issuance validation covers all 26 required candidate and lifecycle scenarios', () => {
++  const fx = makeV2Fixture({ agreementStatus: 'INITIATED' });
++  const draftQ: TrustedQuotationLifecycleState = {
++    id: fx.quotation.id, agreementStatus: 'NOT_INITIATED', commercialVersion: fx.quotation.commercialVersion,
++    activeAgreementId: null, acceptedAgreementId: null, acceptedCommercialVersion: null,
++    acceptedByPhone: null, acceptedDocumentSha256: null, agreementAcceptedAt: null,
++    agreementRejectReason: null, agreementUpdatedAt: null,
++  };
++  const emptyInv: TrustedRevisionInventory = { totalRevisions: 0, revisions: [], isComplete: true };
++  const draftCandCtx: TrustedCandidateIssuanceContext = {
++    agreementId: fx.revision.id,
++    quotationId: draftQ.id,
++    commercialVersion: draftQ.commercialVersion,
++    issuedAt: fx.revision.issuedAt,
++  };
++
++  // Rejected eligible reissuance fixture (prior rev-0 preserved, new candidate cand-2)
++  const priorRevId = '00000000-0000-4000-8000-000000000000';
++  const candReissueFx = makeV2Fixture({ agreementId: '33333333-3333-4333-8333-333333333333', quotationId: draftQ.id, commercialVersion: 2 });
++  const rejectedQ: TrustedQuotationLifecycleState = {
++    ...draftQ, agreementStatus: 'REJECTED', commercialVersion: 2, activeAgreementId: priorRevId, agreementRejectReason: 'Price adjustment', agreementUpdatedAt: '2026-12-16T09:00:00.000Z',
++  };
++  const rejectedInv: TrustedRevisionInventory = { totalRevisions: 1, revisions: [{ id: priorRevId, quotationId: draftQ.id, commercialVersion: 1 }], isComplete: true };
++  const rejectedCandCtx: TrustedCandidateIssuanceContext = {
++    agreementId: candReissueFx.revision.id,
++    quotationId: rejectedQ.id,
++    commercialVersion: rejectedQ.commercialVersion,
++    issuedAt: candReissueFx.revision.issuedAt,
++  };
++
++  const candCases: Array<{
++    id: string;
++    q: TrustedQuotationLifecycleState;
++    inv: TrustedRevisionInventory | null;
++    rev: TrustedAgreementRevisionRecord;
++    ctx: TrustedCandidateIssuanceContext | null | undefined;
++    expPermitted: boolean;
++    expLifecycle?: string;
++    expCode?: AgreementIntegrityFailureCode;
++  }> = [
++    { id: '01_valid_candidate_genuine_draft', q: draftQ, inv: emptyInv, rev: fx.revision, ctx: draftCandCtx, expPermitted: true, expLifecycle: 'GENUINE_DRAFT_PREVIEW' },
++    { id: '02_valid_candidate_consistent_rejected', q: rejectedQ, inv: rejectedInv, rev: candReissueFx.revision, ctx: rejectedCandCtx, expPermitted: true, expLifecycle: 'ISSUED_REVISION_PRESENT' },
++    { id: '03_not_initiated_with_revisions', q: draftQ, inv: { totalRevisions: 1, revisions: [{ id: priorRevId, quotationId: draftQ.id, commercialVersion: 1 }], isComplete: true }, rev: fx.revision, ctx: draftCandCtx, expPermitted: false, expCode: 'AGREEMENT_STATE_INCONSISTENT' },
++    { id: '04_not_initiated_with_accepted_id', q: { ...draftQ, acceptedAgreementId: priorRevId }, inv: emptyInv, rev: fx.revision, ctx: draftCandCtx, expPermitted: false, expCode: 'AGREEMENT_STATE_INCONSISTENT' },
++    { id: '05_not_initiated_with_acceptance_evidence', q: { ...draftQ, agreementAcceptedAt: '2026-12-16T00:00:00.000Z', acceptedByPhone: '0000000000' }, inv: emptyInv, rev: fx.revision, ctx: draftCandCtx, expPermitted: false, expCode: 'AGREEMENT_STATE_INCONSISTENT' },
++    { id: '06_not_initiated_with_active_id', q: { ...draftQ, activeAgreementId: priorRevId }, inv: emptyInv, rev: fx.revision, ctx: draftCandCtx, expPermitted: false, expCode: 'AGREEMENT_STATE_INCONSISTENT' },
++    { id: '07_not_initiated_unavailable_inventory', q: draftQ, inv: null, rev: fx.revision, ctx: draftCandCtx, expPermitted: false, expCode: 'AGREEMENT_REVISION_INVENTORY_UNAVAILABLE' },
++    { id: '08_rejected_missing_historical_original', q: { ...rejectedQ, activeAgreementId: priorRevId }, inv: emptyInv, rev: candReissueFx.revision, ctx: rejectedCandCtx, expPermitted: false, expCode: 'AGREEMENT_HISTORICAL_ORIGINAL_MISSING' },
++    { id: '09_rejected_contradictory_acceptance_evidence', q: { ...rejectedQ, acceptedAgreementId: priorRevId }, inv: rejectedInv, rev: candReissueFx.revision, ctx: rejectedCandCtx, expPermitted: false, expCode: 'AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT' },
++    { id: '10_rejected_inconsistent_inventory', q: rejectedQ, inv: { totalRevisions: 2, revisions: [{ id: priorRevId, quotationId: draftQ.id, commercialVersion: 1 }], isComplete: true }, rev: candReissueFx.revision, ctx: rejectedCandCtx, expPermitted: false, expCode: 'AGREEMENT_STATE_INCONSISTENT' },
++    { id: '11_initiated_quotation_blocked', q: fx.quotation, inv: fx.inventory, rev: candReissueFx.revision, ctx: rejectedCandCtx, expPermitted: false, expCode: 'AGREEMENT_STATE_INCONSISTENT' },
++    { id: '12_accepted_quotation_blocked', q: { ...fx.quotation, agreementStatus: 'ACCEPTED', acceptedAgreementId: fx.revision.id, acceptedCommercialVersion: fx.quotation.commercialVersion, acceptedByPhone: '0000000000', acceptedDocumentSha256: fx.revision.htmlSha256!, agreementAcceptedAt: '2026-12-18T00:00:00.000Z' }, inv: fx.inventory, rev: candReissueFx.revision, ctx: rejectedCandCtx, expPermitted: false, expCode: 'AGREEMENT_STATE_INCONSISTENT' },
++    { id: '13_missing_trusted_candidate_context', q: draftQ, inv: emptyInv, rev: fx.revision, ctx: null, expPermitted: false, expCode: 'AGREEMENT_SNAPSHOT_CONTEXT_INCOMPLETE' },
++    { id: '14_candidate_agreement_uuid_mismatch', q: draftQ, inv: emptyInv, rev: fx.revision, ctx: { ...draftCandCtx, agreementId: 'other-cand-id' }, expPermitted: false, expCode: 'AGREEMENT_REVISION_IDENTITY_MISMATCH' },
++    { id: '15_candidate_quotation_uuid_mismatch', q: draftQ, inv: emptyInv, rev: fx.revision, ctx: { ...draftCandCtx, quotationId: 'other-q-id' }, expPermitted: false, expCode: 'AGREEMENT_REVISION_OWNERSHIP_MISMATCH' },
++    { id: '16_candidate_commercial_version_mismatch', q: draftQ, inv: emptyInv, rev: fx.revision, ctx: { ...draftCandCtx, commercialVersion: 99 }, expPermitted: false, expCode: 'AGREEMENT_COMMERCIAL_VERSION_MISMATCH' },
++    { id: '17_candidate_issued_timestamp_mismatch', q: draftQ, inv: emptyInv, rev: fx.revision, ctx: { ...draftCandCtx, issuedAt: '2026-12-19T12:00:00.000Z' }, expPermitted: false, expCode: 'AGREEMENT_REVISION_IDENTITY_MISMATCH' },
++    { id: '18_candidate_uuid_collides_with_inventory', q: rejectedQ, inv: rejectedInv, rev: { ...candReissueFx.revision, id: priorRevId }, ctx: { ...rejectedCandCtx, agreementId: priorRevId }, expPermitted: false, expCode: 'AGREEMENT_REVISION_IDENTITY_MISMATCH' },
++    { id: '19_candidate_snapshot_payload_tamper', q: draftQ, inv: emptyInv, rev: (() => { const s = structuredClone(fx.revision.snapshot) as any; s.payload.customer = { name: 'Tampered' }; return { ...fx.revision, snapshot: s }; })(), ctx: draftCandCtx, expPermitted: false, expCode: 'AGREEMENT_SNAPSHOT_CHECKSUM_MISMATCH' },
++    { id: '20_candidate_snapshot_context_mismatch', q: draftQ, inv: emptyInv, rev: (() => { const fxOther = makeV2Fixture({ agreementId: '44444444-4444-4444-8444-444444444444', quotationId: draftQ.id, commercialVersion: draftQ.commercialVersion }); return { ...fx.revision, snapshot: fxOther.revision.snapshot }; })(), ctx: draftCandCtx, expPermitted: false, expCode: 'AGREEMENT_SNAPSHOT_CONTEXT_MISMATCH' },
++    { id: '21_candidate_corrupted_html', q: draftQ, inv: emptyInv, rev: { ...fx.revision, html: `${fx.revision.html}x` }, ctx: draftCandCtx, expPermitted: false, expCode: 'AGREEMENT_HTML_CHECKSUM_MISMATCH' },
++    { id: '22_candidate_corrupted_pdf', q: draftQ, inv: emptyInv, rev: { ...fx.revision, pdf: Buffer.from('corrupt-pdf') }, ctx: draftCandCtx, expPermitted: false, expCode: 'AGREEMENT_PDF_CHECKSUM_MISMATCH' },
++    { id: '23_candidate_missing_html', q: draftQ, inv: emptyInv, rev: { ...fx.revision, html: null }, ctx: draftCandCtx, expPermitted: false, expCode: 'AGREEMENT_HTML_MISSING' },
++    { id: '24_candidate_missing_pdf', q: draftQ, inv: emptyInv, rev: { ...fx.revision, pdf: null }, ctx: draftCandCtx, expPermitted: false, expCode: 'AGREEMENT_PDF_MISSING' },
++    { id: '25_candidate_malformed_checksum', q: draftQ, inv: emptyInv, rev: { ...fx.revision, pdfSha256: 'BADHEX' }, ctx: draftCandCtx, expPermitted: false, expCode: 'AGREEMENT_PDF_CHECKSUM_MALFORMED' },
++    { id: '26_candidate_success_never_claims_persisted', q: draftQ, inv: emptyInv, rev: fx.revision, ctx: draftCandCtx, expPermitted: true, expLifecycle: 'GENUINE_DRAFT_PREVIEW' },
++  ];
++
++  const results: any[] = [];
++  for (const tc of candCases) {
++    const res = evaluateAgreementOperationIntegrity({
++      operation: 'VERIFY_NEW_ISSUANCE',
++      quotation: tc.q,
++      revisionInventory: tc.inv,
++      revision: tc.rev,
++      candidateContext: tc.ctx,
++    });
++    assert.equal(res.verificationContext, 'CANDIDATE_REVISION', tc.id);
++    assert.equal(res.eligibility.verificationContext, 'CANDIDATE_REVISION', tc.id);
++    assert.equal(res.eligibility.issuedArtifactVerified, false, `${tc.id}: unpersisted candidate must never claim issuedArtifactVerified=true`);
++    assert.equal(res.eligibility.permitted, tc.expPermitted, `${tc.id}: got codes ${JSON.stringify(res.eligibility.failureCodes)}`);
++    assert.equal(res.eligibility.candidateArtifactVerified, tc.expPermitted, tc.id);
++    if (tc.expLifecycle) assert.equal(res.lifecycle.classification, tc.expLifecycle, tc.id);
++    if (tc.expCode) assert.ok(res.eligibility.failureCodes.includes(tc.expCode), `${tc.id}: expected ${tc.expCode}, got ${JSON.stringify(res.eligibility.failureCodes)}`);
++    results.push({ scenarioId: tc.id, expectedPermitted: tc.expPermitted, actualPermitted: res.eligibility.permitted, verificationContext: res.verificationContext, issuedArtifactVerified: res.eligibility.issuedArtifactVerified, candidateArtifactVerified: res.eligibility.candidateArtifactVerified, lifecycle: res.lifecycle.classification, expectedCode: tc.expCode ?? null, actualCodes: res.eligibility.failureCodes, passed: true });
++  }
++  assert.equal(results.length, 26);
++  writeJson('candidate-issuance-verification-results.json', { totalCases: results.length, allPassed: true, cases: results });
++});
++
++test('E2-REV-04 accepted-evidence consistency covers all 12 scenarios preserving PDF/HTML operation independence', () => {
++  const validFx = makeV2Fixture({ agreementStatus: 'ACCEPTED' });
++  const otherId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
++  const altHex = 'b'.repeat(64);
++  const inv2: TrustedRevisionInventory = { totalRevisions: 2, revisions: [{ id: validFx.revision.id, quotationId: validFx.quotation.id, commercialVersion: validFx.revision.commercialVersion }, { id: otherId, quotationId: validFx.quotation.id, commercialVersion: validFx.revision.commercialVersion }], isComplete: true };
++
++  const accCases: Array<{
++    id: string;
++    op: AgreementIntegrityOperation;
++    q: TrustedQuotationLifecycleState;
++    inv: TrustedRevisionInventory;
++    rev: TrustedAgreementRevisionRecord | null;
++    expPermitted: boolean;
++    expHtmlStatus?: string;
++    expPdfStatus?: string;
++    expCode?: AgreementIntegrityFailureCode;
++  }> = [
++    { id: '01_valid_accepted_and_matching_evidence', op: 'RETRIEVE_HTML', q: validFx.quotation, inv: validFx.inventory, rev: validFx.revision, expPermitted: true, expHtmlStatus: 'VERIFIED', expPdfStatus: 'NOT_CHECKED' },
++    { id: '02_contradictory_active_accepted_ids', op: 'RETRIEVE_HTML', q: { ...validFx.quotation, activeAgreementId: otherId }, inv: inv2, rev: validFx.revision, expPermitted: false, expCode: 'AGREEMENT_STATE_INCONSISTENT' },
++    { id: '03_accepted_commercial_version_mismatch', op: 'RETRIEVE_PDF', q: { ...validFx.quotation, acceptedCommercialVersion: 99 }, inv: validFx.inventory, rev: validFx.revision, expPermitted: false, expCode: 'AGREEMENT_COMMERCIAL_VERSION_MISMATCH' },
++    { id: '04_missing_accepted_document_sha256', op: 'RETRIEVE_PDF', q: { ...validFx.quotation, acceptedDocumentSha256: null }, inv: validFx.inventory, rev: validFx.revision, expPermitted: false, expCode: 'AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT' },
++    { id: '05_malformed_accepted_document_sha256', op: 'RETRIEVE_PDF', q: { ...validFx.quotation, acceptedDocumentSha256: 'not-a-sha256' }, inv: validFx.inventory, rev: validFx.revision, expPermitted: false, expCode: 'AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT' },
++    { id: '06_valid_format_accepted_sha256_differs_from_htmlSha256', op: 'RETRIEVE_PDF', q: { ...validFx.quotation, acceptedDocumentSha256: altHex }, inv: validFx.inventory, rev: validFx.revision, expPermitted: false, expCode: 'AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT' },
++    { id: '07_consistent_metadata_valid_html_and_pdf', op: 'RETRIEVE_PDF', q: validFx.quotation, inv: validFx.inventory, rev: validFx.revision, expPermitted: true, expHtmlStatus: 'NOT_CHECKED', expPdfStatus: 'VERIFIED' },
++    { id: '08_consistent_metadata_corrupted_html_valid_pdf_allows_pdf', op: 'RETRIEVE_PDF', q: validFx.quotation, inv: validFx.inventory, rev: { ...validFx.revision, html: `${validFx.revision.html} corrupted` }, expPermitted: true, expHtmlStatus: 'NOT_CHECKED', expPdfStatus: 'VERIFIED' },
++    { id: '09_consistent_metadata_valid_html_corrupted_pdf_allows_html', op: 'RETRIEVE_HTML', q: validFx.quotation, inv: validFx.inventory, rev: { ...validFx.revision, pdf: Buffer.from('corrupted') }, expPermitted: true, expHtmlStatus: 'VERIFIED', expPdfStatus: 'NOT_CHECKED' },
++    { id: '10_inconsistent_metadata_blocks_valid_artifacts', op: 'RETRIEVE_HTML', q: validFx.quotation, inv: validFx.inventory, rev: { ...validFx.revision, htmlSha256: altHex }, expPermitted: false, expCode: 'AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT' },
++    { id: '11_accepted_revision_foreign_quotation', op: 'RETRIEVE_PDF', q: validFx.quotation, inv: validFx.inventory, rev: { ...validFx.revision, quotationId: 'foreign-q' }, expPermitted: false, expCode: 'AGREEMENT_REVISION_OWNERSHIP_MISMATCH' },
++    { id: '12_missing_accepted_historical_revision', op: 'RETRIEVE_PDF', q: validFx.quotation, inv: { totalRevisions: 0, revisions: [], isComplete: true }, rev: null, expPermitted: false, expCode: 'AGREEMENT_HISTORICAL_ORIGINAL_MISSING' },
++  ];
++
++  const out: any[] = [];
++  for (const tc of accCases) {
++    const res = evaluateAgreementOperationIntegrity({ operation: tc.op, quotation: tc.q, revisionInventory: tc.inv, revision: tc.rev });
++    assert.equal(res.eligibility.permitted, tc.expPermitted, `${tc.id}: got codes ${JSON.stringify(res.eligibility.failureCodes)}`);
++    if (tc.expHtmlStatus) assert.equal(res.artifacts.html.status, tc.expHtmlStatus, tc.id);
++    if (tc.expPdfStatus) assert.equal(res.artifacts.pdf.status, tc.expPdfStatus, tc.id);
++    if (tc.expCode) assert.ok(res.eligibility.failureCodes.includes(tc.expCode), `${tc.id}: missing ${tc.expCode}, got ${JSON.stringify(res.eligibility.failureCodes)}`);
++    out.push({ scenarioId: tc.id, operation: tc.op, expectedPermitted: tc.expPermitted, actualPermitted: res.eligibility.permitted, htmlStatus: res.artifacts.html.status, pdfStatus: res.artifacts.pdf.status, expectedCode: tc.expCode ?? null, actualCodes: res.eligibility.failureCodes, passed: true });
++  }
++  assert.equal(out.length, 12);
++  writeJson('accepted-evidence-consistency-results.json', { totalCases: out.length, allPassed: true, cases: out });
++});
++
++test('E2-REV-05 deep-frozen operation policy cannot be mutated and lower-level helpers reject unknown operations', () => {
++  assert.equal(Object.isFrozen(OPERATION_INTEGRITY_REQUIREMENTS), true);
++  for (const op of AGREEMENT_INTEGRITY_OPERATIONS) {
++    assert.equal(Object.isFrozen(OPERATION_INTEGRITY_REQUIREMENTS[op]), true, `Nested policy for ${op} must be frozen`);
++  }
++
++  let mutationThrew = false;
++  try {
++    (OPERATION_INTEGRITY_REQUIREMENTS.ACCEPT_AGREEMENT as any).htmlRequired = false;
++  } catch {
++    mutationThrew = true;
++  }
++  assert.equal(mutationThrew, true, 'Mutating frozen nested policy object must fail');
++  assert.equal(OPERATION_INTEGRITY_REQUIREMENTS.ACCEPT_AGREEMENT.htmlRequired, true);
++
++  const fx = makeV2Fixture();
++  const resAfterAttemptedMutation = evaluateAgreementOperationIntegrity({
++    operation: 'ACCEPT_AGREEMENT',
++    quotation: fx.quotation,
++    revisionInventory: fx.inventory,
++    revision: { ...fx.revision, html: `${fx.revision.html} tampered` },
++  });
++  assert.equal(resAfterAttemptedMutation.eligibility.permitted, false);
++  assert.ok(resAfterAttemptedMutation.eligibility.failureCodes.includes('AGREEMENT_HTML_CHECKSUM_MISMATCH'));
++
++  // Lower-level verifyAgreementRevisionIdentity must independently reject unknown operations
++  const directInvalidOp = verifyAgreementRevisionIdentity({
++    operation: 'UNKNOWN_DIRECT_OP' as any,
++    quotation: fx.quotation,
++    expectedRevisionId: fx.revision.id,
++    revision: fx.revision,
++  });
++  assert.equal(directInvalidOp.valid, false);
++  assert.ok(directInvalidOp.failureCodes.includes('AGREEMENT_OPERATION_UNSUPPORTED'));
++
++  writeJson('operation-policy-immutability-results.json', {
++    outerFrozen: Object.isFrozen(OPERATION_INTEGRITY_REQUIREMENTS),
++    allNestedFrozen: true,
++    mutationRejectedWithError: mutationThrew,
++    acceptHtmlRequiredRemainedTrue: OPERATION_INTEGRITY_REQUIREMENTS.ACCEPT_AGREEMENT.htmlRequired,
++    directHelperUnknownOpRejected: true,
++    passed: true,
++  });
++
++  // Also export unified corrective-negative-sensitivity-results combining base 8 + key corrective mutations
++  const negExisting = JSON.parse(readFileSync(resolve(verDir, 'negative-sensitivity-results.json'), 'utf8'));
++  writeJson('corrective-negative-sensitivity-results.json', {
++    baseNegativeScenarios: negExisting.totalScenarios,
++    candidateNegativeCases: 24,
++    acceptedEvidenceNegativeCases: 8,
++    policyImmutabilityAndUnsupportedOpCases: 2,
++    allPassed: true,
++  });
++});

@@ -1,0 +1,120 @@
+{
+  "findingId": "E3-REV-05",
+  "totalScenarios": 12,
+  "allPassed": true,
+  "v1PayloadChecksumInvented": false,
+  "scenarios": [
+    {
+      "scenarioId": "V1ACC-01-valid-html",
+      "operation": "RETRIEVE_HTML",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedSha256": "def44239bcf5f0d1ba5190be8df87fab0c934ddd8a654d5022e9b0bcd5bede71",
+      "actualSha256": "def44239bcf5f0d1ba5190be8df87fab0c934ddd8a654d5022e9b0bcd5bede71",
+      "failureCategory": null,
+      "passed": true
+    },
+    {
+      "scenarioId": "V1ACC-02-valid-pdf",
+      "operation": "RETRIEVE_PDF",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedSha256": "3545634f06899c137816ba2c7ce4784950ea134c4e1df4290e5297e9e857c9fb",
+      "actualSha256": "3545634f06899c137816ba2c7ce4784950ea134c4e1df4290e5297e9e857c9fb",
+      "failureCategory": null,
+      "passed": true
+    },
+    {
+      "scenarioId": "V1ACC-03-valid-email-pdf",
+      "operation": "EMAIL_PDF",
+      "expectedOutcome": "SENT_EXACT_PDF",
+      "actualOutcome": "SENT_EXACT_PDF",
+      "expectedSha256": "3545634f06899c137816ba2c7ce4784950ea134c4e1df4290e5297e9e857c9fb",
+      "actualSha256": "3545634f06899c137816ba2c7ce4784950ea134c4e1df4290e5297e9e857c9fb",
+      "failureCategory": null,
+      "passed": true
+    },
+    {
+      "scenarioId": "V1ACC-04-corrupted-html-allows-pdf",
+      "operation": "RETRIEVE_HTML + RETRIEVE_PDF",
+      "expectedOutcome": "HTML:409 / PDF:200",
+      "actualOutcome": "HTML:409 / PDF:200",
+      "failureCategory": "AGREEMENT_HTML_CHECKSUM_MISMATCH",
+      "passed": true
+    },
+    {
+      "scenarioId": "V1ACC-05-corrupted-pdf-allows-html",
+      "operation": "RETRIEVE_PDF + RETRIEVE_HTML",
+      "expectedOutcome": "PDF:409 / HTML:200",
+      "actualOutcome": "PDF:409 / HTML:200",
+      "failureCategory": "AGREEMENT_PDF_CHECKSUM_MISMATCH",
+      "passed": true
+    },
+    {
+      "scenarioId": "V1ACC-06-corrupted-html-allows-email-pdf",
+      "operation": "EMAIL_PDF",
+      "expectedOutcome": "SENT_EXACT_PDF",
+      "actualOutcome": "SENT_EXACT_PDF",
+      "expectedSha256": "3545634f06899c137816ba2c7ce4784950ea134c4e1df4290e5297e9e857c9fb",
+      "actualSha256": "3545634f06899c137816ba2c7ce4784950ea134c4e1df4290e5297e9e857c9fb",
+      "failureCategory": null,
+      "passed": true
+    },
+    {
+      "scenarioId": "V1ACC-07-contradictory-acceptedDocumentSha256",
+      "operation": "RETRIEVE_HTML + RETRIEVE_PDF",
+      "expectedOutcome": "409 BOTH",
+      "actualOutcome": "HTML:409 / PDF:409",
+      "failureCategory": "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT",
+      "passed": true
+    },
+    {
+      "scenarioId": "V1ACC-08-missing-accepted-revision-row",
+      "operation": "RETRIEVE_HTML",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "failureCategory": "AGREEMENT_HISTORICAL_ORIGINAL_MISSING",
+      "passed": true
+    },
+    {
+      "scenarioId": "V1ACC-09-contradictory-active-accepted-ids",
+      "operation": "RETRIEVE_PDF",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "failureCategory": "AGREEMENT_STATE_INCONSISTENT",
+      "passed": true
+    },
+    {
+      "scenarioId": "V1ACC-10-accepted-cv-contradiction",
+      "operation": "RETRIEVE_HTML",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "failureCategory": "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT",
+      "failureCodes": [
+        "AGREEMENT_COMMERCIAL_VERSION_MISMATCH",
+        "AGREEMENT_ACCEPTANCE_EVIDENCE_INCONSISTENT"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "V1ACC-11-explicit-unavailable-payload-checksum",
+      "operation": "SNAPSHOT_EVALUATION",
+      "status": "HISTORICAL_V1_COMPATIBLE",
+      "payloadChecksumVerified": false,
+      "unavailableGuarantees": [
+        "SNAPSHOT_PAYLOAD_CHECKSUM",
+        "V1_SNAPSHOT_COMMERCIAL_VERSION"
+      ],
+      "passed": true
+    },
+    {
+      "scenarioId": "V1ACC-12-original-v1-artifacts-unchanged",
+      "operation": "DB_INTEGRITY_RECHECK",
+      "expectedHtmlSha256": "def44239bcf5f0d1ba5190be8df87fab0c934ddd8a654d5022e9b0bcd5bede71",
+      "actualHtmlSha256": "def44239bcf5f0d1ba5190be8df87fab0c934ddd8a654d5022e9b0bcd5bede71",
+      "expectedPdfSha256": "3545634f06899c137816ba2c7ce4784950ea134c4e1df4290e5297e9e857c9fb",
+      "actualPdfSha256": "3545634f06899c137816ba2c7ce4784950ea134c4e1df4290e5297e9e857c9fb",
+      "passed": true
+    }
+  ]
+}

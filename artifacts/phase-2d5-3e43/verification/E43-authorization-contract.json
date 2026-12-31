@@ -1,0 +1,23 @@
+{
+  "reconciledAt": "2026-12-22T09:41:51.779Z",
+  "endpoint": "POST /quotations/:id/agreement/initiate",
+  "guards": [
+    "JwtAuthGuard",
+    "RolesGuard"
+  ],
+  "allowedRoles": [
+    "ADMIN"
+  ],
+  "deniedRoles": [
+    "STAFF",
+    "UNAUTHENTICATED",
+    "CUSTOMER_PORTAL_TOKEN"
+  ],
+  "globalValidationPipe": {
+    "transform": true,
+    "whitelist": true,
+    "forbidNonWhitelisted": true
+  },
+  "preservesOrdinaryQuotationAccessForStaff": true,
+  "preservesAdminOnlyAgreementRetrieval": true
+}
