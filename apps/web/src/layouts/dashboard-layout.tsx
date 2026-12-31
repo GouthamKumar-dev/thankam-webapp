@@ -28,6 +28,11 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { toast } from 'sonner';
 
 import { useAppDispatch, useAppSelector } from '@/hooks/store';
+import {
+  APP_VERSION_LABEL,
+  resolveWorkspaceEnvironmentLabel,
+} from '@/app/constants';
+import { WorkspaceVersionPill } from '@/components/common/workspace-version';
 import './admin-workspace.css';
 import { logoutThunk } from '@/store/slices/auth.slice';
 
@@ -475,6 +480,7 @@ export function DashboardLayout() {
         <WorkspaceBrand home={home} branding={branding} isAdmin={isAdmin} collapsed={isSidebarCollapsed} />
         <WorkspaceNavigation {...navigation} collapsed={isSidebarCollapsed} />
         <div className="workspace-sidebar-footer">
+          <WorkspaceVersionPill tone="dark" compact={isSidebarCollapsed} />
           <Link to="/" className="workspace-nav-link" aria-label="View public website" title={isSidebarCollapsed ? 'View public website' : undefined}>
             <ArrowUpRight size={18} aria-hidden="true" />
             {!isSidebarCollapsed && <span>View website</span>}
@@ -509,6 +515,7 @@ export function DashboardLayout() {
                   </div>
                   <WorkspaceNavigation {...navigation} onNavigate={() => setIsNavDrawerOpen(false)} />
                   <div className="workspace-sidebar-footer">
+                    <WorkspaceVersionPill tone="dark" />
                     <Link to="/" className="workspace-nav-link"><ArrowUpRight size={18} /> View website</Link>
                     <button type="button" className="workspace-nav-link" onClick={() => void signOut()}><LogOut size={18} /> Sign out</button>
                   </div>
@@ -521,6 +528,7 @@ export function DashboardLayout() {
             </nav>
           </div>
           <div className="workspace-header-end">
+            <WorkspaceVersionPill tone="light" className="workspace-header-version" />
             {isAdmin && (
               <div className="workspace-live" data-connected={socketStatus === 'connected'} title="Live update connection">
                 <i aria-hidden="true" />
@@ -589,6 +597,15 @@ export function DashboardLayout() {
                   <DropdownMenu.Label className="workspace-account-details">
                     <strong>{user?.name || 'Account'}</strong>
                     {user?.email && <span>{user.email}</span>}
+                    <div className="workspace-account-version">
+                      <span>{APP_VERSION_LABEL}</span>
+                      <span>
+                        {resolveWorkspaceEnvironmentLabel({
+                          configuredEnv: import.meta.env.VITE_APP_ENV,
+                          mode: import.meta.env.MODE,
+                        })}
+                      </span>
+                    </div>
                   </DropdownMenu.Label>
                   {isAdmin && (
                     <DropdownMenu.Item onSelect={() => navigate('/admin/settings')}>

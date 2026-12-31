@@ -22,29 +22,41 @@ export function DataTable<T extends Record<string, any>>({
     muiTablePaperProps: {
       elevation: 0,
       sx: {
-        borderRadius: '12px',
-        border: '1px solid var(--workspace-border, #e8edf5)',
+        borderRadius: '14px',
+        border: '1px solid var(--workspace-border, #e4dfd3)',
+        boxShadow: 'var(--workspace-shadow-sm, 0 1px 2px rgba(20,25,21,0.04))',
         overflow: 'hidden',
       },
     },
     muiTableHeadCellProps: {
       sx: {
-        fontSize: '0.78rem',
-        fontWeight: 700,
+        fontSize: '0.74rem',
+        fontWeight: 750,
         textTransform: 'uppercase',
-        letterSpacing: '.04em',
-        color: 'var(--workspace-muted, #475569)',
-        backgroundColor: 'var(--workspace-paper, #f8fafc)',
+        letterSpacing: '.06em',
+        color: 'var(--workspace-muted, #575e56)',
+        backgroundColor: 'var(--workspace-paper, #f6f4ef)',
+        borderBottom: '1px solid var(--workspace-border, #e4dfd3)',
+      },
+    },
+    muiTableBodyRowProps: {
+      sx: {
+        transition: 'background-color 0.14s ease',
+        '&:hover td': {
+          backgroundColor: 'var(--workspace-gold-soft, #fbf4e1)',
+        },
       },
     },
     muiTableBodyCellProps: {
       sx: {
-        fontSize: '0.88rem',
+        fontSize: '0.87rem',
+        color: 'var(--workspace-ink, #141915)',
+        borderBottom: '1px solid var(--workspace-border, #e4dfd3)',
       },
     },
     muiTopToolbarProps: {
       sx: {
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--workspace-surface, #ffffff)',
       },
     },
   });

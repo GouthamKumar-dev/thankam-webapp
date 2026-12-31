@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, CalendarDays, CheckCircle2, ClipboardList, FileText, Layers, RefreshCw, UtensilsCrossed } from 'lucide-react';
 import { KpiGridSkeleton, CalendarSkeleton } from '@/components/common/skeleton';
+import { WorkspaceVersionPill } from '@/components/common/workspace-version';
 import { dashboardService, type DashboardStats } from '@/features/dashboard/dashboard.service';
 import { quotationsService, type QuotationRow } from '@/features/quotations/quotations.service';
 import { formatInr } from '@/utils/currency';
@@ -146,7 +147,10 @@ export function AdminDashboardPage() {
     <div className="operations-dashboard">
       <header className="operations-header">
         <div>
-          <p className="operations-date"><CalendarDays size={15} aria-hidden="true" /> {today.toLocaleDateString('en-IN', { dateStyle: 'full' })}</p>
+          <div className="operations-eyebrow">
+            <p className="operations-date"><CalendarDays size={15} aria-hidden="true" /> {today.toLocaleDateString('en-IN', { dateStyle: 'full' })}</p>
+            <WorkspaceVersionPill tone="light" />
+          </div>
           <h1>Operations dashboard</h1>
         </div>
         <div className="operations-header-actions">
